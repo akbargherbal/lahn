@@ -1,0 +1,55 @@
+{
+  "audio": "kurd_antara_mullaq_21072026_007_982e3dca.mp3",
+  "duration_seconds": 294.361,
+  "prompts": [
+    "timestamp",
+    "downbeat_meter",
+    "structure",
+    "key",
+    "chord_full",
+    "melody_full"
+  ],
+  "preset": "default",
+  "melody_only": false,
+  "dtype": "fp32",
+  "window_seconds": 300.0,
+  "overlap_seconds": 200.0,
+  "lookahead_seconds": 100.0,
+  "windows": [
+    {
+      "start": 0.0,
+      "end": 294.361,
+      "accept_start": 0.0,
+      "accept_end": 294.361,
+      "prefix_end": 0.0,
+      "generation_stop": null,
+      "window_index": 0,
+      "prefix_tokens": 0,
+      "tokens": 3546,
+      "events": 946,
+      "accepted_events": 946,
+      "elapsed_seconds": 47.696586272000786
+    }
+  ],
+  "elapsed_seconds": 50.24277582000104,
+  "warnings": [],
+  "peak_gpu_mib": 3382.48828125,
+  "melody_notes": 792,
+  "vocal_notes": 493,
+  "instrumental_notes": 299,
+  "events": 946,
+  "abc_measures": 134,
+  "abc_error": null,
+  "diagnostics": [
+    "measure 10: inferred 3/4 from downbeat span; declared numerators were [4, 4, 4]",
+    "measure 36: inferred 1/4 from downbeat span; declared numerators were [4]",
+    "measure 47: inferred 2/4 from downbeat span; declared numerators were [4, 4]",
+    "measure 52: inferred 1/4 from downbeat span; declared numerators were [4]",
+    "measure 60: inferred 2/4 from downbeat span; declared numerators were [4, 4]",
+    "measure 65: inferred 1/4 from downbeat span; declared numerators were [4]",
+    "measure 72: inferred 1/4 from downbeat span; declared numerators were [4]",
+    "measure 85: inferred 2/4 from downbeat span; declared numerators were [4, 4]",
+    "measure 88: inferred 2/4 from downbeat span; declared numerators were [4, 4]",
+    "measure 133: padded final 1/4 span to declared 4/4 with trailing rest"
+  ]
+}

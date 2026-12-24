@@ -1,0 +1,22 @@
+{
+  "tool": "arabmaqamrock-transcribe/1",
+  "created_utc": "2026-12-24T08:12:40Z",
+  "status": "ok",
+  "source_wav": "/content/arabmaqamrock/work/v3_arabmaqamrock_dataset/audio/kurd_antara_mullaq_21072026_007_982e3dca.mp3",
+  "source_wav_sha256": "2c8e508f1721921754b95565f0ca980ebe3b46e90459e35acbd1c4bee46ce6b6",
+  "source_wav_bytes": 6707496,
+  "duration_s": 294.408,
+  "model": "m-a-p/SheetSage2",
+  "model_revision": "b83c3d79a6d98bcffaf8f9ed112c90aa887887bc",
+  "melody_only": false,
+  "device": "cuda",
+  "dtype": "fp32",
+  "threads": 2,
+  "python": "3.11.18",
+  "torch": "2.8.0+cu126",
+  "transformers": "4.45.2",
+  "seconds": 50.3,
+  "abc": "score.abc",
+  "abc_sha256": "ee21c5d7a9d8d32d022543bb207ae9a9ce17370161538cf497dd5781cc3415a4",
+  "abc_bytes": 3927
+}

@@ -1,0 +1,6141 @@
+{
+ "track_id": "kurd_antara_mullaq_21072026_007_982e3dca",
+ "blocks": [
+  {
+   "block_idx": 0,
+   "start_note": 0,
+   "end_note": 31,
+   "n_notes": 32,
+   "start_s": 12.53,
+   "end_s": 26.45,
+   "sections": [
+    "Intro"
+   ],
+   "notes_per_syllable": 1.143
+  },
+  {
+   "block_idx": 1,
+   "start_note": 32,
+   "end_note": 177,
+   "n_notes": 146,
+   "start_s": 55.03,
+   "end_s": 114.77,
+   "sections": [
+    "Verse 1"
+   ],
+   "notes_per_syllable": 1.327
+  },
+  {
+   "block_idx": 2,
+   "start_note": 178,
+   "end_note": 330,
+   "n_notes": 153,
+   "start_s": 135.77,
+   "end_s": 195.09,
+   "sections": [
+    "Verse 2"
+   ],
+   "notes_per_syllable": 1.443
+  },
+  {
+   "block_idx": 3,
+   "start_note": 331,
+   "end_note": 492,
+   "n_notes": 162,
+   "start_s": 211.05,
+   "end_s": 276.01,
+   "sections": [
+    "Verse 3",
+    "Outro"
+   ],
+   "notes_per_syllable": 1.218
+  }
+ ],
+ "repeated_line_refinements": [
+  {
+   "line_idx": 26,
+   "ref_idx": 24,
+   "old_start_note": 458,
+   "new_start_note": 456,
+   "gain": 6.6
+  }
+ ],
+ "repeated_rhythm_mappings": [
+  {
+   "line_idx": 26,
+   "ref_idx": 24,
+   "prefix_pitch_match": 11,
+   "ref_len": 15,
+   "cur_len": 19,
+   "old_word_starts": [
+    260.89,
+    262.85,
+    263.13,
+    263.69,
+    264.25
+   ],
+   "new_word_starts": [
+    260.89,
+    262.85,
+    263.13,
+    263.69,
+    264.25
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "idx": 0,
+   "block_idx": 0,
+   "section_label": "Intro",
+   "line_in_section": 1,
+   "text": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "start_s": 12.53,
+   "end_s": 18.59,
+   "first_note": 0,
+   "last_note": 14,
+   "words": [
+    {
+     "text": "وَمُحَلِّمٌ",
+     "n_syllables": 5,
+     "start_s": 12.53,
+     "end_s": 14.19,
+     "first_note": 0,
+     "last_note": 4,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 12.53,
+       "end_s": 12.89,
+       "first_note": 0,
+       "last_note": 0,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "مُ",
+       "start_s": 12.89,
+       "end_s": 13.25,
+       "first_note": 1,
+       "last_note": 1,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "حَ",
+       "start_s": 13.25,
+       "end_s": 13.57,
+       "first_note": 2,
+       "last_note": 2,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 13.57,
+       "end_s": 13.89,
+       "first_note": 3,
+       "last_note": 3,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "مٌ",
+       "start_s": 13.89,
+       "end_s": 14.19,
+       "first_note": 4,
+       "last_note": 4,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "يَسْعَوْنَ",
+     "n_syllables": 3,
+     "start_s": 14.79,
+     "end_s": 15.69,
+     "first_note": 5,
+     "last_note": 7,
+     "syllables": [
+      {
+       "text": "يَسْ",
+       "start_s": 14.79,
+       "end_s": 15.09,
+       "first_note": 5,
+       "last_note": 5,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "عَوْ",
+       "start_s": 15.09,
+       "end_s": 15.39,
+       "first_note": 6,
+       "last_note": 6,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 15.39,
+       "end_s": 15.69,
+       "first_note": 7,
+       "last_note": 7,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَحْتَ",
+     "n_syllables": 2,
+     "start_s": 15.69,
+     "end_s": 16.25,
+     "first_note": 8,
+     "last_note": 9,
+     "syllables": [
+      {
+       "text": "تَحْ",
+       "start_s": 15.69,
+       "end_s": 15.97,
+       "first_note": 8,
+       "last_note": 8,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 15.97,
+       "end_s": 16.25,
+       "first_note": 9,
+       "last_note": 9,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لِوَائِهِمْ",
+     "n_syllables": 4,
+     "start_s": 16.25,
+     "end_s": 18.59,
+     "first_note": 10,
+     "last_note": 14,
+     "syllables": [
+      {
+       "text": "لِ",
+       "start_s": 16.25,
+       "end_s": 16.57,
+       "first_note": 10,
+       "last_note": 10,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "وَا",
+       "start_s": 16.57,
+       "end_s": 16.89,
+       "first_note": 11,
+       "last_note": 11,
+       "n_notes": 1,
+       "pitches": [
+        65
+       ]
+      },
+      {
+       "text": "ئِ",
+       "start_s": 16.89,
+       "end_s": 17.53,
+       "first_note": 12,
+       "last_note": 12,
+       "n_notes": 1,
+       "pitches": [
+        64
+       ]
+      },
+      {
+       "text": "هِمْ",
+       "start_s": 17.53,
+       "end_s": 18.59,
+       "first_note": 13,
+       "last_note": 14,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        67
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "block_idx": 0,
+   "section_label": "Intro",
+   "line_in_section": 2,
+   "text": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ",
+   "n_words": 5,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "start_s": 20.73,
+   "end_s": 26.45,
+   "first_note": 15,
+   "last_note": 31,
+   "words": [
+    {
+     "text": "وَالْمَوْتُ",
+     "n_syllables": 3,
+     "start_s": 20.73,
+     "end_s": 21.65,
+     "first_note": 15,
+     "last_note": 17,
+     "syllables": [
+      {
+       "text": "وَالْ",
+       "start_s": 20.73,
+       "end_s": 21.03,
+       "first_note": 15,
+       "last_note": 15,
+       "n_notes": 1,
+       "pitches": [
+        64
+       ]
+      },
+      {
+       "text": "مَوْ",
+       "start_s": 21.03,
+       "end_s": 21.33,
+       "first_note": 16,
+       "last_note": 16,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 21.33,
+       "end_s": 21.65,
+       "first_note": 17,
+       "last_note": 17,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَحْتَ",
+     "n_syllables": 2,
+     "start_s": 21.65,
+     "end_s": 22.29,
+     "first_note": 18,
+     "last_note": 19,
+     "syllables": [
+      {
+       "text": "تَحْ",
+       "start_s": 21.65,
+       "end_s": 21.97,
+       "first_note": 18,
+       "last_note": 18,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 21.97,
+       "end_s": 22.29,
+       "first_note": 19,
+       "last_note": 19,
+       "n_notes": 1,
+       "pitches": [
+        65
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لِوَاءِ",
+     "n_syllables": 3,
+     "start_s": 22.29,
+     "end_s": 23.25,
+     "first_note": 20,
+     "last_note": 22,
+     "syllables": [
+      {
+       "text": "لِ",
+       "start_s": 22.29,
+       "end_s": 22.61,
+       "first_note": 20,
+       "last_note": 20,
+       "n_notes": 1,
+       "pitches": [
+        65
+       ]
+      },
+      {
+       "text": "وَا",
+       "start_s": 22.61,
+       "end_s": 22.93,
+       "first_note": 21,
+       "last_note": 21,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "ءِ",
+       "start_s": 22.93,
+       "end_s": 23.25,
+       "first_note": 22,
+       "last_note": 22,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      }
+     ]
+    },
+    {
+     "text": "آلِ",
+     "n_syllables": 2,
+     "start_s": 23.25,
+     "end_s": 23.89,
+     "first_note": 23,
+     "last_note": 24,
+     "syllables": [
+      {
+       "text": "آ",
+       "start_s": 23.25,
+       "end_s": 23.57,
+       "first_note": 23,
+       "last_note": 23,
+       "n_notes": 1,
+       "pitches": [
+        65
+       ]
+      },
+      {
+       "text": "لِ",
+       "start_s": 23.57,
+       "end_s": 23.89,
+       "first_note": 24,
+       "last_note": 24,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مُحَلِّمِ",
+     "n_syllables": 4,
+     "start_s": 23.89,
+     "end_s": 26.45,
+     "first_note": 25,
+     "last_note": 31,
+     "syllables": [
+      {
+       "text": "مُ",
+       "start_s": 23.89,
+       "end_s": 24.53,
+       "first_note": 25,
+       "last_note": 25,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "حَ",
+       "start_s": 24.53,
+       "end_s": 25.17,
+       "first_note": 26,
+       "last_note": 27,
+       "n_notes": 2,
+       "pitches": [
+        60,
+        62
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 25.17,
+       "end_s": 25.81,
+       "first_note": 28,
+       "last_note": 29,
+       "n_notes": 2,
+       "pitches": [
+        64,
+        62
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 25.81,
+       "end_s": 26.45,
+       "first_note": 30,
+       "last_note": 31,
+       "n_notes": 2,
+       "pitches": [
+        64,
+        62
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 1,
+   "text": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "start_s": 55.03,
+   "end_s": 60.93,
+   "first_note": 32,
+   "last_note": 48,
+   "words": [
+    {
+     "text": "وَمُحَلِّمٌ",
+     "n_syllables": 5,
+     "start_s": 55.03,
+     "end_s": 56.23,
+     "first_note": 32,
+     "last_note": 36,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 55.03,
+       "end_s": 55.18,
+       "first_note": 32,
+       "last_note": 32,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "مُ",
+       "start_s": 55.18,
+       "end_s": 55.33,
+       "first_note": 33,
+       "last_note": 33,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "حَ",
+       "start_s": 55.33,
+       "end_s": 55.78,
+       "first_note": 34,
+       "last_note": 34,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 55.78,
+       "end_s": 55.93,
+       "first_note": 35,
+       "last_note": 35,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "مٌ",
+       "start_s": 55.93,
+       "end_s": 56.23,
+       "first_note": 36,
+       "last_note": 36,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "يَسْعَوْنَ",
+     "n_syllables": 3,
+     "start_s": 56.83,
+     "end_s": 57.77,
+     "first_note": 37,
+     "last_note": 39,
+     "syllables": [
+      {
+       "text": "يَسْ",
+       "start_s": 56.83,
+       "end_s": 57.13,
+       "first_note": 37,
+       "last_note": 37,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "عَوْ",
+       "start_s": 57.13,
+       "end_s": 57.45,
+       "first_note": 38,
+       "last_note": 38,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 57.45,
+       "end_s": 57.77,
+       "first_note": 39,
+       "last_note": 39,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَحْتَ",
+     "n_syllables": 2,
+     "start_s": 57.77,
+     "end_s": 58.41,
+     "first_note": 40,
+     "last_note": 41,
+     "syllables": [
+      {
+       "text": "تَحْ",
+       "start_s": 57.77,
+       "end_s": 58.25,
+       "first_note": 40,
+       "last_note": 40,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 58.25,
+       "end_s": 58.41,
+       "first_note": 41,
+       "last_note": 41,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لِوَائِهِمْ",
+     "n_syllables": 4,
+     "start_s": 58.41,
+     "end_s": 60.93,
+     "first_note": 42,
+     "last_note": 48,
+     "syllables": [
+      {
+       "text": "لِ",
+       "start_s": 58.41,
+       "end_s": 58.71,
+       "first_note": 42,
+       "last_note": 42,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "وَا",
+       "start_s": 58.71,
+       "end_s": 59.33,
+       "first_note": 43,
+       "last_note": 44,
+       "n_notes": 2,
+       "pitches": [
+        67,
+        65
+       ]
+      },
+      {
+       "text": "ئِ",
+       "start_s": 59.33,
+       "end_s": 59.97,
+       "first_note": 45,
+       "last_note": 46,
+       "n_notes": 2,
+       "pitches": [
+        65,
+        69
+       ]
+      },
+      {
+       "text": "هِمْ",
+       "start_s": 59.97,
+       "end_s": 60.93,
+       "first_note": 47,
+       "last_note": 48,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        67
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 2,
+   "text": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ",
+   "n_words": 5,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "start_s": 62.53,
+   "end_s": 68.33,
+   "first_note": 49,
+   "last_note": 67,
+   "words": [
+    {
+     "text": "وَالْمَوْتُ",
+     "n_syllables": 3,
+     "start_s": 62.53,
+     "end_s": 63.49,
+     "first_note": 49,
+     "last_note": 51,
+     "syllables": [
+      {
+       "text": "وَالْ",
+       "start_s": 62.53,
+       "end_s": 62.85,
+       "first_note": 49,
+       "last_note": 49,
+       "n_notes": 1,
+       "pitches": [
+        64
+       ]
+      },
+      {
+       "text": "مَوْ",
+       "start_s": 62.85,
+       "end_s": 63.33,
+       "first_note": 50,
+       "last_note": 50,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 63.33,
+       "end_s": 63.49,
+       "first_note": 51,
+       "last_note": 51,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَحْتَ",
+     "n_syllables": 2,
+     "start_s": 63.49,
+     "end_s": 64.77,
+     "first_note": 52,
+     "last_note": 54,
+     "syllables": [
+      {
+       "text": "تَحْ",
+       "start_s": 63.49,
+       "end_s": 64.13,
+       "first_note": 52,
+       "last_note": 52,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 64.13,
+       "end_s": 64.77,
+       "first_note": 53,
+       "last_note": 54,
+       "n_notes": 2,
+       "pitches": [
+        65,
+        64
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لِوَاءِ",
+     "n_syllables": 3,
+     "start_s": 64.77,
+     "end_s": 66.27,
+     "first_note": 55,
+     "last_note": 60,
+     "syllables": [
+      {
+       "text": "لِ",
+       "start_s": 64.77,
+       "end_s": 65.22,
+       "first_note": 55,
+       "last_note": 56,
+       "n_notes": 2,
+       "pitches": [
+        67,
+        69
+       ]
+      },
+      {
+       "text": "وَا",
+       "start_s": 65.22,
+       "end_s": 65.67,
+       "first_note": 57,
+       "last_note": 58,
+       "n_notes": 2,
+       "pitches": [
+        67,
+        65
+       ]
+      },
+      {
+       "text": "ءِ",
+       "start_s": 65.67,
+       "end_s": 66.27,
+       "first_note": 59,
+       "last_note": 60,
+       "n_notes": 2,
+       "pitches": [
+        64,
+        64
+       ]
+      }
+     ]
+    },
+    {
+     "text": "آلِ",
+     "n_syllables": 2,
+     "start_s": 66.27,
+     "end_s": 66.89,
+     "first_note": 61,
+     "last_note": 62,
+     "syllables": [
+      {
+       "text": "آ",
+       "start_s": 66.27,
+       "end_s": 66.57,
+       "first_note": 61,
+       "last_note": 61,
+       "n_notes": 1,
+       "pitches": [
+        60
+       ]
+      },
+      {
+       "text": "لِ",
+       "start_s": 66.57,
+       "end_s": 66.89,
+       "first_note": 62,
+       "last_note": 62,
+       "n_notes": 1,
+       "pitches": [
+        60
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مُحَلِّمِ",
+     "n_syllables": 4,
+     "start_s": 66.89,
+     "end_s": 68.33,
+     "first_note": 63,
+     "last_note": 67,
+     "syllables": [
+      {
+       "text": "مُ",
+       "start_s": 66.89,
+       "end_s": 67.21,
+       "first_note": 63,
+       "last_note": 63,
+       "n_notes": 1,
+       "pitches": [
+        60
+       ]
+      },
+      {
+       "text": "حَ",
+       "start_s": 67.21,
+       "end_s": 67.49,
+       "first_note": 64,
+       "last_note": 64,
+       "n_notes": 1,
+       "pitches": [
+        64
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 67.49,
+       "end_s": 67.63,
+       "first_note": 65,
+       "last_note": 65,
+       "n_notes": 1,
+       "pitches": [
+        62
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 67.63,
+       "end_s": 68.33,
+       "first_note": 66,
+       "last_note": 67,
+       "n_notes": 2,
+       "pitches": [
+        64,
+        62
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 3,
+   "text": "أَيْقَنْتُ أَنْ سَيَكُونُ عِنْدَ لِقَائِهِمْ",
+   "n_words": 5,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "start_s": 69.81,
+   "end_s": 75.87,
+   "first_note": 68,
+   "last_note": 84,
+   "words": [
+    {
+     "text": "أَيْقَنْتُ",
+     "n_syllables": 3,
+     "start_s": 69.81,
+     "end_s": 70.77,
+     "first_note": 68,
+     "last_note": 70,
+     "syllables": [
+      {
+       "text": "أَيْ",
+       "start_s": 69.81,
+       "end_s": 70.13,
+       "first_note": 68,
+       "last_note": 68,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "قَنْ",
+       "start_s": 70.13,
+       "end_s": 70.61,
+       "first_note": 69,
+       "last_note": 69,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 70.61,
+       "end_s": 70.77,
+       "first_note": 70,
+       "last_note": 70,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَنْ",
+     "n_syllables": 1,
+     "start_s": 70.77,
+     "end_s": 71.71,
+     "first_note": 71,
+     "last_note": 71,
+     "syllables": [
+      {
+       "text": "أَنْ",
+       "start_s": 70.77,
+       "end_s": 71.71,
+       "first_note": 71,
+       "last_note": 71,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "سَيَكُونُ",
+     "n_syllables": 4,
+     "start_s": 71.71,
+     "end_s": 72.85,
+     "first_note": 72,
+     "last_note": 75,
+     "syllables": [
+      {
+       "text": "سَ",
+       "start_s": 71.71,
+       "end_s": 72.01,
+       "first_note": 72,
+       "last_note": 72,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "يَ",
+       "start_s": 72.01,
+       "end_s": 72.29,
+       "first_note": 73,
+       "last_note": 73,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "كُو",
+       "start_s": 72.29,
+       "end_s": 72.57,
+       "first_note": 74,
+       "last_note": 74,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "نُ",
+       "start_s": 72.57,
+       "end_s": 72.85,
+       "first_note": 75,
+       "last_note": 75,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "عِنْدَ",
+     "n_syllables": 2,
+     "start_s": 72.85,
+     "end_s": 73.43,
+     "first_note": 76,
+     "last_note": 77,
+     "syllables": [
+      {
+       "text": "عِنْ",
+       "start_s": 72.85,
+       "end_s": 73.13,
+       "first_note": 76,
+       "last_note": 76,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "دَ",
+       "start_s": 73.13,
+       "end_s": 73.43,
+       "first_note": 77,
+       "last_note": 77,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لِقَائِهِمْ",
+     "n_syllables": 4,
+     "start_s": 73.43,
+     "end_s": 75.87,
+     "first_note": 78,
+     "last_note": 84,
+     "syllables": [
+      {
+       "text": "لِ",
+       "start_s": 73.43,
+       "end_s": 73.73,
+       "first_note": 78,
+       "last_note": 78,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "قَا",
+       "start_s": 73.73,
+       "end_s": 74.37,
+       "first_note": 79,
+       "last_note": 80,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "ئِ",
+       "start_s": 74.37,
+       "end_s": 74.97,
+       "first_note": 81,
+       "last_note": 82,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      },
+      {
+       "text": "هِمْ",
+       "start_s": 74.97,
+       "end_s": 75.87,
+       "first_note": 83,
+       "last_note": 84,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 4,
+   "text": "ضَرْبٌ يَطِيرُ عَنِ الْفِرَاخِ الْجُثَّمِ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 16,
+   "start_s": 77.07,
+   "end_s": 82.41,
+   "first_note": 85,
+   "last_note": 100,
+   "words": [
+    {
+     "text": "ضَرْبٌ",
+     "n_syllables": 2,
+     "start_s": 77.07,
+     "end_s": 77.93,
+     "first_note": 85,
+     "last_note": 86,
+     "syllables": [
+      {
+       "text": "ضَرْ",
+       "start_s": 77.07,
+       "end_s": 77.37,
+       "first_note": 85,
+       "last_note": 85,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "بٌ",
+       "start_s": 77.37,
+       "end_s": 77.93,
+       "first_note": 86,
+       "last_note": 86,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "يَطِيرُ",
+     "n_syllables": 3,
+     "start_s": 77.93,
+     "end_s": 79.05,
+     "first_note": 87,
+     "last_note": 89,
+     "syllables": [
+      {
+       "text": "يَ",
+       "start_s": 77.93,
+       "end_s": 78.21,
+       "first_note": 87,
+       "last_note": 87,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "طِي",
+       "start_s": 78.21,
+       "end_s": 78.77,
+       "first_note": 88,
+       "last_note": 88,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رُ",
+       "start_s": 78.77,
+       "end_s": 79.05,
+       "first_note": 89,
+       "last_note": 89,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "عَنِ",
+     "n_syllables": 2,
+     "start_s": 79.05,
+     "end_s": 79.61,
+     "first_note": 90,
+     "last_note": 91,
+     "syllables": [
+      {
+       "text": "عَ",
+       "start_s": 79.05,
+       "end_s": 79.33,
+       "first_note": 90,
+       "last_note": 90,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 79.33,
+       "end_s": 79.61,
+       "first_note": 91,
+       "last_note": 91,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْفِرَاخِ",
+     "n_syllables": 3,
+     "start_s": 79.61,
+     "end_s": 80.73,
+     "first_note": 92,
+     "last_note": 95,
+     "syllables": [
+      {
+       "text": "الْفِ",
+       "start_s": 79.61,
+       "end_s": 80.17,
+       "first_note": 92,
+       "last_note": 93,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        74
+       ]
+      },
+      {
+       "text": "رَا",
+       "start_s": 80.17,
+       "end_s": 80.45,
+       "first_note": 94,
+       "last_note": 94,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "خِ",
+       "start_s": 80.45,
+       "end_s": 80.73,
+       "first_note": 95,
+       "last_note": 95,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْجُثَّمِ",
+     "n_syllables": 3,
+     "start_s": 80.73,
+     "end_s": 82.41,
+     "first_note": 96,
+     "last_note": 100,
+     "syllables": [
+      {
+       "text": "الْجُ",
+       "start_s": 80.73,
+       "end_s": 81.01,
+       "first_note": 96,
+       "last_note": 96,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      },
+      {
+       "text": "ثَّ",
+       "start_s": 81.01,
+       "end_s": 81.57,
+       "first_note": 97,
+       "last_note": 98,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        72
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 81.57,
+       "end_s": 82.41,
+       "first_note": 99,
+       "last_note": 100,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 5,
+   "text": "لَمَّا رَأَيْتُ الْقَوْمَ أَقْبَلَ جَمْعُهُمْ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 19,
+   "start_s": 83.81,
+   "end_s": 90.17,
+   "first_note": 101,
+   "last_note": 119,
+   "words": [
+    {
+     "text": "لَمَّا",
+     "n_syllables": 2,
+     "start_s": 83.81,
+     "end_s": 84.65,
+     "first_note": 101,
+     "last_note": 102,
+     "syllables": [
+      {
+       "text": "لَ",
+       "start_s": 83.81,
+       "end_s": 84.09,
+       "first_note": 101,
+       "last_note": 101,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "مَّا",
+       "start_s": 84.09,
+       "end_s": 84.65,
+       "first_note": 102,
+       "last_note": 102,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "رَأَيْتُ",
+     "n_syllables": 3,
+     "start_s": 84.65,
+     "end_s": 86.09,
+     "first_note": 103,
+     "last_note": 106,
+     "syllables": [
+      {
+       "text": "رَ",
+       "start_s": 84.65,
+       "end_s": 84.93,
+       "first_note": 103,
+       "last_note": 103,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "أَيْ",
+       "start_s": 84.93,
+       "end_s": 85.21,
+       "first_note": 104,
+       "last_note": 104,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 85.21,
+       "end_s": 86.09,
+       "first_note": 105,
+       "last_note": 106,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْقَوْمَ",
+     "n_syllables": 2,
+     "start_s": 86.09,
+     "end_s": 87.29,
+     "first_note": 107,
+     "last_note": 110,
+     "syllables": [
+      {
+       "text": "الْقَوْ",
+       "start_s": 86.09,
+       "end_s": 86.67,
+       "first_note": 107,
+       "last_note": 108,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 86.67,
+       "end_s": 87.29,
+       "first_note": 109,
+       "last_note": 110,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَقْبَلَ",
+     "n_syllables": 3,
+     "start_s": 87.29,
+     "end_s": 88.73,
+     "first_note": 111,
+     "last_note": 114,
+     "syllables": [
+      {
+       "text": "أَقْ",
+       "start_s": 87.29,
+       "end_s": 88.25,
+       "first_note": 111,
+       "last_note": 112,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "بَ",
+       "start_s": 88.25,
+       "end_s": 88.57,
+       "first_note": 113,
+       "last_note": 113,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 88.57,
+       "end_s": 88.73,
+       "first_note": 114,
+       "last_note": 114,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "جَمْعُهُمْ",
+     "n_syllables": 3,
+     "start_s": 88.73,
+     "end_s": 90.17,
+     "first_note": 115,
+     "last_note": 119,
+     "syllables": [
+      {
+       "text": "جَمْ",
+       "start_s": 88.73,
+       "end_s": 88.89,
+       "first_note": 115,
+       "last_note": 115,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "عُ",
+       "start_s": 88.89,
+       "end_s": 89.53,
+       "first_note": 116,
+       "last_note": 117,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        72
+       ]
+      },
+      {
+       "text": "هُمْ",
+       "start_s": 89.53,
+       "end_s": 90.17,
+       "first_note": 118,
+       "last_note": 119,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 6,
+   "text": "يَتَذَامَرُونَ كَرَرْتُ غَيْرَ مُذَمَّمِ",
+   "n_words": 4,
+   "n_syllables": 15,
+   "n_notes": 18,
+   "start_s": 91.67,
+   "end_s": 97.13,
+   "first_note": 120,
+   "last_note": 137,
+   "words": [
+    {
+     "text": "يَتَذَامَرُونَ",
+     "n_syllables": 6,
+     "start_s": 91.67,
+     "end_s": 93.37,
+     "first_note": 120,
+     "last_note": 125,
+     "syllables": [
+      {
+       "text": "يَ",
+       "start_s": 91.67,
+       "end_s": 91.82,
+       "first_note": 120,
+       "last_note": 120,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 91.82,
+       "end_s": 91.97,
+       "first_note": 121,
+       "last_note": 121,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "ذَا",
+       "start_s": 91.97,
+       "end_s": 92.53,
+       "first_note": 122,
+       "last_note": 122,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 92.53,
+       "end_s": 92.81,
+       "first_note": 123,
+       "last_note": 123,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رُو",
+       "start_s": 92.81,
+       "end_s": 93.09,
+       "first_note": 124,
+       "last_note": 124,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 93.09,
+       "end_s": 93.37,
+       "first_note": 125,
+       "last_note": 125,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَرَرْتُ",
+     "n_syllables": 3,
+     "start_s": 93.37,
+     "end_s": 94.21,
+     "first_note": 126,
+     "last_note": 128,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 93.37,
+       "end_s": 93.65,
+       "first_note": 126,
+       "last_note": 126,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رَرْ",
+       "start_s": 93.65,
+       "end_s": 93.93,
+       "first_note": 127,
+       "last_note": 127,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 93.93,
+       "end_s": 94.21,
+       "first_note": 128,
+       "last_note": 128,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "غَيْرَ",
+     "n_syllables": 2,
+     "start_s": 94.21,
+     "end_s": 94.85,
+     "first_note": 129,
+     "last_note": 130,
+     "syllables": [
+      {
+       "text": "غَيْ",
+       "start_s": 94.21,
+       "end_s": 94.53,
+       "first_note": 129,
+       "last_note": 129,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "رَ",
+       "start_s": 94.53,
+       "end_s": 94.85,
+       "first_note": 130,
+       "last_note": 130,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مُذَمَّمِ",
+     "n_syllables": 4,
+     "start_s": 94.85,
+     "end_s": 97.13,
+     "first_note": 131,
+     "last_note": 137,
+     "syllables": [
+      {
+       "text": "مُ",
+       "start_s": 94.85,
+       "end_s": 95.41,
+       "first_note": 131,
+       "last_note": 131,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "ذَ",
+       "start_s": 95.41,
+       "end_s": 95.97,
+       "first_note": 132,
+       "last_note": 133,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "مَّ",
+       "start_s": 95.97,
+       "end_s": 96.57,
+       "first_note": 134,
+       "last_note": 135,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 96.57,
+       "end_s": 97.13,
+       "first_note": 136,
+       "last_note": 137,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 7,
+   "text": "وَلَقَدْ هَمَمْتُ بِغَارَةٍ فِي لَيْلَةٍ",
+   "n_words": 5,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "start_s": 98.53,
+   "end_s": 103.85,
+   "first_note": 138,
+   "last_note": 155,
+   "words": [
+    {
+     "text": "وَلَقَدْ",
+     "n_syllables": 3,
+     "start_s": 98.53,
+     "end_s": 99.37,
+     "first_note": 138,
+     "last_note": 140,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 98.53,
+       "end_s": 98.67,
+       "first_note": 138,
+       "last_note": 138,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 98.67,
+       "end_s": 98.81,
+       "first_note": 139,
+       "last_note": 139,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      },
+      {
+       "text": "قَدْ",
+       "start_s": 98.81,
+       "end_s": 99.37,
+       "first_note": 140,
+       "last_note": 140,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "هَمَمْتُ",
+     "n_syllables": 3,
+     "start_s": 99.37,
+     "end_s": 100.49,
+     "first_note": 141,
+     "last_note": 143,
+     "syllables": [
+      {
+       "text": "هَ",
+       "start_s": 99.37,
+       "end_s": 99.65,
+       "first_note": 141,
+       "last_note": 141,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "مَمْ",
+       "start_s": 99.65,
+       "end_s": 100.21,
+       "first_note": 142,
+       "last_note": 142,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 100.21,
+       "end_s": 100.49,
+       "first_note": 143,
+       "last_note": 143,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِغَارَةٍ",
+     "n_syllables": 4,
+     "start_s": 100.49,
+     "end_s": 101.61,
+     "first_note": 144,
+     "last_note": 147,
+     "syllables": [
+      {
+       "text": "بِ",
+       "start_s": 100.49,
+       "end_s": 100.77,
+       "first_note": 144,
+       "last_note": 144,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "غَا",
+       "start_s": 100.77,
+       "end_s": 101.05,
+       "first_note": 145,
+       "last_note": 145,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "رَ",
+       "start_s": 101.05,
+       "end_s": 101.33,
+       "first_note": 146,
+       "last_note": 146,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "ةٍ",
+       "start_s": 101.33,
+       "end_s": 101.61,
+       "first_note": 147,
+       "last_note": 147,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 101.61,
+     "end_s": 102.17,
+     "first_note": 148,
+     "last_note": 149,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 101.61,
+       "end_s": 102.17,
+       "first_note": 148,
+       "last_note": 149,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لَيْلَةٍ",
+     "n_syllables": 3,
+     "start_s": 102.17,
+     "end_s": 103.85,
+     "first_note": 150,
+     "last_note": 155,
+     "syllables": [
+      {
+       "text": "لَيْ",
+       "start_s": 102.17,
+       "end_s": 102.73,
+       "first_note": 150,
+       "last_note": 151,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        69
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 102.73,
+       "end_s": 103.29,
+       "first_note": 152,
+       "last_note": 153,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      },
+      {
+       "text": "ةٍ",
+       "start_s": 103.29,
+       "end_s": 103.85,
+       "first_note": 154,
+       "last_note": 155,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 9,
+   "block_idx": 1,
+   "section_label": "Verse 1",
+   "line_in_section": 8,
+   "text": "سَوْدَاءَ حَالِكَةٍ كَلَوْنِ الْأَدْلَمِ",
+   "n_words": 4,
+   "n_syllables": 13,
+   "n_notes": 22,
+   "start_s": 105.25,
+   "end_s": 114.77,
+   "first_note": 156,
+   "last_note": 177,
+   "words": [
+    {
+     "text": "سَوْدَاءَ",
+     "n_syllables": 3,
+     "start_s": 105.25,
+     "end_s": 106.37,
+     "first_note": 156,
+     "last_note": 158,
+     "syllables": [
+      {
+       "text": "سَوْ",
+       "start_s": 105.25,
+       "end_s": 105.53,
+       "first_note": 156,
+       "last_note": 156,
+       "n_notes": 1,
+       "pitches": [
+        67
+       ]
+      },
+      {
+       "text": "دَا",
+       "start_s": 105.53,
+       "end_s": 106.09,
+       "first_note": 157,
+       "last_note": 157,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "ءَ",
+       "start_s": 106.09,
+       "end_s": 106.37,
+       "first_note": 158,
+       "last_note": 158,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "حَالِكَةٍ",
+     "n_syllables": 4,
+     "start_s": 106.37,
+     "end_s": 108.61,
+     "first_note": 159,
+     "last_note": 166,
+     "syllables": [
+      {
+       "text": "حَا",
+       "start_s": 106.37,
+       "end_s": 106.93,
+       "first_note": 159,
+       "last_note": 160,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "لِ",
+       "start_s": 106.93,
+       "end_s": 107.49,
+       "first_note": 161,
+       "last_note": 162,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "كَ",
+       "start_s": 107.49,
+       "end_s": 108.05,
+       "first_note": 163,
+       "last_note": 164,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "ةٍ",
+       "start_s": 108.05,
+       "end_s": 108.61,
+       "first_note": 165,
+       "last_note": 166,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَلَوْنِ",
+     "n_syllables": 3,
+     "start_s": 108.61,
+     "end_s": 110.29,
+     "first_note": 167,
+     "last_note": 172,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 108.61,
+       "end_s": 109.17,
+       "first_note": 167,
+       "last_note": 168,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "لَوْ",
+       "start_s": 109.17,
+       "end_s": 109.73,
+       "first_note": 169,
+       "last_note": 170,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        72
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 109.73,
+       "end_s": 110.29,
+       "first_note": 171,
+       "last_note": 172,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْأَدْلَمِ",
+     "n_syllables": 3,
+     "start_s": 110.29,
+     "end_s": 114.77,
+     "first_note": 173,
+     "last_note": 177,
+     "syllables": [
+      {
+       "text": "الْأَدْ",
+       "start_s": 110.29,
+       "end_s": 110.85,
+       "first_note": 173,
+       "last_note": 174,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        72
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 110.85,
+       "end_s": 111.41,
+       "first_note": 175,
+       "last_note": 176,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 111.41,
+       "end_s": 114.77,
+       "first_note": 177,
+       "last_note": 177,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 10,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 1,
+   "text": "يَدْعُونَ عَنْتَرَ وَالرِّمَاحُ كَأَنَّهَا",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 22,
+   "start_s": 135.77,
+   "end_s": 142.49,
+   "first_note": 178,
+   "last_note": 199,
+   "words": [
+    {
+     "text": "يَدْعُونَ",
+     "n_syllables": 3,
+     "start_s": 135.77,
+     "end_s": 136.89,
+     "first_note": 178,
+     "last_note": 180,
+     "syllables": [
+      {
+       "text": "يَدْ",
+       "start_s": 135.77,
+       "end_s": 136.05,
+       "first_note": 178,
+       "last_note": 178,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "عُو",
+       "start_s": 136.05,
+       "end_s": 136.61,
+       "first_note": 179,
+       "last_note": 179,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 136.61,
+       "end_s": 136.89,
+       "first_note": 180,
+       "last_note": 180,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "عَنْتَرَ",
+     "n_syllables": 3,
+     "start_s": 136.89,
+     "end_s": 138.01,
+     "first_note": 181,
+     "last_note": 184,
+     "syllables": [
+      {
+       "text": "عَنْ",
+       "start_s": 136.89,
+       "end_s": 137.17,
+       "first_note": 181,
+       "last_note": 181,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 137.17,
+       "end_s": 137.45,
+       "first_note": 182,
+       "last_note": 182,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "رَ",
+       "start_s": 137.45,
+       "end_s": 138.01,
+       "first_note": 183,
+       "last_note": 184,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَالرِّمَاحُ",
+     "n_syllables": 4,
+     "start_s": 138.01,
+     "end_s": 140.25,
+     "first_note": 185,
+     "last_note": 192,
+     "syllables": [
+      {
+       "text": "وَال",
+       "start_s": 138.01,
+       "end_s": 138.57,
+       "first_note": 185,
+       "last_note": 186,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "رِّ",
+       "start_s": 138.57,
+       "end_s": 139.13,
+       "first_note": 187,
+       "last_note": 188,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "مَا",
+       "start_s": 139.13,
+       "end_s": 139.69,
+       "first_note": 189,
+       "last_note": 190,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "حُ",
+       "start_s": 139.69,
+       "end_s": 140.25,
+       "first_note": 191,
+       "last_note": 192,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَأَنَّهَا",
+     "n_syllables": 4,
+     "start_s": 140.25,
+     "end_s": 142.49,
+     "first_note": 193,
+     "last_note": 199,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 140.25,
+       "end_s": 140.81,
+       "first_note": 193,
+       "last_note": 194,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      },
+      {
+       "text": "أَ",
+       "start_s": 140.81,
+       "end_s": 141.65,
+       "first_note": 195,
+       "last_note": 196,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        72
+       ]
+      },
+      {
+       "text": "نَّ",
+       "start_s": 141.65,
+       "end_s": 141.93,
+       "first_note": 197,
+       "last_note": 198,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        74
+       ]
+      },
+      {
+       "text": "هَا",
+       "start_s": 141.93,
+       "end_s": 142.49,
+       "first_note": 199,
+       "last_note": 199,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 11,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 2,
+   "text": "أَشْطَانُ بِئْرٍ فِي لَبَانِ الْأَدْهَمِ",
+   "n_words": 5,
+   "n_syllables": 12,
+   "n_notes": 17,
+   "start_s": 143.61,
+   "end_s": 149.29,
+   "first_note": 200,
+   "last_note": 216,
+   "words": [
+    {
+     "text": "أَشْطَانُ",
+     "n_syllables": 3,
+     "start_s": 143.61,
+     "end_s": 144.73,
+     "first_note": 200,
+     "last_note": 202,
+     "syllables": [
+      {
+       "text": "أَشْ",
+       "start_s": 143.61,
+       "end_s": 143.89,
+       "first_note": 200,
+       "last_note": 200,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "طَا",
+       "start_s": 143.89,
+       "end_s": 144.45,
+       "first_note": 201,
+       "last_note": 201,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "نُ",
+       "start_s": 144.45,
+       "end_s": 144.73,
+       "first_note": 202,
+       "last_note": 202,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِئْرٍ",
+     "n_syllables": 2,
+     "start_s": 144.73,
+     "end_s": 145.29,
+     "first_note": 203,
+     "last_note": 204,
+     "syllables": [
+      {
+       "text": "بِئْ",
+       "start_s": 144.73,
+       "end_s": 145.01,
+       "first_note": 203,
+       "last_note": 203,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رٍ",
+       "start_s": 145.01,
+       "end_s": 145.29,
+       "first_note": 204,
+       "last_note": 204,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 145.29,
+     "end_s": 145.57,
+     "first_note": 205,
+     "last_note": 205,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 145.29,
+       "end_s": 145.57,
+       "first_note": 205,
+       "last_note": 205,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لَبَانِ",
+     "n_syllables": 3,
+     "start_s": 145.57,
+     "end_s": 147.31,
+     "first_note": 206,
+     "last_note": 210,
+     "syllables": [
+      {
+       "text": "لَ",
+       "start_s": 145.57,
+       "end_s": 146.13,
+       "first_note": 206,
+       "last_note": 206,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "بَا",
+       "start_s": 146.13,
+       "end_s": 146.71,
+       "first_note": 207,
+       "last_note": 208,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        74
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 146.71,
+       "end_s": 147.31,
+       "first_note": 209,
+       "last_note": 210,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْأَدْهَمِ",
+     "n_syllables": 3,
+     "start_s": 147.31,
+     "end_s": 149.29,
+     "first_note": 211,
+     "last_note": 216,
+     "syllables": [
+      {
+       "text": "الْأَدْ",
+       "start_s": 147.31,
+       "end_s": 147.89,
+       "first_note": 211,
+       "last_note": 212,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "هَ",
+       "start_s": 147.89,
+       "end_s": 148.73,
+       "first_note": 213,
+       "last_note": 214,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        72
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 148.73,
+       "end_s": 149.29,
+       "first_note": 215,
+       "last_note": 216,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 12,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 3,
+   "text": "كَيْفَ التَّقَدُّمُ وَالرِّمَاحُ كَأَنَّهَا",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "start_s": 150.69,
+   "end_s": 157.21,
+   "first_note": 217,
+   "last_note": 237,
+   "words": [
+    {
+     "text": "كَيْفَ",
+     "n_syllables": 2,
+     "start_s": 150.69,
+     "end_s": 151.81,
+     "first_note": 217,
+     "last_note": 218,
+     "syllables": [
+      {
+       "text": "كَيْ",
+       "start_s": 150.69,
+       "end_s": 151.25,
+       "first_note": 217,
+       "last_note": 217,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "فَ",
+       "start_s": 151.25,
+       "end_s": 151.81,
+       "first_note": 218,
+       "last_note": 218,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "التَّقَدُّمُ",
+     "n_syllables": 4,
+     "start_s": 151.81,
+     "end_s": 153.21,
+     "first_note": 219,
+     "last_note": 222,
+     "syllables": [
+      {
+       "text": "التَّ",
+       "start_s": 151.81,
+       "end_s": 152.09,
+       "first_note": 219,
+       "last_note": 219,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "قَ",
+       "start_s": 152.09,
+       "end_s": 152.65,
+       "first_note": 220,
+       "last_note": 220,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "دُّ",
+       "start_s": 152.65,
+       "end_s": 152.93,
+       "first_note": 221,
+       "last_note": 221,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "مُ",
+       "start_s": 152.93,
+       "end_s": 153.21,
+       "first_note": 222,
+       "last_note": 222,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَالرِّمَاحُ",
+     "n_syllables": 4,
+     "start_s": 153.21,
+     "end_s": 155.49,
+     "first_note": 223,
+     "last_note": 229,
+     "syllables": [
+      {
+       "text": "وَال",
+       "start_s": 153.21,
+       "end_s": 153.49,
+       "first_note": 223,
+       "last_note": 223,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "رِّ",
+       "start_s": 153.49,
+       "end_s": 154.05,
+       "first_note": 224,
+       "last_note": 225,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "مَا",
+       "start_s": 154.05,
+       "end_s": 154.61,
+       "first_note": 226,
+       "last_note": 227,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "حُ",
+       "start_s": 154.61,
+       "end_s": 155.49,
+       "first_note": 228,
+       "last_note": 229,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَأَنَّهَا",
+     "n_syllables": 4,
+     "start_s": 155.49,
+     "end_s": 157.21,
+     "first_note": 230,
+     "last_note": 237,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 155.49,
+       "end_s": 155.94,
+       "first_note": 230,
+       "last_note": 231,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        72
+       ]
+      },
+      {
+       "text": "أَ",
+       "start_s": 155.94,
+       "end_s": 156.37,
+       "first_note": 232,
+       "last_note": 233,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        76
+       ]
+      },
+      {
+       "text": "نَّ",
+       "start_s": 156.37,
+       "end_s": 156.65,
+       "first_note": 234,
+       "last_note": 235,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "هَا",
+       "start_s": 156.65,
+       "end_s": 157.21,
+       "first_note": 236,
+       "last_note": 237,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 13,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 4,
+   "text": "بَرْقٌ تَلَأْلَأَ فِي السَّحَابِ الْأَرْكَمِ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 18,
+   "start_s": 157.49,
+   "end_s": 163.37,
+   "first_note": 238,
+   "last_note": 255,
+   "words": [
+    {
+     "text": "بَرْقٌ",
+     "n_syllables": 2,
+     "start_s": 157.49,
+     "end_s": 158.05,
+     "first_note": 238,
+     "last_note": 239,
+     "syllables": [
+      {
+       "text": "بَرْ",
+       "start_s": 157.49,
+       "end_s": 157.77,
+       "first_note": 238,
+       "last_note": 238,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "قٌ",
+       "start_s": 157.77,
+       "end_s": 158.05,
+       "first_note": 239,
+       "last_note": 239,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَلَأْلَأَ",
+     "n_syllables": 4,
+     "start_s": 158.05,
+     "end_s": 159.45,
+     "first_note": 240,
+     "last_note": 243,
+     "syllables": [
+      {
+       "text": "تَ",
+       "start_s": 158.05,
+       "end_s": 158.61,
+       "first_note": 240,
+       "last_note": 240,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَأْ",
+       "start_s": 158.61,
+       "end_s": 158.89,
+       "first_note": 241,
+       "last_note": 241,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 158.89,
+       "end_s": 159.17,
+       "first_note": 242,
+       "last_note": 242,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "أَ",
+       "start_s": 159.17,
+       "end_s": 159.45,
+       "first_note": 243,
+       "last_note": 243,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 159.45,
+     "end_s": 159.73,
+     "first_note": 244,
+     "last_note": 244,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 159.45,
+       "end_s": 159.73,
+       "first_note": 244,
+       "last_note": 244,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "السَّحَابِ",
+     "n_syllables": 3,
+     "start_s": 159.73,
+     "end_s": 161.69,
+     "first_note": 245,
+     "last_note": 249,
+     "syllables": [
+      {
+       "text": "السَّ",
+       "start_s": 159.73,
+       "end_s": 160.01,
+       "first_note": 245,
+       "last_note": 245,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "حَا",
+       "start_s": 160.01,
+       "end_s": 160.57,
+       "first_note": 246,
+       "last_note": 247,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "بِ",
+       "start_s": 160.57,
+       "end_s": 161.69,
+       "first_note": 248,
+       "last_note": 249,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْأَرْكَمِ",
+     "n_syllables": 3,
+     "start_s": 161.69,
+     "end_s": 163.37,
+     "first_note": 250,
+     "last_note": 255,
+     "syllables": [
+      {
+       "text": "الْأَرْ",
+       "start_s": 161.69,
+       "end_s": 162.25,
+       "first_note": 250,
+       "last_note": 251,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "كَ",
+       "start_s": 162.25,
+       "end_s": 162.81,
+       "first_note": 252,
+       "last_note": 253,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 162.81,
+       "end_s": 163.37,
+       "first_note": 254,
+       "last_note": 255,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 14,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 5,
+   "text": "كَيْفَ التَّقَدُّمُ وَالسُّيُوفُ كَأَنَّهَا",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "start_s": 164.77,
+   "end_s": 170.69,
+   "first_note": 256,
+   "last_note": 271,
+   "words": [
+    {
+     "text": "كَيْفَ",
+     "n_syllables": 2,
+     "start_s": 164.77,
+     "end_s": 165.87,
+     "first_note": 256,
+     "last_note": 257,
+     "syllables": [
+      {
+       "text": "كَيْ",
+       "start_s": 164.77,
+       "end_s": 165.33,
+       "first_note": 256,
+       "last_note": 256,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      },
+      {
+       "text": "فَ",
+       "start_s": 165.33,
+       "end_s": 165.87,
+       "first_note": 257,
+       "last_note": 257,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      }
+     ]
+    },
+    {
+     "text": "التَّقَدُّمُ",
+     "n_syllables": 4,
+     "start_s": 165.87,
+     "end_s": 167.25,
+     "first_note": 258,
+     "last_note": 261,
+     "syllables": [
+      {
+       "text": "التَّ",
+       "start_s": 165.87,
+       "end_s": 166.13,
+       "first_note": 258,
+       "last_note": 258,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "قَ",
+       "start_s": 166.13,
+       "end_s": 166.69,
+       "first_note": 259,
+       "last_note": 259,
+       "n_notes": 1,
+       "pitches": [
+        82
+       ]
+      },
+      {
+       "text": "دُّ",
+       "start_s": 166.69,
+       "end_s": 166.97,
+       "first_note": 260,
+       "last_note": 260,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      },
+      {
+       "text": "مُ",
+       "start_s": 166.97,
+       "end_s": 167.25,
+       "first_note": 261,
+       "last_note": 261,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَالسُّيُوفُ",
+     "n_syllables": 4,
+     "start_s": 167.25,
+     "end_s": 168.65,
+     "first_note": 262,
+     "last_note": 265,
+     "syllables": [
+      {
+       "text": "وَال",
+       "start_s": 167.25,
+       "end_s": 167.53,
+       "first_note": 262,
+       "last_note": 262,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "سُّ",
+       "start_s": 167.53,
+       "end_s": 167.81,
+       "first_note": 263,
+       "last_note": 263,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "يُو",
+       "start_s": 167.81,
+       "end_s": 168.37,
+       "first_note": 264,
+       "last_note": 264,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      },
+      {
+       "text": "فُ",
+       "start_s": 168.37,
+       "end_s": 168.65,
+       "first_note": 265,
+       "last_note": 265,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَأَنَّهَا",
+     "n_syllables": 4,
+     "start_s": 168.65,
+     "end_s": 170.69,
+     "first_note": 266,
+     "last_note": 271,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 168.65,
+       "end_s": 168.93,
+       "first_note": 266,
+       "last_note": 266,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "أَ",
+       "start_s": 168.93,
+       "end_s": 169.21,
+       "first_note": 267,
+       "last_note": 267,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "نَّ",
+       "start_s": 169.21,
+       "end_s": 170.09,
+       "first_note": 268,
+       "last_note": 269,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        79
+       ]
+      },
+      {
+       "text": "هَا",
+       "start_s": 170.09,
+       "end_s": 170.69,
+       "first_note": 270,
+       "last_note": 271,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        76
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 15,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 6,
+   "text": "غَوْغَاءُ جَرَادٍ فِي كَثِيبٍ أَهْيَمِ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 19,
+   "start_s": 171.53,
+   "end_s": 176.85,
+   "first_note": 272,
+   "last_note": 290,
+   "words": [
+    {
+     "text": "غَوْغَاءُ",
+     "n_syllables": 3,
+     "start_s": 171.53,
+     "end_s": 172.23,
+     "first_note": 272,
+     "last_note": 274,
+     "syllables": [
+      {
+       "text": "غَوْ",
+       "start_s": 171.53,
+       "end_s": 171.81,
+       "first_note": 272,
+       "last_note": 272,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "غَا",
+       "start_s": 171.81,
+       "end_s": 172.09,
+       "first_note": 273,
+       "last_note": 273,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "ءُ",
+       "start_s": 172.09,
+       "end_s": 172.23,
+       "first_note": 274,
+       "last_note": 274,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      }
+     ]
+    },
+    {
+     "text": "جَرَادٍ",
+     "n_syllables": 3,
+     "start_s": 172.37,
+     "end_s": 173.77,
+     "first_note": 275,
+     "last_note": 279,
+     "syllables": [
+      {
+       "text": "جَ",
+       "start_s": 172.37,
+       "end_s": 172.65,
+       "first_note": 275,
+       "last_note": 275,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "رَا",
+       "start_s": 172.65,
+       "end_s": 173.21,
+       "first_note": 276,
+       "last_note": 277,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        77
+       ]
+      },
+      {
+       "text": "دٍ",
+       "start_s": 173.21,
+       "end_s": 173.77,
+       "first_note": 278,
+       "last_note": 279,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 173.77,
+     "end_s": 174.33,
+     "first_note": 280,
+     "last_note": 281,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 173.77,
+       "end_s": 174.33,
+       "first_note": 280,
+       "last_note": 281,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَثِيبٍ",
+     "n_syllables": 3,
+     "start_s": 174.33,
+     "end_s": 175.45,
+     "first_note": 282,
+     "last_note": 285,
+     "syllables": [
+      {
+       "text": "كَ",
+       "start_s": 174.33,
+       "end_s": 174.89,
+       "first_note": 282,
+       "last_note": 283,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        76
+       ]
+      },
+      {
+       "text": "ثِي",
+       "start_s": 174.89,
+       "end_s": 175.17,
+       "first_note": 284,
+       "last_note": 284,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "بٍ",
+       "start_s": 175.17,
+       "end_s": 175.45,
+       "first_note": 285,
+       "last_note": 285,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَهْيَمِ",
+     "n_syllables": 3,
+     "start_s": 175.45,
+     "end_s": 176.85,
+     "first_note": 286,
+     "last_note": 290,
+     "syllables": [
+      {
+       "text": "أَهْ",
+       "start_s": 175.45,
+       "end_s": 175.73,
+       "first_note": 286,
+       "last_note": 286,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      },
+      {
+       "text": "يَ",
+       "start_s": 175.73,
+       "end_s": 176.29,
+       "first_note": 287,
+       "last_note": 288,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 176.29,
+       "end_s": 176.85,
+       "first_note": 289,
+       "last_note": 290,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 16,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 7,
+   "text": "فَإِذَا اشْتَكَى وَقْعَ الْقَنَا بِلَبَانِهِ",
+   "n_words": 5,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "start_s": 178.27,
+   "end_s": 184.45,
+   "first_note": 291,
+   "last_note": 311,
+   "words": [
+    {
+     "text": "فَإِذَا",
+     "n_syllables": 3,
+     "start_s": 178.27,
+     "end_s": 179.45,
+     "first_note": 291,
+     "last_note": 293,
+     "syllables": [
+      {
+       "text": "فَ",
+       "start_s": 178.27,
+       "end_s": 178.57,
+       "first_note": 291,
+       "last_note": 291,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "إِ",
+       "start_s": 178.57,
+       "end_s": 178.85,
+       "first_note": 292,
+       "last_note": 292,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "ذَا",
+       "start_s": 178.85,
+       "end_s": 179.45,
+       "first_note": 293,
+       "last_note": 293,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "اشْتَكَى",
+     "n_syllables": 2,
+     "start_s": 179.45,
+     "end_s": 180.09,
+     "first_note": 294,
+     "last_note": 295,
+     "syllables": [
+      {
+       "text": "اشْتَ",
+       "start_s": 179.45,
+       "end_s": 179.77,
+       "first_note": 294,
+       "last_note": 294,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "كَى",
+       "start_s": 179.77,
+       "end_s": 180.09,
+       "first_note": 295,
+       "last_note": 295,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَقْعَ",
+     "n_syllables": 2,
+     "start_s": 180.09,
+     "end_s": 180.73,
+     "first_note": 296,
+     "last_note": 297,
+     "syllables": [
+      {
+       "text": "وَقْ",
+       "start_s": 180.09,
+       "end_s": 180.41,
+       "first_note": 296,
+       "last_note": 296,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "عَ",
+       "start_s": 180.41,
+       "end_s": 180.73,
+       "first_note": 297,
+       "last_note": 297,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْقَنَا",
+     "n_syllables": 2,
+     "start_s": 180.73,
+     "end_s": 182.01,
+     "first_note": 298,
+     "last_note": 301,
+     "syllables": [
+      {
+       "text": "الْقَ",
+       "start_s": 180.73,
+       "end_s": 181.37,
+       "first_note": 298,
+       "last_note": 299,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        74
+       ]
+      },
+      {
+       "text": "نَا",
+       "start_s": 181.37,
+       "end_s": 182.01,
+       "first_note": 300,
+       "last_note": 301,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِلَبَانِهِ",
+     "n_syllables": 5,
+     "start_s": 182.01,
+     "end_s": 184.45,
+     "first_note": 302,
+     "last_note": 311,
+     "syllables": [
+      {
+       "text": "بِ",
+       "start_s": 182.01,
+       "end_s": 182.65,
+       "first_note": 302,
+       "last_note": 303,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 182.65,
+       "end_s": 183.27,
+       "first_note": 304,
+       "last_note": 305,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "بَا",
+       "start_s": 183.27,
+       "end_s": 183.72,
+       "first_note": 306,
+       "last_note": 307,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        72
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 183.72,
+       "end_s": 184.02,
+       "first_note": 308,
+       "last_note": 309,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "هِ",
+       "start_s": 184.02,
+       "end_s": 184.45,
+       "first_note": 310,
+       "last_note": 311,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        76
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 17,
+   "block_idx": 2,
+   "section_label": "Verse 2",
+   "line_in_section": 8,
+   "text": "أَدْنَيْتُهُ مِنْ سَلِّ عَضْبٍ مِخْذَمِ",
+   "n_words": 5,
+   "n_syllables": 12,
+   "n_notes": 19,
+   "start_s": 185.57,
+   "end_s": 195.09,
+   "first_note": 312,
+   "last_note": 330,
+   "words": [
+    {
+     "text": "أَدْنَيْتُهُ",
+     "n_syllables": 4,
+     "start_s": 185.57,
+     "end_s": 186.97,
+     "first_note": 312,
+     "last_note": 315,
+     "syllables": [
+      {
+       "text": "أَدْ",
+       "start_s": 185.57,
+       "end_s": 185.85,
+       "first_note": 312,
+       "last_note": 312,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "نَيْ",
+       "start_s": 185.85,
+       "end_s": 186.13,
+       "first_note": 313,
+       "last_note": 313,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 186.13,
+       "end_s": 186.69,
+       "first_note": 314,
+       "last_note": 314,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "هُ",
+       "start_s": 186.69,
+       "end_s": 186.97,
+       "first_note": 315,
+       "last_note": 315,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مِنْ",
+     "n_syllables": 1,
+     "start_s": 186.97,
+     "end_s": 187.53,
+     "first_note": 316,
+     "last_note": 317,
+     "syllables": [
+      {
+       "text": "مِنْ",
+       "start_s": 186.97,
+       "end_s": 187.53,
+       "first_note": 316,
+       "last_note": 317,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "سَلِّ",
+     "n_syllables": 2,
+     "start_s": 187.53,
+     "end_s": 188.65,
+     "first_note": 318,
+     "last_note": 321,
+     "syllables": [
+      {
+       "text": "سَ",
+       "start_s": 187.53,
+       "end_s": 188.09,
+       "first_note": 318,
+       "last_note": 319,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 188.09,
+       "end_s": 188.65,
+       "first_note": 320,
+       "last_note": 321,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "عَضْبٍ",
+     "n_syllables": 2,
+     "start_s": 188.65,
+     "end_s": 190.33,
+     "first_note": 322,
+     "last_note": 325,
+     "syllables": [
+      {
+       "text": "عَضْ",
+       "start_s": 188.65,
+       "end_s": 189.49,
+       "first_note": 322,
+       "last_note": 323,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      },
+      {
+       "text": "بٍ",
+       "start_s": 189.49,
+       "end_s": 190.33,
+       "first_note": 324,
+       "last_note": 325,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مِخْذَمِ",
+     "n_syllables": 3,
+     "start_s": 190.33,
+     "end_s": 195.09,
+     "first_note": 326,
+     "last_note": 330,
+     "syllables": [
+      {
+       "text": "مِخْ",
+       "start_s": 190.33,
+       "end_s": 190.89,
+       "first_note": 326,
+       "last_note": 327,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        70
+       ]
+      },
+      {
+       "text": "ذَ",
+       "start_s": 190.89,
+       "end_s": 191.73,
+       "first_note": 328,
+       "last_note": 329,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 191.73,
+       "end_s": 195.09,
+       "first_note": 330,
+       "last_note": 330,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 18,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 1,
+   "text": "مَا زِلْتُ أَرْمِيهِمْ بِغُرَّةِ وَجْهِهِ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 13,
+   "start_s": 211.05,
+   "end_s": 215.81,
+   "first_note": 331,
+   "last_note": 343,
+   "words": [
+    {
+     "text": "مَا",
+     "n_syllables": 1,
+     "start_s": 211.05,
+     "end_s": 211.47,
+     "first_note": 331,
+     "last_note": 331,
+     "syllables": [
+      {
+       "text": "مَا",
+       "start_s": 211.05,
+       "end_s": 211.47,
+       "first_note": 331,
+       "last_note": 331,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      }
+     ]
+    },
+    {
+     "text": "زِلْتُ",
+     "n_syllables": 2,
+     "start_s": 211.47,
+     "end_s": 212.17,
+     "first_note": 332,
+     "last_note": 333,
+     "syllables": [
+      {
+       "text": "زِلْ",
+       "start_s": 211.47,
+       "end_s": 211.89,
+       "first_note": 332,
+       "last_note": 332,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 211.89,
+       "end_s": 212.17,
+       "first_note": 333,
+       "last_note": 333,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَرْمِيهِمْ",
+     "n_syllables": 3,
+     "start_s": 212.17,
+     "end_s": 213.57,
+     "first_note": 334,
+     "last_note": 336,
+     "syllables": [
+      {
+       "text": "أَرْ",
+       "start_s": 212.17,
+       "end_s": 212.59,
+       "first_note": 334,
+       "last_note": 334,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "مِي",
+       "start_s": 212.59,
+       "end_s": 213.01,
+       "first_note": 335,
+       "last_note": 335,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "هِمْ",
+       "start_s": 213.01,
+       "end_s": 213.57,
+       "first_note": 336,
+       "last_note": 336,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِغُرَّةِ",
+     "n_syllables": 4,
+     "start_s": 213.57,
+     "end_s": 214.69,
+     "first_note": 337,
+     "last_note": 340,
+     "syllables": [
+      {
+       "text": "بِ",
+       "start_s": 213.57,
+       "end_s": 213.85,
+       "first_note": 337,
+       "last_note": 337,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "غُ",
+       "start_s": 213.85,
+       "end_s": 214.13,
+       "first_note": 338,
+       "last_note": 338,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "رَّ",
+       "start_s": 214.13,
+       "end_s": 214.41,
+       "first_note": 339,
+       "last_note": 339,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "ةِ",
+       "start_s": 214.41,
+       "end_s": 214.69,
+       "first_note": 340,
+       "last_note": 340,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَجْهِهِ",
+     "n_syllables": 3,
+     "start_s": 214.69,
+     "end_s": 215.81,
+     "first_note": 341,
+     "last_note": 343,
+     "syllables": [
+      {
+       "text": "وَجْ",
+       "start_s": 214.69,
+       "end_s": 215.25,
+       "first_note": 341,
+       "last_note": 341,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "هِ",
+       "start_s": 215.25,
+       "end_s": 215.53,
+       "first_note": 342,
+       "last_note": 342,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "هِ",
+       "start_s": 215.53,
+       "end_s": 215.81,
+       "first_note": 343,
+       "last_note": 343,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 19,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 2,
+   "text": "وَلَبَانِهِ حَتَّى تَسَرْبَلَ بِالدَّمِ",
+   "n_words": 4,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "start_s": 216.93,
+   "end_s": 222.25,
+   "first_note": 344,
+   "last_note": 358,
+   "words": [
+    {
+     "text": "وَلَبَانِهِ",
+     "n_syllables": 5,
+     "start_s": 216.93,
+     "end_s": 218.61,
+     "first_note": 344,
+     "last_note": 348,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 216.93,
+       "end_s": 217.21,
+       "first_note": 344,
+       "last_note": 344,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 217.21,
+       "end_s": 217.49,
+       "first_note": 345,
+       "last_note": 345,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "بَا",
+       "start_s": 217.49,
+       "end_s": 218.05,
+       "first_note": 346,
+       "last_note": 346,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 218.05,
+       "end_s": 218.33,
+       "first_note": 347,
+       "last_note": 347,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "هِ",
+       "start_s": 218.33,
+       "end_s": 218.61,
+       "first_note": 348,
+       "last_note": 348,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "حَتَّى",
+     "n_syllables": 2,
+     "start_s": 218.89,
+     "end_s": 219.73,
+     "first_note": 349,
+     "last_note": 350,
+     "syllables": [
+      {
+       "text": "حَ",
+       "start_s": 218.89,
+       "end_s": 219.31,
+       "first_note": 349,
+       "last_note": 349,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "تَّى",
+       "start_s": 219.31,
+       "end_s": 219.73,
+       "first_note": 350,
+       "last_note": 350,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "تَسَرْبَلَ",
+     "n_syllables": 4,
+     "start_s": 219.73,
+     "end_s": 220.85,
+     "first_note": 351,
+     "last_note": 354,
+     "syllables": [
+      {
+       "text": "تَ",
+       "start_s": 219.73,
+       "end_s": 220.01,
+       "first_note": 351,
+       "last_note": 351,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "سَرْ",
+       "start_s": 220.01,
+       "end_s": 220.29,
+       "first_note": 352,
+       "last_note": 352,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "بَ",
+       "start_s": 220.29,
+       "end_s": 220.57,
+       "first_note": 353,
+       "last_note": 353,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 220.57,
+       "end_s": 220.85,
+       "first_note": 354,
+       "last_note": 354,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِالدَّمِ",
+     "n_syllables": 3,
+     "start_s": 220.85,
+     "end_s": 222.25,
+     "first_note": 355,
+     "last_note": 358,
+     "syllables": [
+      {
+       "text": "بِال",
+       "start_s": 220.85,
+       "end_s": 221.13,
+       "first_note": 355,
+       "last_note": 355,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "دَّ",
+       "start_s": 221.13,
+       "end_s": 221.69,
+       "first_note": 356,
+       "last_note": 356,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 221.69,
+       "end_s": 222.25,
+       "first_note": 357,
+       "last_note": 358,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 20,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 3,
+   "text": "فَازْوَرَّ مِنْ وَقْعِ الْقَنَا بِلَبَانِهِ",
+   "n_words": 5,
+   "n_syllables": 13,
+   "n_notes": 14,
+   "start_s": 223.37,
+   "end_s": 228.41,
+   "first_note": 359,
+   "last_note": 372,
+   "words": [
+    {
+     "text": "فَازْوَرَّ",
+     "n_syllables": 3,
+     "start_s": 223.37,
+     "end_s": 224.49,
+     "first_note": 359,
+     "last_note": 361,
+     "syllables": [
+      {
+       "text": "فَازْ",
+       "start_s": 223.37,
+       "end_s": 223.79,
+       "first_note": 359,
+       "last_note": 359,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "وَ",
+       "start_s": 223.79,
+       "end_s": 224.21,
+       "first_note": 360,
+       "last_note": 360,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "رَّ",
+       "start_s": 224.21,
+       "end_s": 224.49,
+       "first_note": 361,
+       "last_note": 361,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مِنْ",
+     "n_syllables": 1,
+     "start_s": 224.49,
+     "end_s": 224.77,
+     "first_note": 362,
+     "last_note": 362,
+     "syllables": [
+      {
+       "text": "مِنْ",
+       "start_s": 224.49,
+       "end_s": 224.77,
+       "first_note": 362,
+       "last_note": 362,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَقْعِ",
+     "n_syllables": 2,
+     "start_s": 225.05,
+     "end_s": 225.89,
+     "first_note": 363,
+     "last_note": 364,
+     "syllables": [
+      {
+       "text": "وَقْ",
+       "start_s": 225.05,
+       "end_s": 225.33,
+       "first_note": 363,
+       "last_note": 363,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "عِ",
+       "start_s": 225.33,
+       "end_s": 225.89,
+       "first_note": 364,
+       "last_note": 364,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْقَنَا",
+     "n_syllables": 2,
+     "start_s": 225.89,
+     "end_s": 226.45,
+     "first_note": 365,
+     "last_note": 366,
+     "syllables": [
+      {
+       "text": "الْقَ",
+       "start_s": 225.89,
+       "end_s": 226.17,
+       "first_note": 365,
+       "last_note": 365,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "نَا",
+       "start_s": 226.17,
+       "end_s": 226.45,
+       "first_note": 366,
+       "last_note": 366,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِلَبَانِهِ",
+     "n_syllables": 5,
+     "start_s": 226.45,
+     "end_s": 228.41,
+     "first_note": 367,
+     "last_note": 372,
+     "syllables": [
+      {
+       "text": "بِ",
+       "start_s": 226.45,
+       "end_s": 226.73,
+       "first_note": 367,
+       "last_note": 367,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 226.73,
+       "end_s": 227.01,
+       "first_note": 368,
+       "last_note": 368,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "بَا",
+       "start_s": 227.01,
+       "end_s": 227.29,
+       "first_note": 369,
+       "last_note": 369,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "نِ",
+       "start_s": 227.29,
+       "end_s": 227.71,
+       "first_note": 370,
+       "last_note": 370,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "هِ",
+       "start_s": 227.71,
+       "end_s": 228.41,
+       "first_note": 371,
+       "last_note": 372,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        73
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 21,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 4,
+   "text": "وَشَكَا إِلَيَّ بِعَبْرَةٍ وَتَحَمْحُمِ",
+   "n_words": 4,
+   "n_syllables": 15,
+   "n_notes": 18,
+   "start_s": 229.25,
+   "end_s": 235.13,
+   "first_note": 373,
+   "last_note": 390,
+   "words": [
+    {
+     "text": "وَشَكَا",
+     "n_syllables": 3,
+     "start_s": 229.25,
+     "end_s": 230.37,
+     "first_note": 373,
+     "last_note": 375,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 229.25,
+       "end_s": 229.53,
+       "first_note": 373,
+       "last_note": 373,
+       "n_notes": 1,
+       "pitches": [
+        73
+       ]
+      },
+      {
+       "text": "شَ",
+       "start_s": 229.53,
+       "end_s": 229.81,
+       "first_note": 374,
+       "last_note": 374,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "كَا",
+       "start_s": 229.81,
+       "end_s": 230.37,
+       "first_note": 375,
+       "last_note": 375,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "إِلَيَّ",
+     "n_syllables": 3,
+     "start_s": 230.37,
+     "end_s": 231.21,
+     "first_note": 376,
+     "last_note": 378,
+     "syllables": [
+      {
+       "text": "إِ",
+       "start_s": 230.37,
+       "end_s": 230.65,
+       "first_note": 376,
+       "last_note": 376,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 230.65,
+       "end_s": 230.93,
+       "first_note": 377,
+       "last_note": 377,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "يَّ",
+       "start_s": 230.93,
+       "end_s": 231.21,
+       "first_note": 378,
+       "last_note": 378,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بِعَبْرَةٍ",
+     "n_syllables": 4,
+     "start_s": 231.21,
+     "end_s": 232.33,
+     "first_note": 379,
+     "last_note": 382,
+     "syllables": [
+      {
+       "text": "بِ",
+       "start_s": 231.21,
+       "end_s": 231.49,
+       "first_note": 379,
+       "last_note": 379,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "عَبْ",
+       "start_s": 231.49,
+       "end_s": 231.77,
+       "first_note": 380,
+       "last_note": 380,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "رَ",
+       "start_s": 231.77,
+       "end_s": 232.05,
+       "first_note": 381,
+       "last_note": 381,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "ةٍ",
+       "start_s": 232.05,
+       "end_s": 232.33,
+       "first_note": 382,
+       "last_note": 382,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "وَتَحَمْحُمِ",
+     "n_syllables": 5,
+     "start_s": 232.33,
+     "end_s": 235.13,
+     "first_note": 383,
+     "last_note": 390,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 232.33,
+       "end_s": 232.61,
+       "first_note": 383,
+       "last_note": 383,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "تَ",
+       "start_s": 232.61,
+       "end_s": 232.89,
+       "first_note": 384,
+       "last_note": 384,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "حَمْ",
+       "start_s": 232.89,
+       "end_s": 233.73,
+       "first_note": 385,
+       "last_note": 386,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "حُ",
+       "start_s": 233.73,
+       "end_s": 234.29,
+       "first_note": 387,
+       "last_note": 388,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 234.29,
+       "end_s": 235.13,
+       "first_note": 389,
+       "last_note": 390,
+       "n_notes": 2,
+       "pitches": [
+        69,
+        72
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 22,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 5,
+   "text": "لَوْ كَانَ يَدْرِي مَا الْمُحَاوَرَةُ اشْتَكَى",
+   "n_words": 6,
+   "n_syllables": 13,
+   "n_notes": 16,
+   "start_s": 235.13,
+   "end_s": 240.73,
+   "first_note": 391,
+   "last_note": 406,
+   "words": [
+    {
+     "text": "لَوْ",
+     "n_syllables": 1,
+     "start_s": 235.13,
+     "end_s": 235.41,
+     "first_note": 391,
+     "last_note": 391,
+     "syllables": [
+      {
+       "text": "لَوْ",
+       "start_s": 235.13,
+       "end_s": 235.41,
+       "first_note": 391,
+       "last_note": 391,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كَانَ",
+     "n_syllables": 2,
+     "start_s": 235.41,
+     "end_s": 236.25,
+     "first_note": 392,
+     "last_note": 393,
+     "syllables": [
+      {
+       "text": "كَا",
+       "start_s": 235.41,
+       "end_s": 235.69,
+       "first_note": 392,
+       "last_note": 392,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 235.69,
+       "end_s": 236.25,
+       "first_note": 393,
+       "last_note": 393,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "يَدْرِي",
+     "n_syllables": 2,
+     "start_s": 236.25,
+     "end_s": 236.81,
+     "first_note": 394,
+     "last_note": 395,
+     "syllables": [
+      {
+       "text": "يَدْ",
+       "start_s": 236.25,
+       "end_s": 236.53,
+       "first_note": 394,
+       "last_note": 394,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رِي",
+       "start_s": 236.53,
+       "end_s": 236.81,
+       "first_note": 395,
+       "last_note": 395,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مَا",
+     "n_syllables": 1,
+     "start_s": 236.81,
+     "end_s": 237.09,
+     "first_note": 396,
+     "last_note": 396,
+     "syllables": [
+      {
+       "text": "مَا",
+       "start_s": 236.81,
+       "end_s": 237.09,
+       "first_note": 396,
+       "last_note": 396,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْمُحَاوَرَةُ",
+     "n_syllables": 5,
+     "start_s": 237.09,
+     "end_s": 239.05,
+     "first_note": 397,
+     "last_note": 402,
+     "syllables": [
+      {
+       "text": "الْمُ",
+       "start_s": 237.09,
+       "end_s": 237.37,
+       "first_note": 397,
+       "last_note": 397,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "حَا",
+       "start_s": 237.37,
+       "end_s": 237.93,
+       "first_note": 398,
+       "last_note": 399,
+       "n_notes": 2,
+       "pitches": [
+        81,
+        81
+       ]
+      },
+      {
+       "text": "وَ",
+       "start_s": 237.93,
+       "end_s": 238.21,
+       "first_note": 400,
+       "last_note": 400,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      },
+      {
+       "text": "رَ",
+       "start_s": 238.21,
+       "end_s": 238.77,
+       "first_note": 401,
+       "last_note": 401,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      },
+      {
+       "text": "ةُ",
+       "start_s": 238.77,
+       "end_s": 239.05,
+       "first_note": 402,
+       "last_note": 402,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      }
+     ]
+    },
+    {
+     "text": "اشْتَكَى",
+     "n_syllables": 2,
+     "start_s": 239.05,
+     "end_s": 240.73,
+     "first_note": 403,
+     "last_note": 406,
+     "syllables": [
+      {
+       "text": "اشْتَ",
+       "start_s": 239.05,
+       "end_s": 239.89,
+       "first_note": 403,
+       "last_note": 404,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        76
+       ]
+      },
+      {
+       "text": "كَى",
+       "start_s": 239.89,
+       "end_s": 240.73,
+       "first_note": 405,
+       "last_note": 406,
+       "n_notes": 2,
+       "pitches": [
+        77,
+        79
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 23,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 6,
+   "text": "وَلَكَانَ لَوْ عَلِمَ الْكَلَامَ مُكَلِّمِي",
+   "n_words": 5,
+   "n_syllables": 15,
+   "n_notes": 17,
+   "start_s": 241.57,
+   "end_s": 246.89,
+   "first_note": 407,
+   "last_note": 423,
+   "words": [
+    {
+     "text": "وَلَكَانَ",
+     "n_syllables": 4,
+     "start_s": 241.57,
+     "end_s": 242.97,
+     "first_note": 407,
+     "last_note": 410,
+     "syllables": [
+      {
+       "text": "وَ",
+       "start_s": 241.57,
+       "end_s": 241.85,
+       "first_note": 407,
+       "last_note": 407,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَ",
+       "start_s": 241.85,
+       "end_s": 242.13,
+       "first_note": 408,
+       "last_note": 408,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "كَا",
+       "start_s": 242.13,
+       "end_s": 242.69,
+       "first_note": 409,
+       "last_note": 409,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "نَ",
+       "start_s": 242.69,
+       "end_s": 242.97,
+       "first_note": 410,
+       "last_note": 410,
+       "n_notes": 1,
+       "pitches": [
+        81
+       ]
+      }
+     ]
+    },
+    {
+     "text": "لَوْ",
+     "n_syllables": 1,
+     "start_s": 242.97,
+     "end_s": 243.25,
+     "first_note": 411,
+     "last_note": 411,
+     "syllables": [
+      {
+       "text": "لَوْ",
+       "start_s": 242.97,
+       "end_s": 243.25,
+       "first_note": 411,
+       "last_note": 411,
+       "n_notes": 1,
+       "pitches": [
+        82
+       ]
+      }
+     ]
+    },
+    {
+     "text": "عَلِمَ",
+     "n_syllables": 3,
+     "start_s": 243.25,
+     "end_s": 244.09,
+     "first_note": 412,
+     "last_note": 414,
+     "syllables": [
+      {
+       "text": "عَ",
+       "start_s": 243.25,
+       "end_s": 243.53,
+       "first_note": 412,
+       "last_note": 412,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "لِ",
+       "start_s": 243.53,
+       "end_s": 243.81,
+       "first_note": 413,
+       "last_note": 413,
+       "n_notes": 1,
+       "pitches": [
+        79
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 243.81,
+       "end_s": 244.09,
+       "first_note": 414,
+       "last_note": 414,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      }
+     ]
+    },
+    {
+     "text": "الْكَلَامَ",
+     "n_syllables": 3,
+     "start_s": 244.09,
+     "end_s": 245.21,
+     "first_note": 415,
+     "last_note": 417,
+     "syllables": [
+      {
+       "text": "الْكَ",
+       "start_s": 244.09,
+       "end_s": 244.37,
+       "first_note": 415,
+       "last_note": 415,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "لَا",
+       "start_s": 244.37,
+       "end_s": 244.65,
+       "first_note": 416,
+       "last_note": 416,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 244.65,
+       "end_s": 245.21,
+       "first_note": 417,
+       "last_note": 417,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مُكَلِّمِي",
+     "n_syllables": 4,
+     "start_s": 245.21,
+     "end_s": 246.89,
+     "first_note": 418,
+     "last_note": 423,
+     "syllables": [
+      {
+       "text": "مُ",
+       "start_s": 245.21,
+       "end_s": 245.49,
+       "first_note": 418,
+       "last_note": 418,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      },
+      {
+       "text": "كَ",
+       "start_s": 245.49,
+       "end_s": 245.77,
+       "first_note": 419,
+       "last_note": 419,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 245.77,
+       "end_s": 246.33,
+       "first_note": 420,
+       "last_note": 421,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        72
+       ]
+      },
+      {
+       "text": "مِي",
+       "start_s": 246.33,
+       "end_s": 246.89,
+       "first_note": 422,
+       "last_note": 423,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 24,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 7,
+   "text": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا",
+   "n_words": 5,
+   "n_syllables": 12,
+   "n_notes": 15,
+   "start_s": 248.57,
+   "end_s": 253.61,
+   "first_note": 424,
+   "last_note": 438,
+   "words": [
+    {
+     "text": "آسَيْتُهُ",
+     "n_syllables": 4,
+     "start_s": 248.57,
+     "end_s": 250.25,
+     "first_note": 424,
+     "last_note": 427,
+     "syllables": [
+      {
+       "text": "آ",
+       "start_s": 248.57,
+       "end_s": 249.13,
+       "first_note": 424,
+       "last_note": 424,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "سَيْ",
+       "start_s": 249.13,
+       "end_s": 249.69,
+       "first_note": 425,
+       "last_note": 425,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 249.69,
+       "end_s": 249.97,
+       "first_note": 426,
+       "last_note": 426,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "هُ",
+       "start_s": 249.97,
+       "end_s": 250.25,
+       "first_note": 427,
+       "last_note": 427,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 250.53,
+     "end_s": 250.81,
+     "first_note": 428,
+     "last_note": 428,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 250.53,
+       "end_s": 250.81,
+       "first_note": 428,
+       "last_note": 428,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كُلِّ",
+     "n_syllables": 2,
+     "start_s": 250.81,
+     "end_s": 251.37,
+     "first_note": 429,
+     "last_note": 430,
+     "syllables": [
+      {
+       "text": "كُ",
+       "start_s": 250.81,
+       "end_s": 251.09,
+       "first_note": 429,
+       "last_note": 429,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 251.09,
+       "end_s": 251.37,
+       "first_note": 430,
+       "last_note": 430,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَمْرٍ",
+     "n_syllables": 2,
+     "start_s": 251.37,
+     "end_s": 251.93,
+     "first_note": 431,
+     "last_note": 432,
+     "syllables": [
+      {
+       "text": "أَمْ",
+       "start_s": 251.37,
+       "end_s": 251.65,
+       "first_note": 431,
+       "last_note": 431,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رٍ",
+       "start_s": 251.65,
+       "end_s": 251.93,
+       "first_note": 432,
+       "last_note": 432,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "نَابَنَا",
+     "n_syllables": 3,
+     "start_s": 251.93,
+     "end_s": 253.61,
+     "first_note": 433,
+     "last_note": 438,
+     "syllables": [
+      {
+       "text": "نَا",
+       "start_s": 251.93,
+       "end_s": 252.77,
+       "first_note": 433,
+       "last_note": 434,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        76
+       ]
+      },
+      {
+       "text": "بَ",
+       "start_s": 252.77,
+       "end_s": 253.05,
+       "first_note": 435,
+       "last_note": 436,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "نَا",
+       "start_s": 253.05,
+       "end_s": 253.61,
+       "first_note": 437,
+       "last_note": 438,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 25,
+   "block_idx": 3,
+   "section_label": "Verse 3",
+   "line_in_section": 8,
+   "text": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ",
+   "n_words": 6,
+   "n_syllables": 13,
+   "n_notes": 17,
+   "start_s": 255.01,
+   "end_s": 260.89,
+   "first_note": 439,
+   "last_note": 455,
+   "words": [
+    {
+     "text": "هَلْ",
+     "n_syllables": 1,
+     "start_s": 255.01,
+     "end_s": 255.29,
+     "first_note": 439,
+     "last_note": 439,
+     "syllables": [
+      {
+       "text": "هَلْ",
+       "start_s": 255.01,
+       "end_s": 255.29,
+       "first_note": 439,
+       "last_note": 439,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بَعْدَ",
+     "n_syllables": 2,
+     "start_s": 255.29,
+     "end_s": 255.85,
+     "first_note": 440,
+     "last_note": 441,
+     "syllables": [
+      {
+       "text": "بَعْ",
+       "start_s": 255.29,
+       "end_s": 255.57,
+       "first_note": 440,
+       "last_note": 440,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "دَ",
+       "start_s": 255.57,
+       "end_s": 255.85,
+       "first_note": 441,
+       "last_note": 441,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أُسْوَةِ",
+     "n_syllables": 3,
+     "start_s": 255.85,
+     "end_s": 256.97,
+     "first_note": 442,
+     "last_note": 444,
+     "syllables": [
+      {
+       "text": "أُسْ",
+       "start_s": 255.85,
+       "end_s": 256.41,
+       "first_note": 442,
+       "last_note": 442,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "وَ",
+       "start_s": 256.41,
+       "end_s": 256.69,
+       "first_note": 443,
+       "last_note": 443,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "ةِ",
+       "start_s": 256.69,
+       "end_s": 256.97,
+       "first_note": 444,
+       "last_note": 444,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "صَاحِبٍ",
+     "n_syllables": 3,
+     "start_s": 256.97,
+     "end_s": 257.81,
+     "first_note": 445,
+     "last_note": 447,
+     "syllables": [
+      {
+       "text": "صَا",
+       "start_s": 256.97,
+       "end_s": 257.25,
+       "first_note": 445,
+       "last_note": 445,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "حِ",
+       "start_s": 257.25,
+       "end_s": 257.53,
+       "first_note": 446,
+       "last_note": 446,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "بٍ",
+       "start_s": 257.53,
+       "end_s": 257.81,
+       "first_note": 447,
+       "last_note": 447,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مِنْ",
+     "n_syllables": 1,
+     "start_s": 257.81,
+     "end_s": 258.37,
+     "first_note": 448,
+     "last_note": 449,
+     "syllables": [
+      {
+       "text": "مِنْ",
+       "start_s": 257.81,
+       "end_s": 258.37,
+       "first_note": 448,
+       "last_note": 449,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مَذْمَمِ",
+     "n_syllables": 3,
+     "start_s": 258.37,
+     "end_s": 260.89,
+     "first_note": 450,
+     "last_note": 455,
+     "syllables": [
+      {
+       "text": "مَذْ",
+       "start_s": 258.37,
+       "end_s": 259.21,
+       "first_note": 450,
+       "last_note": 451,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        70
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 259.21,
+       "end_s": 259.77,
+       "first_note": 452,
+       "last_note": 453,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 259.77,
+       "end_s": 260.89,
+       "first_note": 454,
+       "last_note": 455,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 26,
+   "block_idx": 3,
+   "section_label": "Outro",
+   "line_in_section": 1,
+   "text": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا",
+   "n_words": 5,
+   "n_syllables": 12,
+   "n_notes": 19,
+   "start_s": 260.89,
+   "end_s": 267.19,
+   "first_note": 456,
+   "last_note": 474,
+   "words": [
+    {
+     "text": "آسَيْتُهُ",
+     "n_syllables": 4,
+     "start_s": 260.89,
+     "end_s": 262.85,
+     "first_note": 456,
+     "last_note": 459,
+     "syllables": [
+      {
+       "text": "آ",
+       "start_s": 260.89,
+       "end_s": 261.45,
+       "first_note": 456,
+       "last_note": 456,
+       "n_notes": 1,
+       "pitches": [
+        69
+       ]
+      },
+      {
+       "text": "سَيْ",
+       "start_s": 261.45,
+       "end_s": 262.01,
+       "first_note": 457,
+       "last_note": 457,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "تُ",
+       "start_s": 262.01,
+       "end_s": 262.29,
+       "first_note": 458,
+       "last_note": 458,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "هُ",
+       "start_s": 262.29,
+       "end_s": 262.85,
+       "first_note": 459,
+       "last_note": 459,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "فِي",
+     "n_syllables": 1,
+     "start_s": 262.85,
+     "end_s": 263.13,
+     "first_note": 460,
+     "last_note": 460,
+     "syllables": [
+      {
+       "text": "فِي",
+       "start_s": 262.85,
+       "end_s": 263.13,
+       "first_note": 460,
+       "last_note": 460,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "كُلِّ",
+     "n_syllables": 2,
+     "start_s": 263.13,
+     "end_s": 263.69,
+     "first_note": 461,
+     "last_note": 462,
+     "syllables": [
+      {
+       "text": "كُ",
+       "start_s": 263.13,
+       "end_s": 263.41,
+       "first_note": 461,
+       "last_note": 461,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "لِّ",
+       "start_s": 263.41,
+       "end_s": 263.69,
+       "first_note": 462,
+       "last_note": 462,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أَمْرٍ",
+     "n_syllables": 2,
+     "start_s": 263.69,
+     "end_s": 264.25,
+     "first_note": 463,
+     "last_note": 464,
+     "syllables": [
+      {
+       "text": "أَمْ",
+       "start_s": 263.69,
+       "end_s": 263.97,
+       "first_note": 463,
+       "last_note": 463,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "رٍ",
+       "start_s": 263.97,
+       "end_s": 264.25,
+       "first_note": 464,
+       "last_note": 464,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "نَابَنَا",
+     "n_syllables": 3,
+     "start_s": 264.25,
+     "end_s": 267.19,
+     "first_note": 465,
+     "last_note": 474,
+     "syllables": [
+      {
+       "text": "نَا",
+       "start_s": 264.25,
+       "end_s": 265.09,
+       "first_note": 465,
+       "last_note": 466,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        76
+       ]
+      },
+      {
+       "text": "بَ",
+       "start_s": 265.09,
+       "end_s": 266.21,
+       "first_note": 467,
+       "last_note": 470,
+       "n_notes": 4,
+       "pitches": [
+        74,
+        74,
+        72,
+        76
+       ]
+      },
+      {
+       "text": "نَا",
+       "start_s": 266.21,
+       "end_s": 267.19,
+       "first_note": 471,
+       "last_note": 474,
+       "n_notes": 4,
+       "pitches": [
+        76,
+        74,
+        72,
+        72
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "idx": 27,
+   "block_idx": 3,
+   "section_label": "Outro",
+   "line_in_section": 2,
+   "text": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ",
+   "n_words": 6,
+   "n_syllables": 13,
+   "n_notes": 18,
+   "start_s": 268.45,
+   "end_s": 276.01,
+   "first_note": 475,
+   "last_note": 492,
+   "words": [
+    {
+     "text": "هَلْ",
+     "n_syllables": 1,
+     "start_s": 268.45,
+     "end_s": 268.73,
+     "first_note": 475,
+     "last_note": 475,
+     "syllables": [
+      {
+       "text": "هَلْ",
+       "start_s": 268.45,
+       "end_s": 268.73,
+       "first_note": 475,
+       "last_note": 475,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "بَعْدَ",
+     "n_syllables": 2,
+     "start_s": 268.73,
+     "end_s": 269.29,
+     "first_note": 476,
+     "last_note": 477,
+     "syllables": [
+      {
+       "text": "بَعْ",
+       "start_s": 268.73,
+       "end_s": 269.01,
+       "first_note": 476,
+       "last_note": 476,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      },
+      {
+       "text": "دَ",
+       "start_s": 269.01,
+       "end_s": 269.29,
+       "first_note": 477,
+       "last_note": 477,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "text": "أُسْوَةِ",
+     "n_syllables": 3,
+     "start_s": 269.29,
+     "end_s": 270.41,
+     "first_note": 478,
+     "last_note": 480,
+     "syllables": [
+      {
+       "text": "أُسْ",
+       "start_s": 269.29,
+       "end_s": 269.85,
+       "first_note": 478,
+       "last_note": 478,
+       "n_notes": 1,
+       "pitches": [
+        77
+       ]
+      },
+      {
+       "text": "وَ",
+       "start_s": 269.85,
+       "end_s": 270.13,
+       "first_note": 479,
+       "last_note": 479,
+       "n_notes": 1,
+       "pitches": [
+        76
+       ]
+      },
+      {
+       "text": "ةِ",
+       "start_s": 270.13,
+       "end_s": 270.41,
+       "first_note": 480,
+       "last_note": 480,
+       "n_notes": 1,
+       "pitches": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "text": "صَاحِبٍ",
+     "n_syllables": 3,
+     "start_s": 270.41,
+     "end_s": 272.93,
+     "first_note": 481,
+     "last_note": 486,
+     "syllables": [
+      {
+       "text": "صَا",
+       "start_s": 270.41,
+       "end_s": 270.97,
+       "first_note": 481,
+       "last_note": 482,
+       "n_notes": 2,
+       "pitches": [
+        76,
+        74
+       ]
+      },
+      {
+       "text": "حِ",
+       "start_s": 270.97,
+       "end_s": 271.53,
+       "first_note": 483,
+       "last_note": 484,
+       "n_notes": 2,
+       "pitches": [
+        74,
+        76
+       ]
+      },
+      {
+       "text": "بٍ",
+       "start_s": 271.53,
+       "end_s": 272.93,
+       "first_note": 485,
+       "last_note": 486,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مِنْ",
+     "n_syllables": 1,
+     "start_s": 273.77,
+     "end_s": 274.05,
+     "first_note": 487,
+     "last_note": 487,
+     "syllables": [
+      {
+       "text": "مِنْ",
+       "start_s": 273.77,
+       "end_s": 274.05,
+       "first_note": 487,
+       "last_note": 487,
+       "n_notes": 1,
+       "pitches": [
+        72
+       ]
+      }
+     ]
+    },
+    {
+     "text": "مَذْمَمِ",
+     "n_syllables": 3,
+     "start_s": 274.05,
+     "end_s": 276.01,
+     "first_note": 488,
+     "last_note": 492,
+     "syllables": [
+      {
+       "text": "مَذْ",
+       "start_s": 274.05,
+       "end_s": 274.89,
+       "first_note": 488,
+       "last_note": 488,
+       "n_notes": 1,
+       "pitches": [
+        70
+       ]
+      },
+      {
+       "text": "مَ",
+       "start_s": 274.89,
+       "end_s": 275.45,
+       "first_note": 489,
+       "last_note": 490,
+       "n_notes": 2,
+       "pitches": [
+        72,
+        70
+       ]
+      },
+      {
+       "text": "مِ",
+       "start_s": 275.45,
+       "end_s": 276.01,
+       "first_note": 491,
+       "last_note": 492,
+       "n_notes": 2,
+       "pitches": [
+        70,
+        69
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lyrics_file": "/content/kurd_antara_mullaq_21072026_007_982e3dca/lyrics/kurd_antara_mullaq_21072026_007_982e3dca.txt",
+ "n_vocal_notes": 493
+}
