@@ -605,6 +605,93 @@ def main(argv=None) -> int:
     add_cli('brief_batch', brief_batch_ok, rc=rc_bb, full_len=len(out_bf),
             brief_len=len(out_bb), stderr=err_bb)
 
+    # needs-file one-load batch + brief/out separation + independent seen + pool-top
+    needs_jsonl = tmp_dir / 'needs_batch.jsonl'
+    needs_jsonl.write_text(
+        json.dumps({'type': 'motif', 'n_notes': 4, 'role': 'peak'}) + '\n'
+        + json.dumps({'type': 'cadence', 'role': 'closing'}) + '\n',
+        encoding='utf-8')
+    rc, j, out, err = _run_cli(['--needs-file', str(needs_jsonl), '--compact', '--brief'])
+    ok_nf_brief = (rc == 0 and isinstance(j, dict) and j.get('status') == 'ok'
+                   and j.get('mode') == 'needs_file' and j.get('n_needs') == 2
+                   and len(j.get('results') or []) == 2
+                   and all((r.get('response') or {}).get('brief') is True for r in j.get('results') or []))
+    add_cli('needs_file_jsonl_brief', ok_nf_brief, rc=rc, n=(j or {}).get('n_needs'), stderr=err)
+
+    needs_arr = tmp_dir / 'needs_batch.json'
+    needs_arr.write_text(json.dumps([
+        {'type': 'motif', 'n_notes': 4, 'role': 'peak'},
+        {'type': 'cadence', 'role': 'closing'},
+    ], ensure_ascii=False), encoding='utf-8')
+    nf_out = tmp_dir / 'needs_out.json'
+    rc, j, out, err = _run_cli(['--needs-file', str(needs_arr), '--compact', '--brief',
+                                '--out', str(nf_out)])
+    out_doc = json.loads(nf_out.read_text(encoding='utf-8')) if nf_out.exists() else {}
+    full_nested = out_doc.get('results') or []
+    ok_nf_out = (rc == 0 and isinstance(j, dict) and j.get('brief') is True
+                 and out_doc.get('brief') is False and len(full_nested) == 2
+                 and all('features' in c
+                         for r in full_nested
+                         for g in ((r.get('response') or {}).get('groups') or [])
+                         for c in g.get('candidates') or [])
+                 and len(out) < len(json.dumps(out_doc, ensure_ascii=False)))
+    add_cli('needs_file_array_out_full', ok_nf_out, rc=rc, out_exists=nf_out.exists(), stderr=err)
+
+    same_need = json.dumps({'type': 'motif', 'n_notes': 4})
+    same_file = tmp_dir / 'needs_same.jsonl'
+    same_file.write_text(same_need + '\n' + same_need + '\n', encoding='utf-8')
+    rc_a, j_a, out_a, err_a = _run_cli(['--needs-file', str(same_file), '--compact', '--brief'])
+    rc_i, j_i, out_i, err_i = _run_cli(['--needs-file', str(same_file), '--compact', '--brief',
+                                        '--independent'])
+    seen_a = [((r.get('response') or {}).get('query') or {}).get('seen_count', 0)
+              for r in (j_a or {}).get('results') or []]
+    seen_i = [((r.get('response') or {}).get('query') or {}).get('seen_count', 0)
+              for r in (j_i or {}).get('results') or []]
+    add_cli('needs_file_seen_accumulation',
+            rc_a == 0 and rc_i == 0 and len(seen_a) == 2 and len(seen_i) == 2
+            and seen_a[1] > 0 and all(x == 0 for x in seen_i),
+            rc_a=rc_a, rc_i=rc_i, seen_accum=seen_a, seen_independent=seen_i,
+            stderr=(err_a or err_i))
+
+    rc, j, out, err = _run_cli(['--need', same_need, '--brief', '--compact', '--pool-top', '7'])
+    add_cli('pool_top_ok',
+            rc == 0 and isinstance(j, dict) and j.get('status') == 'ok'
+            and j.get('n_candidates') == 7 and (j.get('query') or {}).get('top') == 7,
+            rc=rc, n=(j or {}).get('n_candidates'), stderr=err)
+
+    rc, j, out, err = _run_cli(['--need', same_need, '--pool-top', '7', '--compact'])
+    add_cli('pool_top_requires_brief',
+            rc == 2 and isinstance(j, dict) and j.get('status') == 'error'
+            and (j.get('error') or {}).get('code') == 'invalid_need',
+            rc=rc, error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', same_need, '--brief', '--pool-top', '20', '--compact'])
+    add_cli('pool_top_bad_range',
+            rc == 2 and isinstance(j, dict) and j.get('status') == 'error'
+            and (j.get('error') or {}).get('code') == 'invalid_need',
+            rc=rc, error=(j or {}).get('error'))
+
+    bad_needs = tmp_dir / 'bad_needs.jsonl'
+    bad_needs.write_text('{not json}\n', encoding='utf-8')
+    rc, j, out, err = _run_cli(['--needs-file', str(bad_needs), '--compact'])
+    add_cli('needs_file_bad_jsonl_exit2',
+            rc == 2 and isinstance(j, dict) and j.get('status') == 'error'
+            and (j.get('error') or {}).get('code') == 'invalid_need',
+            rc=rc, error=(j or {}).get('error'))
+
+    # One Bank construction for a multi-need file (instrumented in-process).
+    import contextlib
+    import io
+    from unittest import mock
+    buf = io.StringIO()
+    with mock.patch.object(R, 'Bank', wraps=R.Bank) as bank_cls:
+        with contextlib.redirect_stdout(buf):
+            rc_main = R.main(['--needs-file', str(needs_jsonl), '--compact', '--brief',
+                              '--bank', str(bank_dir), '--thresholds', str(thresholds_path)])
+    add_cli('needs_file_single_bank_load',
+            rc_main == 0 and bank_cls.call_count == 1,
+            rc=rc_main, bank_calls=bank_cls.call_count)
+
     add('cli_all', all(t['pass'] for t in cli_tests), n=len(cli_tests))
 
     # ------------------------------------------------------------------

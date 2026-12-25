@@ -15,6 +15,7 @@
 الاستعمال:
   python3 scripts/retrieve.py --need '{"type":"line","role":"peak","energy":0.8,"n_syllables":14}'
   python3 scripts/retrieve.py --need-file need.json
+  python3 scripts/retrieve.py --needs-file needs.jsonl --brief
   cat need.json | python3 scripts/retrieve.py --need -
   python3 scripts/retrieve.py --need '{"type":"repair","warnings":[{"code":"no_interline_breath"}],"role":"verse"}'
 
@@ -57,6 +58,7 @@ VERSION = 1
 
 UNIT_TYPES = ('blueprint', 'rhythm_template', 'contour', 'phrase', 'motif', 'cadence', 'melisma', 'breath')
 TOP_MIN, TOP_MAX, TOP_DEFAULT = 3, 5, 4
+POOL_TOP_MIN, POOL_TOP_MAX = 6, 12
 PHRASE_LIMIT_PER_SCORE = 3
 
 # سياسة الطبقات: A أساس الكل؛ B يوسّع؛ C مفردات/خلايا ولا يدخل الأقواس/العتبات.
@@ -390,14 +392,14 @@ def _norm_used(need) -> list[str]:
     return [x for x in out if not (x in seen or seen.add(x))]
 
 
-def _clamp_top(v, default=TOP_DEFAULT):
+def _clamp_top(v, default=TOP_DEFAULT, top_max=TOP_MAX):
     if v is None:
         return default, False
     try:
         n = int(round(float(v)))
     except (TypeError, ValueError):
         raise NeedError('top يجب أن يكون رقمًا.')
-    c = max(TOP_MIN, min(TOP_MAX, n))
+    c = max(TOP_MIN, min(top_max, n))
     return c, (c != n)
 
 
@@ -681,7 +683,7 @@ class Bank:
 # ---------------------------------------------------------------------------
 # 4) تطبيع الحاجة
 # ---------------------------------------------------------------------------
-def normalize_need(need: dict, top_override=None) -> dict:
+def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
     if not isinstance(need, dict):
         raise NeedError('الحاجة يجب أن تكون كائن JSON (dict).')
     n = dict(need)
@@ -693,7 +695,7 @@ def normalize_need(need: dict, top_override=None) -> dict:
                 n[k] = v
     n['_orig_type'] = _norm_need_type(n.get('type') if n.get('type') is not None else n.get('request'))
     n['type'] = n['_orig_type']
-    top, clamped = _clamp_top(top_override if top_override is not None else n.get('top'))
+    top, clamped = _clamp_top(top_override if top_override is not None else n.get('top'), top_max=top_max)
     n['top'] = top
     n['_top_clamped'] = clamped
     n['_top_orig'] = top_override if top_override is not None else n.get('top')
@@ -1443,8 +1445,8 @@ class Librarian:
             'reuse_penalty': round(p['_penalty'], 3),
         }
 
-    def retrieve(self, need: dict, top_override=None) -> dict:
-        n = normalize_need(need, top_override=top_override)
+    def retrieve(self, need: dict, top_override=None, top_max=TOP_MAX) -> dict:
+        n = normalize_need(need, top_override=top_override, top_max=top_max)
         split = n['split']
         if split != self.bank.split:
             raise NeedError(f'البنك محمّل على split={self.bank.split} والطلب split={split}.')
@@ -1458,7 +1460,8 @@ class Librarian:
         if n.get('mood') is not None:
             notes.append('المزاج يُترجم إلى role/energy/entry هنا ولا يُفهرس كعمود مستقل.')
         if n['_top_clamped']:
-            notes.append(f"حُصر top في {TOP_MIN}–{TOP_MAX} (طُلب {n.get('_top_orig')}).")
+            label = f'{TOP_MIN}–{top_max}' if top_max != TOP_MAX else f'{TOP_MIN}–{TOP_MAX}'
+            notes.append(f"حُصر top في {label} (طُلب {n.get('_top_orig')}).")
         if split == 'build':
             notes.append('الاسترجاع من مجموعة البناء فقط (بدون المراجع المحجوزة).')
         if used_info['unknown']:
@@ -1683,9 +1686,9 @@ class Librarian:
 # ---------------------------------------------------------------------------
 # 7) واجهة سهلة + CLI
 # ---------------------------------------------------------------------------
-def retrieve(need: dict, bank: Bank, top_override=None) -> dict:
+def retrieve(need: dict, bank: Bank, top_override=None, top_max=TOP_MAX) -> dict:
     """واجهة برمجية: تمرير حاجة (dict) وبنك محمّل، وإرجاع استجابة JSON (dict)."""
-    return Librarian(bank).retrieve(need, top_override=top_override)
+    return Librarian(bank).retrieve(need, top_override=top_override, top_max=top_max)
 
 
 def _error_report(code: str, message: str) -> dict:
@@ -1721,6 +1724,86 @@ def _read_need(args) -> dict:
     if not isinstance(doc, dict):
         raise NeedError('الحاجة يجب أن تكون كائن JSON (dict).')
     return doc
+
+
+def _read_needs_file(path: str) -> list[dict]:
+    """اقرأ ملف حاجات: قائمة JSON أو JSONL (كائن لكل سطر)."""
+    try:
+        text = Path(path).read_text(encoding='utf-8')
+    except OSError as exc:
+        raise NeedError(f'تعذّر قراءة ملف الحاجات: {exc}') from exc
+    if not text.strip():
+        raise NeedError('ملف الحاجات فارغ.')
+    try:
+        doc = json.loads(text)
+    except Exception:
+        doc = None
+    if doc is not None:
+        if isinstance(doc, dict):
+            needs = [doc]
+        elif isinstance(doc, list):
+            needs = doc
+        else:
+            raise NeedError('ملف الحاجات يجب أن يكون قائمة/كائن JSON أو JSONL.')
+    else:
+        needs = []
+        for i, line in enumerate(text.splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except Exception as exc:  # noqa: BLE001
+                raise NeedError(f'سطر JSONL {i} غير صالح: {exc}') from exc
+            needs.append(item)
+    if not needs:
+        raise NeedError('ملف الحاجات لا يحوي أي حاجة.')
+    if any(not isinstance(x, dict) for x in needs):
+        raise NeedError('كل عنصر في ملف الحاجات يجب أن يكون كائن JSON (dict).')
+    return needs
+
+
+def _run_needs_file(lib: "Librarian", needs: list[dict], *, top_override=None,
+                    top_max=TOP_MAX, independent: bool = False) -> list[dict]:
+    results = []
+    accum_seen: list[str] = []
+    accum_used: list[str] = []
+    for idx, raw in enumerate(needs):
+        item = dict(raw)
+        if not independent:
+            merged_used = list(accum_used) + list(item.get('used') or [])
+            seen_set = set()
+            item['used'] = [x for x in merged_used if not (x in seen_set or seen_set.add(x))]
+            merged_seen = list(item.get('seen') or []) + accum_seen
+            seen2 = set()
+            item['seen'] = [x for x in merged_seen if not (x in seen2 or seen2.add(x))]
+        try:
+            resp = lib.retrieve(item, top_override=top_override, top_max=top_max)
+        except NeedError as exc:
+            raise NeedError(f'needs[{idx}]: {exc}') from exc
+        results.append({'index': idx, 'need': item, 'response': resp})
+        if not independent:
+            for g in resp.get('groups') or []:
+                for c in g.get('candidates') or []:
+                    cid = c.get('id')
+                    if cid and cid not in accum_seen:
+                        accum_seen.append(cid)
+    return results
+
+
+def _needs_file_report(results: list[dict], *, brief: bool = False,
+                       independent: bool = False) -> dict:
+    rows = results
+    if brief:
+        rows = [
+            {'index': r.get('index'), 'need': r.get('need'),
+             'response': brief_report(r.get('response') or {})}
+            for r in results
+        ]
+    return {
+        'version': VERSION, 'librarian': 'scripts/retrieve.py', 'status': 'ok',
+        'mode': 'needs_file', 'brief': bool(brief),
+        'n_needs': len(results), 'independent': bool(independent), 'results': rows,
+    }
 
 
 BRIEF_SUMMARY_KEYS = {
@@ -1805,6 +1888,11 @@ def main(argv=None) -> int:
     )
     ap.add_argument('--need', help='JSON الحاجة (نص أو @ملف أو - لـstdin)')
     ap.add_argument('--need-file', help='ملف JSON فيه الحاجة')
+    ap.add_argument('--needs-file', help='ملف فيه عدة حاجات (قائمة JSON أو JSONL) تُعالج بتحميل بنك واحد')
+    ap.add_argument('--independent', action='store_true',
+                    help='مع --needs-file: لا تورّث seen بين الحاجات')
+    ap.add_argument('--pool-top', default=None,
+                    help='مع --brief: عدد مرشحين للتخطيط 6–12 بدل 3–5 (اختياري)')
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl + blueprints.jsonl)')
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'), help='ملف thresholds.json (للترتيب/الحيوية وsplit=build)')
     ap.add_argument('--split', default=None, help='all: كل المراجع المتاحة؛ build: مجموعة البناء فقط')
@@ -1815,18 +1903,58 @@ def main(argv=None) -> int:
                     help='صف مختصر لكل بطاقة (id/type/score/why/handle/summary) بدل الحمولة الكاملة')
     args = ap.parse_args(argv)
 
+    def _dump(report: dict) -> str:
+        return json.dumps(report, ensure_ascii=False,
+                          separators=(',', ':') if args.compact else None,
+                          indent=None if args.compact else 1)
+
     def _emit(report: dict, code: int) -> int:
         if args.brief:
             report = brief_report(report)
-        txt = json.dumps(report, ensure_ascii=False,
-                         separators=(',', ':') if args.compact else None,
-                         indent=None if args.compact else 1)
+        txt = _dump(report)
         if args.out:
             Path(args.out).write_text(txt + '\n', encoding='utf-8')
         print(txt)
         return code
 
     try:
+        pool_top = None
+        if args.pool_top is not None:
+            if not args.brief:
+                raise NeedError('--pool-top يحتاج --brief (وإلا تُطبع حمولات ضخمة).')
+            try:
+                pool_top = int(args.pool_top)
+            except (TypeError, ValueError) as exc:
+                raise NeedError('--pool-top يجب أن يكون رقمًا صحيحًا 6–12.') from exc
+            if not (POOL_TOP_MIN <= pool_top <= POOL_TOP_MAX):
+                raise NeedError(f'--pool-top يجب أن يكون بين {POOL_TOP_MIN} و{POOL_TOP_MAX}.')
+        if args.needs_file:
+            if args.need is not None or args.need_file:
+                raise NeedError('استعمل --needs-file وحده بدل --need/--need-file.')
+            needs = _read_needs_file(args.needs_file)
+            if args.split is not None:
+                needs = [dict(x, split=args.split) for x in needs]
+            splits = {str(x.get('split') or 'all').strip().lower() for x in needs}
+            if len(splits) > 1:
+                raise NeedError('كل حاجات الملف يجب أن تستعمل نفس split.')
+            split = next(iter(splits))
+            if split not in ('all', 'build'):
+                raise NeedError('split يجب أن يكون all أو build.')
+            tdoc = load_thresholds(args.thresholds)
+            if tdoc is None and split == 'build':
+                raise NeedError('split=build يحتاج thresholds.json (غير موجود أو غير مقروء).')
+            bank = Bank(args.bank, thresholds_doc=tdoc, split=split)
+            lib = Librarian(bank)
+            top_max = POOL_TOP_MAX if pool_top is not None else TOP_MAX
+            results = _run_needs_file(lib, needs, top_override=pool_top,
+                                      top_max=top_max, independent=args.independent)
+            full = _needs_file_report(results, brief=False, independent=args.independent)
+            stdout_rep = _needs_file_report(results, brief=args.brief,
+                                            independent=args.independent)
+            if args.out:
+                Path(args.out).write_text(_dump(full) + '\n', encoding='utf-8')
+            print(_dump(stdout_rep))
+            return 0
         need = _read_need(args)
         if args.split is not None:
             need = dict(need)
@@ -1838,7 +1966,9 @@ def main(argv=None) -> int:
         if tdoc is None and split == 'build':
             raise NeedError('split=build يحتاج thresholds.json (غير موجود أو غير مقروء).')
         bank = Bank(args.bank, thresholds_doc=tdoc, split=split)
-        rep = retrieve(need, bank, top_override=args.top)
+        top_max = POOL_TOP_MAX if pool_top is not None else TOP_MAX
+        rep = retrieve(need, bank, top_override=(pool_top if pool_top is not None else args.top),
+                       top_max=top_max)
     except NeedError as exc:
         return _emit(_error_report('invalid_need', str(exc)), 2)
     except Exception as exc:  # noqa: BLE001
