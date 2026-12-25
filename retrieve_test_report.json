@@ -1,0 +1,649 @@
+{
+ "version": 1,
+ "generator": "scripts/test_retrieve.py",
+ "bank": "/content/lahn/bank",
+ "thresholds": "/content/lahn/thresholds.json",
+ "summary": {
+  "n_cards": 38547,
+  "unit_counts": {
+   "blueprint": 177,
+   "rhythm_template": 1821,
+   "contour": 4992,
+   "phrase": 9204,
+   "motif": 19348,
+   "cadence": 1152,
+   "melisma": 1843,
+   "breath": 10
+  },
+  "n_refs": 177,
+  "n_build_refs": 148,
+  "n_cards_build": 32123,
+  "n_tests": 49
+ },
+ "tests": [
+  {
+   "name": "bank_counts",
+   "pass": true,
+   "counts": {
+    "blueprint": 177,
+    "rhythm_template": 1821,
+    "contour": 4992,
+    "phrase": 9204,
+    "motif": 19348,
+    "cadence": 1152,
+    "melisma": 1843,
+    "breath": 10
+   },
+   "total": 38547,
+   "expected_total": 38547
+  },
+  {
+   "name": "bank_all_tier_A",
+   "pass": true,
+   "tiers": {
+    "A": 38547
+   }
+  },
+  {
+   "name": "bank_refs_177",
+   "pass": true,
+   "n_refs": 177
+  },
+  {
+   "name": "bank_no_maqam_index",
+   "pass": true,
+   "lines_with_maqam": 0
+  },
+  {
+   "name": "build_split_148_refs",
+   "pass": true,
+   "n_refs": 148,
+   "n_cards": 32123
+  },
+  {
+   "name": "retrieve_blueprint_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 177
+  },
+  {
+   "name": "retrieve_blueprint_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_rhythm_template_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 1821
+  },
+  {
+   "name": "retrieve_rhythm_template_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_contour_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 4992
+  },
+  {
+   "name": "retrieve_contour_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_phrase_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 9204
+  },
+  {
+   "name": "retrieve_phrase_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_motif_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 19348
+  },
+  {
+   "name": "retrieve_motif_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_cadence_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 1152
+  },
+  {
+   "name": "retrieve_cadence_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_melisma_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 1843
+  },
+  {
+   "name": "retrieve_melisma_diversity",
+   "pass": true,
+   "distinct_refs": 4,
+   "n": 4
+  },
+  {
+   "name": "retrieve_breath_schema",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 10
+  },
+  {
+   "name": "retrieve_breath_diversity",
+   "pass": true,
+   "distinct_refs": 3,
+   "n": 4
+  },
+  {
+   "name": "retrieve_phrase_budget_field",
+   "pass": true,
+   "budget": {
+    "limit": 3,
+    "used": 0,
+    "remaining": 3
+   }
+  },
+  {
+   "name": "near_match_not_exact",
+   "pass": true,
+   "top": "ref_012:e61",
+   "fit": 0.728,
+   "adjust": [
+    "أعد توزيع 12 مقطعًا على 2 أسطر من لحمة المقتطف (24 مقطعًا) بدل نسخ توزيعه.",
+    "غيّر الطبقة/المفتاح والكلمات لتناسب شطرك، ولا تستعمل المقتطف حرفيًا (1–3 مقتطفات/سكور)."
+   ]
+  },
+  {
+   "name": "line_combined_rhythm_contour",
+   "pass": true,
+   "n": 4,
+   "groups": [
+    "rhythm_template",
+    "contour"
+   ]
+  },
+  {
+   "name": "line_include_phrase_motif",
+   "pass": true,
+   "groups": [
+    "rhythm_template",
+    "contour",
+    "phrase",
+    "motif"
+   ],
+   "n": 5
+  },
+  {
+   "name": "top_clamped_3_5",
+   "pass": true,
+   "counts": [
+    3,
+    3,
+    5,
+    5
+   ],
+   "notes_99": [
+    "حُصر top في 3–5 (طُلب 99).",
+    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+   ]
+  },
+  {
+   "name": "penalty_used_cards",
+   "pass": true,
+   "used": [
+    "rt:00889",
+    "rt:00965",
+    "rt:00992",
+    "rt:01026",
+    "rt:01027"
+   ],
+   "new": [
+    "rt:01029",
+    "rt:01030",
+    "rt:01035",
+    "rt:01036",
+    "rt:01083"
+   ]
+  },
+  {
+   "name": "penalty_used_template",
+   "pass": true,
+   "avoided": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2
+   ],
+   "returned": [
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     6
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     4
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     6
+    ],
+    [
+     1,
+     1,
+     2,
+     2,
+     2,
+     6,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "penalty_used_card_flag",
+   "pass": true,
+   "id": "ct:ref_040:L01",
+   "penalty": 0.6,
+   "flags": [
+    "card_used"
+   ]
+  },
+  {
+   "name": "phrase_cap_full",
+   "pass": true,
+   "budget": {
+    "limit": 3,
+    "used": 3,
+    "remaining": 0
+   },
+   "note": "بلغ السكور حد المقتطفات (3/3). لا تُرجع بطاقات مقتطف؛ استخدم rhythm_template/contour/motif بدلًا منها."
+  },
+  {
+   "name": "phrase_cap_one_used",
+   "pass": true,
+   "budget": {
+    "limit": 3,
+    "used": 1,
+    "remaining": 2
+   },
+   "note": "المتبقي للسكور مقتطفان — اختر منهما بما يكفي (الحد 3) ولا تستعملهما حرفيًا."
+  },
+  {
+   "name": "line_respects_phrase_cap",
+   "pass": true,
+   "groups": [
+    "rhythm_template",
+    "contour",
+    "motif"
+   ],
+   "n": 4,
+   "notes": [
+    "طلب السطر تضمّن مقتطفًا لكن حد المقتطفات الثلاثة مكتمل؛ استُبدل بالقالب/الكنتور.",
+    "حد المقتطفات مكتمل (3/3)؛ لا مقتطفات في هذا الطلب.",
+    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+   ]
+  },
+  {
+   "name": "tier_policy_function",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "tier_mini_blueprint_A_only",
+   "pass": true,
+   "ids": [
+    "bp:testA"
+   ]
+  },
+  {
+   "name": "tier_mini_phrase_C_needs_trusted",
+   "pass": true,
+   "ids": [
+    "ph:testA",
+    "ph:testC_tru"
+   ]
+  },
+  {
+   "name": "tier_mini_contour_no_C",
+   "pass": true,
+   "ids": [
+    "ct:testA"
+   ]
+  },
+  {
+   "name": "tier_mini_motif_C_allowed",
+   "pass": true,
+   "ids": [
+    "mt:testA",
+    "mt:testC"
+   ]
+  },
+  {
+   "name": "repair_map_covers_16_codes",
+   "pass": true,
+   "codes": [
+    "adjacent_same_opening",
+    "cadence_same_degree",
+    "leap_gt4_high",
+    "leap_none",
+    "line_register_flat",
+    "line_starts_downbeat_run",
+    "line_starts_downbeat_share",
+    "motif_repeat_unchanged",
+    "no_barline_ties",
+    "no_interline_breath",
+    "range_narrow",
+    "rest_share_high",
+    "rest_share_low",
+    "rhythm_template_run",
+    "rhythm_top1_dominant",
+    "rhythm_top3_dominant"
+   ]
+  },
+  {
+   "name": "repair_each_code_maps",
+   "pass": true,
+   "bad": []
+  },
+  {
+   "name": "repair_no_interline_breath_positive_gap",
+   "pass": true,
+   "cats": [
+    "breath",
+    "pause",
+    "break"
+   ]
+  },
+  {
+   "name": "repair_cadence_avoids_same",
+   "pass": true,
+   "ends": [
+    "down",
+    "down",
+    "down"
+   ]
+  },
+  {
+   "name": "repair_downbeat_shifts_offbeat",
+   "pass": true,
+   "offbeat_onset_share": [
+    0.6364,
+    0.6364,
+    0.6364
+   ]
+  },
+  {
+   "name": "repair_multi_warnings_bounded",
+   "pass": true,
+   "n": 4,
+   "quotas": {
+    "breath": 2,
+    "cadence": 1,
+    "rhythm_template": 1
+   }
+  },
+  {
+   "name": "repair_context_merged_and_used_penalized",
+   "pass": true,
+   "query": {
+    "type": "repair",
+    "role": "peak",
+    "end_role": null,
+    "energy": null,
+    "shape": null,
+    "entry": null,
+    "n_syllables": null,
+    "n_notes": null,
+    "n_lines": null,
+    "top": 3,
+    "split": "all",
+    "used_count": 2,
+    "used_phrase_count": 0,
+    "warning_codes": [
+     "no_barline_ties"
+    ],
+    "total_top": 3,
+    "quotas_by_type": {
+     "rhythm_template": 3
+    }
+   },
+   "ids": [
+    "rt:00992",
+    "rt:01026",
+    "rt:01027"
+   ]
+  },
+  {
+   "name": "repair_unknown_code_alone_raises",
+   "pass": true
+  },
+  {
+   "name": "repair_unknown_code_mixed_notes",
+   "pass": true,
+   "notes": [
+    "تحذيرات غير معروفة للمكتبي (تُركت للوكيل): bogus_code",
+    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build.",
+    "أعد سؤال المكتبي في المواضع المعلَّمة فقط، ثم أعد الفحص (حتى 3 محاولات)."
+   ]
+  },
+  {
+   "name": "maqam_mood_do_not_change_candidates",
+   "pass": true,
+   "notes": [
+    "المقام غير مفهرس في البنك (الفهرس بالمزايا فقط)؛ استخدم check.py --maqam للملاحظة الناعمة.",
+    "المزاج يُترجم إلى role/energy/entry هنا ولا يُفهرس كعمود مستقل.",
+    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+   ]
+  },
+  {
+   "name": "split_build_retrieval_no_test_refs",
+   "pass": true,
+   "refs": [
+    "ref_021",
+    "ref_093",
+    "ref_168",
+    "ref_176"
+   ],
+   "notes": [
+    "الاسترجاع من مجموعة البناء فقط (بدون المراجع المحجوزة)."
+   ]
+  },
+  {
+   "name": "cli_all",
+   "pass": true,
+   "n": 14
+  }
+ ],
+ "cli": {
+  "tests": [
+   {
+    "name": "need_compact",
+    "pass": true,
+    "rc": 0,
+    "n": 4,
+    "stderr": ""
+   },
+   {
+    "name": "need_file",
+    "pass": true,
+    "rc": 0,
+    "n": 4,
+    "stderr": ""
+   },
+   {
+    "name": "need_stdin",
+    "pass": true,
+    "rc": 0,
+    "n": 4,
+    "stderr": ""
+   },
+   {
+    "name": "invalid_json_exit2",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "JSON غير صالح: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    },
+    "stderr": ""
+   },
+   {
+    "name": "unknown_type_exit2",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "نوع طلب غير معروف: 'nope'. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair"
+    }
+   },
+   {
+    "name": "repair_without_warnings_exit2",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "طلب repair يحتاج warnings (قائمة أكواد/كائنات تحذير من check.py)."
+    }
+   },
+   {
+    "name": "top_clamped_cli",
+    "pass": true,
+    "rc": 0,
+    "n": 5,
+    "notes": [
+     "حُصر top في 3–5 (طُلب 99).",
+     "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+    ]
+   },
+   {
+    "name": "bad_top_exit2_json",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "top يجب أن يكون رقمًا."
+    }
+   },
+   {
+    "name": "split_build_cli",
+    "pass": true,
+    "rc": 0,
+    "refs": [
+     "ref_021",
+     "ref_093",
+     "ref_168",
+     "ref_176"
+    ],
+    "stderr": ""
+   },
+   {
+    "name": "bad_split_exit2_json",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "split يجب أن يكون all أو build."
+    }
+   },
+   {
+    "name": "missing_bank_exit2_json",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "bank_unavailable",
+     "message": "FileNotFoundError: ملف البطاقات غير موجود: /tmp/opencode/retrieve_test/no_such_bank/cards.jsonl"
+    }
+   },
+   {
+    "name": "build_without_thresholds_exit2_json",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "split=build يحتاج thresholds.json (غير موجود أو غير مقروء)."
+    }
+   },
+   {
+    "name": "missing_need_file_exit2_json",
+    "pass": true,
+    "rc": 2,
+    "error": {
+     "code": "invalid_need",
+     "message": "تعذّر قراءة الحاجة: [Errno 2] No such file or directory: '/tmp/opencode/retrieve_test/no_such_need.json'"
+    }
+   },
+   {
+    "name": "out_file_matches_stdout",
+    "pass": true,
+    "rc": 0,
+    "out_exists": true
+   }
+  ],
+  "all_pass": true
+ },
+ "acceptance": {
+  "bank_all": true,
+  "build_all": true,
+  "cli_all": true,
+  "line_all": true,
+  "maqam_all": true,
+  "near_all": true,
+  "penalty_all": true,
+  "phrase_all": true,
+  "repair_all": true,
+  "retrieve_all": true,
+  "split_all": true,
+  "tier_all": true,
+  "top_all": true,
+  "cli_tests_all": true
+ },
+ "pass": true
+}

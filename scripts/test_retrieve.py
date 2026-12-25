@@ -1,0 +1,559 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""test_retrieve.py — اختبار المكتبي (scripts/retrieve.py) على بنك A الحقيقي:
+
+1) البنك: 38,547 بطاقة، 8 أنواع، 177 مرجعًا، ولا فهرس بالمقام؛ split=build يحصر في 148 مرجعًا.
+2) الاسترجاع: 3–5 بطاقات لكل نوع مع why/adaptation_handles/adjust، تنويع في المصدر/القالب،
+   ومطابقة أقرب لا تامة مع «وش تعدّل».
+3) العقوبات: البطاقة/القالب المستعمل يُخفَّض، وحد المقتطفات 3 لكل سكور (وطلب line يحترمه).
+4) الطبقات: A للأقواس فقط؛ C للخلايا/المفردات ومع المقتطف C بشرط كلمات موثوقة (بنك مصغّر).
+5) الإصلاح: كل أكواد check.py الـ16 تُربط بالنوع الصحيح، والرد كله ≤ top، والسياق يُدمج.
+6) المقام/المزاج: لا يغيّران المرشحين (ملاحظة فقط)؛ لا كلمة maqam في البطاقات.
+7) CLI: نجاح 0، مدخل غير صالح 2 مع JSON، split=build، --top يُحصر 3–5، و--out.
+
+الاستعمال:
+  python3 scripts/test_retrieve.py
+  python3 scripts/test_retrieve.py --out retrieve_test_report.json
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import retrieve as R  # noqa: E402
+
+VERSION = 1
+TMP_DEFAULT = Path('/tmp/opencode/retrieve_test')
+
+EXPECTED_COUNTS = {
+    'blueprint': 177, 'rhythm_template': 1821, 'contour': 4992, 'phrase': 9204,
+    'motif': 19348, 'cadence': 1152, 'melisma': 1843, 'breath': 10,
+}
+EXPECTED_TOTAL = sum(EXPECTED_COUNTS.values())  # 38,547
+EXPECTED_TOTAL = 38547
+EXPECTED_BUILD_REFS = 148
+
+BASE_QUERIES = {
+    'blueprint': {'type': 'blueprint', 'n_lines': 24, 'n_sections': 6},
+    'rhythm_template': {'type': 'rhythm_template', 'n_syllables': 11, 'role': 'verse'},
+    'contour': {'type': 'contour', 'role': 'peak', 'energy': 0.8, 'shape': 'arch', 'n_syllables': 10},
+    'phrase': {'type': 'phrase', 'role': 'verse', 'energy': 0.7, 'n_syllables': 12},
+    'motif': {'type': 'motif', 'n_notes': 4, 'role': 'peak', 'shape': 'rising'},
+    'cadence': {'type': 'cadence', 'role': 'peak', 'end_move': 'down', 'final_long': True},
+    'melisma': {'type': 'melisma', 'position': 'final', 'n_notes': 3, 'shape': 'falling'},
+    'breath': {'type': 'breath', 'category': 'pause', 'next_entry': 'offbeat'},
+}
+
+REQUIRED_CARD_KEYS = ('id', 'unit_type', 'tier', 'tier_label', 'ref', 'score', 'fit_score',
+                      'why', 'adjust', 'adaptation_handles', 'features', 'excerpt',
+                      'used_before', 'reuse_flags', 'reuse_penalty')
+
+
+def _run_cli(args: list[str], stdin_text: str | None = None) -> tuple[int, dict | None, str, str]:
+    cp = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'retrieve.py'), *args],
+                        input=stdin_text, capture_output=True, text=True, encoding='utf-8', timeout=240)
+    rep = None
+    try:
+        rep = json.loads(cp.stdout)
+    except Exception:  # noqa: BLE001
+        pass
+    return cp.returncode, rep, cp.stdout, (cp.stderr or '')[-300:]
+
+
+def _ids(resp) -> list[str]:
+    out = []
+    for g in (resp or {}).get('groups', []):
+        out.extend(c['id'] for c in g.get('candidates', []))
+    return out
+
+
+def _strip_notes(resp: dict) -> dict:
+    r = copy.deepcopy(resp)
+    r.pop('notes', None)
+    return r
+
+
+def _write_mini_bank(bank: R.Bank, tmp_dir: Path) -> Path:
+    """بنك مصغّر: 9 بطاقات لاختبار سياسة الطبقات بلا لمس البنك الحقيقي."""
+    def cp_card(unit_type: str, new_id: str, tier: str, **extra_feat):
+        src = bank.by_type[unit_type][0]
+        c = copy.deepcopy(src)
+        c['id'] = new_id
+        c['tier'] = tier
+        for k in ('lyrics_trusted', 'synced_lyrics'):
+            c['features'].pop(k, None)
+        c['features'].update(extra_feat)
+        return c
+
+    bp_a = cp_card('blueprint', 'bp:testA', 'A')
+    bp_b = cp_card('blueprint', 'bp:testB', 'B', ref='ref_777', ref_custom=True)
+    ph_a = cp_card('phrase', 'ph:testA', 'A')
+    ph_c_unt = cp_card('phrase', 'ph:testC_unt', 'C', ref='ref_778')
+    ph_c_tru = cp_card('phrase', 'ph:testC_tru', 'C', ref='ref_779', lyrics_trusted=True)
+    ct_a = cp_card('contour', 'ct:testA', 'A')
+    ct_c = cp_card('contour', 'ct:testC', 'C', ref='ref_780')
+    mt_a = cp_card('motif', 'mt:testA', 'A')
+    mt_c = cp_card('motif', 'mt:testC', 'C', ref='ref_781')
+    cards = [bp_a, bp_b, ph_a, ph_c_unt, ph_c_tru, ct_a, ct_c, mt_a, mt_c]
+
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    with (tmp_dir / 'cards.jsonl').open('w', encoding='utf-8') as fh:
+        for c in cards:
+            fh.write(json.dumps(c, ensure_ascii=False) + '\n')
+    # blueprints.jsonl للـref_group/الأقسام فقط
+    with (tmp_dir / 'blueprints.jsonl').open('w', encoding='utf-8') as fh:
+        for bp in bank.by_type['blueprint'][:1]:
+            fh.write(json.dumps(bp, ensure_ascii=False) + '\n')
+    return tmp_dir
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description='اختبار المكتبي retrieve.py')
+    ap.add_argument('--bank', default=str(ROOT / 'bank'))
+    ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'))
+    ap.add_argument('--out', default=str(ROOT / 'retrieve_test_report.json'))
+    ap.add_argument('--tmp-dir', default=str(TMP_DEFAULT))
+    args = ap.parse_args(argv)
+
+    bank_dir = Path(args.bank)
+    thresholds_path = Path(args.thresholds)
+    tmp_dir = Path(args.tmp_dir)
+    T = R.load_thresholds(thresholds_path)
+    if T is None:
+        print(f'[test_retrieve] لا يوجد thresholds.json في {thresholds_path}')
+        return 2
+    bank = R.Bank(bank_dir, thresholds_doc=T, split='all')
+    lib = R.Librarian(bank)
+    tests: list[dict] = []
+
+    def add(name: str, cond: bool, **detail):
+        tests.append({'name': name, 'pass': bool(cond), **detail})
+
+    # ------------------------------------------------------------------
+    # 1) البنك
+    # ------------------------------------------------------------------
+    counts = {t: len(bank.by_type.get(t, [])) for t in EXPECTED_COUNTS}
+    add('bank_counts', counts == EXPECTED_COUNTS and len(bank.by_id) == EXPECTED_TOTAL,
+        counts=counts, total=len(bank.by_id), expected_total=EXPECTED_TOTAL)
+    add('bank_all_tier_A', dict(bank.tier_counts) == {'A': EXPECTED_TOTAL}, tiers=dict(bank.tier_counts))
+    add('bank_refs_177', len(bank.ref_group) == 177, n_refs=len(bank.ref_group))
+    # لا مقام في الفهرس
+    maqam_lines = 0
+    with (bank_dir / 'cards.jsonl').open(encoding='utf-8') as fh:
+        for line in fh:
+            if 'maqam' in line.lower():
+                maqam_lines += 1
+    add('bank_no_maqam_index', maqam_lines == 0, lines_with_maqam=maqam_lines)
+
+    bank_build = R.Bank(bank_dir, thresholds_doc=T, split='build')
+    build_refs = set(bank_build.ref_group) | {c.get('ref') for c in bank_build.by_id.values() if c.get('ref')}
+    add('build_split_148_refs', len(build_refs) == EXPECTED_BUILD_REFS
+        and build_refs.issubset(set(T['split']['build_refs'])),
+        n_refs=len(build_refs), n_cards=len(bank_build.by_id))
+
+    # ------------------------------------------------------------------
+    # 2) الاسترجاع لكل نوع: 3–5 بطاقات + حقول + تنويع + مطابقة أقرب
+    # ------------------------------------------------------------------
+    base_results = {}
+    for ut, q in BASE_QUERIES.items():
+        r = lib.retrieve(q)
+        base_results[ut] = r
+        groups = r.get('groups') or []
+        cs = groups[0]['candidates'] if groups else []
+        ok_schema = (r.get('status') == 'ok' and len(groups) == 1 and groups[0].get('unit_type') == ut
+                     and 3 <= len(cs) <= 5 and r.get('n_candidates') == len(cs)
+                     and all(all(k in c for k in REQUIRED_CARD_KEYS) for c in cs)
+                     and all(c['why'] and c['adjust'] and c['adaptation_handles'] for c in cs)
+                     and all(c['tier'] in ('A', 'B', 'C') for c in cs)
+                     and all(0.0 <= c['score'] <= 1.0 for c in cs))
+        add(f'retrieve_{ut}_schema', ok_schema, n=len(cs), n_eligible=groups[0].get('n_eligible') if groups else None)
+
+        refs = [c.get('ref') for c in cs]
+        distinct_refs = len(set(refs))
+        if ut == 'breath':
+            div_ok = distinct_refs >= 3
+        else:
+            div_ok = distinct_refs == len(cs)
+        if ut == 'rhythm_template':
+            tmpls = [tuple(c['features'].get('template') or []) for c in cs]
+            div_ok = div_ok and len(set(tmpls)) == len(tmpls)
+        add(f'retrieve_{ut}_diversity', div_ok, distinct_refs=distinct_refs, n=len(cs))
+
+    r_phrase = base_results['phrase']
+    ph_cs = r_phrase['groups'][0]['candidates']
+    ph_budget = r_phrase['groups'][0].get('phrase_budget') or {}
+    add('retrieve_phrase_budget_field', ph_budget == {'limit': 3, 'used': 0, 'remaining': 3},
+        budget=ph_budget)
+
+    # مطابقة أقرب لا تامة: مقتطف بسطرين ومطلوب 12 مقطعًا إجماليًا (المقتطف فيه ~22–26)
+    r_near = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'n_lines': 2})
+    near_cs = r_near['groups'][0]['candidates']
+    near_top = near_cs[0]
+    add('near_match_not_exact',
+        near_top['fit_score'] < 0.9
+        and any('أعد توزيع 12' in a for a in near_top['adjust']),
+        top=near_top['id'], fit=near_top['fit_score'], adjust=near_top['adjust'][:2])
+
+    # خط (سطر): حصص rhythm + contour معًا = top، وكلاهما يذكر المقاطع
+    r_line = lib.retrieve({'type': 'line', 'role': 'peak', 'energy': 0.8, 'n_syllables': 14})
+    line_types = [g['unit_type'] for g in r_line['groups']]
+    line_ok = (r_line.get('n_candidates') == 4 and line_types == ['rhythm_template', 'contour']
+               and all(len(g['candidates']) == 2 for g in r_line['groups'])
+               and any('14' in ' '.join(c['adjust']) for c in r_line['groups'][0]['candidates']))
+    add('line_combined_rhythm_contour', line_ok, n=r_line.get('n_candidates'), groups=line_types)
+
+    r_line_inc = lib.retrieve({'type': 'line', 'role': 'peak', 'energy': 0.8, 'n_syllables': 14,
+                               'include': ['phrase', 'motif'], 'top': 5})
+    inc_types = [g['unit_type'] for g in r_line_inc['groups']]
+    inc_ok = (inc_types == ['rhythm_template', 'contour', 'phrase', 'motif']
+              and r_line_inc.get('n_candidates') == 5
+              and all(len({c['id'] for c in g['candidates']}) == len(g['candidates']) for g in r_line_inc['groups']))
+    add('line_include_phrase_motif', inc_ok, groups=inc_types, n=r_line_inc.get('n_candidates'))
+
+    # ------------------------------------------------------------------
+    # 3) top يُحصر 3–5 + العقوبات + حد المقتطفات
+    # ------------------------------------------------------------------
+    r3 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=3)
+    r5 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=5)
+    r1 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=1)
+    r99 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=99)
+    add('top_clamped_3_5',
+        r3['n_candidates'] == 3 and r5['n_candidates'] == 5
+        and r1['n_candidates'] == 3 and r99['n_candidates'] == 5
+        and any('3–5' in n or '3-5' in n for n in r99['notes']),
+        counts=[r1['n_candidates'], r3['n_candidates'], r5['n_candidates'], r99['n_candidates']],
+        notes_99=r99['notes'])
+
+    # عقوبة البطاقة/القالب المستعمل
+    q_rt = dict(BASE_QUERIES['rhythm_template'])
+    rt1 = lib.retrieve(q_rt, top_override=5)
+    rt_ids = _ids(rt1)
+    rt_tmpls = [tuple(c['features'].get('template') or []) for g in rt1['groups'] for c in g['candidates']]
+    rt_used = lib.retrieve(dict(q_rt, used=rt_ids), top_override=5)
+    rt_used_ids = _ids(rt_used)
+    add('penalty_used_cards', rt_used['n_candidates'] == 5 and not (set(rt_ids) & set(rt_used_ids)),
+        used=rt_ids, new=rt_used_ids)
+
+    rt_avoid = lib.retrieve(dict(q_rt, used_templates=[list(rt_tmpls[0])]), top_override=5)
+    rt_avoid_tmpls = [tuple(c['features'].get('template') or []) for g in rt_avoid['groups'] for c in g['candidates']]
+    add('penalty_used_template', rt_avoid['n_candidates'] == 5 and rt_tmpls[0] not in rt_avoid_tmpls,
+        avoided=list(rt_tmpls[0]), returned=[list(t) for t in rt_avoid_tmpls])
+
+    # البطاقة المستعملة تُعطي reuse_flags إن ظهرت (مصدر مستعمل فقط → عقوبة أخف)
+    q_ct = dict(BASE_QUERIES['contour'])
+    ct1 = lib.retrieve(q_ct, top_override=4)
+    ct1_cs = ct1['groups'][0]['candidates']
+    src_ref = ct1_cs[0]['ref']
+    # استعمل بطاقة أخرى من نفس المرجع (إن وُجدت) لاختبار عقوبة المصدر دون حظر البطاقة نفسها
+    other_same_ref = next((c for c in bank.by_type['contour']
+                           if c.get('ref') == src_ref and c['id'] != ct1_cs[0]['id']), None)
+    if other_same_ref is not None:
+        r_src = lib.retrieve({**q_ct, 'used': [other_same_ref['id']]}, top_override=5)
+        # نتحقق من آلية العقوبة مباشرة أيضًا
+        pen_info = lib._reuse_penalty(other_same_ref, 'contour', q_ct, bank.used_info([other_same_ref['id']]))
+        # البطاقة نفسها مستعملة → card_used
+        flags_self = pen_info[1]
+        add('penalty_used_card_flag', 'card_used' in flags_self and pen_info[0] >= 0.6,
+            id=other_same_ref['id'], penalty=pen_info[0], flags=flags_self)
+    else:
+        add('penalty_used_card_flag', False, reason='no other card from same ref')
+
+    # حد المقتطفات 3 لكل سكور
+    phrase_ids = [c['id'] for c in bank.by_type['phrase'][:3]]
+    r_ph_full = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'used': phrase_ids})
+    g_full = r_ph_full['groups'][0]
+    add('phrase_cap_full',
+        r_ph_full['n_candidates'] == 0 and (g_full.get('phrase_budget') or {}).get('remaining') == 0
+        and 'حد المقتطفات' in (g_full.get('note') or ''),
+        budget=g_full.get('phrase_budget'), note=g_full.get('note'))
+
+    r_ph_one = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'used': [phrase_ids[0]]})
+    g_one = r_ph_one['groups'][0]
+    one_ok = (r_ph_one['n_candidates'] == 4 and phrase_ids[0] not in _ids(r_ph_one)
+              and (g_one.get('phrase_budget') or {}).get('remaining') == 2
+              and 'مقتطفان' in (g_one.get('note') or ''))
+    add('phrase_cap_one_used', one_ok, budget=g_one.get('phrase_budget'), note=g_one.get('note'))
+
+    # طلب line مع مقتطف والمقتطفات مكتملة → يُستبعد المقتطف وتبقى البقية
+    r_line_full = lib.retrieve({'type': 'line', 'role': 'verse', 'n_syllables': 11, 'energy': 0.5,
+                                'include': ['phrase', 'motif'], 'used': phrase_ids, 'top': 4})
+    lf_types = [g['unit_type'] for g in r_line_full['groups']]
+    lf_ok = ('phrase' not in lf_types and 'motif' in lf_types
+             and r_line_full['n_candidates'] == 4
+             and all(c['unit_type'] != 'phrase' for g in r_line_full['groups'] for c in g['candidates'])
+             and any('حد المقتطفات' in n for n in r_line_full['notes']))
+    add('line_respects_phrase_cap', lf_ok, groups=lf_types, n=r_line_full['n_candidates'], notes=r_line_full['notes'])
+
+    # ------------------------------------------------------------------
+    # 4) سياسة الطبقات (دالة + بنك مصغّر)
+    # ------------------------------------------------------------------
+    tier_cases = [
+        ('blueprint', 'A', {}, True), ('blueprint', 'B', {}, False), ('blueprint', 'C', {}, False),
+        ('phrase', 'A', {}, True), ('phrase', 'B', {}, True),
+        ('phrase', 'C', {}, False), ('phrase', 'C', {'lyrics_trusted': True}, True),
+        ('phrase', 'C', {'synced_lyrics': True}, True),
+        ('contour', 'A', {}, True), ('contour', 'B', {}, True), ('contour', 'C', {}, False),
+        ('rhythm_template', 'C', {}, True), ('motif', 'C', {}, True),
+        ('cadence', 'C', {}, True), ('melisma', 'C', {}, True),
+        ('breath', 'A', {}, True), ('breath', 'B', {}, True), ('breath', 'C', {}, False),
+    ]
+    bad_cases = [c for c in tier_cases if R.tier_allowed(c[0], c[1], c[2]) != c[3]]
+    add('tier_policy_function', not bad_cases, bad=[list(x) for x in bad_cases])
+
+    mini_dir = _write_mini_bank(bank, tmp_dir / 'bank')
+    mini = R.Bank(mini_dir, thresholds_doc=T, split='all')
+    mini_lib = R.Librarian(mini)
+    bp_src = bank.by_type['blueprint'][0]['features']
+    m_bp = mini_lib.retrieve({'type': 'blueprint', 'n_lines': bp_src.get('n_lines'),
+                              'n_sections': bp_src.get('n_sections'), 'top': 3})
+    m_ph = mini_lib.retrieve({'type': 'phrase', 'role': BASE_QUERIES['phrase']['role'],
+                              'n_syllables': BASE_QUERIES['phrase']['n_syllables'], 'top': 3})
+    m_ct = mini_lib.retrieve({'type': 'contour', 'role': BASE_QUERIES['contour']['role'],
+                              'shape': BASE_QUERIES['contour']['shape'], 'top': 3})
+    mt_f = bank.by_type['motif'][0]['features']
+    m_mt = mini_lib.retrieve({'type': 'motif', 'n_notes': mt_f.get('n_notes'), 'top': 3})
+    ph_ids_mini = set(_ids(m_ph))
+    add('tier_mini_blueprint_A_only', _ids(m_bp) == ['bp:testA'] and 'bp:testB' not in _ids(m_bp),
+        ids=_ids(m_bp))
+    add('tier_mini_phrase_C_needs_trusted',
+        'ph:testC_unt' not in ph_ids_mini and 'ph:testC_tru' in ph_ids_mini and 'ph:testA' in ph_ids_mini,
+        ids=sorted(ph_ids_mini))
+    add('tier_mini_contour_no_C', _ids(m_ct) == ['ct:testA'] and 'ct:testC' not in _ids(m_ct),
+        ids=_ids(m_ct))
+    add('tier_mini_motif_C_allowed', 'mt:testC' in _ids(m_mt), ids=_ids(m_mt))
+
+    # ------------------------------------------------------------------
+    # 5) الإصلاح: خريطة 16 كودًا، حدود الرد، تعديلات السياق
+    # ------------------------------------------------------------------
+    all_codes = ['rhythm_top3_dominant', 'rhythm_top1_dominant', 'rhythm_template_run',
+                 'line_starts_downbeat_share', 'line_starts_downbeat_run', 'range_narrow',
+                 'leap_gt4_high', 'leap_none', 'rest_share_low', 'rest_share_high',
+                 'no_barline_ties', 'no_interline_breath', 'line_register_flat',
+                 'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged']
+    add('repair_map_covers_16_codes',
+        set(all_codes) == set(R.REPAIR_MAP) and all(v for v in R.REPAIR_MAP.values()),
+        codes=sorted(R.REPAIR_MAP))
+
+    bad_rep = []
+    for code in all_codes:
+        rr = lib.retrieve({'type': 'repair', 'warnings': [{'code': code}], 'role': 'verse'}, top_override=3)
+        gg = rr['groups'][0] if rr.get('groups') else {}
+        expect_type = R.REPAIR_MAP[code][0]
+        if not (rr.get('status') == 'ok' and rr.get('repair') is True and len(rr['groups']) == 1
+                and gg.get('target_type') == expect_type and code in (gg.get('warning_codes') or [])
+                and 3 <= rr['n_candidates'] <= 3
+                and all(c['unit_type'] == expect_type for c in gg.get('candidates', []))):
+            bad_rep.append({'code': code, 'target': gg.get('target_type'), 'n': rr.get('n_candidates')})
+    add('repair_each_code_maps', not bad_rep, bad=bad_rep)
+
+    # تعديلات السياق
+    r_breath = lib.retrieve({'type': 'repair', 'warnings': ['no_interline_breath'], 'role': 'verse'}, top_override=3)
+    cats = [c['features'].get('category') for c in r_breath['groups'][0]['candidates']]
+    add('repair_no_interline_breath_positive_gap', len(cats) == 3 and all(c != 'legato' for c in cats), cats=cats)
+
+    r_cad = lib.retrieve({'type': 'repair', 'warnings': ['cadence_same_degree'], 'role': 'closing'}, top_override=3)
+    ends = [R._norm_end_dir(c['features'].get('end_move')) for c in r_cad['groups'][0]['candidates']]
+    add('repair_cadence_avoids_same', len(ends) == 3 and all(e != 'same' for e in ends), ends=ends)
+
+    r_db = lib.retrieve({'type': 'repair', 'warnings': ['line_starts_downbeat_share'], 'role': 'verse'}, top_override=3)
+    off_shares = [c['features'].get('offbeat_onset_share') for c in r_db['groups'][0]['candidates']]
+    add('repair_downbeat_shifts_offbeat',
+        len(off_shares) == 3 and all((x or 0) >= 0.5 for x in off_shares), offbeat_onset_share=off_shares)
+
+    # عدة تحذيرات: الرد كله ≤ top (4) والحصص تُوزع
+    multi_codes = ['no_interline_breath', 'cadence_same_degree', 'no_barline_ties']
+    r_multi = lib.retrieve({'type': 'repair', 'warnings': multi_codes, 'role': 'verse', 'top': 4})
+    quotas = {g['target_type']: g.get('quota') for g in r_multi['groups']}
+    multi_ok = (r_multi['n_candidates'] == 4 and len(r_multi['groups']) == 3
+                and sum(quotas.values()) == 4
+                and all(len(g['candidates']) == g.get('quota') for g in r_multi['groups'])
+                and set(quotas) == {'breath', 'cadence', 'rhythm_template'}
+                and (r_multi.get('query') or {}).get('total_top') == 4
+                and 'quotas_by_type' in (r_multi.get('query') or {}))
+    add('repair_multi_warnings_bounded', multi_ok, n=r_multi['n_candidates'], quotas=quotas)
+
+    # السياق يُدمج ويُطبَّع (role + used)
+    RT_used = _ids(rt1)[:2]
+    r_ctx = lib.retrieve({'type': 'repair', 'warnings': ['no_barline_ties'],
+                          'context': {'role': 'peak', 'used': RT_used}}, top_override=3)
+    ctx_ids = _ids(r_ctx)
+    ctx_ok = ((r_ctx.get('query') or {}).get('role') == 'peak'
+              and (r_ctx.get('query') or {}).get('used_count') == len(RT_used)
+              and r_ctx['n_candidates'] == 3
+              and not (set(ctx_ids) & set(RT_used)))
+    add('repair_context_merged_and_used_penalized', ctx_ok,
+        query=r_ctx.get('query'), ids=ctx_ids)
+
+    # كود مجهول وحده → NeedError؛ مع كود معروف → ملاحظة فقط
+    try:
+        lib.retrieve({'type': 'repair', 'warnings': ['bogus_code']})
+        unk_alone = False
+    except R.NeedError:
+        unk_alone = True
+    add('repair_unknown_code_alone_raises', unk_alone)
+
+    r_mix = lib.retrieve({'type': 'repair', 'warnings': ['bogus_code', 'no_interline_breath'], 'role': 'verse'},
+                         top_override=3)
+    add('repair_unknown_code_mixed_notes',
+        r_mix['n_candidates'] == 3 and any('bogus_code' in n for n in r_mix['notes']),
+        notes=r_mix['notes'])
+
+    # ------------------------------------------------------------------
+    # 6) المقام/المزاج: ملاحظة فقط ولا يغيّران الاختيار
+    # ------------------------------------------------------------------
+    q_base = {'type': 'line', 'role': 'verse', 'energy': 0.5, 'n_syllables': 10}
+    r_plain = lib.retrieve(q_base)
+    r_maq = lib.retrieve({**q_base, 'maqam': 'hijaz', 'mood': 'حزين وهادئ'})
+    add('maqam_mood_do_not_change_candidates',
+        _strip_notes(r_plain) == _strip_notes(r_maq)
+        and all('maqam' not in (c.get('features') or {}) for g in r_maq['groups'] for c in g['candidates'])
+        and any('المقام غير مفهرس' in n for n in r_maq['notes'])
+        and any('المزاج' in n for n in r_maq['notes']),
+        notes=r_maq['notes'])
+
+    # split=build عبر الحقل
+    r_build = R.retrieve({'type': 'blueprint', 'n_lines': 20, 'n_sections': 5, 'split': 'build'}, bank_build)
+    test_refs = set(T['split']['test_refs'])
+    b_refs = {c.get('ref') for g in r_build['groups'] for c in g['candidates']}
+    add('split_build_retrieval_no_test_refs',
+        r_build['n_candidates'] == 4 and b_refs.issubset(build_refs) and not (b_refs & test_refs)
+        and any('مجموعة البناء' in n for n in r_build['notes']),
+        refs=sorted(b_refs), notes=r_build['notes'])
+
+    # ------------------------------------------------------------------
+    # 7) CLI
+    # ------------------------------------------------------------------
+    cli_tests = []
+
+    def add_cli(name: str, cond: bool, **detail):
+        cli_tests.append({'name': name, 'pass': bool(cond), **detail})
+
+    rc, j, out, err = _run_cli(['--need', json.dumps(BASE_QUERIES['phrase'], ensure_ascii=False), '--compact'])
+    add_cli('need_compact',
+            rc == 0 and isinstance(j, dict) and j.get('status') == 'ok' and j.get('n_candidates') == 4
+            and out.count('\n') == 1 and ': ' not in out.splitlines()[0][:20],
+            rc=rc, n=(j or {}).get('n_candidates'), stderr=err)
+
+    need_file = tmp_dir / 'need.json'
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    need_file.write_text(json.dumps({'type': 'motif', 'n_notes': 4, 'role': 'peak'}), encoding='utf-8')
+    rc, j, out, err = _run_cli(['--need-file', str(need_file), '--compact'])
+    add_cli('need_file', rc == 0 and isinstance(j, dict) and j.get('status') == 'ok' and j.get('n_candidates') == 4,
+            rc=rc, n=(j or {}).get('n_candidates'), stderr=err)
+
+    rc, j, out, err = _run_cli(['--need', '-', '--compact'],
+                               stdin_text=json.dumps({'type': 'breath', 'category': 'pause'}))
+    add_cli('need_stdin', rc == 0 and isinstance(j, dict) and j.get('status') == 'ok' and j.get('n_candidates') == 4,
+            rc=rc, n=(j or {}).get('n_candidates'), stderr=err)
+
+    rc, j, out, err = _run_cli(['--need', '{not json', '--compact'])
+    add_cli('invalid_json_exit2',
+            rc == 2 and isinstance(j, dict) and j.get('status') == 'error'
+            and (j.get('error') or {}).get('code') == 'invalid_need',
+            rc=rc, error=(j or {}).get('error'), stderr=err)
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"nope"}', '--compact'])
+    add_cli('unknown_type_exit2', rc == 2 and isinstance(j, dict) and j.get('status') == 'error', rc=rc,
+            error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"repair"}', '--compact'])
+    add_cli('repair_without_warnings_exit2', rc == 2 and isinstance(j, dict) and j.get('status') == 'error', rc=rc,
+            error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', json.dumps({'type': 'motif', 'n_notes': 4}), '--top', '99', '--compact'])
+    add_cli('top_clamped_cli', rc == 0 and isinstance(j, dict) and j.get('n_candidates') == 5
+            and any('3–5' in n or '3-5' in n for n in j.get('notes', [])),
+            rc=rc, n=(j or {}).get('n_candidates'), notes=(j or {}).get('notes'))
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"motif"}', '--top', 'abc', '--compact'])
+    add_cli('bad_top_exit2_json', rc == 2 and isinstance(j, dict) and j.get('status') == 'error', rc=rc,
+            error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"blueprint","n_lines":20,"n_sections":5}',
+                                '--split', 'build', '--compact'])
+    refs_cli = {c.get('ref') for g in (j or {}).get('groups', []) for c in g.get('candidates', [])}
+    add_cli('split_build_cli',
+            rc == 0 and isinstance(j, dict) and j.get('status') == 'ok' and j.get('n_candidates') == 4
+            and refs_cli.issubset(build_refs) and not (refs_cli & test_refs),
+            rc=rc, refs=sorted(refs_cli), stderr=err)
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"motif"}', '--split', 'nope', '--compact'])
+    add_cli('bad_split_exit2_json', rc == 2 and isinstance(j, dict) and j.get('status') == 'error', rc=rc,
+            error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"motif"}', '--bank', str(tmp_dir / 'no_such_bank'), '--compact'])
+    add_cli('missing_bank_exit2_json',
+            rc == 2 and isinstance(j, dict) and j.get('status') == 'error'
+            and (j.get('error') or {}).get('code') == 'bank_unavailable',
+            rc=rc, error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need', '{"type":"motif"}', '--split', 'build',
+                                '--thresholds', str(tmp_dir / 'no_such_thresholds.json'), '--compact'])
+    add_cli('build_without_thresholds_exit2_json', rc == 2 and isinstance(j, dict) and j.get('status') == 'error',
+            rc=rc, error=(j or {}).get('error'))
+
+    rc, j, out, err = _run_cli(['--need-file', str(tmp_dir / 'no_such_need.json'), '--compact'])
+    add_cli('missing_need_file_exit2_json',
+            rc == 2 and isinstance(j, dict) and (j.get('error') or {}).get('code') == 'invalid_need',
+            rc=rc, error=(j or {}).get('error'))
+
+    out_file = tmp_dir / 'response.json'
+    rc, j, out, err = _run_cli(['--need', '{"type":"cadence","role":"closing"}', '--compact', '--out', str(out_file)])
+    add_cli('out_file_matches_stdout',
+            rc == 0 and out_file.exists() and out_file.read_text(encoding='utf-8').strip() == out.strip()
+            and isinstance(j, dict) and j.get('status') == 'ok',
+            rc=rc, out_exists=out_file.exists())
+
+    add('cli_all', all(t['pass'] for t in cli_tests), n=len(cli_tests))
+
+    # ------------------------------------------------------------------
+    # التقرير
+    # ------------------------------------------------------------------
+    cats = Counter()
+    cats_ok = Counter()
+    for t in tests:
+        cat = t['name'].split('_')[0]
+        cats[cat] += 1
+        cats_ok[cat] += 1 if t['pass'] else 0
+    acceptance = {f'{cat}_all': cats_ok[cat] == cats[cat] for cat in sorted(cats)}
+    acceptance['cli_tests_all'] = all(x['pass'] for x in cli_tests)
+    rep = {
+        'version': VERSION, 'generator': 'scripts/test_retrieve.py',
+        'bank': str(bank_dir), 'thresholds': str(thresholds_path),
+        'summary': {
+            'n_cards': len(bank.by_id), 'unit_counts': counts, 'n_refs': len(bank.ref_group),
+            'n_build_refs': len(build_refs), 'n_cards_build': len(bank_build.by_id),
+            'n_tests': len(tests),
+        },
+        'tests': tests,
+        'cli': {'tests': cli_tests, 'all_pass': all(x['pass'] for x in cli_tests)},
+        'acceptance': acceptance,
+        'pass': all(t['pass'] for t in tests) and all(x['pass'] for x in cli_tests),
+    }
+    out_path = Path(args.out)
+    out_path.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+    n_ok = sum(1 for t in tests if t['pass'])
+    print(f'[test_retrieve] البنك: {len(bank.by_id)} بطاقة، {len(bank.ref_group)} مرجعًا، '
+          f'build={len(build_refs)} مرجعًا/{len(bank_build.by_id)} بطاقة')
+    print(f'[test_retrieve] الاختبارات: {n_ok}/{len(tests)} ناجحة')
+    print('[test_retrieve] CLI: ' + '، '.join(
+        f"{x['name']}={'✓' if x['pass'] else '✗'}" for x in cli_tests))
+    print(f"[test_retrieve] النتيجة: {'PASS' if rep['pass'] else 'FAIL'} — كُتب {out_path}")
+    if not rep['pass']:
+        bad = [t['name'] for t in tests if not t['pass']] + [f"cli:{x['name']}" for x in cli_tests if not x['pass']]
+        print('[test_retrieve] فشل: ' + '، '.join(bad))
+    return 0 if rep['pass'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
