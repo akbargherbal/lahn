@@ -321,7 +321,8 @@ def _bar_of_event(parsed: dict, ei: int) -> int | None:
 
 
 def _warning(code: str, message: str, value=None, threshold=None, positions=None, **extra) -> dict:
-    w = {'code': code, 'message': message, 'value': value, 'threshold': threshold}
+    w = {'code': code, 'severity': 'advisory',
+         'message': message, 'value': value, 'threshold': threshold}
     if positions is not None:
         w['positions'] = positions
     w.update(extra)
@@ -811,31 +812,164 @@ def _groups_from_sidecar(sidecar: dict | None, events: list[dict]) -> list[dict]
     return groups
 
 
+LINE_INT_POSITION_CODES = {
+    'line_starts_downbeat_share', 'line_starts_downbeat_run',
+    'line_start_pattern_dominant', 'melisma_end_dominant',
+    'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged',
+}
+
+
+def _leap_analysis(parsed: dict) -> dict:
+    """Compute all >4-semitone leaps from events, split per line and transition type."""
+    events = parsed.get('events', [])
+    groups = parsed.get('lyric_groups', [])
+    lm = _event_line_map(parsed)
+    ranges = {}
+    for li, g in enumerate(groups, 1):
+        try:
+            a, b = int(g.get('event_start', 0)), int(g.get('event_end', 0))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= a < b <= len(events):
+            ranges[li] = (a, b)
+    by_line: dict[int, dict] = {}
+    totals = collections.Counter()
+
+    def row(ln: int) -> dict:
+        if ln not in by_line:
+            by_line[ln] = {
+                'line': ln, 'total': 0, 'intra': 0, 'boundary_out': 0,
+                'line_start': 0, 'internal': 0, 'cadence': 0,
+            }
+        return by_line[ln]
+
+    for i in range(len(events) - 1):
+        diff = int(events[i + 1]['midi']) - int(events[i]['midi'])
+        if abs(diff) <= 4:
+            continue
+        l1 = lm[i] if i < len(lm) else None
+        l2 = lm[i + 1] if i + 1 < len(lm) else None
+        totals['total'] += 1
+        if l1 is not None and l2 is not None and l1 != l2:
+            r = row(l1)
+            r['boundary_out'] += 1
+            r['total'] += 1
+            totals['boundary'] += 1
+            continue
+        line = l1 if l1 is not None else l2
+        if line is None:
+            totals['internal'] += 1
+            continue
+        rng = ranges.get(line)
+        if rng and i == rng[0]:
+            kind = 'line_start'
+        elif rng and i + 1 >= max(rng[0], rng[1] - 3):
+            kind = 'cadence'
+        else:
+            kind = 'internal'
+        r = row(line)
+        r[kind] += 1
+        r['intra'] += 1
+        r['total'] += 1
+        totals['intra'] += 1
+        totals[kind] += 1
+    return {'by_line': by_line, 'totals': dict(totals)}
+
+
+def _group_warning_details(parsed: dict, warnings: list[dict]) -> None:
+    """Attach grouped line/transition diagnostics without changing codes or thresholds."""
+    for w in warnings:
+        code = w.get('code')
+        if code == 'leap_gt4_high':
+            la = _leap_analysis(parsed)
+            rows = sorted(
+                (r for r in la['by_line'].values() if r['total'] > 0),
+                key=lambda r: (-r['total'], r['line']),
+            )
+            t = la['totals']
+            detail = w.get('detail')
+            if not isinstance(detail, dict):
+                detail = {}
+                w['detail'] = detail
+            detail.update({
+                'boundary_total': t.get('boundary', 0),
+                'intra_total': t.get('intra', 0),
+                'line_start_total': t.get('line_start', 0),
+                'internal_total': t.get('internal', 0),
+                'cadence_total': t.get('cadence', 0),
+                'affected_lines': sorted(r['line'] for r in rows),
+                'affected_line_count': len(rows),
+                'by_line': rows,
+                'top_lines': [r['line'] for r in rows[:8]],
+            })
+            continue
+        positions = w.get('positions') or []
+        counts = collections.Counter()
+        for pos in positions:
+            lns = []
+            if isinstance(pos, dict):
+                if pos.get('line') is not None:
+                    lns = [pos['line']]
+            elif code == 'adjacent_same_opening' and isinstance(pos, (list, tuple)):
+                lns = list(pos[:2])
+            elif code in LINE_INT_POSITION_CODES and not isinstance(pos, (dict, list, tuple)):
+                lns = [pos]
+            for x in lns:
+                try:
+                    ln = int(x)
+                except (TypeError, ValueError):
+                    continue
+                if ln >= 1:
+                    counts[ln] += 1
+        if not counts:
+            continue
+        detail = w.get('detail')
+        if not isinstance(detail, dict):
+            detail = {}
+            w['detail'] = detail
+        rows = [{'line': ln, 'count': cnt}
+                for ln, cnt in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+        detail.setdefault('by_line', rows)
+        detail.setdefault('affected_lines', sorted(counts))
+        detail.setdefault('affected_line_count', len(counts))
+        detail.setdefault('top_lines', [r['line'] for r in rows[:8]])
+
+
 def _by_line_report(parsed: dict, warnings: list[dict]) -> list[dict]:
     """Per-line locator table: counts, pitch stats, bar shapes, rests, repeats."""
     events = parsed.get('events', [])
     bars = parsed.get('bars', [])
     groups = parsed.get('lyric_groups', [])
-    line_warn_codes = {
-        'line_starts_downbeat_share', 'line_starts_downbeat_run',
-        'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged',
-    }
     codes_by_line: dict[int, list[str]] = collections.defaultdict(list)
     for w in warnings:
         code = w.get('code')
-        if code not in line_warn_codes:
-            continue
-        for pos in w.get('positions') or []:
-            if isinstance(pos, dict):
-                ln = pos.get('line')
-            else:
-                ln = pos
-            try:
-                ln = int(ln)
-            except (TypeError, ValueError):
-                continue
-            if ln not in codes_by_line or code not in codes_by_line[ln]:
+        lines_found: set[int] = set()
+        detail = w.get('detail') or {}
+        if code == 'leap_gt4_high':
+            for r in detail.get('by_line') or []:
+                try:
+                    lines_found.add(int(r.get('line')))
+                except (TypeError, ValueError):
+                    pass
+        else:
+            for pos in w.get('positions') or []:
+                lns = []
+                if isinstance(pos, dict):
+                    if pos.get('line') is not None:
+                        lns = [pos.get('line')]
+                elif code == 'adjacent_same_opening' and isinstance(pos, (list, tuple)):
+                    lns = list(pos[:2])
+                elif code in LINE_INT_POSITION_CODES and not isinstance(pos, (dict, list, tuple)):
+                    lns = [pos]
+                for x in lns:
+                    try:
+                        lines_found.add(int(x))
+                    except (TypeError, ValueError):
+                        continue
+        for ln in lines_found:
+            if ln >= 1 and (ln not in codes_by_line or code not in codes_by_line[ln]):
                 codes_by_line[ln].append(code)
+    leap_map = _leap_analysis(parsed)['by_line']
     rows = []
     for li, g in enumerate(groups, 1):
         a, b = int(g.get('event_start', 0)), int(g.get('event_end', 0))
@@ -869,6 +1003,10 @@ def _by_line_report(parsed: dict, warnings: list[dict]) -> list[dict]:
             'rest_count': rest_count,
             'repeat4_max': max(sig4.values()) if sig4 else 0,
             'repeat5_max': max(sig5.values()) if sig5 else 0,
+            'leaps': leap_map.get(li, {
+                'line': li, 'total': 0, 'intra': 0, 'boundary_out': 0,
+                'line_start': 0, 'internal': 0, 'cadence': 0,
+            }),
             'warning_codes': sorted(codes_by_line.get(li, [])),
         })
     return rows
@@ -1024,12 +1162,16 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
         # ---- مقاييس الحيوية والتحذيرات ----
         metrics = abclib.liveliness_metrics(parsed)
         warnings = evaluate_warnings(parsed, metrics, thresholds_doc)
+        if warnings:
+            _group_warning_details(parsed, warnings)
 
     # ---- ملاحظة المقام الناعمة ----
     maqam_note_obj = maqam_note(parsed, maqam) if (parsed is not None and parsed.get('ok') and maqam) else None
 
     status = 'rejected' if errors else 'accepted'
     exit_code = 1 if errors else 0
+    for e in errors:
+        e.setdefault('severity', 'blocking')
     report = {
         'version': VERSION,
         'checker': 'scripts/check.py',
@@ -1044,6 +1186,7 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
         'n_structural_errors': len(errors),
         'warnings': warnings,
         'n_warnings': len(warnings),
+        'outcome': {'blocking_errors': len(errors), 'advisory_warnings': len(warnings)},
         'metrics': metrics,
         'fingerprint': _fingerprint(metrics, thresholds_doc) if metrics else None,
         'authenticity': auth,
@@ -1070,8 +1213,9 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
         'version': VERSION, 'checker': 'scripts/check.py', 'filename': filename,
         'status': status, 'exit_code': exit_code, 'dialect': None,
         'native_validation': None, 'native_errors': None, 'headline': _headline(status, 0, 0),
-        'structural_errors': [{'code': code, 'message': message}],
+        'structural_errors': [{'code': code, 'message': message, 'severity': 'blocking'}],
         'n_structural_errors': 1, 'warnings': [], 'n_warnings': 0,
+        'outcome': {'blocking_errors': 1, 'advisory_warnings': 0},
         'metrics': None, 'fingerprint': None, 'authenticity': None,
         'maqam_note': None, 'parser_warnings': [],
         'line_group_source': None, 'line_warnings_skipped': False, 'by_line': [],

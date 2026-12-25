@@ -333,6 +333,62 @@ def main(argv=None) -> int:
                                     'export_returncode': exp.returncode}
     rep['cli'] = {'tests': cli_tests, 'all_pass': all(x['pass'] for x in cli_tests)}
 
+    # 5g) Diagnostic grouping: per-line/boundary/intra leaps and blocking/advisory labels
+    tok8 = ' '.join(['يَا'] * 8)
+    diag_text = (
+        'X:1\nT:diag\nM:4/4\nL:1/32\nQ:1/4=96\nK:C\n'
+        '% section: verse\n% provenance: synthetic\n'
+        'C4^C4D4^D4E4F4^F4G4|\nw: ' + tok8 + '\n'
+        'C4^d4^C4e4D4f4^D4^f4|\nw: ' + tok8 + '\n'
+        '^A4B4c4^c4d4^d4e4f4|\nw: ' + tok8 + '\n'
+    )
+    diag_rep = check.check_score(diag_text, T, corpus=None, filename='diag.abc',
+                                 include_by_line=True)
+    diag_w = next((w for w in diag_rep['warnings'] if w['code'] == 'leap_gt4_high'), {})
+    diag_detail = diag_w.get('detail') or {}
+    diag_rows = diag_rep.get('by_line') or []
+    diag_by_line = {r['line']: r for r in diag_rows}
+    diag_ok = (
+        diag_rep['exit_code'] == 0 and diag_rep['status'] == 'accepted'
+        and diag_rep.get('outcome') == {'blocking_errors': 0,
+                                       'advisory_warnings': diag_rep['n_warnings']}
+        and all(w.get('severity') == 'advisory' for w in diag_rep['warnings'])
+        and diag_w.get('severity') == 'advisory'
+        and diag_detail.get('boundary_total') == 2
+        and diag_detail.get('intra_total') == 7
+        and diag_detail.get('line_start_total') == 1
+        and diag_detail.get('internal_total') == 3
+        and diag_detail.get('cadence_total') == 3
+        and diag_detail.get('affected_line_count') == 2
+        and diag_detail.get('top_lines', [])[:2] == [2, 1]
+        and diag_by_line[1]['leaps']['boundary_out'] == 1
+        and diag_by_line[2]['leaps']['total'] == 8
+        and diag_by_line[2]['leaps']['intra'] == 7
+        and diag_by_line[2]['leaps']['boundary_out'] == 1
+        and 'leap_gt4_high' in diag_by_line[2]['warning_codes']
+    )
+    trunc_text = (
+        'X:1\nT:trunc\nM:4/4\nL:1/32\nQ:1/4=96\nK:C\n'
+        '% section: verse\n% provenance: synthetic\n'
+        + ''.join('C' if i % 2 == 0 else 'G' for i in range(32))
+        + '|\nw: ' + ' '.join(['يَا'] * 32) + '\n'
+    )
+    trunc_rep = check.check_score(trunc_text, T, corpus=None, filename='trunc.abc',
+                                  include_by_line=True)
+    trunc_w = next((w for w in trunc_rep['warnings'] if w['code'] == 'leap_gt4_high'), {})
+    trunc_detail = trunc_w.get('detail') or {}
+    trunc_ok = (
+        len(trunc_w.get('positions') or []) == 20
+        and trunc_detail.get('positions_truncated') == 11
+        and trunc_detail.get('by_line') and trunc_detail['by_line'][0]['total'] == 31
+        and trunc_rep['by_line'][0]['leaps']['total'] == 31
+    )
+    rep['diagnostics'] = {
+        'pass': bool(diag_ok and trunc_ok), 'diag_ok': diag_ok, 'trunc_ok': trunc_ok,
+        'leap_detail': diag_detail, 'trunc_detail': trunc_detail,
+        'by_line_leaps': {str(r['line']): r['leaps'] for r in diag_rows},
+    }
+
     # ------------------------------------------------------------------
     # 6) معايير القبول
     # ------------------------------------------------------------------
@@ -346,6 +402,7 @@ def main(argv=None) -> int:
         'long_span_only_k12': bool(rep['long_span_boundary']['pass']),
         'cli_exit_codes_0_1_2': bool(rep['cli']['all_pass']),
         'native_key_header_order_agrees': bool(rep['native_key_regression']['pass']),
+        'leap_diagnostics_groups': bool(rep['diagnostics']['pass']),
         'maqam_soft_note_does_not_change_exit': bool(rep['maqam_soft_note']['does_not_change_exit_code'])
                                                and rep['maqam_soft_note']['maqam_status'] == 'checked',
     }

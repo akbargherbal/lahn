@@ -521,6 +521,7 @@
    "event_count",
    "final_pitch",
    "final_pitch_class",
+   "leaps",
    "line",
    "mean_pitch",
    "repeat4_max",
@@ -586,6 +587,105 @@
   ],
   "all_pass": true
  },
+ "diagnostics": {
+  "pass": true,
+  "diag_ok": true,
+  "trunc_ok": true,
+  "leap_detail": {
+   "n_leaps": 9,
+   "positions_truncated": 0,
+   "boundary_total": 2,
+   "intra_total": 7,
+   "line_start_total": 1,
+   "internal_total": 3,
+   "cadence_total": 3,
+   "affected_lines": [
+    1,
+    2
+   ],
+   "affected_line_count": 2,
+   "by_line": [
+    {
+     "line": 2,
+     "total": 8,
+     "intra": 7,
+     "boundary_out": 1,
+     "line_start": 1,
+     "internal": 3,
+     "cadence": 3
+    },
+    {
+     "line": 1,
+     "total": 1,
+     "intra": 0,
+     "boundary_out": 1,
+     "line_start": 0,
+     "internal": 0,
+     "cadence": 0
+    }
+   ],
+   "top_lines": [
+    2,
+    1
+   ]
+  },
+  "trunc_detail": {
+   "n_leaps": 31,
+   "positions_truncated": 11,
+   "boundary_total": 0,
+   "intra_total": 31,
+   "line_start_total": 1,
+   "internal_total": 27,
+   "cadence_total": 3,
+   "affected_lines": [
+    1
+   ],
+   "affected_line_count": 1,
+   "by_line": [
+    {
+     "line": 1,
+     "total": 31,
+     "intra": 31,
+     "boundary_out": 0,
+     "line_start": 1,
+     "internal": 27,
+     "cadence": 3
+    }
+   ],
+   "top_lines": [
+    1
+   ]
+  },
+  "by_line_leaps": {
+   "1": {
+    "line": 1,
+    "total": 1,
+    "intra": 0,
+    "boundary_out": 1,
+    "line_start": 0,
+    "internal": 0,
+    "cadence": 0
+   },
+   "2": {
+    "line": 2,
+    "total": 8,
+    "intra": 7,
+    "boundary_out": 1,
+    "line_start": 1,
+    "internal": 3,
+    "cadence": 3
+   },
+   "3": {
+    "line": 3,
+    "total": 0,
+    "intra": 0,
+    "boundary_out": 0,
+    "line_start": 0,
+    "internal": 0,
+    "cadence": 0
+   }
+  }
+ },
  "acceptance": {
   "heldout_100pct_structurally_accepted": true,
   "structural_reject_ge_95pct": true,
@@ -595,6 +695,7 @@
   "long_span_only_k12": true,
   "cli_exit_codes_0_1_2": true,
   "native_key_header_order_agrees": true,
+  "leap_diagnostics_groups": true,
   "maqam_soft_note_does_not_change_exit": true
  },
  "pass": true
