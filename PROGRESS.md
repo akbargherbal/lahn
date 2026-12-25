@@ -1,6 +1,6 @@
 # Progress — v0.1.1
 
-- **Last item:** W0 baseline and branch
-- **Next item:** W1 input/output contract and quick skill fixes
-- **Suite:** all green at baseline (check, retrieve, phase4b, yue2, install)
+- **Last item:** W1 input/output contract and quick skill fixes
+- **Next item:** W2 exporter and checker correctness
+- **Suite:** W1 doc tests green; baseline suite green
 - **Open questions:** none
