@@ -1,0 +1,149 @@
+{
+ "slug": "risala_lil_safar",
+ "title": "رِسَالَةٌ لِلسَّفَر",
+ "latin": "Risala lil-Safar",
+ "maqam": "Hijaz",
+ "maqam_arg": "hijaz",
+ "key": "Dm",
+ "tonic_pc": 2,
+ "tonic_midi": 62,
+ "bpm": 88,
+ "mood": "شوق وغربة وأمل بالعودة",
+ "n_sections": 4,
+ "peak_position": 0.68,
+ "calm_position": 0.18,
+ "lines": [
+  {
+   "text": "يَا رَسَائِلَ الشَّوْقِ فِي حَقَائِبِي",
+   "role": "opening",
+   "energy": 0.45,
+   "shape": "falling",
+   "center": 63.5,
+   "cadence": 1,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "سَافَرَتْ بِيَ الرِّيحُ نَحْوَ الغُرُوبِ",
+   "role": "verse",
+   "energy": 0.52,
+   "shape": "wave",
+   "center": 65.0,
+   "cadence": 5,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "تَرَكْتُ دِيَارِي وَخَلْفِي دَمْعَةٌ",
+   "role": "verse",
+   "energy": 0.56,
+   "shape": "falling",
+   "center": 66.5,
+   "cadence": 3,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "وَفِي قَلْبِي وَطَنٌ لَا يَغِيبُ",
+   "role": "build",
+   "energy": 0.68,
+   "shape": "rising",
+   "center": 70.0,
+   "cadence": 2,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "طَرِيقُ الغُرْبَةِ طَالَ وَاشْتَدَّ",
+   "role": "peak",
+   "energy": 0.86,
+   "shape": "arch",
+   "center": 75.0,
+   "cadence": 5,
+   "e": 0,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 1,
+   "leap_dir": "up",
+   "phrase": true
+  },
+  {
+   "text": "لَكِنَّ الأَمَلَ فِي العَيْنَيْنِ يَبْقَى",
+   "role": "release",
+   "energy": 0.55,
+   "shape": "falling",
+   "center": 69.0,
+   "cadence": 4,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "سَأَعُودُ يَوْمًا وَالشَّوْقُ دَلِيلِي",
+   "role": "hook",
+   "energy": 0.72,
+   "shape": "arch",
+   "center": 72.5,
+   "cadence": 7,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 0,
+   "motif": true
+  },
+  {
+   "text": "وَأَحْمِلُ لِأَهْلِي بَاقَةَ وَرْدِ",
+   "role": "closing",
+   "energy": 0.4,
+   "shape": "valley",
+   "center": 64.0,
+   "cadence": 1,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "listener": "",
+ "date": "",
+ "instructions": "لكل قصيدة: preferred = A أو B أو لا فرق؛ would_replay = نعم/لا للمفضلة؛ comment اختياري.",
+ "responses": [
+  {
+   "slug": "nur_al_atma",
+   "title": "نُورُ العَتْمَة",
+   "preferred": "",
+   "confidence_1to5": null,
+   "would_replay": "",
+   "comment": ""
+  },
+  {
+   "slug": "layl_al_tufula",
+   "title": "لَيْلُ الطُّفُولَة",
+   "preferred": "",
+   "confidence_1to5": null,
+   "would_replay": "",
+   "comment": ""
+  },
+  {
+   "slug": "mawj_al_bahr",
+   "title": "مَوْجُ البَحْر",
+   "preferred": "",
+   "confidence_1to5": null,
+   "would_replay": "",
+   "comment": ""
+  },
+  {
+   "slug": "risala_lil_safar",
+   "title": "رِسَالَةٌ لِلسَّفَر",
+   "preferred": "",
+   "confidence_1to5": null,
+   "would_replay": "",
+   "comment": ""
+  },
+  {
+   "slug": "suq_al_jumua",
+   "title": "سُوقُ الجُمُعَة",
+   "preferred": "",
+   "confidence_1to5": null,
+   "would_replay": "",
+   "comment": ""
+  }
+ ],
+ "overall": {
+  "notes": ""
+ }
+}

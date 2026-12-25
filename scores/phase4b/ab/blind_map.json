@@ -1,0 +1,51 @@
+{
+ "seed": "lahn-phase4b-ab-2026-12-25",
+ "note": "لا تفتح هذا الملف قبل إرسال إجاباتك؛ A/B عمياء.",
+ "poems": {
+  "nur_al_atma": {
+   "title": "نُورُ العَتْمَة",
+   "A": "new",
+   "B": "old",
+   "A_file": "01_nur_al_atma_A.mp3",
+   "B_file": "01_nur_al_atma_B.mp3",
+   "A_source": "new/nur_al_atma.abc",
+   "B_source": "old/nur_al_atma.abc"
+  },
+  "layl_al_tufula": {
+   "title": "لَيْلُ الطُّفُولَة",
+   "A": "old",
+   "B": "new",
+   "A_file": "02_layl_al_tufula_A.mp3",
+   "B_file": "02_layl_al_tufula_B.mp3",
+   "A_source": "old/layl_al_tufula.abc",
+   "B_source": "new/layl_al_tufula.abc"
+  },
+  "mawj_al_bahr": {
+   "title": "مَوْجُ البَحْر",
+   "A": "old",
+   "B": "new",
+   "A_file": "03_mawj_al_bahr_A.mp3",
+   "B_file": "03_mawj_al_bahr_B.mp3",
+   "A_source": "old/mawj_al_bahr.abc",
+   "B_source": "new/mawj_al_bahr.abc"
+  },
+  "risala_lil_safar": {
+   "title": "رِسَالَةٌ لِلسَّفَر",
+   "A": "old",
+   "B": "new",
+   "A_file": "04_risala_lil_safar_A.mp3",
+   "B_file": "04_risala_lil_safar_B.mp3",
+   "A_source": "old/risala_lil_safar.abc",
+   "B_source": "new/risala_lil_safar.abc"
+  },
+  "suq_al_jumua": {
+   "title": "سُوقُ الجُمُعَة",
+   "A": "new",
+   "B": "old",
+   "A_file": "05_suq_al_jumua_A.mp3",
+   "B_file": "05_suq_al_jumua_B.mp3",
+   "A_source": "new/suq_al_jumua.abc",
+   "B_source": "old/suq_al_jumua.abc"
+  }
+ }
+}

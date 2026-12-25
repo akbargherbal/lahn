@@ -1,0 +1,989 @@
+{
+ "version": 1,
+ "generator": "scripts/test_phase4b.py",
+ "phase_dir": "/content/lahn/scores/phase4b",
+ "n_tests": 82,
+ "n_passed": 82,
+ "categories": {
+  "ab": {
+   "passed": 3,
+   "total": 3
+  },
+  "aggregate": {
+   "passed": 1,
+   "total": 1
+  },
+  "cli": {
+   "passed": 5,
+   "total": 5
+  },
+  "five": {
+   "passed": 1,
+   "total": 1
+  },
+  "new": {
+   "passed": 35,
+   "total": 35
+  },
+  "old": {
+   "passed": 10,
+   "total": 10
+  },
+  "poem": {
+   "passed": 1,
+   "total": 1
+  },
+  "poems": {
+   "passed": 1,
+   "total": 1
+  },
+  "provenance": {
+   "passed": 15,
+   "total": 15
+  },
+  "report": {
+   "passed": 5,
+   "total": 5
+  },
+  "retrieval": {
+   "passed": 5,
+   "total": 5
+  }
+ },
+ "poems": {
+  "nur_al_atma": {
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 111,
+   "metrics": {
+    "range_semitones": 21.0,
+    "line_mean_spread": 17.18,
+    "leap_gt4_share": 0.0545,
+    "rest_share": 0.1905,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1802,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  "layl_al_tufula": {
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 111,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 11.75,
+    "leap_gt4_share": 0.0273,
+    "rest_share": 0.1905,
+    "barline_tie_count": 3,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1622,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  "mawj_al_bahr": {
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 113,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 12.15,
+    "leap_gt4_share": 0.0536,
+    "rest_share": 0.1897,
+    "barline_tie_count": 5,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  },
+  "risala_lil_safar": {
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 114,
+   "metrics": {
+    "range_semitones": 15.0,
+    "line_mean_spread": 13.5,
+    "leap_gt4_share": 0.0619,
+    "rest_share": 0.1873,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1754,
+    "n_bars": 20,
+    "n_notes": 114
+   }
+  },
+  "suq_al_jumua": {
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 113,
+   "metrics": {
+    "range_semitones": 12.4,
+    "line_mean_spread": 11.51,
+    "leap_gt4_share": 0.0625,
+    "rest_share": 0.1786,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  }
+ },
+ "tests": [
+  {
+   "name": "poems_are_new_not_in_refs",
+   "pass": true,
+   "overlap": [],
+   "n_lines_total": 40
+  },
+  {
+   "name": "five_poems_eight_lines_each",
+   "pass": true,
+   "counts": {
+    "nur_al_atma": 8,
+    "layl_al_tufula": 8,
+    "mawj_al_bahr": 8,
+    "risala_lil_safar": 8,
+    "suq_al_jumua": 8
+   }
+  },
+  {
+   "name": "poem_lines_unique_within_new_set",
+   "pass": true
+  },
+  {
+   "name": "new_nur_al_atma_structurally_accepted",
+   "pass": true,
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 111,
+   "metrics": {
+    "range_semitones": 21.0,
+    "line_mean_spread": 17.18,
+    "leap_gt4_share": 0.0545,
+    "rest_share": 0.1905,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1802,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  {
+   "name": "new_nur_al_atma_zero_warnings",
+   "pass": true,
+   "codes": []
+  },
+  {
+   "name": "new_nur_al_atma_authenticity_clean",
+   "pass": true,
+   "n_matches": 0,
+   "max_length": 0
+  },
+  {
+   "name": "new_nur_al_atma_maqam_in_scale_soft",
+   "pass": true,
+   "note": {
+    "status": "checked",
+    "n_notes": 111,
+    "n_outside": 0,
+    "outside_share": 0.0
+   }
+  },
+  {
+   "name": "new_nur_al_atma_liveliness_metrics_sane",
+   "pass": true,
+   "metrics": {
+    "range_semitones": 21.0,
+    "line_mean_spread": 17.18,
+    "leap_gt4_share": 0.0545,
+    "rest_share": 0.1905,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1802,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  {
+   "name": "old_nur_al_atma_structurally_accepted",
+   "pass": true,
+   "exit_code": 0
+  },
+  {
+   "name": "old_nur_al_atma_warnings_much_higher",
+   "pass": true,
+   "old": 14,
+   "new": 0,
+   "old_codes": [
+    "rhythm_top3_dominant",
+    "rhythm_top1_dominant",
+    "rhythm_template_run",
+    "line_starts_downbeat_share",
+    "line_starts_downbeat_run",
+    "range_narrow",
+    "leap_none",
+    "rest_share_low",
+    "no_barline_ties",
+    "no_interline_breath",
+    "line_register_flat",
+    "cadence_same_degree",
+    "adjacent_same_opening",
+    "motif_repeat_unchanged"
+   ]
+  },
+  {
+   "name": "new_nur_al_atma_active_bar_templates_unique",
+   "pass": true,
+   "n_active": 16,
+   "n_unique": 16
+  },
+  {
+   "name": "new_nur_al_atma_has_ties_and_breaths",
+   "pass": true,
+   "ties": 4
+  },
+  {
+   "name": "new_layl_al_tufula_structurally_accepted",
+   "pass": true,
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 111,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 11.75,
+    "leap_gt4_share": 0.0273,
+    "rest_share": 0.1905,
+    "barline_tie_count": 3,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1622,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  {
+   "name": "new_layl_al_tufula_zero_warnings",
+   "pass": true,
+   "codes": []
+  },
+  {
+   "name": "new_layl_al_tufula_authenticity_clean",
+   "pass": true,
+   "n_matches": 0,
+   "max_length": 0
+  },
+  {
+   "name": "new_layl_al_tufula_maqam_in_scale_soft",
+   "pass": true,
+   "note": {
+    "status": "checked",
+    "n_notes": 111,
+    "n_outside": 0,
+    "outside_share": 0.0
+   }
+  },
+  {
+   "name": "new_layl_al_tufula_liveliness_metrics_sane",
+   "pass": true,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 11.75,
+    "leap_gt4_share": 0.0273,
+    "rest_share": 0.1905,
+    "barline_tie_count": 3,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1622,
+    "n_bars": 20,
+    "n_notes": 111
+   }
+  },
+  {
+   "name": "old_layl_al_tufula_structurally_accepted",
+   "pass": true,
+   "exit_code": 0
+  },
+  {
+   "name": "old_layl_al_tufula_warnings_much_higher",
+   "pass": true,
+   "old": 14,
+   "new": 0,
+   "old_codes": [
+    "rhythm_top3_dominant",
+    "rhythm_top1_dominant",
+    "rhythm_template_run",
+    "line_starts_downbeat_share",
+    "line_starts_downbeat_run",
+    "range_narrow",
+    "leap_none",
+    "rest_share_low",
+    "no_barline_ties",
+    "no_interline_breath",
+    "line_register_flat",
+    "cadence_same_degree",
+    "adjacent_same_opening",
+    "motif_repeat_unchanged"
+   ]
+  },
+  {
+   "name": "new_layl_al_tufula_active_bar_templates_unique",
+   "pass": true,
+   "n_active": 16,
+   "n_unique": 16
+  },
+  {
+   "name": "new_layl_al_tufula_has_ties_and_breaths",
+   "pass": true,
+   "ties": 3
+  },
+  {
+   "name": "new_mawj_al_bahr_structurally_accepted",
+   "pass": true,
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 113,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 12.15,
+    "leap_gt4_share": 0.0536,
+    "rest_share": 0.1897,
+    "barline_tie_count": 5,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  },
+  {
+   "name": "new_mawj_al_bahr_zero_warnings",
+   "pass": true,
+   "codes": []
+  },
+  {
+   "name": "new_mawj_al_bahr_authenticity_clean",
+   "pass": true,
+   "n_matches": 0,
+   "max_length": 0
+  },
+  {
+   "name": "new_mawj_al_bahr_maqam_in_scale_soft",
+   "pass": true,
+   "note": {
+    "status": "checked",
+    "n_notes": 113,
+    "n_outside": 0,
+    "outside_share": 0.0
+   }
+  },
+  {
+   "name": "new_mawj_al_bahr_liveliness_metrics_sane",
+   "pass": true,
+   "metrics": {
+    "range_semitones": 13.0,
+    "line_mean_spread": 12.15,
+    "leap_gt4_share": 0.0536,
+    "rest_share": 0.1897,
+    "barline_tie_count": 5,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  },
+  {
+   "name": "old_mawj_al_bahr_structurally_accepted",
+   "pass": true,
+   "exit_code": 0
+  },
+  {
+   "name": "old_mawj_al_bahr_warnings_much_higher",
+   "pass": true,
+   "old": 14,
+   "new": 0,
+   "old_codes": [
+    "rhythm_top3_dominant",
+    "rhythm_top1_dominant",
+    "rhythm_template_run",
+    "line_starts_downbeat_share",
+    "line_starts_downbeat_run",
+    "range_narrow",
+    "leap_none",
+    "rest_share_low",
+    "no_barline_ties",
+    "no_interline_breath",
+    "line_register_flat",
+    "cadence_same_degree",
+    "adjacent_same_opening",
+    "motif_repeat_unchanged"
+   ]
+  },
+  {
+   "name": "new_mawj_al_bahr_active_bar_templates_unique",
+   "pass": true,
+   "n_active": 16,
+   "n_unique": 16
+  },
+  {
+   "name": "new_mawj_al_bahr_has_ties_and_breaths",
+   "pass": true,
+   "ties": 5
+  },
+  {
+   "name": "new_risala_lil_safar_structurally_accepted",
+   "pass": true,
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 114,
+   "metrics": {
+    "range_semitones": 15.0,
+    "line_mean_spread": 13.5,
+    "leap_gt4_share": 0.0619,
+    "rest_share": 0.1873,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1754,
+    "n_bars": 20,
+    "n_notes": 114
+   }
+  },
+  {
+   "name": "new_risala_lil_safar_zero_warnings",
+   "pass": true,
+   "codes": []
+  },
+  {
+   "name": "new_risala_lil_safar_authenticity_clean",
+   "pass": true,
+   "n_matches": 0,
+   "max_length": 0
+  },
+  {
+   "name": "new_risala_lil_safar_maqam_in_scale_soft",
+   "pass": true,
+   "note": {
+    "status": "checked",
+    "n_notes": 114,
+    "n_outside": 0,
+    "outside_share": 0.0
+   }
+  },
+  {
+   "name": "new_risala_lil_safar_liveliness_metrics_sane",
+   "pass": true,
+   "metrics": {
+    "range_semitones": 15.0,
+    "line_mean_spread": 13.5,
+    "leap_gt4_share": 0.0619,
+    "rest_share": 0.1873,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1754,
+    "n_bars": 20,
+    "n_notes": 114
+   }
+  },
+  {
+   "name": "old_risala_lil_safar_structurally_accepted",
+   "pass": true,
+   "exit_code": 0
+  },
+  {
+   "name": "old_risala_lil_safar_warnings_much_higher",
+   "pass": true,
+   "old": 14,
+   "new": 0,
+   "old_codes": [
+    "rhythm_top3_dominant",
+    "rhythm_top1_dominant",
+    "rhythm_template_run",
+    "line_starts_downbeat_share",
+    "line_starts_downbeat_run",
+    "range_narrow",
+    "leap_none",
+    "rest_share_low",
+    "no_barline_ties",
+    "no_interline_breath",
+    "line_register_flat",
+    "cadence_same_degree",
+    "adjacent_same_opening",
+    "motif_repeat_unchanged"
+   ]
+  },
+  {
+   "name": "new_risala_lil_safar_active_bar_templates_unique",
+   "pass": true,
+   "n_active": 16,
+   "n_unique": 16
+  },
+  {
+   "name": "new_risala_lil_safar_has_ties_and_breaths",
+   "pass": true,
+   "ties": 4
+  },
+  {
+   "name": "new_suq_al_jumua_structurally_accepted",
+   "pass": true,
+   "new_exit": 0,
+   "new_errors": 0,
+   "new_warnings": 0,
+   "new_warning_codes": [],
+   "old_exit": 0,
+   "old_errors": 0,
+   "old_warnings": 14,
+   "new_auth_matches": 0,
+   "maqam_outside": 0,
+   "maqam_notes": 113,
+   "metrics": {
+    "range_semitones": 12.4,
+    "line_mean_spread": 11.51,
+    "leap_gt4_share": 0.0625,
+    "rest_share": 0.1786,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  },
+  {
+   "name": "new_suq_al_jumua_zero_warnings",
+   "pass": true,
+   "codes": []
+  },
+  {
+   "name": "new_suq_al_jumua_authenticity_clean",
+   "pass": true,
+   "n_matches": 0,
+   "max_length": 0
+  },
+  {
+   "name": "new_suq_al_jumua_maqam_in_scale_soft",
+   "pass": true,
+   "note": {
+    "status": "checked",
+    "n_notes": 113,
+    "n_outside": 0,
+    "outside_share": 0.0
+   }
+  },
+  {
+   "name": "new_suq_al_jumua_liveliness_metrics_sane",
+   "pass": true,
+   "metrics": {
+    "range_semitones": 12.4,
+    "line_mean_spread": 11.51,
+    "leap_gt4_share": 0.0625,
+    "rest_share": 0.1786,
+    "barline_tie_count": 4,
+    "top1_rhythm_share": 0.0625,
+    "top3_rhythm_share": 0.1875,
+    "cadence_same_pc_share": 0.25,
+    "adjacent_same_opening_share": 0.0,
+    "exact4_max_repeat": 1,
+    "exact5_max_repeat": 1,
+    "interline_breath_share": 1.0,
+    "melisma_share": 0.1858,
+    "n_bars": 20,
+    "n_notes": 113
+   }
+  },
+  {
+   "name": "old_suq_al_jumua_structurally_accepted",
+   "pass": true,
+   "exit_code": 0
+  },
+  {
+   "name": "old_suq_al_jumua_warnings_much_higher",
+   "pass": true,
+   "old": 14,
+   "new": 0,
+   "old_codes": [
+    "rhythm_top3_dominant",
+    "rhythm_top1_dominant",
+    "rhythm_template_run",
+    "line_starts_downbeat_share",
+    "line_starts_downbeat_run",
+    "range_narrow",
+    "leap_none",
+    "rest_share_low",
+    "no_barline_ties",
+    "no_interline_breath",
+    "line_register_flat",
+    "cadence_same_degree",
+    "adjacent_same_opening",
+    "motif_repeat_unchanged"
+   ]
+  },
+  {
+   "name": "new_suq_al_jumua_active_bar_templates_unique",
+   "pass": true,
+   "n_active": 16,
+   "n_unique": 16
+  },
+  {
+   "name": "new_suq_al_jumua_has_ties_and_breaths",
+   "pass": true,
+   "ties": 4
+  },
+  {
+   "name": "provenance_nur_al_atma_every_line_has_cards",
+   "pass": true,
+   "n_lines": 8,
+   "n_cards": 26
+  },
+  {
+   "name": "provenance_nur_al_atma_phrase_cap",
+   "pass": true,
+   "phrase_card": "ref_007:e67",
+   "phrase_count": 1
+  },
+  {
+   "name": "provenance_nur_al_atma_audit_ids_in_log",
+   "pass": true,
+   "missing": []
+  },
+  {
+   "name": "retrieval_nur_al_atma_log_ok",
+   "pass": true,
+   "n_picked": 28
+  },
+  {
+   "name": "report_nur_al_atma_matches_artifacts",
+   "pass": true,
+   "in_aggregate": true
+  },
+  {
+   "name": "provenance_layl_al_tufula_every_line_has_cards",
+   "pass": true,
+   "n_lines": 8,
+   "n_cards": 26
+  },
+  {
+   "name": "provenance_layl_al_tufula_phrase_cap",
+   "pass": true,
+   "phrase_card": "ref_100:e36",
+   "phrase_count": 1
+  },
+  {
+   "name": "provenance_layl_al_tufula_audit_ids_in_log",
+   "pass": true,
+   "missing": []
+  },
+  {
+   "name": "retrieval_layl_al_tufula_log_ok",
+   "pass": true,
+   "n_picked": 28
+  },
+  {
+   "name": "report_layl_al_tufula_matches_artifacts",
+   "pass": true,
+   "in_aggregate": true
+  },
+  {
+   "name": "provenance_mawj_al_bahr_every_line_has_cards",
+   "pass": true,
+   "n_lines": 8,
+   "n_cards": 26
+  },
+  {
+   "name": "provenance_mawj_al_bahr_phrase_cap",
+   "pass": true,
+   "phrase_card": "ref_100:e36",
+   "phrase_count": 1
+  },
+  {
+   "name": "provenance_mawj_al_bahr_audit_ids_in_log",
+   "pass": true,
+   "missing": []
+  },
+  {
+   "name": "retrieval_mawj_al_bahr_log_ok",
+   "pass": true,
+   "n_picked": 28
+  },
+  {
+   "name": "report_mawj_al_bahr_matches_artifacts",
+   "pass": true,
+   "in_aggregate": true
+  },
+  {
+   "name": "provenance_risala_lil_safar_every_line_has_cards",
+   "pass": true,
+   "n_lines": 8,
+   "n_cards": 26
+  },
+  {
+   "name": "provenance_risala_lil_safar_phrase_cap",
+   "pass": true,
+   "phrase_card": "ref_007:e67",
+   "phrase_count": 1
+  },
+  {
+   "name": "provenance_risala_lil_safar_audit_ids_in_log",
+   "pass": true,
+   "missing": []
+  },
+  {
+   "name": "retrieval_risala_lil_safar_log_ok",
+   "pass": true,
+   "n_picked": 28
+  },
+  {
+   "name": "report_risala_lil_safar_matches_artifacts",
+   "pass": true,
+   "in_aggregate": true
+  },
+  {
+   "name": "provenance_suq_al_jumua_every_line_has_cards",
+   "pass": true,
+   "n_lines": 8,
+   "n_cards": 26
+  },
+  {
+   "name": "provenance_suq_al_jumua_phrase_cap",
+   "pass": true,
+   "phrase_card": "ref_100:e36",
+   "phrase_count": 1
+  },
+  {
+   "name": "provenance_suq_al_jumua_audit_ids_in_log",
+   "pass": true,
+   "missing": []
+  },
+  {
+   "name": "retrieval_suq_al_jumua_log_ok",
+   "pass": true,
+   "n_picked": 28
+  },
+  {
+   "name": "report_suq_al_jumua_matches_artifacts",
+   "pass": true,
+   "in_aggregate": true
+  },
+  {
+   "name": "aggregate_flags",
+   "pass": true,
+   "flags": {
+    "n_poems": 5,
+    "all_new_structurally_accepted": true,
+    "all_new_zero_structural_errors": true,
+    "all_old_structurally_accepted": true,
+    "all_new_fewer_warnings": true,
+    "all_phrase_le_3": true,
+    "all_lines_have_cards": true,
+    "all_authenticity_clean": true
+   }
+  },
+  {
+   "name": "cli_check_nur_al_atma_exit0",
+   "pass": true,
+   "rc": 0,
+   "n_warnings": 0,
+   "stderr": ""
+  },
+  {
+   "name": "cli_check_layl_al_tufula_exit0",
+   "pass": true,
+   "rc": 0,
+   "n_warnings": 0,
+   "stderr": ""
+  },
+  {
+   "name": "cli_check_mawj_al_bahr_exit0",
+   "pass": true,
+   "rc": 0,
+   "n_warnings": 0,
+   "stderr": ""
+  },
+  {
+   "name": "cli_check_risala_lil_safar_exit0",
+   "pass": true,
+   "rc": 0,
+   "n_warnings": 0,
+   "stderr": ""
+  },
+  {
+   "name": "cli_check_suq_al_jumua_exit0",
+   "pass": true,
+   "rc": 0,
+   "n_warnings": 0,
+   "stderr": ""
+  },
+  {
+   "name": "ab_ten_mp3_present",
+   "pass": true,
+   "files": [
+    "01_nur_al_atma_A.mp3",
+    "02_layl_al_tufula_A.mp3",
+    "03_mawj_al_bahr_A.mp3",
+    "04_risala_lil_safar_A.mp3",
+    "05_suq_al_jumua_A.mp3",
+    "01_nur_al_atma_B.mp3",
+    "02_layl_al_tufula_B.mp3",
+    "03_mawj_al_bahr_B.mp3",
+    "04_risala_lil_safar_B.mp3",
+    "05_suq_al_jumua_B.mp3"
+   ]
+  },
+  {
+   "name": "ab_blind_map_consistent_balanced",
+   "pass": true,
+   "n_new_as_A": 2,
+   "note": "لا يكشف هذا الاختبار الخريطة للمستخدم"
+  },
+  {
+   "name": "ab_readme_template_present",
+   "pass": true
+  }
+ ],
+ "pass": true
+}

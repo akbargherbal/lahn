@@ -1,0 +1,150 @@
+{
+ "slug": "mawj_al_bahr",
+ "title": "مَوْجُ البَحْر",
+ "latin": "Mawj al-Bahr",
+ "maqam": "Ajam",
+ "maqam_arg": "ajam",
+ "key": "F",
+ "tonic_pc": 5,
+ "tonic_midi": 65,
+ "bpm": 96,
+ "mood": "انطلاق وبحر مشرق",
+ "n_sections": 4,
+ "peak_position": 0.68,
+ "calm_position": 0.15,
+ "lines": [
+  {
+   "text": "يَا بَحْرُ كَمْ فِي مَوْجِكَ الأَسْرَارُ",
+   "role": "opening",
+   "energy": 0.55,
+   "shape": "rising",
+   "center": 63.5,
+   "cadence": 1,
+   "e": 1,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "تَحْكِي لَنَا عَنْ سَاحِلٍ وَدِيَارِ",
+   "role": "verse",
+   "energy": 0.6,
+   "shape": "wave",
+   "center": 66.5,
+   "cadence": 5,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "فِي كُلِّ مَوْجٍ قِصَّةٌ وَحِكَايَةٌ",
+   "role": "build",
+   "energy": 0.72,
+   "shape": "rising",
+   "center": 70.0,
+   "cadence": 4,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "وَمَرَاكِبٌ سَارَتْ بِلَا مِيعَادِ",
+   "role": "hook",
+   "energy": 0.78,
+   "shape": "arch",
+   "center": 73.5,
+   "cadence": 3,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 1,
+   "leap_dir": "up",
+   "phrase": true
+  },
+  {
+   "text": "زُرْقَةُ المَاءِ تُنَادِي رُوحِي",
+   "role": "peak",
+   "energy": 0.9,
+   "shape": "arch",
+   "center": 77.5,
+   "cadence": 5,
+   "e": 0,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 0,
+   "motif": true
+  },
+  {
+   "text": "فَأُجِيبُ المَوْجَ بِقَلْبٍ صَادِقِ",
+   "role": "hook",
+   "energy": 0.76,
+   "shape": "arch",
+   "center": 73.0,
+   "cadence": 2,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "يَا بَحْرُ عَلِّمْنِي الصَّبْرَ وَالْأَمَلَ",
+   "role": "release",
+   "energy": 0.6,
+   "shape": "falling",
+   "center": 68.0,
+   "cadence": 7,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "وَاحْفَظْ لِي أَحْلَامِي فِي الأَعْمَاقِ",
+   "role": "closing",
+   "energy": 0.52,
+   "shape": "valley",
+   "center": 63.5,
+   "cadence": 1,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  }
+ ]
+}

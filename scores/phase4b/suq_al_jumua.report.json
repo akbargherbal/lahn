@@ -1,0 +1,751 @@
+{
+ "poem": "suq_al_jumua",
+ "title": "سُوقُ الجُمُعَة",
+ "new": {
+  "status": "accepted",
+  "exit_code": 0,
+  "headline": "مقبول بنيويًا — بلا تحذيرات",
+  "n_structural_errors": 0,
+  "structural_errors": [],
+  "n_warnings": 0,
+  "warning_codes": [],
+  "warning_messages": [],
+  "n_matches": 0,
+  "max_match_length": 0,
+  "maqam_note": {
+   "requested": "nahawand",
+   "status": "checked",
+   "name_ar": "نهاوند",
+   "n_notes": 113,
+   "n_outside": 0,
+   "outside_share": 0.0
+  },
+  "metrics": {
+   "n_notes": 113,
+   "n_bars": 20,
+   "n_lines": 8,
+   "range_semitones": 12.4,
+   "top1_rhythm_share": 0.0625,
+   "top3_rhythm_share": 0.1875,
+   "same_template_run_max": 1,
+   "downbeat_line_starts": 0.125,
+   "max_consecutive_downbeat_starts": 1,
+   "leap_gt4_share": 0.0625,
+   "leap_gt4_count": 7,
+   "rest_share": 0.1786,
+   "barline_tie_count": 4,
+   "line_mean_spread": 11.51,
+   "cadence_same_pc_share": 0.25,
+   "adjacent_same_opening_share": 0.0,
+   "exact4_max_repeat": 1,
+   "exact5_max_repeat": 1,
+   "interline_breath_share": 1.0,
+   "positive_breaths": 7,
+   "melisma_share": 0.1858,
+   "offbeat_share": 0.6991,
+   "n_unique_rhythm_templates": 16,
+   "rhythm_top1_template": [
+    8,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rhythm_top3": [
+    {
+     "template": [
+      8,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "share": 0.0625
+    },
+    {
+     "template": [
+      2,
+      8,
+      1,
+      1,
+      1,
+      1
+     ],
+     "share": 0.0625
+    },
+    {
+     "template": [
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "share": 0.0625
+    }
+   ]
+  }
+ },
+ "old": {
+  "status": "accepted",
+  "exit_code": 0,
+  "headline": "مقبول بنيويًا — 14 تحذير رتابة/حيوية",
+  "n_structural_errors": 0,
+  "structural_errors": [],
+  "n_warnings": 14,
+  "warning_codes": [
+   "rhythm_top3_dominant",
+   "rhythm_top1_dominant",
+   "rhythm_template_run",
+   "line_starts_downbeat_share",
+   "line_starts_downbeat_run",
+   "range_narrow",
+   "leap_none",
+   "rest_share_low",
+   "no_barline_ties",
+   "no_interline_breath",
+   "line_register_flat",
+   "cadence_same_degree",
+   "adjacent_same_opening",
+   "motif_repeat_unchanged"
+  ],
+  "warning_messages": [
+   "أكثر 3 قوالب إيقاعية تشغل 100.0% من المازورات (الحد 35%، وسيط البناء 23%).",
+   "قالب إيقاعي واحد يشغل 100.0% من المازورات (الحد 19%).",
+   "أطول سلسلة مازورات بنفس القالب 16 (الحد ≥ 5).",
+   "8 من 8 سطرًا (100.0%) تبدأ على أول مازورة (الحد 40%، وسيط البناء 4.5%).",
+   "8 أسطر متجاورة تبدأ كلها على أول مازورة (الحد ≥ 3).",
+   "المدى الصوتي (p95−p05) 3.0 نصف تون (الحد الأدنى 10.1، وسيط البناء 15.15).",
+   "لا توجد أي قفزة > 4 أنصاف تون (0%، والحد الأدنى للمقبول > 0.0%)؛ لحن مسطّح الحركة.",
+   "نسبة السكتات 0.0% أقل من 15%.",
+   "لا توجد أي ربطة تعبر خط مازورة في سكور من 20 مازورة (وسيط البناء 13 ربطة/تراك).",
+   "لا توجد أي فجوة/نَفَس بين 8 سطرًا (كل الأسطر ملتصقة).",
+   "تباعد متوسط طبقات الأسطر 0.0 نصف تون (الحد الأدنى 10.5)؛ كل الأسطر في طبقة واحدة تقريبًا.",
+   "أكثر درجة (pitch class 0) تتكرر في 100.0% من قفلات الأسطر (الحد 55%).",
+   "7 زوجًا من الأسطر المتجاورة يبدأ بنفس الحركة والإيقاع (100.0% من الأزواج، الحد 20%).",
+   "موتيف حرفي من 4 نوتات (MIDI + مدة) يتكرر 16 مرات (الحد: 4 نوتات > 8، 5 نوتات > 5)."
+  ],
+  "n_matches": 0,
+  "max_match_length": 0,
+  "maqam_note": {
+   "requested": "nahawand",
+   "status": "checked",
+   "name_ar": "نهاوند",
+   "n_notes": 112,
+   "n_outside": 0,
+   "outside_share": 0.0
+  },
+  "metrics": {
+   "n_notes": 112,
+   "n_bars": 20,
+   "n_lines": 8,
+   "range_semitones": 3.0,
+   "top1_rhythm_share": 1.0,
+   "top3_rhythm_share": 1.0,
+   "same_template_run_max": 16,
+   "downbeat_line_starts": 1.0,
+   "max_consecutive_downbeat_starts": 8,
+   "leap_gt4_share": 0.0,
+   "leap_gt4_count": 0,
+   "rest_share": 0.0,
+   "barline_tie_count": 0,
+   "line_mean_spread": 0.0,
+   "cadence_same_pc_share": 1.0,
+   "adjacent_same_opening_share": 1.0,
+   "exact4_max_repeat": 16,
+   "exact5_max_repeat": 8,
+   "interline_breath_share": 0.0,
+   "positive_breaths": 0,
+   "melisma_share": 0.1786,
+   "offbeat_share": 0.4286,
+   "n_unique_rhythm_templates": 1,
+   "rhythm_top1_template": [
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "rhythm_top3": [
+    {
+     "template": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "share": 1.0
+    }
+   ]
+  }
+ },
+ "new_audit": {
+  "poem": "suq_al_jumua",
+  "title": "سُوقُ الجُمُعَة",
+  "version": "new",
+  "blueprint_card": "bp:ref_060",
+  "breath_card": "br:08",
+  "cadence_card": "cd:00079",
+  "phrase_card": "ref_100:e36",
+  "phrase_count": 1,
+  "phrase_limit": 3,
+  "motif_card": "mt:01007",
+  "used_cards": [
+   "bp:ref_060",
+   "br:08",
+   "mt:01007",
+   "cd:00079",
+   "ref_100:e36",
+   "rt:00934",
+   "rt:00954",
+   "ct:ref_043:L25",
+   "rt:00965",
+   "rt:00992",
+   "ct:ref_009:L22",
+   "rt:00973",
+   "rt:01018",
+   "ct:ref_007:L25",
+   "rt:00978",
+   "rt:00988",
+   "rt:01020",
+   "rt:01047",
+   "ct:ref_135:L13",
+   "rt:01066",
+   "rt:01099",
+   "ct:ref_014:L16",
+   "rt:01137",
+   "rt:01187",
+   "ct:ref_103:L18",
+   "rt:01026",
+   "rt:01030",
+   "ct:ref_144:L28"
+  ],
+  "lines": [
+   {
+    "line": 1,
+    "text": "صَبَاحُ الخَيْرِ يَا سُوقَ البَلَدْ",
+    "role": "opening",
+    "energy": 0.62,
+    "shape": "rising",
+    "center_target": 64.0,
+    "n_syllables": 10,
+    "n_events": 12,
+    "n_melisma": 2,
+    "tie_across_bar": false,
+    "entry_rest_16": 2,
+    "rests_16": [
+     1,
+     2
+    ],
+    "cadence_degree": 5,
+    "bar1_template": [
+     8,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "bar2_template": [
+     2,
+     8,
+     1,
+     1,
+     1,
+     1
+    ],
+    "bar1_note_units": 13,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:00934",
+      "ref": "ref_177",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:00954",
+      "ref": "ref_054",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_043:L25",
+      "ref": "ref_043",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": []
+   },
+   {
+    "line": 2,
+    "text": "نُورُ الشَّمْسِ عَلَى كُلِّ الأَيَادِي",
+    "role": "verse",
+    "energy": 0.68,
+    "shape": "wave",
+    "center_target": 67.0,
+    "n_syllables": 11,
+    "n_events": 13,
+    "n_melisma": 2,
+    "tie_across_bar": true,
+    "entry_rest_16": 3,
+    "rests_16": [
+     2,
+     1
+    ],
+    "cadence_degree": 1,
+    "bar1_template": [
+     3,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "bar2_template": [
+     1,
+     1,
+     9,
+     1,
+     1,
+     1,
+     1
+    ],
+    "bar1_note_units": 11,
+    "bar2_note_units": 15,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:00965",
+      "ref": "ref_025",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:00992",
+      "ref": "ref_018",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_009:L22",
+      "ref": "ref_009",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": []
+   },
+   {
+    "line": 3,
+    "text": "بَاعِدُونِي عَنِ الهُمُومِ قَلِيلًا",
+    "role": "build",
+    "energy": 0.75,
+    "shape": "rising",
+    "center_target": 70.5,
+    "n_syllables": 12,
+    "n_events": 15,
+    "n_melisma": 3,
+    "tie_across_bar": false,
+    "entry_rest_16": 0,
+    "rests_16": [
+     2,
+     2
+    ],
+    "cadence_degree": 4,
+    "bar1_template": [
+     1,
+     3,
+     3,
+     3,
+     1,
+     1,
+     2
+    ],
+    "bar2_template": [
+     2,
+     2,
+     3,
+     1,
+     2,
+     2,
+     1,
+     1
+    ],
+    "bar1_note_units": 14,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:00973",
+      "ref": "ref_142",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:01018",
+      "ref": "ref_088",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_007:L25",
+      "ref": "ref_007",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": []
+   },
+   {
+    "line": 4,
+    "text": "هَيَّا نَشْتَرِي فَرَحًا وَحَنِينًا",
+    "role": "hook",
+    "energy": 0.82,
+    "shape": "arch",
+    "center_target": 73.0,
+    "n_syllables": 12,
+    "n_events": 15,
+    "n_melisma": 3,
+    "tie_across_bar": true,
+    "entry_rest_16": 2,
+    "rests_16": [
+     2,
+     2
+    ],
+    "cadence_degree": 5,
+    "bar1_template": [
+     1,
+     1,
+     1,
+     1,
+     5,
+     1,
+     1,
+     1
+    ],
+    "bar2_template": [
+     1,
+     2,
+     2,
+     2,
+     4,
+     1,
+     1,
+     1
+    ],
+    "bar1_note_units": 12,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:00978",
+      "ref": "ref_124",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:00988",
+      "ref": "ref_035",
+      "tier": "A"
+     },
+     {
+      "role": "phrase",
+      "id": "ref_100:e36",
+      "ref": "ref_100",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": "ref_100:e36",
+    "motif_card": null,
+    "modifications": [
+     "نغمات المقتطف أُعيدت صياغتها بمدد وقالب مختلفين وبلا نسخ حرفي طويل"
+    ]
+   },
+   {
+    "line": 5,
+    "text": "صَوْتُ البَائِعِ يُنَادِي بِالرِّزْقِ",
+    "role": "peak",
+    "energy": 0.88,
+    "shape": "arch",
+    "center_target": 75.5,
+    "n_syllables": 11,
+    "n_events": 14,
+    "n_melisma": 3,
+    "tie_across_bar": true,
+    "entry_rest_16": 4,
+    "rests_16": [
+     2,
+     2
+    ],
+    "cadence_degree": 2,
+    "bar1_template": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2
+    ],
+    "bar2_template": [
+     1,
+     1,
+     2,
+     3,
+     2,
+     3,
+     1,
+     1
+    ],
+    "bar1_note_units": 10,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:01020",
+      "ref": "ref_166",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:01047",
+      "ref": "ref_129",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_135:L13",
+      "ref": "ref_135",
+      "tier": "A"
+     },
+     {
+      "role": "motif",
+      "id": "mt:01007",
+      "ref": "ref_002",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": "mt:01007",
+    "modifications": [
+     "الموتيف أُعيد إدخاله في أول السطر بطبقة/مدد مختلفة عن بطاقته"
+    ]
+   },
+   {
+    "line": 6,
+    "text": "وَرَائِحَةُ الخُبْزِ تَمْلَأُ الدُّنْيَا",
+    "role": "verse",
+    "energy": 0.62,
+    "shape": "falling",
+    "center_target": 68.5,
+    "n_syllables": 12,
+    "n_events": 15,
+    "n_melisma": 3,
+    "tie_across_bar": false,
+    "entry_rest_16": 2,
+    "rests_16": [
+     2,
+     2
+    ],
+    "cadence_degree": 3,
+    "bar1_template": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     4,
+     1
+    ],
+    "bar2_template": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     1
+    ],
+    "bar1_note_units": 12,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:01066",
+      "ref": "ref_072",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:01099",
+      "ref": "ref_118",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_014:L16",
+      "ref": "ref_014",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": []
+   },
+   {
+    "line": 7,
+    "text": "اِضْحَكْ مَعِي يَا صَاحِبِي فِي الزِّحَامِ",
+    "role": "hook",
+    "energy": 0.8,
+    "shape": "wave",
+    "center_target": 72.0,
+    "n_syllables": 12,
+    "n_events": 15,
+    "n_melisma": 3,
+    "tie_across_bar": true,
+    "entry_rest_16": 3,
+    "rests_16": [
+     2,
+     1
+    ],
+    "cadence_degree": 7,
+    "bar1_template": [
+     2,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "bar2_template": [
+     2,
+     5,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "bar1_note_units": 11,
+    "bar2_note_units": 15,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:01137",
+      "ref": "ref_123",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:01187",
+      "ref": "ref_034",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_103:L18",
+      "ref": "ref_103",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": []
+   },
+   {
+    "line": 8,
+    "text": "فَالحَيَاةُ أَجْمَلُ فِي البَسَاطَةِ",
+    "role": "closing",
+    "energy": 0.55,
+    "shape": "valley",
+    "center_target": 65.0,
+    "n_syllables": 12,
+    "n_events": 14,
+    "n_melisma": 2,
+    "tie_across_bar": false,
+    "entry_rest_16": 4,
+    "rests_16": [
+     2,
+     2
+    ],
+    "cadence_degree": 1,
+    "bar1_template": [
+     2,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "bar2_template": [
+     2,
+     2,
+     4,
+     2,
+     2,
+     1,
+     1
+    ],
+    "bar1_note_units": 10,
+    "bar2_note_units": 14,
+    "cards": [
+     {
+      "role": "rhythm_template",
+      "id": "rt:01026",
+      "ref": "ref_041",
+      "tier": "A"
+     },
+     {
+      "role": "rhythm_template",
+      "id": "rt:01030",
+      "ref": "ref_134",
+      "tier": "A"
+     },
+     {
+      "role": "contour",
+      "id": "ct:ref_144:L28",
+      "ref": "ref_144",
+      "tier": "A"
+     },
+     {
+      "role": "cadence",
+      "id": "cd:00079",
+      "ref": "ref_003",
+      "tier": "A"
+     }
+    ],
+    "phrase_card": null,
+    "motif_card": null,
+    "modifications": [
+     "استُرشد باتجاه قفلة البطاقة مع تنويع درجات القفلات بين الأسطر"
+    ]
+   }
+  ]
+ },
+ "phrase_count": 1,
+ "improvement": {
+  "fewer_warnings": true,
+  "delta_warnings": 14
+ }
+}

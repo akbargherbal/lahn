@@ -1,0 +1,149 @@
+{
+ "slug": "nur_al_atma",
+ "title": "نُورُ العَتْمَة",
+ "latin": "Nur al-Atma",
+ "maqam": "Nahawand",
+ "maqam_arg": "nahawand",
+ "key": "Dm",
+ "tonic_pc": 2,
+ "tonic_midi": 62,
+ "bpm": 84,
+ "mood": "أمل هادئ بعد الضيق",
+ "n_sections": 4,
+ "peak_position": 0.72,
+ "calm_position": 0.18,
+ "lines": [
+  {
+   "text": "فِي دُجَى اللَّيْلِ نُورٌ يَتَسَلَّلُ",
+   "role": "opening",
+   "energy": 0.42,
+   "shape": "valley",
+   "center": 62.5,
+   "cadence": 1,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "يَحْمِلُ الدِّفْءَ لِلْقَلْبِ المُعَنَّى",
+   "role": "verse",
+   "energy": 0.5,
+   "shape": "falling",
+   "center": 64.0,
+   "cadence": 5,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "كُلَّمَا ضَاقَ صَدْرِي قُلْتُ لَا تَخْشَ",
+   "role": "verse",
+   "energy": 0.55,
+   "shape": "wave",
+   "center": 65.0,
+   "cadence": 3,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "إِنَّ بَعْدَ العُسْرِ يُسْرًا وَأَمَانَا",
+   "role": "build",
+   "energy": 0.68,
+   "shape": "rising",
+   "center": 69.0,
+   "cadence": 2,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "نَجْمَةٌ فِي السَّمَا تَهْدِي خُطَانَا",
+   "role": "peak",
+   "energy": 0.9,
+   "shape": "arch",
+   "center": 75.5,
+   "cadence": 5,
+   "e": 0,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 4,
+   "tie": false,
+   "leaps": 1,
+   "leap_dir": "up",
+   "phrase": true
+  },
+  {
+   "text": "وَصَبَاحٌ يَجِيءُ بَعْدَ الظَّلَامِ",
+   "role": "hook",
+   "energy": 0.8,
+   "shape": "arch",
+   "center": 72.0,
+   "cadence": 4,
+   "e": 3,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 0,
+   "motif": true
+  },
+  {
+   "text": "فَامْضِ قُدُمًا وَلَا تَلْتَفِتْ",
+   "role": "release",
+   "energy": 0.5,
+   "shape": "falling",
+   "center": 67.5,
+   "cadence": 7,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "إِنَّ رَبَّ السَّمَاوَاتِ يَرَاكَ",
+   "role": "closing",
+   "energy": 0.4,
+   "shape": "valley",
+   "center": 63.0,
+   "cadence": 1,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "slug": "suq_al_jumua",
+ "title": "سُوقُ الجُمُعَة",
+ "latin": "Suq al-Jumua",
+ "maqam": "Nahawand",
+ "maqam_arg": "nahawand",
+ "key": "Cm",
+ "tonic_pc": 0,
+ "tonic_midi": 60,
+ "bpm": 104,
+ "mood": "فرح شعبي وحركة",
+ "n_sections": 4,
+ "peak_position": 0.66,
+ "calm_position": 0.15,
+ "lines": [
+  {
+   "text": "صَبَاحُ الخَيْرِ يَا سُوقَ البَلَدْ",
+   "role": "opening",
+   "energy": 0.62,
+   "shape": "rising",
+   "center": 64.0,
+   "cadence": 5,
+   "e": 2,
+   "rest": [
+    1,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "نُورُ الشَّمْسِ عَلَى كُلِّ الأَيَادِي",
+   "role": "verse",
+   "energy": 0.68,
+   "shape": "wave",
+   "center": 67.0,
+   "cadence": 1,
+   "e": 3,
+   "rest": [
+    2,
+    1
+   ],
+   "m": 2,
+   "tie": true,
+   "leaps": 0
+  },
+  {
+   "text": "بَاعِدُونِي عَنِ الهُمُومِ قَلِيلًا",
+   "role": "build",
+   "energy": 0.75,
+   "shape": "rising",
+   "center": 70.5,
+   "cadence": 4,
+   "e": 0,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "هَيَّا نَشْتَرِي فَرَحًا وَحَنِينًا",
+   "role": "hook",
+   "energy": 0.82,
+   "shape": "arch",
+   "center": 73.0,
+   "cadence": 5,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 1,
+   "leap_dir": "up",
+   "phrase": true
+  },
+  {
+   "text": "صَوْتُ البَائِعِ يُنَادِي بِالرِّزْقِ",
+   "role": "peak",
+   "energy": 0.88,
+   "shape": "arch",
+   "center": 75.5,
+   "cadence": 2,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 0,
+   "motif": true
+  },
+  {
+   "text": "وَرَائِحَةُ الخُبْزِ تَمْلَأُ الدُّنْيَا",
+   "role": "verse",
+   "energy": 0.62,
+   "shape": "falling",
+   "center": 68.5,
+   "cadence": 3,
+   "e": 2,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 3,
+   "tie": false,
+   "leaps": 0
+  },
+  {
+   "text": "اِضْحَكْ مَعِي يَا صَاحِبِي فِي الزِّحَامِ",
+   "role": "hook",
+   "energy": 0.8,
+   "shape": "wave",
+   "center": 72.0,
+   "cadence": 7,
+   "e": 3,
+   "rest": [
+    2,
+    1
+   ],
+   "m": 3,
+   "tie": true,
+   "leaps": 1,
+   "leap_dir": "up"
+  },
+  {
+   "text": "فَالحَيَاةُ أَجْمَلُ فِي البَسَاطَةِ",
+   "role": "closing",
+   "energy": 0.55,
+   "shape": "valley",
+   "center": 65.0,
+   "cadence": 1,
+   "e": 4,
+   "rest": [
+    2,
+    2
+   ],
+   "m": 2,
+   "tie": false,
+   "leaps": 0
+  }
+ ]
+}

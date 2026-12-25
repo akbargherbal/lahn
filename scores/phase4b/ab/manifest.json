@@ -1,0 +1,64 @@
+{
+ "poems": [
+  {
+   "index": 1,
+   "slug": "nur_al_atma",
+   "title": "نُورُ العَتْمَة",
+   "bpm": 84,
+   "key": "Dm",
+   "maqam": "Nahawand",
+   "A_file": "01_nur_al_atma_A.mp3",
+   "B_file": "01_nur_al_atma_B.mp3",
+   "duration_A_s": 46.33,
+   "duration_B_s": 47.04
+  },
+  {
+   "index": 2,
+   "slug": "layl_al_tufula",
+   "title": "لَيْلُ الطُّفُولَة",
+   "bpm": 76,
+   "key": "Gm",
+   "maqam": "Kurd",
+   "A_file": "02_layl_al_tufula_A.mp3",
+   "B_file": "02_layl_al_tufula_B.mp3",
+   "duration_A_s": 51.86,
+   "duration_B_s": 51.07
+  },
+  {
+   "index": 3,
+   "slug": "mawj_al_bahr",
+   "title": "مَوْجُ البَحْر",
+   "bpm": 96,
+   "key": "F",
+   "maqam": "Ajam",
+   "A_file": "03_mawj_al_bahr_A.mp3",
+   "B_file": "03_mawj_al_bahr_B.mp3",
+   "duration_A_s": 41.33,
+   "duration_B_s": 40.86
+  },
+  {
+   "index": 4,
+   "slug": "risala_lil_safar",
+   "title": "رِسَالَةٌ لِلسَّفَر",
+   "bpm": 88,
+   "key": "Dm",
+   "maqam": "Hijaz",
+   "A_file": "04_risala_lil_safar_A.mp3",
+   "B_file": "04_risala_lil_safar_B.mp3",
+   "duration_A_s": 44.97,
+   "duration_B_s": 44.11
+  },
+  {
+   "index": 5,
+   "slug": "suq_al_jumua",
+   "title": "سُوقُ الجُمُعَة",
+   "bpm": 104,
+   "key": "Cm",
+   "maqam": "Nahawand",
+   "A_file": "05_suq_al_jumua_A.mp3",
+   "B_file": "05_suq_al_jumua_B.mp3",
+   "duration_A_s": 37.68,
+   "duration_B_s": 38.25
+  }
+ ]
+}
