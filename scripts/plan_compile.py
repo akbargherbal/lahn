@@ -714,12 +714,12 @@ def main(argv=None) -> int:
         return 2
 
     if args.out:
-        Path(args.out).write_text(text, encoding='utf-8')
+        abclib.atomic_write_text(args.out, text)
     else:
         sys.stdout.write(text)
     if args.manifest:
-        Path(args.manifest).write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        abclib.atomic_write_text(
+            args.manifest, json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     return 0
 
 

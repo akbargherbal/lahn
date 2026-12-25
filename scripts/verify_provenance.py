@@ -25,6 +25,7 @@ ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import abclib  # noqa: E402
 import plan_compile as PC  # noqa: E402
 
 
@@ -155,7 +156,7 @@ def main(argv=None) -> int:
         txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
                          indent=None if args.compact else 1)
         if args.out:
-            Path(args.out).write_text(txt + '\n', encoding='utf-8')
+            abclib.atomic_write_text(args.out, txt + '\n')
         print(txt)
         return code
 

@@ -52,6 +52,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import abclib  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 VERSION = 1
@@ -1913,7 +1915,7 @@ def main(argv=None) -> int:
             report = brief_report(report)
         txt = _dump(report)
         if args.out:
-            Path(args.out).write_text(txt + '\n', encoding='utf-8')
+            abclib.atomic_write_text(args.out, txt + '\n')
         print(txt)
         return code
 
@@ -1952,7 +1954,7 @@ def main(argv=None) -> int:
             stdout_rep = _needs_file_report(results, brief=args.brief,
                                             independent=args.independent)
             if args.out:
-                Path(args.out).write_text(_dump(full) + '\n', encoding='utf-8')
+                abclib.atomic_write_text(args.out, _dump(full) + '\n')
             print(_dump(stdout_rep))
             return 0
         need = _read_need(args)

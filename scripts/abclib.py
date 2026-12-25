@@ -20,10 +20,32 @@ from __future__ import annotations
 import bisect
 import json
 import math
+import os
 import re
 import statistics
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
+
+def atomic_write_text(path: str | Path, text: str, encoding: str = 'utf-8') -> None:
+    """Write text atomically: temp file in the same directory, then os.replace."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f'.{target.name}.', suffix='.tmp',
+                                   dir=str(target.parent))
+    try:
+        with os.fdopen(fd, 'w', encoding=encoding, newline='') as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, target)
+    except BaseException:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
 
 # ---------------------------------------------------------------------------
 # 1) الكلمات العربية والمقاطع

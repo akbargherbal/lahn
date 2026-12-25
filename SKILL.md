@@ -38,6 +38,7 @@ python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact --brief
 python3 "$SKILL/scripts/retrieve.py" --needs-file needs.jsonl --compact --brief
 python3 "$SKILL/scripts/check.py" work.abc --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/check.py" work.abc --by-line --compact --maqam "{MAQAM}"
+python3 "$SKILL/scripts/plan_scaffold.py" --source poem.txt --meter 4/4 --key D --bpm 80 --out plan.json
 python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --compact
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json
 python3 "$SKILL/scripts/verify_provenance.py" --work work.abc --plan plan.json --compact
@@ -47,6 +48,7 @@ python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sideca
 ```
 
 - **المكتبي** يرجع 3–5 بطاقات لكل سؤال، مع `why` و`adjust` و`adaptation_handles`. أضف `--brief` لمقارنة المرشحين بصفوف مختصرة وتوكنز أقل، ثم اطلب الحمولة الكاملة للمختار عند الحاجة. لعدة حاجات استعمل `--needs-file` (قائمة/JSONL بتحميل بنك واحد) و`--pool-top 6–12` فقط مع `--brief` عند الحاجة لمرشحين أكثر للتخطيط.
+- **هيكل الخطة** `scripts/plan_scaffold.py` يبني `plan.json` من ملف القصيدة/البرومبت: يتجاهل وصف الأسلوب و`Lyrics:`/`---`، يقرأ وسوم الأقسام المربعة ويحوّلها لقسم/دور، ويحفظ كل سطر عربي كما هو بالترتيب والتكرار، مع حقول بطاقة/طبقة/مليسما فارغة لتعبئتها أنت. لا يختار بطاقة ولا نغمة ولا `_`. احفظ نسخ الخطة (`plan.v1.json`، `plan.v2.json`) قبل الإصلاحات بدل ملفات `/tmp`؛ الأدوات تكتب `--out` ذرّيًا فلا يبقى ملف ناقص عند الفشل.
 - **ورقة الخيارات** `scripts/plan_worksheet.py` للقراءة فقط: تأخذ ملف احتياجات السطور (لكل سطر `line` و`section` و`lyrics` و`role` و`energy`، واختياريًا `prev_end_midi` و`target_last_midi` و`melisma.positions` أو `melisma_count`) وتحمّل البنك مرة واحدة ثم تعرض لكل سطر: عدد المقاطع والنوتات المطلوب، مرشحي قوالب الإيقاع مع طول القالب/المطلوب وأثر الملاءمة (`exact`/`trim`/`tile`) ومعاينة المدد، مرشحي الكنتور مع طول الخطوات/المطلوب وأثر الملاءمة ونطاق بدء الطبقة القانوني داخل المدى وأقرب بداية لنهاية السطر السابق ومدى نغمة النهاية، ومرشحي القفلة مع النغمة الأخيرة/المقطع الناتج. المعاينات للعرض فقط؛ اختر البطاقات والطبقات بنفسك واكتب التكييف الصريح في الخطة. الأداة لا تختار ولا ترتّب حسب التحذيرات ولا تكتب خطة.
 - **مترجم الخطة** `scripts/plan_compile.py` أداة ميكانيكية لكتابة `work.abc` من خطة JSON فيها لكل سطر: `line` و`section` و`lyrics`، ثم إما بطاقات مختارة (`rhythm.card` و`contour.card` مع `start_midi`، و`cadence.card` اختياريًا مع `override_last_midi`، و`melisma.positions` لمواضع `_`، و`entry_rest_16`)، وإما `free` بنغمات ومدد صريحة و`reason`. في رأس الخطة `provenance` (نص أو قائمة نصوص) لملاحظات القوس/الموتيف. الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تطبّق المختار حتميًا وتقسم المازورات وتبني `w:` وتكتب الأصل من العمليات الفعلية + بيان JSON. يمكنك جمع `card` مع قائمة صريحة (`rhythm.template`/`rhythm.durs_16` أو `contour.steps`) لكتابة تكييف يدوي مصدره البطاقة؛ يُسجّل كـ`bank_adapted` مع أثر الملاءمة. `fit: "cycle"` يبقى متاحًا لكنه يُسجّل أثره الفعلي ولا يُفترض تلقائيًا. لكل سطر `source` إما `full_bank` أو `partial_bank` أو `free` مع `components` للمكوّنات. في رأس الخطة `provenance` نص/قائمة لملاحظات القوس، و`motif_returns` (مثل `[{"lines":[32,42]}]`) لتوليد أصل عودة الموتيف من الوقائع المترجمة فعلًا.
 - **مدقق الأصل** `scripts/verify_provenance.py` يعيد ترجمة `plan.json` حتميًا ويقارن كل كتلة سطر في `work.abc` (القسم، الأصل، الموسيقى، `w:`) بالمخرَج المتوقع، ويعيد `verified_share` و`full_bank_line_share` و`partial_bank_line_share` و`free_line_share` وتفصيل المكوّنات وأثر الملاءمة ومواضع الاختلاف، ويعلّم `manual_provenance_unverified` إن بقي أصل رأسي مكتوب يدويًا. استعمله قبل التصدير إن كتبت الخطة بـ`plan_compile.py`؛ رمز 0 = مطابق، 1 = عدم تطابق، 2 = ملف غير مقروء.
@@ -71,7 +73,7 @@ python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sideca
 
 ### 1. حلّل القصيدة وثبّت الخطة
 
-اقرأ الأبيات العربية كما هي. لكل سطر:
+اقرأ الأبيات العربية كما هي. يمكنك توليد الهيكل من الملف مباشرة عبر `plan_scaffold.py`، واحفظ نسخة خطة مرقّمة عند كل تعديل مهم. لكل سطر:
 - قطّعه إلى مقاطع عبر `abclib.syllabify_tokens` (أو `line_helper.py syllabify`)، وانتبه للمقاطع الطويلة والمنبورة وللكلمة الأهم.
 - حدّد دورًا مقترحًا: بداية، بيت/مقطع، بناء، ذروة، هدوء، لازمة، خاتمة. وسوم الأقسام تساعد لكنها ليست أمرًا.
 - حدّد أين يمتد المعنى إلى السطر التالي، وأين يصلح النَّفَس وأين لا يصلح.

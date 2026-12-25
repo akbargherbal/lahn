@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""test_plan_scaffold.py — tests for plan scaffold and atomic writes."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import abclib  # noqa: E402
+import plan_compile as PC  # noqa: E402
+import plan_scaffold as S  # noqa: E402
+
+POEM = '''classical arabic, melismatic, symphonic metal, Maqam Ajam, Mood: heroic.
+Lyrics:
+---
+[Intro | single clean guitar]
+يَا أَيُّهَا الْمُغْتَابُنَا
+جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا...
+
+[Verse 1 | powerful vocals]
+يَا أَيُّهَا الْمُغْتَابُنَا
+
+[Chorus | full orchestra — Ajam]
+لَيْسَ الْجَمَالُ بِمِئْزَرٍ
+فَاعْلَمْ وَإِنْ رُدِّيتَ بُرْدَا...
+
+[Outro | clean guitar]
+ذَهَبَ ٱلَّذِينَ أُحِبُّهُمْ
+وَبَقِيتُ مِثْلَ السَّيْفِ فَرْدَا...
+'''
+
+
+def _run_cli(*args):
+    return subprocess.run([sys.executable, str(HERE / 'plan_scaffold.py'), *args],
+                          capture_output=True, text=True, encoding='utf-8', timeout=120)
+
+
+class PlanScaffoldTest(unittest.TestCase):
+    def test_scaffold_parses_sections_order_and_duplicates(self):
+        plan = S.scaffold_from_text(POEM, meter='4/4', key='D', bpm='80', title='test')
+        self.assertEqual(plan['title'], 'test')
+        self.assertEqual((plan['meter'], plan['key'], plan['bpm']), ('4/4', 'D', 80))
+        self.assertEqual(plan['min_midi'], 40)
+        self.assertEqual(plan['max_midi'], 96)
+        self.assertEqual(len(plan['lines']), 7)
+        self.assertEqual([l['line'] for l in plan['lines']], [1, 2, 3, 4, 5, 6, 7])
+        self.assertEqual([l['section'] for l in plan['lines']],
+                         ['intro', 'intro', 'verse', 'chorus', 'chorus', 'outro', 'outro'])
+        self.assertEqual([l['role'] for l in plan['lines']],
+                         ['opening', 'opening', 'verse', 'hook', 'hook', 'closing', 'closing'])
+        self.assertEqual(plan['lines'][0]['lyrics'], plan['lines'][2]['lyrics'])
+        self.assertIn('لَيْسَ الْجَمَالُ', plan['lines'][3]['lyrics'])
+        for l in plan['lines']:
+            self.assertEqual(l['rhythm'], {'card': None})
+            self.assertEqual(l['contour'], {'card': None, 'start_midi': None})
+            self.assertEqual(l['melisma'], {'positions': []})
+            self.assertTrue(abclib.syllabify_tokens(l['lyrics']))
+        dumped = json.dumps(plan, ensure_ascii=False)
+        self.assertNotIn('classical arabic', dumped)
+        self.assertNotIn('[Intro', dumped)
+
+    def test_scaffold_44_line_sample_if_present(self):
+        sample = ROOT / 'local_workspace' / 'ajam_f9cb7bf5.txt'
+        if not sample.exists():
+            self.skipTest('local sample not present')
+        plan = S.scaffold_from_text(sample.read_text(encoding='utf-8'),
+                                    meter='4/4', key='D', bpm='80')
+        self.assertEqual(len(plan['lines']), 44)
+        self.assertEqual(plan['lines'][0]['lyrics'], plan['lines'][2]['lyrics'])
+        self.assertEqual(plan['lines'][-1]['role'], 'closing')
+        self.assertEqual(len({l['section'] for l in plan['lines']}), 4)
+
+    def test_scaffold_placeholders_give_clear_compiler_error(self):
+        plan = S.scaffold_from_text(POEM, meter='4/4', key='D', bpm='80')
+        with self.assertRaises(PC.PlanError) as ctx:
+            PC.compile_plan(plan, ROOT / 'bank')
+        self.assertIn('rhythm.card', str(ctx.exception))
+
+    def test_scaffold_bad_inputs(self):
+        with self.assertRaises(S.ScaffoldError):
+            S.scaffold_from_text('no arabic lines here\n')
+        with self.assertRaises(S.ScaffoldError):
+            S.scaffold_from_text(POEM, meter='nope')
+        with self.assertRaises(S.ScaffoldError):
+            S.scaffold_from_text(POEM, min_midi='90', max_midi='50')
+        with self.assertRaises(S.ScaffoldError):
+            S.scaffold_from_text(POEM, bpm='0')
+
+    def test_atomic_write_preserves_target_on_replace_failure(self):
+        with tempfile.TemporaryDirectory(prefix='atomic_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            target = td / 'plan.json'
+            target.write_text('old\n', encoding='utf-8')
+            with mock.patch.object(os, 'replace', side_effect=OSError('boom')):
+                with self.assertRaises(OSError):
+                    abclib.atomic_write_text(target, 'new\n')
+            self.assertEqual(target.read_text(encoding='utf-8'), 'old\n')
+            leftovers = [p.name for p in td.iterdir() if p.name != 'plan.json']
+            self.assertEqual(leftovers, [])
+            abclib.atomic_write_text(target, 'new\n')
+            self.assertEqual(target.read_text(encoding='utf-8'), 'new\n')
+            self.assertEqual([p.name for p in td.iterdir()], ['plan.json'])
+
+    def test_cli_exit_codes_and_out(self):
+        with tempfile.TemporaryDirectory(prefix='scaffold_cli_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            src = td / 'poem.txt'
+            src.write_text(POEM, encoding='utf-8')
+            out = td / 'plan.json'
+            cp = _run_cli('--source', str(src), '--meter', '4/4', '--key', 'D',
+                          '--bpm', '80', '--title', 'T', '--min-midi', '45',
+                          '--max-midi', '88', '--out', str(out), '--compact')
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            j = json.loads(cp.stdout)
+            self.assertEqual(out.read_text(encoding='utf-8').strip(), cp.stdout.strip())
+            self.assertEqual(j['min_midi'], 45)
+            self.assertEqual(j['max_midi'], 88)
+            self.assertEqual(len(j['lines']), 7)
+            self.assertEqual(cp.stdout.count('\n'), 1)
+
+            cp_meter = _run_cli('--source', str(src), '--meter', 'bad', '--compact')
+            self.assertEqual(cp_meter.returncode, 1)
+            self.assertEqual((json.loads(cp_meter.stdout).get('error') or {}).get('code'),
+                             'invalid_input')
+            cp_missing = _run_cli('--source', str(td / 'missing.txt'), '--compact')
+            self.assertEqual(cp_missing.returncode, 2)
+            self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),
+                             'unavailable')
+
+
+if __name__ == '__main__':
+    unittest.main()

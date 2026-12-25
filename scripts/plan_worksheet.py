@@ -470,7 +470,7 @@ def main(argv=None) -> int:
         return 2
     txt = _dump(rep)
     if args.out:
-        Path(args.out).write_text(txt + '\n', encoding='utf-8')
+        abclib.atomic_write_text(args.out, txt + '\n')
     print(txt)
     return 0
 
