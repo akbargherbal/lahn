@@ -30,6 +30,8 @@ ALLOWLIST=(
   scripts/yue2_check.py
   scripts/yue2_export.py
   scripts/line_helper.py
+  scripts/plan_scaffold.py
+  scripts/plan_worksheet.py
   scripts/plan_compile.py
   scripts/verify_provenance.py
   scripts/YUE2_ABC_LICENSE.txt

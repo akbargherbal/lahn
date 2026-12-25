@@ -23,6 +23,17 @@ class SkillDocsTest(unittest.TestCase):
             "line_helper.py",
             "plan_compile.py",
             "verify_provenance.py",
+            "plan_scaffold.py",
+            "plan_worksheet.py",
+            "--needs-file",
+            "full_bank",
+            "partial_bank",
+            "manual_provenance_unverified",
+            "motif_returns",
+            "المسار السريع",
+            "أخطاء شائعة تكلّف وقتًا",
+            "متوسط طبقة الذروة",
+            "سماع المالك",
             "% section:",
             "% provenance:",
             "مساعد السطر",
@@ -40,6 +51,7 @@ class SkillDocsTest(unittest.TestCase):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn("% أصل السطر", text)
         self.assertIn("لا تجعل تعليق الأصل قسمًا", text)
+        self.assertNotIn("تحسّها منسوخة", text)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

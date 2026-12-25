@@ -35,6 +35,7 @@ FORBIDDEN = [
     'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
     'scripts/test_yue2.py', 'scripts/test_plan_compile.py', 'scripts/test_verify_provenance.py',
+    'scripts/test_plan_worksheet.py', 'scripts/test_plan_scaffold.py',
     'docs/الفاحص-والعتبات.md', 'docs/data-tiers.md', 'docs/data-inventory.md',
     '.git', '__pycache__',
 ]
@@ -96,6 +97,7 @@ class InstallTests(unittest.TestCase):
         for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
                     'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
                     'scripts/yue2_export.py', 'scripts/line_helper.py',
+                    'scripts/plan_scaffold.py', 'scripts/plan_worksheet.py',
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
                     'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl',
@@ -275,6 +277,43 @@ class InstallTests(unittest.TestCase):
                                 timeout=180, env=env)
             self.assertEqual(vp.returncode, 0, vp.stderr)
             self.assertTrue(json.loads(vp.stdout).get('pass'))
+            # scaffold + worksheet run from the installed copy too
+            poem = work / 'poem.txt'
+            poem.write_text(
+                'style prompt, Maqam Ajam\nLyrics:\n---\n'
+                '[Verse 1 | vocals]\nيَا أَيُّهَا الْمُغْتَابُنَا\n'
+                'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا...\n', encoding='utf-8')
+            scaffold_out = work / 'scaffold.json'
+            sp = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_scaffold.py'),
+                                 '--source', str(poem), '--meter', '4/4', '--key', 'Bb',
+                                 '--bpm', '96', '--out', str(scaffold_out), '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=120, env=env)
+            self.assertEqual(sp.returncode, 0, sp.stderr or sp.stdout)
+            scaffold = json.loads(sp.stdout)
+            self.assertEqual(len(scaffold.get('lines') or []), 2)
+            self.assertEqual(scaffold['lines'][0]['section'], 'verse')
+            self.assertEqual(scaffold_out.read_text(encoding='utf-8').strip(), sp.stdout.strip())
+            ws_input = work / 'ws_input.json'
+            ws_input.write_text(json.dumps({
+                'meter': '4/4', 'key': 'Bb', 'bpm': 96,
+                'lines': [{'line': 1, 'section': 'verse', 'role': 'verse',
+                           'energy': 0.55, 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا'}],
+            }, ensure_ascii=False), encoding='utf-8')
+            ws_out = work / 'worksheet.json'
+            wp = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_worksheet.py'),
+                                 '--input', str(ws_input), '--out', str(ws_out),
+                                 '--compact', '--brief'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(wp.returncode, 0, wp.stderr or wp.stdout)
+            ws = json.loads(wp.stdout)
+            self.assertEqual(ws.get('status'), 'ok')
+            self.assertEqual(len(ws.get('lines') or []), 1)
+            self.assertTrue((ws['lines'][0].get('rhythm') or []))
+            self.assertTrue((ws['lines'][0].get('contour') or []))
+            self.assertTrue((ws['lines'][0].get('cadence') or []))
+            self.assertTrue(ws_out.is_file())
             yp = subprocess.run([sys.executable, str(dest / 'scripts' / 'yue2_check.py'),
                                  str(native_out), '--compact'],
                                 cwd=str(work), capture_output=True, text=True, encoding='utf-8',
