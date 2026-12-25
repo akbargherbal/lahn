@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""test_plan_worksheet.py — tests for read-only line compatibility worksheet."""
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import abclib  # noqa: E402
+import plan_compile as PC  # noqa: E402
+import plan_worksheet as W  # noqa: E402
+import retrieve as R  # noqa: E402
+
+BANK_DIR = ROOT / 'bank'
+THRESH = ROOT / 'thresholds.json'
+
+
+def base_doc() -> dict:
+    return {
+        'meter': '4/4', 'key': 'D', 'bpm': 80,
+        'min_midi': 40, 'max_midi': 96, 'used': [],
+        'lines': [
+            {
+                'line': 1, 'section': 'verse', 'role': 'verse', 'energy': 0.55,
+                'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                'prev_end_midi': 60, 'target_last_midi': 60,
+            },
+            {
+                'line': 2, 'section': 'verse', 'role': 'verse', 'energy': 0.55,
+                'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                'melisma': {'positions': [3, 8]},
+            },
+        ],
+    }
+
+
+def _run_cli(*args, stdin=None):
+    return subprocess.run([sys.executable, str(HERE / 'plan_worksheet.py'), *args],
+                          input=stdin, capture_output=True, text=True,
+                          encoding='utf-8', timeout=240)
+
+
+class PlanWorksheetTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tdoc = R.load_thresholds(THRESH)
+        cls.bank = R.Bank(BANK_DIR, thresholds_doc=cls.tdoc, split='all')
+
+    def test_fit_preview_modes(self):
+        self.assertEqual(W._fit_preview([1, 2, 3], 3), ('exact', [1, 2, 3], 0, 0))
+        self.assertEqual(W._fit_preview([1, 2, 3, 4], 2), ('trim', [1, 2], 0, 2))
+        self.assertEqual(W._fit_preview([1, 2], 5), ('tile', [1, 2, 1, 2, 1], 3, 0))
+        self.assertEqual(W._fit_preview([1, 2], 0), ('trim', [], 0, 2))
+
+    def test_required_notes_match_compiler_and_melisma(self):
+        doc = base_doc()
+        rep = W.run_worksheet(doc, self.bank)
+        l1, l2 = rep['lines']
+        syl2 = abclib.syllabify_tokens(doc['lines'][1]['lyrics'])
+        tokens, positions, n_notes = PC._tokens_for_line(
+            syl2, doc['lines'][1]['melisma'], 2)
+        self.assertEqual(l1['syllable_count'], len(abclib.syllabify_tokens(doc['lines'][0]['lyrics'])))
+        self.assertEqual(l2['syllable_count'], len(syl2))
+        self.assertEqual(l2['n_notes'], n_notes)
+        self.assertEqual(l2['melisma_positions'], positions)
+        self.assertGreater(l2['n_notes'], l2['syllable_count'])
+
+    def test_exact_length_rows_first_and_previews_match_requirements(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        for line in rep['lines']:
+            for key, req_key in (('rhythm', 'required_len'), ('contour', 'required_steps')):
+                rows = line[key]
+                self.assertTrue(rows, key)
+                modes = [r['fit']['mode'] for r in rows]
+                if 'exact' in modes:
+                    first_non = next((i for i, m in enumerate(modes) if m != 'exact'), len(modes))
+                    self.assertNotIn('exact', modes[first_non:])
+                for r in rows:
+                    self.assertEqual(len(r['preview_durs_16' if key == 'rhythm' else 'preview_steps']),
+                                     r[req_key])
+                    if r['fit']['mode'] == 'exact':
+                        self.assertEqual(r['source_len' if key == 'rhythm' else 'steps_len'],
+                                         r[req_key])
+
+    def test_legal_start_ranges_stay_in_bounds(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        checked = 0
+        for line in rep['lines']:
+            for c in line['contour']:
+                if not c['fits_range']:
+                    self.assertIsNone(c['legal_start_range'])
+                    continue
+                lo, hi = c['legal_start_range']
+                self.assertLessEqual(lo, hi)
+                path = [0]
+                for st in c['preview_steps']:
+                    path.append(path[-1] + st)
+                for start in (lo, hi):
+                    pitches = [start + x for x in path]
+                    self.assertTrue(all(rep['header']['min_midi'] <= p <= rep['header']['max_midi']
+                                        for p in pitches))
+                    checked += 1
+        self.assertGreater(checked, 0)
+        # A contour wider than the allowed range must have no legal start.
+        geo = W._contour_geometry([20, -20], 40, 50, None)
+        self.assertFalse(geo['fits_range'])
+        self.assertIsNone(geo['legal_start_range'])
+
+    def test_near_previous_start_behavior(self):
+        doc = base_doc()
+        doc['lines'][0]['prev_end_midi'] = 62
+        rep = W.run_worksheet(doc, self.bank)
+        line = rep['lines'][0]
+        for c in line['contour']:
+            if not c['fits_range']:
+                continue
+            lo, hi = c['legal_start_range']
+            self.assertTrue(lo <= c['nearest_to_prev'] <= hi)
+            for s in c['near_prev_starts']:
+                self.assertTrue(lo <= s <= hi)
+                self.assertLessEqual(abs(s - 62), 2)
+            if c['nearest_to_prev'] is not None:
+                self.assertEqual(c['end_pitch_near_prev'],
+                                 c['nearest_to_prev'] + sum(c['preview_steps']))
+
+    def test_cadence_preview_uses_target_and_rejects_too_long(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        line1 = rep['lines'][0]
+        self.assertEqual(line1['cadence_preview_basis'], 'target_last_midi')
+        self.assertTrue(line1['cadence'])
+        for cd in line1['cadence']:
+            if not cd['valid_for_line']:
+                continue
+            self.assertEqual(cd['final_pitch'], 60)
+            self.assertEqual(cd['resulting_segment'][-1], 60)
+            seg = cd['resulting_segment']
+            for i in range(len(cd['steps'])):
+                self.assertEqual(seg[i], seg[i + 1] - cd['steps'][i])
+            self.assertEqual(cd['covers_notes'], len(cd['steps']) + 1)
+
+        short = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80,
+            'lines': [{'line': 1, 'section': 'verse', 'role': 'verse',
+                       'lyrics': 'مَا', 'target_last_midi': 60}],
+        }
+        rep_short = W.run_worksheet(short, self.bank)
+        sh_line = rep_short['lines'][0]
+        self.assertEqual(sh_line['n_notes'], 1)
+        invalids = [cd for cd in sh_line['cadence'] if not cd['valid_for_line']]
+        self.assertTrue(invalids)
+        for cd in invalids:
+            self.assertIsNone(cd['resulting_segment'])
+            self.assertIsNone(cd['final_pitch'])
+
+    def test_used_flags_and_no_choice_fields(self):
+        first = W.run_worksheet(base_doc(), self.bank)
+        used_ids = sorted({r['id'] for l in first['lines']
+                           for key in ('rhythm', 'contour', 'cadence')
+                           for r in l[key]})
+        doc = base_doc()
+        doc['used'] = used_ids
+        rep = W.run_worksheet(doc, self.bank)
+        used_set = set(used_ids)
+        forbidden = {'chosen', 'selected', 'recommended', 'pick', 'best'}
+        for line in rep['lines']:
+            for key in ('rhythm', 'contour', 'cadence'):
+                for row in line[key]:
+                    self.assertEqual(row['already_used'], row['id'] in used_set)
+                    self.assertFalse(forbidden & set(row))
+        self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
+
+    def test_deterministic_and_worksheet_does_not_choose(self):
+        doc = base_doc()
+        r1 = W.run_worksheet(doc, self.bank)
+        r2 = W.run_worksheet(doc, self.bank)
+        self.assertEqual(json.dumps(r1, sort_keys=True, ensure_ascii=False),
+                         json.dumps(r2, sort_keys=True, ensure_ascii=False))
+        # Each row has previews and fit effects but no selected plan source field.
+        for line in r1['lines']:
+            self.assertTrue(line['rhythm'] and line['contour'] and line['cadence'])
+            self.assertNotIn('plan_line', line)
+
+    def test_cli_exit_codes_out_and_brief(self):
+        with tempfile.TemporaryDirectory(prefix='worksheet_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            before = hashlib.sha256(inp.read_bytes()).hexdigest()
+            out = td / 'worksheet.json'
+            cp = _run_cli('--input', str(inp), '--compact', '--brief', '--out', str(out),
+                          '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            j = json.loads(cp.stdout)
+            self.assertEqual(j.get('status'), 'ok')
+            self.assertTrue(j.get('brief'))
+            self.assertTrue(out.exists())
+            self.assertEqual(out.read_text(encoding='utf-8').strip(), cp.stdout.strip())
+            self.assertEqual(hashlib.sha256(inp.read_bytes()).hexdigest(), before)
+
+            bad = td / 'bad.json'
+            bad.write_text('{not json', encoding='utf-8')
+            cp_bad = _run_cli('--input', str(bad), '--compact')
+            self.assertEqual(cp_bad.returncode, 1)
+            self.assertEqual((json.loads(cp_bad.stdout).get('error') or {}).get('code'),
+                             'invalid_input')
+
+            bad_schema = td / 'bad_schema.json'
+            bad_schema.write_text(json.dumps({'lines': []}), encoding='utf-8')
+            cp_schema = _run_cli('--input', str(bad_schema), '--compact')
+            self.assertEqual(cp_schema.returncode, 1)
+
+            cp_missing = _run_cli('--input', str(td / 'missing.json'), '--compact')
+            self.assertEqual(cp_missing.returncode, 2)
+            self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),
+                             'unavailable')
+
+    def test_cli_loads_bank_once(self):
+        with tempfile.TemporaryDirectory(prefix='worksheet_bank_', dir='/tmp/opencode') as tmp:
+            inp = Path(tmp) / 'input.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            buf = io.StringIO()
+            with mock.patch.object(R, 'Bank', wraps=R.Bank) as bank_cls:
+                with contextlib.redirect_stdout(buf):
+                    rc = W.main(['--input', str(inp), '--compact', '--brief',
+                                 '--bank', str(BANK_DIR), '--thresholds', str(THRESH)])
+            self.assertEqual(rc, 0)
+            self.assertEqual(bank_cls.call_count, 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

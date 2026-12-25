@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""plan_worksheet.py — ورقة خيارات توافق للقراءة فقط بين المكتبي ومترجم الخطة.
+
+تعطي لكل سطر مقاطعَه وعدد نواته المطلوب (مع المليسما)، ثم:
+  - مرشحي قوالب إيقاع من المكتبي مع طول القالب/المطلوب وأثر الملاءمة (exact/trim/tile) ومعاينة المدد،
+  - مرشحي كنتور مع طول الخطوات/المطلوب وأثر الملاءمة، ونطاق بدء الطبقة القانوني داخل المدى،
+    وأقرب بداية لنهاية السطر السابق إن أعطيت، ومدى نغمة النهاية،
+  - مرشحي قفلة مع النغمة الأخيرة/المقطع الناتج من نغمة نهاية مرجعية أو target_last_midi.
+لا تختار الأداة بطاقة ولا نغمة ولا موضع مليسما، ولا ترتّب حسب التحذيرات أو جمال مفترض،
+ولا تكتب خطة؛ المعاينات للعرض فقط ويقرر الوكيل ما يطبّقه صراحةً.
+
+الاستعمال:
+  python3 scripts/plan_worksheet.py --input lines.json --out worksheet.json --compact
+  python3 scripts/plan_worksheet.py --input lines.json --brief
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import abclib  # noqa: E402
+import plan_compile as PC  # noqa: E402
+import retrieve as R  # noqa: E402
+
+VERSION = 1
+
+
+class WorksheetError(ValueError):
+    """مدخل ورقة الخيارات غير صالح."""
+
+
+def _int_value(v, label: str, *, minimum: int | None = None, maximum: int | None = None) -> int:
+    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+        raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.')
+    try:
+        n = int(v)
+    except (TypeError, ValueError) as exc:
+        raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.') from exc
+    if isinstance(v, float) and v != n:
+        raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.')
+    if minimum is not None and n < minimum:
+        raise WorksheetError(f'{label} يجب أن يكون >= {minimum}.')
+    if maximum is not None and n > maximum:
+        raise WorksheetError(f'{label} يجب أن يكون <= {maximum}.')
+    return n
+
+
+def _num_value(v, label: str) -> float:
+    if isinstance(v, bool):
+        raise WorksheetError(f'{label} يجب أن يكون رقمًا.')
+    try:
+        return float(v)
+    except (TypeError, ValueError) as exc:
+        raise WorksheetError(f'{label} يجب أن يكون رقمًا.') from exc
+
+
+def _short_why(c) -> str:
+    why = c.get('why') or []
+    if isinstance(why, list):
+        why = why[0] if why else ''
+    text = ' '.join(str(why).split())
+    return text[:180] + ('...' if len(text) > 180 else '')
+
+
+def _fit_preview(source: list, target_len: int) -> tuple[str, list, int, int]:
+    """Return (mode, preview_list, added, removed) matching plan_compile cycle semantics."""
+    if not isinstance(source, list):
+        source = []
+    n = len(source)
+    if target_len == 0:
+        return ('exact' if n == 0 else 'trim'), [], 0, n
+    if n == target_len:
+        return 'exact', list(source), 0, 0
+    if n > target_len:
+        return 'trim', list(source[:target_len]), 0, n - target_len
+    reps = (target_len + n - 1) // n if n else 0
+    preview = (list(source) * reps)[:target_len] if n else []
+    return 'tile', preview, target_len - n, 0
+
+
+def _fit_obj(mode: str, added: int, removed: int) -> dict:
+    return {'mode': mode, 'added': added, 'removed': removed}
+
+
+def _contour_geometry(preview_steps: list[int], min_midi: int, max_midi: int,
+                      prev_end_midi) -> dict:
+    rel = [0]
+    for st in preview_steps:
+        rel.append(rel[-1] + st)
+    rel_min, rel_max = min(rel), max(rel)
+    lo = min_midi - rel_min
+    hi = max_midi - rel_max
+    fits = lo <= hi
+    out = {
+        'fits_range': fits,
+        'steps_delta': rel[-1],
+        'preview_pitches_relative': rel,
+    }
+    if not fits:
+        out.update({
+            'legal_start_range': None,
+            'near_prev_starts': [],
+            'nearest_to_prev': None,
+            'end_pitch_range': None,
+            'end_pitch_near_prev': None,
+        })
+        return out
+    lo, hi = int(lo), int(hi)
+    out['legal_start_range'] = [lo, hi]
+    out['end_pitch_range'] = [lo + rel[-1], hi + rel[-1]]
+    near = []
+    nearest = None
+    end_near = None
+    if prev_end_midi is not None:
+        p = int(round(prev_end_midi))
+        near_lo, near_hi = max(lo, p - 2), min(hi, p + 2)
+        if near_lo <= near_hi:
+            near = list(range(near_lo, near_hi + 1))
+        nearest = min(max(p, lo), hi)
+        end_near = nearest + rel[-1]
+    out['near_prev_starts'] = near
+    out['nearest_to_prev'] = nearest
+    out['end_pitch_near_prev'] = end_near
+    return out
+
+
+def _rhythm_row(c: dict, n_notes: int, used_set: set[str]) -> dict:
+    feat = c.get('features') or {}
+    tmpl = feat.get('template')
+    tmpl = list(tmpl) if isinstance(tmpl, list) else []
+    mode, preview, added, removed = _fit_preview(tmpl, n_notes)
+    return {
+        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'why': _short_why(c),
+        'meter': feat.get('meter'),
+        'template': tmpl,
+        'total_note_units_16': feat.get('total_note_units_16'),
+        'source_len': len(tmpl), 'required_len': n_notes,
+        'fit': _fit_obj(mode, added, removed),
+        'preview_durs_16': preview,
+        'already_used': c.get('id') in used_set,
+    }
+
+
+def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
+                 prev_end_midi, used_set: set[str]) -> dict:
+    feat = c.get('features') or {}
+    steps = feat.get('steps')
+    steps = list(steps) if isinstance(steps, list) else []
+    required = max(0, n_notes - 1)
+    mode, preview, added, removed = _fit_preview(steps, required)
+    geo = _contour_geometry(preview, min_midi, max_midi, prev_end_midi)
+    return {
+        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'why': _short_why(c),
+        'steps_len': len(steps), 'required_steps': required,
+        'fit': _fit_obj(mode, added, removed),
+        'preview_steps': preview,
+        'fits_range': geo['fits_range'],
+        'legal_start_range': geo['legal_start_range'],
+        'near_prev_starts': geo['near_prev_starts'],
+        'nearest_to_prev': geo['nearest_to_prev'],
+        'end_pitch_range': geo['end_pitch_range'],
+        'end_pitch_near_prev': geo['end_pitch_near_prev'],
+        'already_used': c.get('id') in used_set,
+    }
+
+
+def _cadence_row(c: dict, n_notes: int, reference_last, min_midi: int,
+                 max_midi: int, used_set: set[str]) -> dict:
+    feat = c.get('features') or {}
+    steps = feat.get('steps')
+    steps = list(steps) if isinstance(steps, list) else []
+    k = len(steps) + 1
+    valid_for_line = k <= n_notes
+    segment = None
+    final_pitch = None
+    fits = None
+    if reference_last is not None and valid_for_line:
+        try:
+            last_p = int(round(float(reference_last)))
+        except (TypeError, ValueError):
+            last_p = None
+        if last_p is not None:
+            seg = [0] * k
+            seg[-1] = last_p
+            for i in range(k - 2, -1, -1):
+                seg[i] = seg[i + 1] - int(steps[i])
+            segment = seg
+            final_pitch = last_p
+            fits = all(min_midi <= p <= max_midi for p in seg)
+    return {
+        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'why': _short_why(c),
+        'steps': steps, 'covers_notes': k,
+        'valid_for_line': valid_for_line,
+        'resulting_segment': segment,
+        'final_pitch': final_pitch,
+        'segment_in_range': fits,
+        'already_used': c.get('id') in used_set,
+    }
+
+
+def _line_params(ldoc: dict, idx: int, header: dict) -> dict:
+    if not isinstance(ldoc, dict):
+        raise WorksheetError(f'lines[{idx}] يجب أن يكون كائنًا.')
+    line_no = _int_value(ldoc.get('line', idx + 1), f'lines[{idx}].line', minimum=1)
+    lyrics = ldoc.get('lyrics', ldoc.get('text'))
+    if not isinstance(lyrics, str) or not lyrics.strip():
+        raise WorksheetError(f'line {line_no}: lyrics مطلوبة (نص عربي غير فارغ).')
+    syllables = abclib.syllabify_tokens(lyrics)
+    if not syllables:
+        raise WorksheetError(f'line {line_no}: لا مقاطع في lyrics.')
+    mel = ldoc.get('melisma')
+    mel_count = ldoc.get('melisma_count')
+    if mel is not None and mel_count is not None:
+        raise WorksheetError(f'line {line_no}: استعمل melisma.positions أو melisma_count لا كليهما.')
+    if mel is not None:
+        tokens, positions, n_notes = PC._tokens_for_line(syllables, mel, line_no)
+    else:
+        if mel_count is None:
+            extra = 0
+        else:
+            extra = _int_value(mel_count, f'line {line_no}: melisma_count', minimum=0)
+        positions = []
+        n_notes = len(syllables) + extra
+        tokens = list(syllables) + ['_'] * extra
+    prev = ldoc.get('prev_end_midi')
+    if prev is not None:
+        prev = _num_value(prev, f'line {line_no}: prev_end_midi')
+    target_last = ldoc.get('target_last_midi')
+    if target_last is not None:
+        target_last = _num_value(target_last, f'line {line_no}: target_last_midi')
+    section = str(ldoc.get('section') or header.get('default_section') or 'verse').strip() or 'verse'
+    section = ' '.join(section.split())
+    role = ldoc.get('role') or section
+    energy = ldoc.get('energy')
+    if energy is not None:
+        energy = _num_value(energy, f'line {line_no}: energy')
+        if not (0.0 <= energy <= 1.0):
+            raise WorksheetError(f'line {line_no}: energy يجب أن يكون بين 0 و1.')
+    line_used_raw = ldoc.get('used') or []
+    if not isinstance(line_used_raw, list):
+        raise WorksheetError(f'line {line_no}: used يجب أن تكون قائمة.')
+    line_used = [str(x) for x in line_used_raw]
+    return {
+        'line': line_no, 'section': section, 'lyrics': lyrics,
+        'syllables': syllables, 'tokens': tokens,
+        'melisma_positions': positions, 'n_notes': n_notes,
+        'role': role, 'energy': energy, 'prev_end_midi': prev,
+        'target_last_midi': target_last, 'line_used': line_used,
+        'shape': ldoc.get('shape'), 'entry': ldoc.get('entry'),
+        'end_move': ldoc.get('end_move'), 'final_long': ldoc.get('final_long'),
+        'melisma_end': ldoc.get('melisma_end'),
+        'top': ldoc.get('top'),
+    }
+
+
+def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
+                  independent: bool = False) -> dict:
+    if not isinstance(doc, dict):
+        raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
+    meter = str(doc.get('meter') or '4/4').replace(' ', '')
+    try:
+        if abclib.meter_ticks(meter) <= 0:
+            raise ValueError
+    except Exception as exc:  # noqa: BLE001
+        raise WorksheetError(f'وزن غير صالح: {meter!r}') from exc
+    key = str(doc.get('key') or 'C').strip() or 'C'
+    bpm = _int_value(doc.get('bpm', 90), 'bpm', minimum=1)
+    min_midi = _int_value(doc.get('min_midi', PC.line_helper.VOCAL_MIN), 'min_midi')
+    max_midi = _int_value(doc.get('max_midi', PC.line_helper.VOCAL_MAX), 'max_midi')
+    if min_midi > max_midi:
+        raise WorksheetError('min_midi يجب أن يكون <= max_midi.')
+    raw_used = doc.get('used') or []
+    if not isinstance(raw_used, list):
+        raise WorksheetError('used يجب أن تكون قائمة.')
+    header_used = [str(x) for x in raw_used]
+    lines_in = doc.get('lines')
+    if not isinstance(lines_in, list) or not lines_in:
+        raise WorksheetError('lines يجب أن تكون قائمة غير فارغة.')
+
+    header = {
+        'meter': meter, 'key': key, 'bpm': bpm,
+        'min_midi': min_midi, 'max_midi': max_midi,
+        'default_section': doc.get('default_section'),
+    }
+    lib = R.Librarian(bank)
+    accum_seen: list[str] = []
+    out_lines = []
+    seen_line_nos = set()
+    for idx, ldoc in enumerate(lines_in):
+        p = _line_params(ldoc, idx, header)
+        line_no = p['line']
+        if line_no in seen_line_nos:
+            raise WorksheetError(f'رقم السطر مكرر: {line_no}')
+        seen_line_nos.add(line_no)
+        if top_override is not None:
+            top, _ = R._clamp_top(top_override, top_max=R.TOP_MAX)
+        elif p['top'] is not None:
+            top, _ = R._clamp_top(p['top'], top_max=R.TOP_MAX)
+        else:
+            top = 3
+        used_line = header_used + p['line_used']
+        used_set = set(used_line)
+        seen_line = [] if independent else list(accum_seen)
+        base = {'top': top, 'used': used_line, 'seen': seen_line}
+        if p['entry']:
+            base['entry'] = p['entry']
+        if p['shape']:
+            base['shape'] = p['shape']
+        if p['energy'] is not None:
+            base['energy'] = p['energy']
+        if p['role']:
+            base['role'] = p['role']
+
+        rhythm_need = dict(base, type='rhythm_template', meter=meter,
+                           n_syllables=len(p['syllables']))
+        contour_need = dict(base, type='contour', n_notes=p['n_notes'])
+        cadence_need = dict(base, type='cadence')
+        for k in ('end_move', 'final_long', 'melisma_end'):
+            if p[k] is not None:
+                cadence_need[k] = p[k]
+
+        r_resp = lib.retrieve(rhythm_need)
+        c_resp = lib.retrieve(contour_need)
+        d_resp = lib.retrieve(cadence_need)
+        rhythm_rows = [
+            _rhythm_row(c, p['n_notes'], used_set)
+            for g in (r_resp.get('groups') or []) for c in (g.get('candidates') or [])
+        ]
+        contour_rows = [
+            _contour_row(c, p['n_notes'], min_midi, max_midi,
+                         p['prev_end_midi'], used_set)
+            for g in (c_resp.get('groups') or []) for c in (g.get('candidates') or [])
+        ]
+        rhythm_rows.sort(key=lambda r: (0 if r['fit']['mode'] == 'exact' else 1,
+                                        -(r.get('score') or 0.0)))
+        contour_rows.sort(key=lambda r: (0 if r['fit']['mode'] == 'exact' else 1,
+                                         -(r.get('score') or 0.0)))
+
+        reference_last = p['target_last_midi']
+        basis = 'target_last_midi' if reference_last is not None else None
+        if reference_last is None and contour_rows:
+            top_c = contour_rows[0]
+            if top_c.get('end_pitch_near_prev') is not None:
+                reference_last = top_c['end_pitch_near_prev']
+                basis = 'top_contour_near_prev'
+            elif top_c.get('end_pitch_range'):
+                reference_last = sum(top_c['end_pitch_range']) / 2.0
+                basis = 'top_contour_end_mid'
+        cadence_rows = [
+            _cadence_row(c, p['n_notes'], reference_last, min_midi, max_midi, used_set)
+            for g in (d_resp.get('groups') or []) for c in (g.get('candidates') or [])
+        ]
+        if not independent:
+            for row in rhythm_rows + contour_rows + cadence_rows:
+                cid = row.get('id')
+                if cid and cid not in accum_seen:
+                    accum_seen.append(cid)
+
+        out_lines.append({
+            'line': line_no,
+            'section': p['section'],
+            'role': p['role'],
+            'syllable_count': len(p['syllables']),
+            'tokens_preview': p['tokens'][:6],
+            'melisma_positions': p['melisma_positions'],
+            'n_notes': p['n_notes'],
+            'rhythm': rhythm_rows,
+            'contour': contour_rows,
+            'cadence': cadence_rows,
+            'cadence_preview_basis': basis,
+            'preview_reference_last_pitch': reference_last,
+            'notes': [
+                'rhythm/contour previews are display-only tilings/trims; write an explicit '
+                'template/steps override in the plan to accept an adaptation.',
+                'the worksheet chooses nothing; pick cards and pitches yourself.',
+            ],
+        })
+
+    return {
+        'version': VERSION,
+        'tool': 'scripts/plan_worksheet.py',
+        'status': 'ok',
+        'header': {
+            'meter': meter, 'key': key, 'bpm': bpm,
+            'min_midi': min_midi, 'max_midi': max_midi,
+        },
+        'n_lines': len(out_lines),
+        'lines': out_lines,
+    }
+
+
+def _read_input(path: str) -> dict:
+    try:
+        text = Path(path).read_text(encoding='utf-8')
+    except OSError as exc:
+        raise OSError(f'تعذّر قراءة مدخل ورقة الخيارات: {exc}') from exc
+    try:
+        doc = json.loads(text)
+    except Exception as exc:  # noqa: BLE001
+        raise WorksheetError(f'JSON غير صالح: {exc}') from exc
+    if not isinstance(doc, dict):
+        raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
+    return doc
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description='ورقة خيارات توافق للقراءة فقط: بطاقات متوافقة + أثر الطول ونطاق الطبقة والقفلة (بلا اختيار).')
+    ap.add_argument('--input', required=True, help='ملف JSON لاحتياجات السطور (أو - لـstdin)')
+    ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl + blueprints.jsonl)')
+    ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'),
+                    help='ملف thresholds.json للترتيب/الحيوية')
+    ap.add_argument('--top', default=None, help='عدد المرشحين لكل نوع لكل سطر (3–5)')
+    ap.add_argument('--independent', action='store_true',
+                    help='لا تورّث seen بين الأسطر')
+    ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
+    ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
+    ap.add_argument('--brief', action='store_true',
+                    help='الاحتفاظ بصفوف مختصرة فقط (نفس الحقول المختصرة أصلًا)')
+    args = ap.parse_args(argv)
+
+    def _dump(rep: dict) -> str:
+        return json.dumps(rep, ensure_ascii=False,
+                          separators=(',', ':') if args.compact else None,
+                          indent=None if args.compact else 1)
+
+    try:
+        if args.input == '-':
+            try:
+                doc = json.loads(sys.stdin.read())
+            except Exception as exc:  # noqa: BLE001
+                raise WorksheetError(f'JSON غير صالح: {exc}') from exc
+            if not isinstance(doc, dict):
+                raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
+        else:
+            doc = _read_input(args.input)
+        top_override = None
+        if args.top is not None:
+            top_override = _int_value(args.top, '--top', minimum=1)
+        tdoc = R.load_thresholds(args.thresholds)
+        if tdoc is None:
+            raise OSError(f'thresholds غير متاح: {args.thresholds}')
+        bank = R.Bank(args.bank, thresholds_doc=tdoc, split='all')
+        rep = run_worksheet(doc, bank, top_override=top_override,
+                            independent=args.independent)
+        if args.brief:
+            rep = dict(rep, brief=True)
+    except WorksheetError as exc:
+        err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
+               'error': {'code': 'invalid_input', 'message': str(exc)}}
+        txt = _dump(err)
+        print(txt)
+        return 1
+    except Exception as exc:  # noqa: BLE001
+        err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
+               'error': {'code': 'unavailable', 'message': str(exc)}}
+        txt = _dump(err)
+        print(txt)
+        return 2
+    txt = _dump(rep)
+    if args.out:
+        Path(args.out).write_text(txt + '\n', encoding='utf-8')
+    print(txt)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

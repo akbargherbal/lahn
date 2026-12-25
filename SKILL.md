@@ -38,6 +38,7 @@ python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact --brief
 python3 "$SKILL/scripts/retrieve.py" --needs-file needs.jsonl --compact --brief
 python3 "$SKILL/scripts/check.py" work.abc --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/check.py" work.abc --by-line --compact --maqam "{MAQAM}"
+python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --compact
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json
 python3 "$SKILL/scripts/verify_provenance.py" --work work.abc --plan plan.json --compact
 python3 "$SKILL/scripts/yue2_export.py" work.abc -o score.abc --sidecar score.sidecar.json
@@ -46,6 +47,7 @@ python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sideca
 ```
 
 - **المكتبي** يرجع 3–5 بطاقات لكل سؤال، مع `why` و`adjust` و`adaptation_handles`. أضف `--brief` لمقارنة المرشحين بصفوف مختصرة وتوكنز أقل، ثم اطلب الحمولة الكاملة للمختار عند الحاجة. لعدة حاجات استعمل `--needs-file` (قائمة/JSONL بتحميل بنك واحد) و`--pool-top 6–12` فقط مع `--brief` عند الحاجة لمرشحين أكثر للتخطيط.
+- **ورقة الخيارات** `scripts/plan_worksheet.py` للقراءة فقط: تأخذ ملف احتياجات السطور (لكل سطر `line` و`section` و`lyrics` و`role` و`energy`، واختياريًا `prev_end_midi` و`target_last_midi` و`melisma.positions` أو `melisma_count`) وتحمّل البنك مرة واحدة ثم تعرض لكل سطر: عدد المقاطع والنوتات المطلوب، مرشحي قوالب الإيقاع مع طول القالب/المطلوب وأثر الملاءمة (`exact`/`trim`/`tile`) ومعاينة المدد، مرشحي الكنتور مع طول الخطوات/المطلوب وأثر الملاءمة ونطاق بدء الطبقة القانوني داخل المدى وأقرب بداية لنهاية السطر السابق ومدى نغمة النهاية، ومرشحي القفلة مع النغمة الأخيرة/المقطع الناتج. المعاينات للعرض فقط؛ اختر البطاقات والطبقات بنفسك واكتب التكييف الصريح في الخطة. الأداة لا تختار ولا ترتّب حسب التحذيرات ولا تكتب خطة.
 - **مترجم الخطة** `scripts/plan_compile.py` أداة ميكانيكية لكتابة `work.abc` من خطة JSON فيها لكل سطر: `line` و`section` و`lyrics`، ثم إما بطاقات مختارة (`rhythm.card` و`contour.card` مع `start_midi`، و`cadence.card` اختياريًا مع `override_last_midi`، و`melisma.positions` لمواضع `_`، و`entry_rest_16`)، وإما `free` بنغمات ومدد صريحة و`reason`. في رأس الخطة `provenance` (نص أو قائمة نصوص) لملاحظات القوس/الموتيف. الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تطبّق المختار حتميًا وتقسم المازورات وتبني `w:` وتكتب الأصل من العمليات الفعلية + بيان JSON.
 - **مدقق الأصل** `scripts/verify_provenance.py` يعيد ترجمة `plan.json` حتميًا ويقارن كل كتلة سطر في `work.abc` (القسم، الأصل، الموسيقى، `w:`) بالمخرَج المتوقع، ويعيد `verified_share` و`bank_line_share` و`free_line_share` ومواضع الاختلاف. استعمله قبل التصدير إن كتبت الخطة بـ`plan_compile.py`؛ رمز 0 = مطابق، 1 = عدم تطابق، 2 = ملف غير مقروء.
 - **الفاحص** يقبل/يرفض بنيويًا ويعطي تحذيرات رتابة. يقبل `--by-line` لجدول لكل سطر، و`--exclude-group` عند فحص مرجع قديم.
