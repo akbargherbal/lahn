@@ -4,19 +4,23 @@
 
 هذا الملف يحفظ «أثر» ما فُحص واستُنتج في الجلسة، مع مسارات GCS لإعادة التحميل. الأرقام مقيسة على الملفات وقت الجلسة.
 
+> **تصنيف الطبقات للاستمرارية (A = 177 قدوة 5/5، B = 438 بنك موسّع ~7.5/10 بكلماتها في مصدر OSTRIS، C = YT500 منجم ألحان بشرية بلا كلمات):** `docs/data-tiers.md`.
+
 ---
 
 ## 1) خريطة GCS
 
 | المسار | ما فيه | ملاحظات |
 |---|---|---|
-| `…/arabmaqamrock/datasets/five_stars/v1/` | `audio/{Ajam,Hijaz,Kurd,Nahawand}.tar`، `transcripts/<uuid>/`، `derived/a1/<uuid>/`، `corpus/`، `transcripts.zip` | `audio_uri` في الـpkl **لا يوجد** ككائن منفرد؛ الصوت داخل tars |
+| `…/TRANSCRIPTS/five_stars/v1/` | **نسخة موحّدة (2026-12-25)** من `arabmaqamrock/datasets/five_stars/v1/` | نفس البنية والحجم (1,213,076,219 بايت؛ 6,408 مدخلًا)؛ استخدمها بدل مسار `arabmaqamrock/datasets/…` |
+| `…/arabmaqamrock/datasets/five_stars/v1/` | `audio/{Ajam,Hijaz,Kurd,Nahawand}.tar`، `transcripts/<uuid>/`، `derived/a1/<uuid>/`، `corpus/`، `transcripts.zip` | المصدر الأصلي (باقٍ كما هو)؛ `audio_uri` في الـpkl **لا يوجد** ككائن منفرد؛ الصوت داخل tars |
 | `…/arabmaqamrock/datasets/five_stars/v1/derived/a1/` | 177 مجلدًا (`words.json`، `song.srt`، `song.vtt`) | محاذاة الكلمات |
 | `…/arabmaqamrock/datasets/five_stars/v1/corpus/` | `lyrics.jsonl` (177)، `manifest.jsonl` (177)، `audit.json` | |
 | `…/TRANSCRIPTS/v3_arabmaqamrock_dataset/` | 438 zip + `_index.json` (آخر تحديث 2026-12-24T10:47:35Z) | zip لكل تراك ~62–63 KB |
 | `…/TRANSCRIPTS/YT500/` | `_index.json`، `_manifest.jsonl` (495)، `YT500/abc/shard-01..25.json`، `YT500/shard-01..25/<id>.tar.gz` | `_paused_at.txt` و`_resume.md` **قديمة** (تقول 178/495) |
 | `…/yt_top_500_music_playlist/` | `audio/` (m4a)، `metadata/` (495 `*.info.json`)، `transcripts/2026-11-09/` | مصدر YT500 |
 | `…/lyrics/latest/` | `lyrics.db.gz` (~2MB مضغوط)، `manifest.json` | قاعدة كلمات 13 فنانًا |
+| `…/OSTRIS_Arabic_Suno_Finetuning/v3_arabmaqamrock_dataset.zip` | **2,530,501,579 بايت (2.36 GiB)**، رفع 2026-10-10 + `.sha256` | حسب خطة v3: **438 mp3 + 438 txt**؛ هنا **كلمات الـ438** (ليست في zips الترانزكربت). **لم يُنزَّل/يُتحقق بعد** |
 
 *(البادئة: `gs://akbar-december-2024-backup/`)*
 

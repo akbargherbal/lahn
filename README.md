@@ -1,9 +1,8 @@
 # لحن — مستودع العمل
 
-**تاريخ التجميع:** 2026-12-24 (قبل توقف الـVM)
+**تاريخ التجميع:** 2026-12-24 · **آخر تحديث:** 2026-12-25
+**المستودع:** `https://github.com/akbargherbal/lahn` (خاص، `main`) — انسخه على أي VM جديدة.
 **الهدف:** مهارة/خط إنتاج يخرج منه الوكيل **سكور غناء حيّ** (ABC + `w:`) لا بليدًا — ثم لاحقًا قاعدة بيانات تدريب لنموذج لغوي يكتب السكور.
-
-> هذا المستودع محلي (بدون remote). أنشئ remote على GitHub وادفع (`git remote add origin … && git push -u origin main`) عشان يبقى محفوظًا بعد الـVM.
 
 ---
 
@@ -16,6 +15,7 @@
 | `docs/abc_score_fundamentals.md` | دليل المصطلحات: hook / motif / riff / lick / fill / pedal point… |
 | `docs/لماذا-يصعب-على-النماذج-اللغوية-كتابة-سكور-ممتاز.md` | وثيقة المشكلة: «الصحيح ≠ الجيد» + خطوات العمل |
 | `docs/data-inventory.md` | **جرد مصادر GCS + كل الأرقام المقيسة** (المقامات، YT500، v3، قاعدة الكلمات، إحصاء الجمل والموتيفات) |
+| `docs/data-tiers.md` | **تصنيف طبقات البيانات A/B/C للاستمرارية**: 177 قدوة كاملة، 438 بنك موسّع (كلماتها في OSTRIS)، YT500 منجم ألحان؛ مصادر، حالة، ونواقص كل طبقة + أوامر إعادة التجهيز |
 | `data/177_abc_lyrics_dataset_enriched.pkl` | الداتاست المخصّب: 177 تراك (كلمات + محاذاة + نوتات + كوردات + أقسام) — 8.6MB |
 | `data/snapshots/` | لقطات فهارس GCS وقت الجلسة: `yt500_index.json`، `v3_arabmaqamrock_index.json` |
 | `track/` | ملفات تراكنا `kurd_antara_mullaq_21072026_007_982e3dca` كاملة: `audio/`، `lyrics/`، `*.lab`، `score.abc`، `*.mid`، `events.*`، `tokens.*`، `notation/` |
@@ -52,21 +52,26 @@
 
 ```
 gs://akbar-december-2024-backup/
-├── 177_abc_lyrics_dataset_enriched.pkl   (مجلد العمل: data/)
-├── arabmaqamrock/datasets/five_stars/v1/
-│   ├── audio/{Ajam,Hijaz,Kurd,Nahawand}.tar     (mp3 لكل تراك؛ ~250–290MB لكل ملف)
-│   ├── transcripts/<uuid>/                      (• هذا هو المطابق للـpkl: 467 نوتة لتراكنا)
-│   ├── derived/a1/<uuid>/words.json             (محاذاة 177 تراك)
-│   ├── corpus/{lyrics.jsonl, manifest.jsonl, audit.json}   (177)
-│   └── transcripts.zip
-├── TRANSCRIPTS/v3_arabmaqamrock_dataset/        (438 zip + _index.json)
-├── TRANSCRIPTS/YT500/
-│   ├── _index.json, _manifest.jsonl
-│   └── YT500/abc/shard-01..25.json              (ABC + ميتاداتا 495 تراك)
-│       YT500/shard-01..25/<id>.tar.gz           (ملفات الترانزكربت الخام)
+├── TRANSCRIPTS/
+│   ├── five_stars/v1/                             ← نسخة موحّدة (2026-12-25) للـ177 كاملة
+│   │   ├── transcripts/<uuid>/                    (• المطابق للـpkl: 467 نوتة لتراكنا)
+│   │   ├── derived/a1/<uuid>/words.json           (محاذاة 177 تراك)
+│   │   ├── corpus/{lyrics.jsonl, manifest.jsonl, audit.json}   (177)
+│   │   ├── audio/{Ajam,Hijaz,Kurd,Nahawand}.tar   (mp3 لكل تراك؛ ~250–290MB لكل ملف)
+│   │   └── transcripts.zip
+│   ├── v3_arabmaqamrock_dataset/                  (438 zip + _index.json؛ بلا كلمات/محاذاة)
+│   └── YT500/
+│       ├── _index.json, _manifest.jsonl
+│       └── YT500/abc/shard-01..25.json            (ABC + ميتاداتا 495 تراك؛ بلا كلمات)
+│           YT500/shard-01..25/<id>.tar.gz         (ملفات الترانزكربت الخام)
+├── OSTRIS_Arabic_Suno_Finetuning/
+│   └── v3_arabmaqamrock_dataset.zip               (2.36GiB؛ 438 mp3 + 438 txt = كلمات طبقة B)
+├── arabmaqamrock/datasets/five_stars/v1/          (المصدر الأصلي للنسخة أعلاه — باقٍ)
 ├── yt_top_500_music_playlist/{audio,metadata,transcripts}/
 └── lyrics/latest/lyrics.db.gz
 ```
+
+**الطبقات (تفصيلها في `docs/data-tiers.md`):** A = 177 تراكًا (5/5) → `refs/` والقدوة؛ B = 438 (تشمل الـ177، ~7.5/10) → توسيع بنك اللحن، كلماتها في `OSTRIS…/v3_arabmaqamrock_dataset.zip` والمحاذاة موجودة للـ177 فقط؛ C = YT500 (491 ABC بشرية بلا كلمات) → منجم موتيفات/قفلات بوب.
 
 أمثلة إعادة تحميل:
 
@@ -78,8 +83,8 @@ gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/_index.json
 gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset/_index.json' .
 # قاعدة الكلمات
 gcloud storage cp 'gs://akbar-december-2024-backup/lyrics/latest/lyrics.db.gz' . && gunzip lyrics.db.gz
-# ترانزكربت تراكنا (النسخة المطابقة للـpkl)
-gcloud storage cp -r 'gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/transcripts/982e3dca-3146-43b6-9c73-e2a810c128a6/' transcript_467/
+# ترانزكربت تراكنا (النسخة المطابقة للـpkl — من النسخة الموحّدة)
+gcloud storage cp -r 'gs://akbar-december-2024-backup/TRANSCRIPTS/five_stars/v1/transcripts/982e3dca-3146-43b6-9c73-e2a810c128a6/' transcript_467/
 # zips v3 لأي تراك
 gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset/<name>.zip' .
 ```
@@ -99,6 +104,7 @@ gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_
 
 ## ٦) وين وقفنا والخطوة الجاية
 
+- **طبقات البيانات (2026-12-25، `docs/data-tiers.md`):** A = 177 (تقييم 5/5؛ قدوة كل شيء و`refs/`)؛ B = 438 (تشمل الـ177؛ ~7.5/10؛ توسيع بنك اللحن؛ النوتات في `TRANSCRIPTS/v3_arabmaqamrock_dataset/` والكلمات في `OSTRIS…/v3_arabmaqamrock_dataset.zip`، والمحاذاة للـ177 فقط)؛ C = YT500 (491 ABC بشرية بلا كلمات؛ منجم موتيفات/قفلات بوب). نُسخ مجلد `five_stars` كاملًا إلى `TRANSCRIPTS/five_stars/` لتوحيد المسارات.
 - **الخطة (`PLAN.md`)**: المرحلة 1 (بناء `refs/` من الـpkl + `abclib.py` + `intake`) → 2 (`stats.py` + `thresholds.json`) → 3 (`check.py` + `corrupt.py` + `test_check.py`) → 4 تحديث `SKILL.md` → 5 اختبار A/B سماعي مع المستخدم → 6 تحزيم `.skill` → 7 خطة بديلة (تدريب/LoRA، يحتاج GPU).
 - **الاتجاه الأحدث (غير مُدرج بعد في `PLAN.md`)**: «مصنع بيانات تدريب» بإعادة استخدام منهجية: YT500 (ألحان بشرية حقيقية) + الـ177 (قصائد عربية + `w:`) → بنك جمل/موتيفات/قفلات مُطَبَّع + قواعد تلحيم (نقل للمفتاح، إزاحة الدخول، تعديل القفلة، توزيع الكلمات، درز، سجل أصل) + فاحص + عينة سماع.
 - **لم يُكتب بعد أي كود للحزمة** (`abclib.py`، `intake.py`، `stats.py`، `check.py`…) ولا بُنيت `refs/`.
