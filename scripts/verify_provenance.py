@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify_provenance.py — التحقق من أصل (provenance) ملف عمل مقابل خطته.
+
+يعيد ترجمة plan.json حتميًا بـplan_compile، ثم يقارن كل كتلة سطر في work.abc
+(تعليق `% section:` إن وُجد، `% provenance:`، سطر الموسيقى، سطر `w:`) بالمخرَج
+المتوقع. النجاح يعني أن ادعاءات البطاقات في الملف ناتجة فعلًا من الخطة ومن
+البطاقات المطبَّقة، لا نصوصًا حرة.
+
+الاستعمال:
+  python3 scripts/verify_provenance.py --work work.abc --plan plan.json --compact
+  python3 scripts/verify_provenance.py --work work.abc --plan plan.json --out report.json
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import plan_compile as PC  # noqa: E402
+
+
+def _parse_blocks(text: str) -> list[dict]:
+    lines = text.splitlines()
+    blocks: list[dict] = []
+    section = None
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if s.startswith('% section:'):
+            section = s.split(':', 1)[1].strip()
+            i += 1
+            continue
+        if s.startswith('% provenance:'):
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            music = lines[j].strip() if j < len(lines) else ''
+            k = j + 1
+            while k < len(lines) and not lines[k].strip():
+                k += 1
+            wline = lines[k].strip() if k < len(lines) else ''
+            raw = '\n'.join([s, music, wline]) + '\n'
+            blocks.append({
+                'section': section,
+                'provenance': s,
+                'music': music,
+                'w': wline,
+                'block_sha256': hashlib.sha256(raw.encode('utf-8')).hexdigest(),
+            })
+            i = k + 1
+            continue
+        i += 1
+    return blocks
+
+
+def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
+    exp_text, manifest = PC.compile_plan(plan, bank_dir)
+    exp_blocks = _parse_blocks(exp_text)
+    act_blocks = _parse_blocks(work_text)
+    issues: list[dict] = []
+    lines_report: list[dict] = []
+    verified = 0
+    mlines = manifest.get('lines') or []
+    for idx, exp in enumerate(exp_blocks):
+        mline = mlines[idx] if idx < len(mlines) else {}
+        act = act_blocks[idx] if idx < len(act_blocks) else None
+        ok = False
+        fields = []
+        if act is None:
+            fields = ['missing_block']
+        else:
+            for field in ('section', 'provenance', 'music', 'w'):
+                if act.get(field) != exp.get(field):
+                    fields.append(field)
+            ok = not fields
+        if ok:
+            verified += 1
+        else:
+            issues.append({'line': mline.get('line', idx + 1), 'code': 'line_mismatch',
+                           'fields': fields})
+        lines_report.append({
+            'line': mline.get('line', idx + 1),
+            'section': mline.get('section'),
+            'source': mline.get('source'),
+            'cards': mline.get('cards'),
+            'verified': ok,
+            'provenance': mline.get('provenance'),
+        })
+    if len(act_blocks) > len(exp_blocks):
+        issues.append({'code': 'extra_blocks', 'count': len(act_blocks) - len(exp_blocks)})
+    if work_text != exp_text and not issues:
+        issues.append({'code': 'work_text_mismatch',
+                       'message': 'الملف يختلف عن ناتج ترجمة الخطة (ترويسة أو سطور إضافية).'})
+    n_lines = len(exp_blocks)
+    summary = {
+        'n_lines': n_lines,
+        'verified_lines': verified,
+        'verified_share': (verified / n_lines) if n_lines else 0.0,
+        'bank_lines': manifest['summary']['bank_lines'],
+        'free_lines': manifest['summary']['free_lines'],
+        'bank_line_share': manifest['summary']['bank_line_share'],
+        'free_line_share': manifest['summary']['free_line_share'],
+    }
+    ok_all = (not issues) and verified == n_lines and n_lines > 0
+    return {
+        'version': 1,
+        'checker': 'scripts/verify_provenance.py',
+        'status': 'ok' if ok_all else 'mismatch',
+        'pass': ok_all,
+        'summary': summary,
+        'issues': issues,
+        'lines': lines_report,
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description='تحقق من provenance ملف عمل مقابل خطة plan_compile (إعادة ترجمة حتمية).')
+    ap.add_argument('--work', required=True, help='ملف work.abc')
+    ap.add_argument('--plan', required=True, help='مسار plan.json أو JSON مباشر أو - لـstdin')
+    ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
+    ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
+    ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
+    args = ap.parse_args(argv)
+
+    def _emit(rep: dict, code: int) -> int:
+        txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1)
+        if args.out:
+            Path(args.out).write_text(txt + '\n', encoding='utf-8')
+        print(txt)
+        return code
+
+    try:
+        work_text = Path(args.work).read_text(encoding='utf-8')
+    except OSError as exc:
+        return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
+                      'status': 'error', 'pass': False,
+                      'error': {'code': 'work_unreadable', 'message': str(exc)}}, 2)
+    try:
+        plan = PC._read_json_arg(args.plan, 'plan')
+    except PC.PlanError as exc:
+        return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
+                      'status': 'error', 'pass': False,
+                      'error': {'code': 'invalid_plan', 'message': str(exc)}}, 1)
+    except OSError as exc:
+        return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
+                      'status': 'error', 'pass': False,
+                      'error': {'code': 'plan_unreadable', 'message': str(exc)}}, 2)
+    try:
+        rep = verify(work_text, plan, args.bank)
+    except PC.PlanError as exc:
+        return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
+                      'status': 'error', 'pass': False,
+                      'error': {'code': 'invalid_plan', 'message': str(exc)}}, 1)
+    except OSError as exc:
+        return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
+                      'status': 'error', 'pass': False,
+                      'error': {'code': 'bank_unavailable', 'message': str(exc)}}, 2)
+    return _emit(rep, 0 if rep['pass'] else 1)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

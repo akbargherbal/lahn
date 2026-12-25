@@ -38,6 +38,7 @@ python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact --brief
 python3 "$SKILL/scripts/check.py" work.abc --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/check.py" work.abc --by-line --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json
+python3 "$SKILL/scripts/verify_provenance.py" --work work.abc --plan plan.json --compact
 python3 "$SKILL/scripts/yue2_export.py" work.abc -o score.abc --sidecar score.sidecar.json
 python3 "$SKILL/scripts/yue2_check.py" score.abc --compact
 python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sidecar score.sidecar.json
@@ -45,6 +46,7 @@ python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sideca
 
 - **المكتبي** يرجع 3–5 بطاقات لكل سؤال، مع `why` و`adjust` و`adaptation_handles`. أضف `--brief` لمقارنة المرشحين بصفوف مختصرة وتوكنز أقل، ثم اطلب الحمولة الكاملة للمختار عند الحاجة.
 - **مترجم الخطة** `scripts/plan_compile.py` أداة ميكانيكية لكتابة `work.abc` من خطة JSON فيها لكل سطر: `line` و`section` و`lyrics`، ثم إما بطاقات مختارة (`rhythm.card` و`contour.card` مع `start_midi`، و`cadence.card` اختياريًا مع `override_last_midi`، و`melisma.positions` لمواضع `_`، و`entry_rest_16`)، وإما `free` بنغمات ومدد صريحة و`reason`. الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تطبّق المختار حتميًا وتقسم المازورات وتبني `w:` وتكتب الأصل من العمليات الفعلية + بيان JSON.
+- **مدقق الأصل** `scripts/verify_provenance.py` يعيد ترجمة `plan.json` حتميًا ويقارن كل كتلة سطر في `work.abc` (القسم، الأصل، الموسيقى، `w:`) بالمخرَج المتوقع، ويعيد `verified_share` و`bank_line_share` و`free_line_share` ومواضع الاختلاف. استعمله قبل التصدير إن كتبت الخطة بـ`plan_compile.py`؛ رمز 0 = مطابق، 1 = عدم تطابق، 2 = ملف غير مقروء.
 - **الفاحص** يقبل/يرفض بنيويًا ويعطي تحذيرات رتابة. يقبل `--by-line` لجدول لكل سطر، و`--exclude-group` عند فحص مرجع قديم.
 - **المصدّر** يكتب `Ins` سكتات، ويضيف مازورة `Z|` ختامية إن لم تكن في ملف العمل (فقد يزيد عدد المازورات واحدة).
 - **مساعد السطر** `scripts/line_helper.py` بثلاثة أوامر:
@@ -194,6 +196,8 @@ python3 "$SKILL/scripts/check.py" work.abc --by-line --compact --maqam "{MAQAM}"
 المكتبي يرجع `target_type` و`warning_codes` و`locations` و`candidates[]`. بدّل البطاقة أو الجزء في المواضع نفسها فقط ثم أعد الفحص. للتحذيرات الكلية (نسب القوالب/المدى/الطبقات) اختر الأسطر الأكثر مساهمة من `--by-line` وكيّفها موضعيًا؛ لا «تصلح» عشوائيًا ولا تعد كتابة السكور كله. **ثلاث محاولات موضعية على الأكثر**؛ إن بقي التحذير فاذكره ولا تدّعِ أنه زال.
 
 ### 6. صدّر وسلّم
+
+إن استعملت `plan_compile.py` فشغّل `verify_provenance.py --work work.abc --plan plan.json --compact` قبل التصدير وتأكد أن رمز الخروج 0.
 
 ```bash
 python3 "$SKILL/scripts/yue2_export.py" work.abc -o score.abc --sidecar score.sidecar.json

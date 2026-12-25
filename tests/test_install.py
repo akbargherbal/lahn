@@ -34,7 +34,7 @@ FORBIDDEN = [
     'scripts/test_retrieve.py', 'scripts/test_check.py', 'scripts/phase4b_compose.py',
     'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
-    'scripts/test_yue2.py',
+    'scripts/test_yue2.py', 'scripts/test_plan_compile.py', 'scripts/test_verify_provenance.py',
     'docs/الفاحص-والعتبات.md', 'docs/data-tiers.md', 'docs/data-inventory.md',
     '.git', '__pycache__',
 ]
@@ -95,7 +95,9 @@ class InstallTests(unittest.TestCase):
         listed = listed_files()
         for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
                     'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
-                    'scripts/yue2_export.py', 'scripts/line_helper.py', 'scripts/YUE2_ABC_LICENSE.txt',
+                    'scripts/yue2_export.py', 'scripts/line_helper.py',
+                    'scripts/plan_compile.py', 'scripts/verify_provenance.py',
+                    'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
@@ -245,6 +247,34 @@ class InstallTests(unittest.TestCase):
                                 timeout=120, env=env)
             self.assertEqual(hp.returncode, 0, hp.stderr)
             self.assertTrue(json.loads(hp.stdout).get('lines'))
+            # plan compiler + provenance verifier run from the installed copy
+            plan_doc = {
+                'title': 'installed', 'meter': '4/4', 'key': 'Bb', 'bpm': 96,
+                'lines': [{
+                    'line': 1, 'section': 'verse',
+                    'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                    'rhythm': {'card': 'rt:00003'},
+                    'contour': {'card': 'ct:ref_037:L01', 'start_midi': 60},
+                    'entry_rest_16': 4,
+                }],
+            }
+            plan_path = work / 'plan.json'
+            plan_path.write_text(json.dumps(plan_doc, ensure_ascii=False), encoding='utf-8')
+            plan_work = work / 'plan_work.abc'
+            plan_manifest = work / 'manifest.json'
+            pp = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_compile.py'),
+                                 '--plan', str(plan_path), '--out', str(plan_work),
+                                 '--manifest', str(plan_manifest)],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(pp.returncode, 0, pp.stderr)
+            self.assertTrue(plan_work.is_file() and plan_manifest.is_file())
+            vp = subprocess.run([sys.executable, str(dest / 'scripts' / 'verify_provenance.py'),
+                                 '--work', str(plan_work), '--plan', str(plan_path), '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(vp.returncode, 0, vp.stderr)
+            self.assertTrue(json.loads(vp.stdout).get('pass'))
             yp = subprocess.run([sys.executable, str(dest / 'scripts' / 'yue2_check.py'),
                                  str(native_out), '--compact'],
                                 cwd=str(work), capture_output=True, text=True, encoding='utf-8',

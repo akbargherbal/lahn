@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""test_verify_provenance.py — tests for the provenance verifier.
+
+Run: python3 scripts/test_verify_provenance.py
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import plan_compile as PC  # noqa: E402
+import test_plan_compile as TP  # noqa: E402
+import verify_provenance as V  # noqa: E402
+
+BANK = ROOT / 'bank'
+
+
+def run_cli(*args):
+    return subprocess.run([sys.executable, str(HERE / 'verify_provenance.py'), *args],
+                          capture_output=True, text=True, encoding='utf-8', timeout=120)
+
+
+class VerifyProvenanceTest(unittest.TestCase):
+    def setUp(self):
+        self.plan = TP.base_plan()
+        self.text, self.manifest = PC.compile_plan(self.plan, BANK)
+
+    def test_compiled_plan_passes_and_reports_shares(self):
+        rep = V.verify(self.text, self.plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['status'], 'ok')
+        self.assertEqual(rep['summary']['n_lines'], 3)
+        self.assertEqual(rep['summary']['verified_lines'], 3)
+        self.assertAlmostEqual(rep['summary']['verified_share'], 1.0)
+        self.assertEqual(rep['summary']['bank_lines'], 2)
+        self.assertEqual(rep['summary']['free_lines'], 1)
+        self.assertAlmostEqual(rep['summary']['bank_line_share'], 2 / 3)
+        self.assertTrue(all(r['verified'] for r in rep['lines']))
+        self.assertEqual(rep['lines'][2]['source'], 'free')
+
+    def test_edit_note_or_provenance_fails(self):
+        edited = self.text.replace('C4C4_D4C4F,4=D4|', 'C4C4_D4C4F,4=E4|', 1)
+        self.assertNotEqual(edited, self.text)
+        rep = V.verify(edited, self.plan, BANK)
+        self.assertFalse(rep['pass'])
+        self.assertEqual(rep['status'], 'mismatch')
+        self.assertTrue(any(i.get('code') == 'line_mismatch' and 'music' in i.get('fields', [])
+                            for i in rep['issues']))
+        self.assertLess(rep['summary']['verified_share'], 1.0)
+
+        edited_prov = self.text.replace('rhythm rt:00003;', 'rhythm rt:99999;', 1)
+        rep2 = V.verify(edited_prov, self.plan, BANK)
+        self.assertFalse(rep2['pass'])
+        self.assertTrue(any('provenance' in i.get('fields', []) for i in rep2['issues']))
+
+        edited_w = self.text.replace('w: يَا أَ يُّ هَا', 'w: يَا أَ يُّ هَا _', 1)
+        rep3 = V.verify(edited_w, self.plan, BANK)
+        self.assertFalse(rep3['pass'])
+
+        edited_header = self.text.replace('K:Bb', 'K:C', 1)
+        rep4 = V.verify(edited_header, self.plan, BANK)
+        self.assertFalse(rep4['pass'])
+
+    def test_unknown_card_and_free_lines(self):
+        bad_plan = TP.base_plan()
+        bad_plan['lines'][0]['rhythm']['card'] = 'rt:no_such_card'
+        with self.assertRaises(PC.PlanError):
+            V.verify(self.text, bad_plan, BANK)
+
+        # Free-only plan still verifies, with free share 1.0 and bank share 0.0.
+        plan = TP.base_plan()
+        plan['lines'] = [plan['lines'][2]]
+        text, _ = PC.compile_plan(plan, BANK)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['summary']['bank_lines'], 0)
+        self.assertEqual(rep['summary']['free_lines'], 1)
+        self.assertAlmostEqual(rep['summary']['free_line_share'], 1.0)
+        self.assertAlmostEqual(rep['summary']['bank_line_share'], 0.0)
+
+    def test_cli_exit_codes_and_out(self):
+        with tempfile.TemporaryDirectory(prefix='verify_prov_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            work_path = td / 'work.abc'
+            out_path = td / 'report.json'
+            plan_path.write_text(json.dumps(self.plan, ensure_ascii=False), encoding='utf-8')
+            work_path.write_text(self.text, encoding='utf-8')
+
+            cp = run_cli('--work', str(work_path), '--plan', str(plan_path),
+                         '--bank', str(BANK), '--compact', '--out', str(out_path))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            rep = json.loads(cp.stdout)
+            self.assertTrue(rep['pass'])
+            self.assertEqual(json.loads(out_path.read_text(encoding='utf-8')), rep)
+
+            bad_work = td / 'bad.abc'
+            bad_work.write_text(self.text.replace('C4C4_D4C4F,4=D4|', 'C4C4_D4C4F,4=E4|', 1),
+                                encoding='utf-8')
+            cp_bad = run_cli('--work', str(bad_work), '--plan', str(plan_path),
+                             '--bank', str(BANK), '--compact')
+            self.assertEqual(cp_bad.returncode, 1)
+            self.assertFalse(json.loads(cp_bad.stdout)['pass'])
+
+            bad_plan = TP.base_plan()
+            bad_plan['lines'][0]['rhythm']['card'] = 'rt:no_such_card'
+            bad_plan_path = td / 'bad_plan.json'
+            bad_plan_path.write_text(json.dumps(bad_plan, ensure_ascii=False), encoding='utf-8')
+            cp_bad_plan = run_cli('--work', str(work_path), '--plan', str(bad_plan_path),
+                                  '--bank', str(BANK), '--compact')
+            self.assertEqual(cp_bad_plan.returncode, 1)
+
+            cp_missing_work = run_cli('--work', str(td / 'missing.abc'),
+                                      '--plan', str(plan_path), '--bank', str(BANK))
+            self.assertEqual(cp_missing_work.returncode, 2)
+            cp_missing_plan = run_cli('--work', str(work_path),
+                                      '--plan', str(td / 'missing.json'), '--bank', str(BANK))
+            self.assertEqual(cp_missing_plan.returncode, 2)
+            cp_missing_bank = run_cli('--work', str(work_path), '--plan', str(plan_path),
+                                      '--bank', str(td / 'no_bank'))
+            self.assertEqual(cp_missing_bank.returncode, 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

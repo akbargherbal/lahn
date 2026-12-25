@@ -21,6 +21,8 @@ class SkillDocsTest(unittest.TestCase):
             "لمجرد تحريك رقم إحصائي",
             "--by-line",
             "line_helper.py",
+            "plan_compile.py",
+            "verify_provenance.py",
             "% section:",
             "% provenance:",
             "مساعد السطر",
