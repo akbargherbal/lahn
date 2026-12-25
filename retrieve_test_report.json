@@ -803,7 +803,7 @@
     "pass": true,
     "rc": 0,
     "n": 3,
-    "full_len": 4954,
+    "full_len": 4863,
     "brief_len": 1585,
     "stderr": ""
    },
@@ -811,7 +811,7 @@
     "name": "brief_batch",
     "pass": true,
     "rc": 0,
-    "full_len": 10425,
+    "full_len": 10152,
     "brief_len": 3769,
     "stderr": ""
    },

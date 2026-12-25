@@ -4,14 +4,16 @@
  "new": {
   "status": "accepted",
   "exit_code": 0,
-  "headline": "مقبول بنيويًا — بلا تحذيرات",
+  "headline": "مقبول بنيويًا — 1 تحذير رتابة/حيوية",
   "n_structural_errors": 0,
   "structural_errors": [],
-  "n_warnings": 0,
-  "warning_codes": [],
-  "warning_messages": [],
-  "n_matches": 0,
-  "max_match_length": 0,
+  "n_warnings": 1,
+  "warning_codes": [
+   "melisma_end_dominant"
+  ],
+  "warning_messages": [
+   "8 من 8 سطرًا (100.0%) تنتهي بمليسما (رمز `_` في آخر السطر؛ الحد 65%)."
+  ],
   "maqam_note": {
    "requested": "hijaz",
    "status": "checked",
@@ -96,16 +98,18 @@
  "old": {
   "status": "accepted",
   "exit_code": 0,
-  "headline": "مقبول بنيويًا — 14 تحذير رتابة/حيوية",
+  "headline": "مقبول بنيويًا — 16 تحذير رتابة/حيوية",
   "n_structural_errors": 0,
   "structural_errors": [],
-  "n_warnings": 14,
+  "n_warnings": 16,
   "warning_codes": [
    "rhythm_top3_dominant",
    "rhythm_top1_dominant",
    "rhythm_template_run",
    "line_starts_downbeat_share",
    "line_starts_downbeat_run",
+   "line_start_pattern_dominant",
+   "melisma_end_dominant",
    "range_narrow",
    "leap_none",
    "rest_share_low",
@@ -122,6 +126,8 @@
    "أطول سلسلة مازورات بنفس القالب 16 (الحد ≥ 5).",
    "8 من 8 سطرًا (100.0%) تبدأ على أول مازورة (الحد 40%، وسيط البناء 4.5%).",
    "8 أسطر متجاورة تبدأ كلها على أول مازورة (الحد ≥ 3).",
+   "8 من 8 سطرًا (100.0%) تبدأ عند نفس موضع الإيقاع (0 وحدة 1/16 من أول المازورة؛ الحد 90%).",
+   "8 من 8 سطرًا (100.0%) تنتهي بمليسما (رمز `_` في آخر السطر؛ الحد 65%).",
    "المدى الصوتي (p95−p05) 4.0 نصف تون (الحد الأدنى 10.1، وسيط البناء 15.15).",
    "لا توجد أي قفزة > 4 أنصاف تون (0%، والحد الأدنى للمقبول > 0.0%)؛ لحن مسطّح الحركة.",
    "نسبة السكتات 0.0% أقل من 15%.",
@@ -132,8 +138,6 @@
    "7 زوجًا من الأسطر المتجاورة يبدأ بنفس الحركة والإيقاع (100.0% من الأزواج، الحد 20%).",
    "موتيف حرفي من 4 نوتات (MIDI + مدة) يتكرر 16 مرات (الحد: 4 نوتات > 8، 5 نوتات > 5)."
   ],
-  "n_matches": 0,
-  "max_match_length": 0,
   "maqam_note": {
    "requested": "hijaz",
    "status": "checked",
@@ -200,37 +204,28 @@
   "n_warnings": 0,
   "warning_codes": [],
   "warning_messages": [],
-  "n_matches": 0,
-  "max_match_length": 0,
   "maqam_note": {
    "requested": "hijaz",
    "status": "checked",
    "name_ar": "حجاز",
    "n_notes": 114,
-   "n_outside": 7,
-   "outside_share": 0.0614
+   "n_outside": 0,
+   "outside_share": 0.0
   },
   "metrics": {
    "n_notes": 114,
    "n_bars": 20,
-   "n_lines": 7,
+   "n_lines": 0,
    "range_semitones": 15.0,
    "top1_rhythm_share": 0.0625,
    "top3_rhythm_share": 0.1875,
    "same_template_run_max": 1,
-   "downbeat_line_starts": 0.1429,
-   "max_consecutive_downbeat_starts": 1,
    "leap_gt4_share": 0.0619,
    "leap_gt4_count": 7,
    "rest_share": 0.1873,
    "barline_tie_count": 4,
-   "line_mean_spread": 13.43,
-   "cadence_same_pc_share": 0.2857,
-   "adjacent_same_opening_share": 0.0,
-   "exact4_max_repeat": 1,
-   "exact5_max_repeat": 1,
-   "interline_breath_share": 1.0,
-   "positive_breaths": 6,
+   "exact4_max_repeat": 0,
+   "exact5_max_repeat": 0,
    "offbeat_share": 0.6842,
    "n_unique_rhythm_templates": 16,
    "rhythm_top1_template": [
@@ -285,44 +280,28 @@
  "yue2_old": {
   "status": "accepted",
   "exit_code": 0,
-  "headline": "مقبول بنيويًا — 14 تحذير رتابة/حيوية",
+  "headline": "مقبول بنيويًا — 7 تحذير رتابة/حيوية",
   "n_structural_errors": 0,
   "structural_errors": [],
-  "n_warnings": 14,
+  "n_warnings": 7,
   "warning_codes": [
    "rhythm_top3_dominant",
    "rhythm_top1_dominant",
    "rhythm_template_run",
-   "line_starts_downbeat_share",
-   "line_starts_downbeat_run",
    "range_narrow",
    "leap_none",
    "rest_share_low",
-   "no_barline_ties",
-   "no_interline_breath",
-   "line_register_flat",
-   "cadence_same_degree",
-   "adjacent_same_opening",
-   "motif_repeat_unchanged"
+   "no_barline_ties"
   ],
   "warning_messages": [
    "أكثر 3 قوالب إيقاعية تشغل 100.0% من المازورات (الحد 35%، وسيط البناء 23%).",
    "قالب إيقاعي واحد يشغل 100.0% من المازورات (الحد 19%).",
    "أطول سلسلة مازورات بنفس القالب 16 (الحد ≥ 5).",
-   "7 من 7 سطرًا (100.0%) تبدأ على أول مازورة (الحد 40%، وسيط البناء 4.5%).",
-   "7 أسطر متجاورة تبدأ كلها على أول مازورة (الحد ≥ 3).",
    "المدى الصوتي (p95−p05) 4.0 نصف تون (الحد الأدنى 10.1، وسيط البناء 15.15).",
    "لا توجد أي قفزة > 4 أنصاف تون (0%، والحد الأدنى للمقبول > 0.0%)؛ لحن مسطّح الحركة.",
    "نسبة السكتات 0.0% أقل من 15%.",
-   "لا توجد أي ربطة تعبر خط مازورة في سكور من 20 مازورة (وسيط البناء 13 ربطة/تراك).",
-   "لا توجد أي فجوة/نَفَس بين 7 سطرًا (كل الأسطر ملتصقة).",
-   "تباعد متوسط طبقات الأسطر 0.0 نصف تون (الحد الأدنى 10.5)؛ كل الأسطر في طبقة واحدة تقريبًا.",
-   "أكثر درجة (pitch class 2) تتكرر في 100.0% من قفلات الأسطر (الحد 55%).",
-   "6 زوجًا من الأسطر المتجاورة يبدأ بنفس الحركة والإيقاع (100.0% من الأزواج، الحد 20%).",
-   "موتيف حرفي من 4 نوتات (MIDI + مدة) يتكرر 16 مرات (الحد: 4 نوتات > 8، 5 نوتات > 5)."
+   "لا توجد أي ربطة تعبر خط مازورة في سكور من 20 مازورة (وسيط البناء 13 ربطة/تراك)."
   ],
-  "n_matches": 0,
-  "max_match_length": 0,
   "maqam_note": {
    "requested": "hijaz",
    "status": "checked",
@@ -334,24 +313,17 @@
   "metrics": {
    "n_notes": 112,
    "n_bars": 20,
-   "n_lines": 7,
+   "n_lines": 0,
    "range_semitones": 4.0,
    "top1_rhythm_share": 1.0,
    "top3_rhythm_share": 1.0,
    "same_template_run_max": 16,
-   "downbeat_line_starts": 1.0,
-   "max_consecutive_downbeat_starts": 7,
    "leap_gt4_share": 0.0,
    "leap_gt4_count": 0,
    "rest_share": 0.0,
    "barline_tie_count": 0,
-   "line_mean_spread": 0.0,
-   "cadence_same_pc_share": 1.0,
-   "adjacent_same_opening_share": 1.0,
-   "exact4_max_repeat": 16,
-   "exact5_max_repeat": 8,
-   "interline_breath_share": 0.0,
-   "positive_breaths": 0,
+   "exact4_max_repeat": 0,
+   "exact5_max_repeat": 0,
    "offbeat_share": 0.4286,
    "n_unique_rhythm_templates": 1,
    "rhythm_top1_template": [
@@ -938,6 +910,6 @@
  "phrase_count": 1,
  "improvement": {
   "fewer_warnings": true,
-  "delta_warnings": 14
+  "delta_warnings": 15
  }
 }

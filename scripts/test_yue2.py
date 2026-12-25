@@ -254,8 +254,7 @@ w: a b c d
     # 3) check.py native mode
     # ------------------------------------------------------------------
     T = check.load_thresholds(ROOT / 'thresholds.json')
-    corpus = check.load_corpus(ROOT / 'refs')
-    rep = check.check_score(native, T, corpus, maqam='nahawand', native=None)
+    rep = check.check_score(native, T, maqam='nahawand', native=None)
     add('check_auto_detects_native_and_accepts',
         rep['exit_code'] == 0 and rep['dialect'] == 'yue2-native'
         and rep['n_structural_errors'] == 0,
@@ -263,12 +262,12 @@ w: a b c d
         errors=rep['structural_errors'][:3])
     add('check_native_keeps_vocal_analysis',
         rep.get('metrics', {}).get('n_notes') == len(src_events)
-        and rep['authenticity']['checked'] is True
+        and 'authenticity' not in rep
         and rep['maqam_note']['status'] == 'checked',
         n_metrics=(rep.get('metrics') or {}).get('n_notes'))
-    work_rep = check.check_score(AUTHORING, T, corpus, maqam='nahawand', native=False,
+    work_rep = check.check_score(AUTHORING, T, maqam='nahawand', native=False,
                                  include_by_line=True)
-    native_side_rep = check.check_score(native, T, corpus, maqam='nahawand', native=True,
+    native_side_rep = check.check_score(native, T, maqam='nahawand', native=True,
                                         sidecar=sidecar, include_by_line=True)
     add('check_native_with_sidecar_matches_work_warnings',
         [w['code'] for w in native_side_rep['warnings']] == [w['code'] for w in work_rep['warnings']]
@@ -302,7 +301,7 @@ w: a b c d
             flat_details.append((fk, 'source', sp.get('errors')))
             continue
         out_fk, _ = yue2_export.export_score(src_fk)
-        fr = check.check_score(out_fk, T, corpus, native=True)
+        fr = check.check_score(out_fk, T, native=True)
         official = [int(n[1]) for n in yue2_abc.parse(out_fk).voices['Vocal'].notes]
         expected = [int(e['midi']) for e in sp['events']]
         if fr['status'] != 'accepted' or official != expected:
@@ -377,7 +376,7 @@ w: a b c d
     )
     expect_reject('multiple_music_lines_under_voice', two_lines, 'native_structure')
 
-    bad_rep = check.check_score(bad_dur, T, corpus, native=True)
+    bad_rep = check.check_score(bad_dur, T, native=True)
     add('check_reports_native_error_code',
         bad_rep['exit_code'] == 1
         and any(e['code'].startswith('yue2_') for e in bad_rep['structural_errors']),

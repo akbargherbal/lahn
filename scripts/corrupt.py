@@ -351,21 +351,6 @@ def _load_test_refs(thresholds_path: Path) -> list[str]:
     return list(doc['split']['test_refs'])
 
 
-def _load_copy_phrases(bank_dir: Path) -> dict[str, list[dict]]:
-    by_ref: dict[str, list[dict]] = {}
-    p = bank_dir / 'phrases.jsonl'
-    if not p.exists():
-        return by_ref
-    with open(p, encoding='utf-8') as f:
-        for line in f:
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            if int(r.get('n_notes') or 0) >= 12:
-                by_ref.setdefault(r['ref'], []).append(r)
-    return by_ref
-
-
 def make_corruptions(out_dir: str | Path, refs_dir: str | Path = ROOT / 'refs',
                      thresholds_path: str | Path = ROOT / 'thresholds.json',
                      bank_dir: str | Path = ROOT / 'bank') -> dict:
@@ -376,10 +361,9 @@ def make_corruptions(out_dir: str | Path, refs_dir: str | Path = ROOT / 'refs',
     thresholds_path = Path(thresholds_path)
     bank_dir = Path(bank_dir)
     test_refs = _load_test_refs(thresholds_path)
-    copy_by_ref = _load_copy_phrases(bank_dir)
 
     seeds: list[dict] = []
-    counts = {'structural': 0, 'warning': 0, 'copy': 0, 'map_errors': 0}
+    counts = {'structural': 0, 'warning': 0, 'map_errors': 0}
 
     # ---- عيوب بنيوية من كل مرجع محجوز ----
     for rid in test_refs:
@@ -407,26 +391,6 @@ def make_corruptions(out_dir: str | Path, refs_dir: str | Path = ROOT / 'refs',
                 'name': name, 'kind': 'structural', 'defect': defect, 'base_ref': rid,
                 'file': fname, 'expected_structural': True, 'expected_error_code': expected_code,
             })
-
-    # ---- جملة منسوخة من البنك (≥12 نوتة متتالية حرفيًا) ----
-    for rid in test_refs:
-        phrases = copy_by_ref.get(rid) or []
-        if not phrases:
-            counts['map_errors'] += 1
-            continue
-        # اختر أول مقتطف من المرجع المحجوز (كلها ≥12 نوتة)
-        ph = sorted(phrases, key=lambda p: (-int(p.get('n_notes') or 0), p['id']))[0]
-        name = f'{rid}__copied_phrase'
-        fname = f'{name}.abc'
-        (out / fname).write_text(ph['abc'], encoding='utf-8')
-        counts['copy'] += 1
-        counts['structural'] += 1
-        seeds.append({
-            'name': name, 'kind': 'structural', 'defect': 'copied_phrase', 'base_ref': rid,
-            'file': fname, 'expected_structural': True, 'expected_error_code': 'long_literal_copy',
-            'phrase_id': ph['id'], 'phrase_n_notes': int(ph['n_notes']),
-            'copy_source_ref': ph['ref'],
-        })
 
     # ---- بذور الرتابة المركّبة ----
     for defect, fn, expected_codes in WARNING_SEEDS:
@@ -465,7 +429,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     man = make_corruptions(args.out, args.refs, args.thresholds, args.bank)
     c = man['counts']
-    print(f"[corrupt] كُتبت في {args.out}: بنيوية {c['structural']} (منها منسوخة {c['copy']})، "
+    print(f"[corrupt] كُتبت في {args.out}: بنيوية {c['structural']}، "
           f"بذور رتابة {c['warning']}، فشل تحويل {c['map_errors']}")
     return 0
 

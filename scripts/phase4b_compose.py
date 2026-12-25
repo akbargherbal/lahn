@@ -789,8 +789,6 @@ def summarize_check(rep: dict, with_metrics: bool = True) -> dict:
         'n_warnings': rep.get('n_warnings'),
         'warning_codes': [w.get('code') for w in (rep.get('warnings') or [])],
         'warning_messages': [w.get('message') for w in (rep.get('warnings') or [])],
-        'n_matches': (rep.get('authenticity') or {}).get('n_matches'),
-        'max_match_length': (rep.get('authenticity') or {}).get('max_length'),
         'maqam_note': None,
     }
     mn = rep.get('maqam_note')
@@ -822,7 +820,6 @@ def main(argv=None) -> int:
     ap.add_argument('--out-dir', default=str(OUT_DEFAULT))
     ap.add_argument('--refresh-logs', action='store_true')
     ap.add_argument('--poem', default=None, help='slug only')
-    ap.add_argument('--check-corpus', action='store_true', default=True)
     ap.add_argument('--no-check', action='store_true')
     args = ap.parse_args(argv)
     out_dir = Path(args.out_dir)
@@ -836,7 +833,6 @@ def main(argv=None) -> int:
         d.mkdir(parents=True, exist_ok=True)
 
     T = check.load_thresholds(REPO / 'thresholds.json')
-    corpus = check.load_corpus(REPO / 'refs') if not args.no_check else None
     lib = R.Librarian(R.Bank(REPO / 'bank', thresholds_doc=T, split='all'))
     results = []
     for poem in POEMS:
@@ -873,11 +869,11 @@ def main(argv=None) -> int:
         if args.no_check:
             print(f'[{slug}] composed + exported (no check)')
             continue
-        new_rep = check.check_score(new_text, T, corpus, maqam=poem['maqam_arg'], filename=f'new/{slug}.abc')
-        old_rep = check.check_score(old_text, T, corpus, maqam=poem['maqam_arg'], filename=f'old/{slug}.abc')
-        yue2_new_rep = check.check_score(yue2_new, T, corpus, maqam=poem['maqam_arg'],
+        new_rep = check.check_score(new_text, T, maqam=poem['maqam_arg'], filename=f'new/{slug}.abc')
+        old_rep = check.check_score(old_text, T, maqam=poem['maqam_arg'], filename=f'old/{slug}.abc')
+        yue2_new_rep = check.check_score(yue2_new, T, maqam=poem['maqam_arg'],
                                          filename=f'yue2/new/{slug}.abc', native=True)
-        yue2_old_rep = check.check_score(yue2_old, T, corpus, maqam=poem['maqam_arg'],
+        yue2_old_rep = check.check_score(yue2_old, T, maqam=poem['maqam_arg'],
                                          filename=f'yue2/old/{slug}.abc', native=True)
         rec = {
             'poem': slug, 'title': poem['title'],
@@ -910,7 +906,6 @@ def main(argv=None) -> int:
             'all_new_fewer_warnings': all(r['improvement']['fewer_warnings'] for r in results),
             'all_phrase_le_3': all(r['phrase_count'] <= 3 for r in results),
             'all_lines_have_cards': all(all(l['cards'] for l in r['new_audit']['lines']) for r in results),
-            'all_authenticity_clean': all(r['new']['n_matches'] == 0 for r in results),
             'all_new_yue2_native_accepted': all(r.get('yue2_new', {}).get('exit_code') == 0 for r in results),
             'all_old_yue2_native_accepted': all(r.get('yue2_old', {}).get('exit_code') == 0 for r in results),
             'poems': results,
@@ -923,7 +918,7 @@ def main(argv=None) -> int:
                         f"{', '.join(r['new']['warning_codes']) or '—'} | {', '.join(r['old']['warning_codes']) or '—'} |")
         md = ['# تقرير المرحلة 4ب — 5 قصائد جديدة', '',
               f"- القصائد: {len(results)} · الجديد مقبول بنيويًا: {agg['all_new_structurally_accepted']} · بلا أخطاء بنيوية: {agg['all_new_zero_structural_errors']}",
-              f"- الجديد تحذيراته أقل من القديم في كل القصائد: {agg['all_new_fewer_warnings']} · الأصالة نظيفة (0 تطابق ≥12): {agg['all_authenticity_clean']}",
+              f"- الجديد تحذيراته أقل من القديم في كل القصائد: {agg['all_new_fewer_warnings']}",
               f"- لكل سطر بطاقة/أصل: {agg['all_lines_have_cards']} · المقتطف المكيّف 1/3 لكل قصيدة: {agg['all_phrase_le_3']}", '',
               '## المقارنة', ''] + rows + ['', 'التفاصيل الكاملة في `phase4b_report.json` وسجلات الاسترجاع في `logs/`.', '']
         (out_dir / 'phase4b_report.md').write_text('\n'.join(md), encoding='utf-8')

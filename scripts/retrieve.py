@@ -1677,7 +1677,6 @@ class Librarian:
                 'tiers': 'الأقواس A فقط؛ B/C حسب سياسة النوع؛ المقتطف C لا يُقبل إلا بكلمات موثوقة',
                 'phrase_limit_per_score': PHRASE_LIMIT_PER_SCORE,
                 'reuse': 'عقوبة للبطاقة/القالب/المصدر المستعمل + تنويع داخل الاستجابة (مصدر/قصيدة/قالب)',
-                'authenticity': 'النسخ الحرفي الطويل (≥12 حدثًا) يرفضه check.py؛ المقتطف يُكيَّف ولا يُنسخ',
             },
             'notes': notes,
             'groups': groups,

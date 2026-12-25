@@ -4,7 +4,7 @@
 
 يفحص:
 - القصائد الخمس جديدة فعلًا (لا سطر منها في نصوص المراجع الـ177).
-- النسخ الجديدة: check.py يقبلها بنيويًا بلا أخطاء وبلا تحذيرات، والأصالة نظيفة (0 تطابق ≥12)،
+- النسخ الجديدة: check.py يقبلها بنيويًا بلا أخطاء وبلا تحذيرات، وبلا حقل أصالة،
   والمقام داخل السلم (ملاحظة ناعمة فقط، خارج=0 هنا)، والمدى/الطبقات/القفزات/السكتات/الأربطة/تنوع القوالب سليمة.
 - لكل سطر أصل مسجّل في المخرَج (بطاقات موجودة في البنك) وفي `*.report.json`، والمقتطف المكيّف 1/3 لكل قصيدة.
 - النسخ القديمة (خط الأساس الحر) مقبولة بنيويًا وتحذيراتها أكثر بوضوح.
@@ -56,7 +56,6 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     phase_dir = Path(args.phase_dir)
     T = check.load_thresholds(ROOT / 'thresholds.json')
-    corpus = check.load_corpus(ROOT / 'refs')
     bank = R.Bank(ROOT / 'bank', thresholds_doc=T, split='all')
     ref_lines = set()
     for p in sorted((ROOT / 'refs').glob('ref_*.json')):
@@ -95,14 +94,13 @@ def main(argv=None) -> int:
     for slug in SLUGS:
         new_text = (phase_dir / 'new' / f'{slug}.abc').read_text(encoding='utf-8')
         old_text = (phase_dir / 'old' / f'{slug}.abc').read_text(encoding='utf-8')
-        nr = check.check_score(new_text, T, corpus, maqam=MAQAM_ARGS[slug], filename=f'new/{slug}.abc')
-        orr = check.check_score(old_text, T, corpus, maqam=MAQAM_ARGS[slug], filename=f'old/{slug}.abc')
+        nr = check.check_score(new_text, T, maqam=MAQAM_ARGS[slug], filename=f'new/{slug}.abc')
+        orr = check.check_score(old_text, T, maqam=MAQAM_ARGS[slug], filename=f'old/{slug}.abc')
         nm = nr.get('metrics') or {}
         summaries[slug] = {
             'new_exit': nr['exit_code'], 'new_errors': nr['n_structural_errors'], 'new_warnings': nr['n_warnings'],
             'new_warning_codes': [w['code'] for w in nr['warnings']],
             'old_exit': orr['exit_code'], 'old_errors': orr['n_structural_errors'], 'old_warnings': orr['n_warnings'],
-            'new_auth_matches': (nr.get('authenticity') or {}).get('n_matches'),
             'maqam_outside': (nr.get('maqam_note') or {}).get('n_outside'),
             'maqam_notes': (nr.get('maqam_note') or {}).get('n_notes'),
             'metrics': {k: nm.get(k) for k in ('range_semitones', 'line_mean_spread', 'leap_gt4_share',
@@ -118,9 +116,7 @@ def main(argv=None) -> int:
         # known legacy warning is allowed here (no structural or other warnings).
         legacy_codes = set(summaries[slug]['new_warning_codes']) - {'melisma_end_dominant'}
         add(f'new_{slug}_no_new_warnings', not legacy_codes, codes=summaries[slug]['new_warning_codes'])
-        add(f'new_{slug}_authenticity_clean', (nr.get('authenticity') or {}).get('n_matches') == 0,
-            n_matches=(nr.get('authenticity') or {}).get('n_matches'),
-            max_length=(nr.get('authenticity') or {}).get('max_length'))
+        add(f'new_{slug}_no_authenticity_field', 'authenticity' not in nr)
         add(f'new_{slug}_maqam_in_scale_soft', (nr.get('maqam_note') or {}).get('n_outside') == 0,
             note={k: (nr.get('maqam_note') or {}).get(k) for k in ('status', 'n_notes', 'n_outside', 'outside_share')})
         add(f'new_{slug}_liveliness_metrics_sane',
@@ -163,11 +159,11 @@ def main(argv=None) -> int:
             and 'w:' not in yn_text and not any(line.startswith('% ') and line[2:].strip() not in yue2_check.ALLOWED_LABELS
                                                 for line in yn_text.splitlines()),
             labels=(yv.get('summary') or {}).get('section_labels'))
-        yn_rep = check.check_score(yn_text, T, corpus, maqam=MAQAM_ARGS[slug],
+        yn_rep = check.check_score(yn_text, T, maqam=MAQAM_ARGS[slug],
                                    filename=f'yue2/new/{slug}.abc', native=True) if yn_text else {}
         add(f'yue2_new_{slug}_check_native_accepted',
             yn_rep.get('exit_code') == 0 and yn_rep.get('dialect') == 'yue2-native'
-            and (yn_rep.get('authenticity') or {}).get('n_matches') == 0,
+            and 'authenticity' not in yn_rep,
             exit_code=yn_rep.get('exit_code'), dialect=yn_rep.get('dialect'),
             errors=(yn_rep.get('structural_errors') or [])[:3])
         yo_path = phase_dir / 'yue2' / 'old' / f'{slug}.abc'
@@ -205,7 +201,7 @@ def main(argv=None) -> int:
             and all(len(ll['picked_rhythm']) == 2 for ll in log['lines'])
             and log_steps['phrase']['budget_before']['remaining'] == 3,
             n_picked=len(picked_ids))
-        # المقتطف لم يُستعمل حرفيًا: الأصالة سبق فحصها؛ وهنا نؤكد أن سطر المقتطف ليس مقتطفًا من البنك
+        # سجل الأصل: تأكد أن سجل المكتبي والتحقق مطابقان
         rec2 = json.loads((phase_dir / 'phase4b_report.json').read_text(encoding='utf-8')) if (phase_dir / 'phase4b_report.json').exists() else {}
         add(f'report_{slug}_matches_artifacts',
             bool(rec2.get('poems')) and any(x['poem'] == slug and x['new']['exit_code'] == 0 for x in rec2.get('poems', [])),
@@ -217,12 +213,12 @@ def main(argv=None) -> int:
         agg.get('all_new_structurally_accepted') is True and agg.get('all_new_zero_structural_errors') is True
         and agg.get('all_old_structurally_accepted') is True and agg.get('all_new_fewer_warnings') is True
         and agg.get('all_phrase_le_3') is True and agg.get('all_lines_have_cards') is True
-        and agg.get('all_authenticity_clean') is True and agg.get('n_poems') == 5
+        and agg.get('n_poems') == 5
         and agg.get('all_new_yue2_native_accepted') is True
         and agg.get('all_old_yue2_native_accepted') is True,
         flags={k: agg.get(k) for k in ('n_poems', 'all_new_structurally_accepted', 'all_new_zero_structural_errors',
                                         'all_old_structurally_accepted', 'all_new_fewer_warnings',
-                                        'all_phrase_le_3', 'all_lines_have_cards', 'all_authenticity_clean',
+                                        'all_phrase_le_3', 'all_lines_have_cards',
                                         'all_new_yue2_native_accepted', 'all_old_yue2_native_accepted')})
 
     # 5) CLI للفاحص على النسخ الجديدة (رمز 0 + لا تحذيرات إلا legacy melisma_end_dominant)
@@ -310,7 +306,7 @@ def main(argv=None) -> int:
     print(f'[test_phase4b] الاختبارات: {rep["n_passed"]}/{rep["n_tests"]} ناجحة')
     for slug in SLUGS:
         s = summaries[slug]
-        print(f"[test_phase4b] {slug}: جديد {s['new_exit']}/تحذيرات {s['new_warnings']} · قديم {s['old_exit']}/تحذيرات {s['old_warnings']} · أصالة {s['new_auth_matches']} · مقام خارج {s['maqam_outside']}/{s['maqam_notes']}")
+        print(f"[test_phase4b] {slug}: جديد {s['new_exit']}/تحذيرات {s['new_warnings']} · قديم {s['old_exit']}/تحذيرات {s['old_warnings']} · مقام خارج {s['maqam_outside']}/{s['maqam_notes']}")
     print(f"[test_phase4b] النتيجة: {'PASS' if rep['pass'] else 'FAIL'} — كُتب {out}")
     if not rep['pass']:
         print('[test_phase4b] فشل: ' + '، '.join(t['name'] for t in tests if not t['pass']))

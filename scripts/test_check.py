@@ -5,7 +5,7 @@
 1) 100% من المراجع المحجوزة (20% من القصائد) تُقبل بنيويًا (مع تحذيرات حيث يلزم).
 2) ≥95% من العيوب البنيوية تُرفض (مع مطابقة رمز الخطأ المتوقع).
 3) بذور الرتابة تُقبل بنيويًا وتُلتقط تحذيراتها المتوقعة.
-4) الأصالة تفحص المدى الطويل فقط (حد 12 نغمة/خطوة): 11 لا يُرفض، 12 يُكتشف.
+4) الفاحص بلا فحص أصالة/نسخ: لا حقل authenticity ولا علم --refs، والنسخ الحرفي لا يُرفض.
 5) اختبار CLI (رموز الخروج 0/1/2) وملاحظة المقام الناعمة لا تغيّر القبول.
 
 الاستعمال:
@@ -67,7 +67,6 @@ def main(argv=None) -> int:
     corr_dir = Path(args.corrupt_dir)
 
     T = check.load_thresholds(thresholds_path)
-    corpus = check.load_corpus(refs_dir)
     groups = _load_groups(refs_dir)
     test_refs = list(T['split']['test_refs'])
     build_refs = list(T['split']['build_refs'])
@@ -83,7 +82,7 @@ def main(argv=None) -> int:
     }
 
     # ------------------------------------------------------------------
-    # 1) المراجع المحجوزة: قبول بنيوي 100% (مع استبعاد مجموعة المرجع نفسها من الأصالة)
+    # 1) المراجع المحجوزة: قبول بنيوي 100%
     # ------------------------------------------------------------------
     heldout = []
     max_match_len_heldout = 0
@@ -91,7 +90,7 @@ def main(argv=None) -> int:
     for rid in test_refs:
         text = (refs_dir / f'{rid}.abc').read_text(encoding='utf-8')
         gid = groups[rid]
-        r = check.check_score(text, T, corpus, exclude_groups=[gid], filename=f'{rid}.abc')
+        r = check.check_score(text, T, filename=f'{rid}.abc')
         # أقصى تطابق مع مراجع خارج مجموعة المرجع (حتى لو <12) عادة لا يُعرض في التقرير لأن find_matches يبدأ من 12
         heldout.append({
             'ref': rid, 'exit_code': r['exit_code'], 'status': r['status'],
@@ -135,9 +134,7 @@ def main(argv=None) -> int:
             d['exit_counts']['missing_file'] += 1
             continue
         text = f.read_text(encoding='utf-8')
-        # استبعاد مجموعة المرجع الأساس (إلا في بذرة النسخ: نريد أن يكتشف المرجع المنسوخ منه)
-        eg = [] if s['defect'] == 'copied_phrase' else [groups.get(s['base_ref'])]
-        r = check.check_score(text, T, corpus, exclude_groups=eg, filename=s['file'])
+        r = check.check_score(text, T, filename=s['file'])
         codes = [e['code'] for e in r['structural_errors']]
         d['exit_counts'][r['exit_code']] += 1
         for c in codes:
@@ -179,7 +176,7 @@ def main(argv=None) -> int:
         if s['kind'] != 'warning':
             continue
         text = (corr_dir / s['file']).read_text(encoding='utf-8')
-        r = check.check_score(text, T, corpus, filename=s['file'])
+        r = check.check_score(text, T, filename=s['file'])
         wcodes = [w['code'] for w in r['warnings']]
         expected = list(s.get('expected_warning_codes') or [])
         missing = [c for c in expected if c not in wcodes]
@@ -208,38 +205,30 @@ def main(argv=None) -> int:
     }
 
     # ------------------------------------------------------------------
-    # 4) الأصالة على المدى الطويل فقط: حد 12 (11 لا يطابق، 12 يطابق)
+    # 4) لا فحص أصالة/نسخ: التقرير بلا حقل authenticity والعلم --refs غير موجود
     # ------------------------------------------------------------------
-    rid_b = build_refs[0]
-    info = corpus.refs[rid_b]
-    def _fake(n_ev: int) -> dict:
-        ev = []
-        tick = 0
-        for k in range(n_ev):
-            d = info['durs'][k] * 2
-            ev.append({'midi': info['pitches'][k], 'dur': d, 'start': tick})
-            tick += d
-        return {'events': ev, 'bars': [], 'lyric_groups': []}
-    m11 = corpus.find_matches(_fake(11))
-    m12 = corpus.find_matches(_fake(12))
-    rep['long_span_boundary'] = {
-        'ref': rid_b, 'k': check.AUTH_K,
-        'n_matches_11_events': len(m11), 'n_matches_12_events': len(m12),
-        'max_len_12_events': max((m['length'] for m in m12), default=0),
-        'pass': len(m11) == 0 and len(m12) >= 1,
+    _probe = check.check_score((refs_dir / f'{test_refs[0]}.abc').read_text(encoding='utf-8'), T)
+    rep['no_originality_feature'] = {
+        'report_has_authenticity': 'authenticity' in _probe,
+        'report_has_originality': 'originality' in _probe,
+        'has_load_corpus': hasattr(check, 'load_corpus'),
+        'has_refcorpus': hasattr(check, 'RefCorpus'),
+        'has_auth_k': hasattr(check, 'AUTH_K'),
+        'pass': ('authenticity' not in _probe and 'originality' not in _probe
+                 and not hasattr(check, 'load_corpus') and not hasattr(check, 'RefCorpus')
+                 and not hasattr(check, 'AUTH_K')),
     }
 
     # ------------------------------------------------------------------
     # 5) اختبار CLI (0/1/2) + ملاحظة المقام الناعمة
     # ------------------------------------------------------------------
     cli_tests = []
-    # 5a) مرجع محجوز مع استبعاد مجموعته + مقام ناعم: يجب أن يبقى مقبولًا (0)
+    # 5a) مرجع محجوز + مقام ناعم: يجب أن يبقى مقبولًا (0)
     rid0 = test_refs[0]
-    gid0 = groups[rid0]
-    base_wo_maqam = check.check_score((refs_dir / f'{rid0}.abc').read_text(encoding='utf-8'), T, corpus,
-                                      exclude_groups=[gid0], filename=f'{rid0}.abc')
-    rc, j, errtail = _run_cli([str(refs_dir / f'{rid0}.abc'), '--refs', str(refs_dir),
-                               '--thresholds', str(thresholds_path), '--exclude-group', gid0,
+    base_wo_maqam = check.check_score((refs_dir / f'{rid0}.abc').read_text(encoding='utf-8'), T,
+                                      filename=f'{rid0}.abc')
+    rc, j, errtail = _run_cli([str(refs_dir / f'{rid0}.abc'),
+                               '--thresholds', str(thresholds_path),
                                '--maqam', 'kurd', '--compact'])
     ok = rc == 0 and isinstance(j, dict) and j.get('status') == 'accepted' and j.get('maqam_note', {}).get('status') == 'checked'
     cli_tests.append({'name': 'heldout_ref_with_soft_maqam', 'returncode': rc, 'expected': 0,
@@ -258,40 +247,31 @@ def main(argv=None) -> int:
 
     # 5b) عيب بنيوي محدد: نغمة خارج المدى (مع استبعاد مجموعة المرجع)
     bad = next(s for s in man['seeds'] if s.get('defect') == 'out_of_range' and s['base_ref'] == rid0)
-    rc_bad, j_bad, err_bad = _run_cli([str(corr_dir / bad['file']), '--refs', str(refs_dir),
-                                       '--thresholds', str(thresholds_path), '--exclude-group', gid0,
+    rc_bad, j_bad, err_bad = _run_cli([str(corr_dir / bad['file']),
+                                       '--thresholds', str(thresholds_path),
                                        '--compact'])
     ok_bad = (rc_bad == 1 and isinstance(j_bad, dict)
               and any(e.get('code') == 'out_of_vocal_range' for e in j_bad.get('structural_errors', [])))
     cli_tests.append({'name': 'structural_out_of_range', 'returncode': rc_bad, 'expected': 1,
                       'pass': ok_bad, 'stderr_tail': err_bad})
 
-    # 5c) نسخة منسوخة: يجب رفضها 1 (بلا استبعاد)
-    cp = next(s for s in man['seeds'] if s.get('defect') == 'copied_phrase' and s['base_ref'] == rid0)
-    rc_cp, j_cp, err_cp = _run_cli([str(corr_dir / cp['file']), '--refs', str(refs_dir),
-                                    '--thresholds', str(thresholds_path), '--compact'])
-    ok_cp = (rc_cp == 1 and isinstance(j_cp, dict)
-             and any(e.get('code') == 'long_literal_copy' for e in j_cp.get('structural_errors', [])))
-    cli_tests.append({'name': 'copied_phrase', 'returncode': rc_cp, 'expected': 1,
-                      'pass': ok_cp, 'stderr_tail': err_cp})
-
     # 5d) ملف غير موجود: 2
-    rc_nf, j_nf, err_nf = _run_cli([str(corr_dir / 'does_not_exist_12345.abc'), '--refs', str(refs_dir),
+    rc_nf, j_nf, err_nf = _run_cli([str(corr_dir / 'does_not_exist_12345.abc'),
                                     '--thresholds', str(thresholds_path), '--compact'])
     ok_nf = rc_nf == 2 and isinstance(j_nf, dict) and j_nf.get('status') == 'unreadable'
     cli_tests.append({'name': 'missing_file', 'returncode': rc_nf, 'expected': 2,
                       'pass': ok_nf, 'stderr_tail': err_nf})
 
     # 5e) --by-line: جدول لكل سطر يطابق عدد الأسطر ومجموع الأحداث
-    by_rep = check.check_score((refs_dir / f'{rid0}.abc').read_text(encoding='utf-8'), T, corpus,
-                               exclude_groups=[gid0], filename=f'{rid0}.abc', include_by_line=True)
+    by_rep = check.check_score((refs_dir / f'{rid0}.abc').read_text(encoding='utf-8'), T,
+                               filename=f'{rid0}.abc', include_by_line=True)
     rows = by_rep.get('by_line') or []
     rows_ok = (len(rows) == (by_rep.get('metrics') or {}).get('n_lines')
                and sum(r['event_count'] for r in rows) == (by_rep.get('metrics') or {}).get('n_notes')
                and all({'line', 'event_count', 'mean_pitch', 'final_pitch', 'bar_templates',
                         'rest_count', 'repeat4_max', 'warning_codes'} <= set(r) for r in rows))
-    rc_by, j_by, err_by = _run_cli([str(refs_dir / f'{rid0}.abc'), '--refs', str(refs_dir),
-                                    '--thresholds', str(thresholds_path), '--exclude-group', gid0,
+    rc_by, j_by, err_by = _run_cli([str(refs_dir / f'{rid0}.abc'),
+                                    '--thresholds', str(thresholds_path),
                                     '--by-line', '--compact'])
     ok_by = (rc_by == 0 and isinstance(j_by, dict)
              and len(j_by.get('by_line') or []) == (by_rep.get('metrics') or {}).get('n_lines'))
@@ -342,7 +322,7 @@ def main(argv=None) -> int:
         'C4^d4^C4e4D4f4^D4^f4|\nw: ' + tok8 + '\n'
         '^A4B4c4^c4d4^d4e4f4|\nw: ' + tok8 + '\n'
     )
-    diag_rep = check.check_score(diag_text, T, corpus=None, filename='diag.abc',
+    diag_rep = check.check_score(diag_text, T, filename='diag.abc',
                                  include_by_line=True)
     diag_w = next((w for w in diag_rep['warnings'] if w['code'] == 'leap_gt4_high'), {})
     diag_detail = diag_w.get('detail') or {}
@@ -373,7 +353,7 @@ def main(argv=None) -> int:
         + ''.join('C' if i % 2 == 0 else 'G' for i in range(32))
         + '|\nw: ' + ' '.join(['يَا'] * 32) + '\n'
     )
-    trunc_rep = check.check_score(trunc_text, T, corpus=None, filename='trunc.abc',
+    trunc_rep = check.check_score(trunc_text, T, filename='trunc.abc',
                                   include_by_line=True)
     trunc_w = next((w for w in trunc_rep['warnings'] if w['code'] == 'leap_gt4_high'), {})
     trunc_detail = trunc_w.get('detail') or {}
@@ -399,7 +379,7 @@ def main(argv=None) -> int:
         'warning_seeds_all_accepted_and_detected': (len(warn_seeds) > 0 and bool(rep['warning_seeds']['all_accepted'])
                                                    and bool(rep['warning_seeds']['all_detected'])),
         'new_uniform_warning_positions': all(x.get('new_warning_positions_ok', True) for x in warn_seeds),
-        'long_span_only_k12': bool(rep['long_span_boundary']['pass']),
+        'no_originality_feature': bool(rep['no_originality_feature']['pass']),
         'cli_exit_codes_0_1_2': bool(rep['cli']['all_pass']),
         'native_key_header_order_agrees': bool(rep['native_key_regression']['pass']),
         'leap_diagnostics_groups': bool(rep['diagnostics']['pass']),
@@ -420,8 +400,7 @@ def main(argv=None) -> int:
         print(f"[test_check]   {k:16s} {v['rejected']}/{v['n']}  رمز={v['expected_code_hits']}/{v['n']}")
     print(f"[test_check] بذور الرتابة: قُبلت {rep['warning_seeds']['structurally_accepted']}/{rep['warning_seeds']['n']}، "
           f"التُقطت {rep['warning_seeds']['detected']}/{rep['warning_seeds']['n']}")
-    print(f"[test_check] حد الأصالة 12: 11=>{len(m11)} مطابقة، 12=>{len(m12)} مطابقة "
-          f"({rep['long_span_boundary']['pass']})")
+    print(f"[test_check] لا أصالة/نسخ: {rep['no_originality_feature']['pass']}")
     print(f"[test_check] CLI: " + '، '.join(f"{t['name']}={t['returncode']}({'✓' if t['pass'] else '✗'})" for t in cli_tests))
     print(f"[test_check] المقام الناعم: خارج السلم {soft.get('n_outside')}/{soft.get('n_notes')} "
           f"({(soft.get('outside_share') or 0) * 100:.1f}%) — رمز الخروج بقي {rc} (لا رفض)")

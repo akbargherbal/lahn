@@ -31,18 +31,17 @@
  },
  "corruptions": {
   "counts": {
-   "structural": 203,
+   "structural": 174,
    "warning": 12,
-   "copy": 29,
    "map_errors": 0
   },
   "dir": "/tmp/opencode/check_test_corruptions"
  },
  "structural": {
-  "n": 203,
-  "rejected": 203,
+  "n": 174,
+  "rejected": 174,
   "reject_rate": 1.0,
-  "expected_code_hits": 203,
+  "expected_code_hits": 174,
   "expected_code_hit_rate": 1.0,
   "by_defect": {
    "bar_short": {
@@ -55,19 +54,6 @@
     },
     "error_codes": {
      "abc_structure": 87
-    },
-    "samples_not_hit": []
-   },
-   "copied_phrase": {
-    "n": 29,
-    "rejected": 29,
-    "reject_rate": 1.0,
-    "expected_code_hits": 29,
-    "exit_counts": {
-     "1": 29
-    },
-    "error_codes": {
-     "long_literal_copy": 29
     },
     "samples_not_hit": []
    },
@@ -491,12 +477,12 @@
    }
   ]
  },
- "long_span_boundary": {
-  "ref": "ref_001",
-  "k": 12,
-  "n_matches_11_events": 0,
-  "n_matches_12_events": 2,
-  "max_len_12_events": 12,
+ "no_originality_feature": {
+  "report_has_authenticity": false,
+  "report_has_originality": false,
+  "has_load_corpus": false,
+  "has_refcorpus": false,
+  "has_auth_k": false,
   "pass": true
  },
  "maqam_soft_note": {
@@ -547,13 +533,6 @@
    },
    {
     "name": "structural_out_of_range",
-    "returncode": 1,
-    "expected": 1,
-    "pass": true,
-    "stderr_tail": ""
-   },
-   {
-    "name": "copied_phrase",
     "returncode": 1,
     "expected": 1,
     "pass": true,
@@ -692,7 +671,7 @@
   "structural_expected_codes_ge_95pct": true,
   "warning_seeds_all_accepted_and_detected": true,
   "new_uniform_warning_positions": true,
-  "long_span_only_k12": true,
+  "no_originality_feature": true,
   "cli_exit_codes_0_1_2": true,
   "native_key_header_order_agrees": true,
   "leap_diagnostics_groups": true,

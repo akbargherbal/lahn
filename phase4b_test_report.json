@@ -65,7 +65,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 111,
    "metrics": {
@@ -96,7 +95,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 111,
    "metrics": {
@@ -127,7 +125,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 113,
    "metrics": {
@@ -158,7 +155,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 114,
    "metrics": {
@@ -189,7 +185,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 113,
    "metrics": {
@@ -245,7 +240,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 111,
    "metrics": {
@@ -274,10 +268,8 @@
    ]
   },
   {
-   "name": "new_nur_al_atma_authenticity_clean",
-   "pass": true,
-   "n_matches": 0,
-   "max_length": 0
+   "name": "new_nur_al_atma_no_authenticity_field",
+   "pass": true
   },
   {
    "name": "new_nur_al_atma_maqam_in_scale_soft",
@@ -397,7 +389,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 111,
    "metrics": {
@@ -426,10 +417,8 @@
    ]
   },
   {
-   "name": "new_layl_al_tufula_authenticity_clean",
-   "pass": true,
-   "n_matches": 0,
-   "max_length": 0
+   "name": "new_layl_al_tufula_no_authenticity_field",
+   "pass": true
   },
   {
    "name": "new_layl_al_tufula_maqam_in_scale_soft",
@@ -550,7 +539,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 113,
    "metrics": {
@@ -579,10 +567,8 @@
    ]
   },
   {
-   "name": "new_mawj_al_bahr_authenticity_clean",
-   "pass": true,
-   "n_matches": 0,
-   "max_length": 0
+   "name": "new_mawj_al_bahr_no_authenticity_field",
+   "pass": true
   },
   {
    "name": "new_mawj_al_bahr_maqam_in_scale_soft",
@@ -703,7 +689,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 114,
    "metrics": {
@@ -732,10 +717,8 @@
    ]
   },
   {
-   "name": "new_risala_lil_safar_authenticity_clean",
-   "pass": true,
-   "n_matches": 0,
-   "max_length": 0
+   "name": "new_risala_lil_safar_no_authenticity_field",
+   "pass": true
   },
   {
    "name": "new_risala_lil_safar_maqam_in_scale_soft",
@@ -856,7 +839,6 @@
    "old_exit": 0,
    "old_errors": 0,
    "old_warnings": 16,
-   "new_auth_matches": 0,
    "maqam_outside": 0,
    "maqam_notes": 113,
    "metrics": {
@@ -885,10 +867,8 @@
    ]
   },
   {
-   "name": "new_suq_al_jumua_authenticity_clean",
-   "pass": true,
-   "n_matches": 0,
-   "max_length": 0
+   "name": "new_suq_al_jumua_no_authenticity_field",
+   "pass": true
   },
   {
    "name": "new_suq_al_jumua_maqam_in_scale_soft",
@@ -1143,7 +1123,6 @@
     "all_new_fewer_warnings": true,
     "all_phrase_le_3": true,
     "all_lines_have_cards": true,
-    "all_authenticity_clean": true,
     "all_new_yue2_native_accepted": true,
     "all_old_yue2_native_accepted": true
    }

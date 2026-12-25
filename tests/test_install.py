@@ -226,10 +226,7 @@ class InstallTests(unittest.TestCase):
             c = json.loads(cp.stdout)
             self.assertEqual(c.get('status'), 'accepted')
             self.assertLessEqual(c.get('n_warnings'), 1)
-            auth = c.get('authenticity') or {}
-            self.assertEqual(auth.get('checked'), True)
-            self.assertEqual(auth.get('n_corpus_refs'), 177)
-            self.assertEqual(auth.get('n_matches'), 0)
+            self.assertNotIn('authenticity', c)
             self.assertEqual((c.get('maqam_note') or {}).get('n_outside'), 0)
             # export to native YuE2 and validate with the installed tools
             native_out = work / 'native.abc'

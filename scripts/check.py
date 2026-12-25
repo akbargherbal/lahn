@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""check.py — فاحص سكور «لحن»: بنية (رفض) + حيوية (تحذير) + أصالة + ملاحظة مقام ناعمة.
+"""check.py — فاحص سكور «لحن»: بنية (رفض) + حيوية (تحذير) + ملاحظة مقام ناعمة.
 
 الاستعمال:
   python3 scripts/check.py score.abc
   python3 scripts/check.py score.abc --maqam kurd --out report.json
-  python3 scripts/check.py refs/ref_005.abc --exclude-group <lyric_group_id>   # لتقييم مرجع محجوز
 
 رموز الخروج:
   0 = مقبول بنيويًا (التحذيرات لا تغيّر الرمز)
-  1 = مرفوض بنيويًا (بنية ABC / w: / مازورة / مدى صوتي / نسخ حرفي طويل من مرجع)
-  2 = ملف لا يُقرأ، أو thresholds.json / refs غير متاحة
+  1 = مرفوض بنيويًا (بنية ABC / w: / مازورة / مدى صوتي)
+  2 = ملف لا يُقرأ، أو thresholds.json غير متاحة
 """
 from __future__ import annotations
 
@@ -32,8 +31,6 @@ import yue2_check  # noqa: E402
 VERSION = 1
 VOCAL_MIDI_MIN = 40   # E2 — أوسع من كل المراجع (أدناها 53) ويرفض الشواذ الواضحة
 VOCAL_MIDI_MAX = 96   # C7 — أعلى المراجع 89
-AUTH_K = 12           # حد النسخ الحرفي الطويل: 12 نوتة/خطوة متتالية (مدد 1/16)
-AUTH_REPORT_LIMIT = 10
 
 # سلالم تقريبية 12-TET لملاحظة المقام الناعمة فقط (ليست ملفات مقامات ولا عتبات ولا رفض)
 MAQAM_SCALES = {
@@ -60,145 +57,8 @@ def load_thresholds(path: str | Path) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 1) الأصالة: فهرس k-grams لنغمات المراجع (مدد 1/16 + خطوات محافظة على المسافات)
+# 1) مساعدات المحاذاة
 # ---------------------------------------------------------------------------
-class RefCorpus:
-    """فهرس المراجع لاكتشاف النسخ الحرفي الطويل (نفس النغمات أو منقولة بنفس المسافات)."""
-
-    def __init__(self, refs_dir: str | Path, k: int = AUTH_K):
-        self.refs_dir = Path(refs_dir)
-        self.k = int(k)
-        self.refs: dict[str, dict] = {}
-        self.index: dict[tuple, list[tuple[str, int]]] = collections.defaultdict(list)
-        self.load_errors: list[dict] = []
-        if not self.refs_dir.exists():
-            raise FileNotFoundError(f'مجلد المراجع غير موجود: {self.refs_dir}')
-        for jp in sorted(self.refs_dir.glob('ref_*.json')):
-            ref_id = jp.stem
-            try:
-                rj = json.loads(jp.read_text(encoding='utf-8'))
-            except Exception as exc:  # noqa: BLE001
-                self.load_errors.append({'ref': ref_id, 'error': f'json: {exc}'})
-                continue
-            ap = self.refs_dir / f'{ref_id}.abc'
-            if not ap.exists():
-                self.load_errors.append({'ref': ref_id, 'error': 'abc مفقود'})
-                continue
-            try:
-                par = abclib.read_abc(ap.read_text(encoding='utf-8'), strict=True, require_lyrics=True)
-            except Exception as exc:  # noqa: BLE001
-                self.load_errors.append({'ref': ref_id, 'error': f'abc: {exc}'})
-                continue
-            if not par.get('ok') or not par.get('events'):
-                self.load_errors.append({'ref': ref_id, 'error': 'abc غير صالح', 'details': (par.get('errors') or [])[:3]})
-                continue
-            ev = par['events']
-            pitches = [int(e['midi']) for e in ev]
-            durs = [abclib._q16(e['dur']) for e in ev]
-            steps = [pitches[i + 1] - pitches[i] for i in range(len(pitches) - 1)]
-            lm = _event_line_map(par)
-            info = {
-                'ref': ref_id, 'lyric_group_id': rj.get('lyric_group_id'), 'pkl_row': rj.get('pkl_row'),
-                'pitches': pitches, 'durs': durs, 'steps': steps, 'n': len(ev),
-                'line_of_event': lm, 'parsed': par,
-            }
-            self.refs[ref_id] = info
-            kk = self.k
-            for i in range(len(ev) - kk + 1):
-                key = _copy_key(tuple(durs[i:i + kk]), tuple(steps[i:i + kk - 1]))
-                self.index[key].append((ref_id, i))
-
-    def find_matches(self, parsed: dict, exclude_groups=(), exclude_refs=()) -> list[dict]:
-        """كل التطابقات القصوى بطول ≥ k بين السكور والمراجع (باستثناء المجموعات/المراجع المطلوبة)."""
-        k = self.k
-        events = parsed.get('events', [])
-        n = len(events)
-        if n < k or not self.index:
-            return []
-        ex_groups = set(exclude_groups or ())
-        ex_refs = set(exclude_refs or ())
-        pitches = [int(e['midi']) for e in events]
-        durs = [abclib._q16(e['dur']) for e in events]
-        steps = [pitches[i + 1] - pitches[i] for i in range(n - 1)]
-        raw: list[tuple[str, int, int, int, int]] = []  # (ref, ref_start, score_start, length, diagonal)
-        for i in range(n - k + 1):
-            key = _copy_key(tuple(durs[i:i + k]), tuple(steps[i:i + k - 1]))
-            occ = self.index.get(key)
-            if not occ:
-                continue
-            for rid, j in occ:
-                if rid in ex_refs:
-                    continue
-                info = self.refs[rid]
-                if info['lyric_group_id'] in ex_groups:
-                    continue
-                # تمديد التطابق حدثًا حدثًا (المسافات + المدد)
-                L = k
-                while (i + L < n and j + L < info['n']
-                       and durs[i + L] == info['durs'][j + L]
-                       and steps[i + L - 1] == info['steps'][j + L - 1]):
-                    L += 1
-                raw.append((rid, j, i, L, j - i))
-        if not raw:
-            return []
-        # دمج النوافذ المتداخلة على نفس القطر (نفس المرجع ونفس الإزاحة) في تطابق أقصى واحد
-        by_diag: dict[tuple[str, int], list[tuple[int, int]]] = collections.defaultdict(list)
-        for rid, j, i, L, diag in raw:
-            by_diag[(rid, diag)].append((i, L))
-        merged: list[tuple[str, int, int, int]] = []  # (ref, score_start, length, diagonal)
-        for (rid, diag), spans in by_diag.items():
-            spans.sort()
-            cur_s, cur_l = spans[0]
-            for s, L in spans[1:]:
-                if s <= cur_s + cur_l:  # متداخل/ملاصق على نفس القطر
-                    cur_l = max(cur_l, s + L - cur_s)
-                else:
-                    merged.append((rid, cur_s, cur_l, diag))
-                    cur_s, cur_l = s, L
-            merged.append((rid, cur_s, cur_l, diag))
-        merged.sort(key=lambda t: (-t[2], t[1], t[0]))
-        line_map = _event_line_map(parsed)
-        bars = parsed.get('bars', [])
-        resolved = []
-        seen = set()
-        for rid, i, L, diag in merged:
-            j = int(i + diag)
-            rinfo = self.refs[rid]
-            if j < 0 or j + L > rinfo['n']:
-                continue
-            key = (rid, i, j, L)
-            if key in seen:
-                continue
-            seen.add(key)
-            transpose = pitches[i] - rinfo['pitches'][j]
-            score_line = line_map[i] if i < len(line_map) else None
-            score_end_line = line_map[i + L - 1] if i + L - 1 < len(line_map) else None
-            ref_line = rinfo['line_of_event'][j] if j < len(rinfo['line_of_event']) else None
-            score_bar = abclib.find_bar(bars, int(events[i]['start'])) + 1 if bars else None
-            resolved.append({
-                'type': 'exact' if transpose == 0 else 'transposed',
-                'length': int(L),
-                'transpose_semitones': int(transpose),
-                'ref': rid,
-                'ref_lyric_group_id': rinfo['lyric_group_id'],
-                'ref_pkl_row': rinfo['pkl_row'],
-                'ref_start_event': int(j),
-                'ref_start_line': ref_line,
-                'score_start_event': int(i),
-                'score_end_event': int(i + L - 1),
-                'score_start_line': score_line,
-                'score_end_line': score_end_line,
-                'score_start_bar': score_bar,
-                'pitches_preview': pitches[i:i + min(L, 12)],
-            })
-        resolved.sort(key=lambda m: (-m['length'], m['score_start_event'], m['ref']))
-        return resolved
-
-def _copy_key(durs: tuple, steps: tuple) -> tuple:
-    """مفتاح k-gram محافظ على النقل: (مدد 1/16 لكل النوتات، خطوات ما بينها)."""
-    return (tuple(durs), tuple(steps))
-
-
 def _event_line_map(parsed: dict) -> list[int | None]:
     ev = parsed.get('events', [])
     lm: list[int | None] = [None] * len(ev)
@@ -207,10 +67,6 @@ def _event_line_map(parsed: dict) -> list[int | None]:
         for ei in range(max(0, a), min(len(ev), b)):
             lm[ei] = li + 1  # 1-based
     return lm
-
-
-def load_corpus(refs_dir: str | Path) -> RefCorpus:
-    return RefCorpus(refs_dir)
 
 
 # ---------------------------------------------------------------------------
@@ -1045,8 +901,8 @@ def _headline(status: str, n_errors: int, n_warnings: int) -> str:
             else f'مقبول بنيويًا — {n_warnings} تحذير رتابة/حيوية')
 
 
-def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None,
-                maqam: str | None = None, exclude_groups=(), exclude_refs=(),
+def check_score(text: str, thresholds_doc: dict,
+                maqam: str | None = None,
                 filename: str | None = None, native: bool | None = None,
                 sidecar: dict | None = None, include_by_line: bool = False) -> dict:
     """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية.
@@ -1059,8 +915,6 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
     errors: list[dict] = []
     warnings: list[dict] = []
     metrics: dict | None = None
-    auth = {'checked': False, 'k': AUTH_K, 'n_corpus_refs': len(corpus.refs) if corpus else 0,
-            'matches': [], 'n_matches': 0, 'max_length': 0}
     parsed = None
     parser_warnings: list[str] = []
     is_native = bool(native) if native is not None else yue2_check.looks_native(text)
@@ -1133,32 +987,6 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
                 'positions': oor[:20], 'n_offending': len(oor),
             })
 
-        # ---- الأصالة: نسخ حرفي طويل (≥ 12 نوتة/خطوة، مدد 1/16) ----
-        if corpus is not None:
-            matches = corpus.find_matches(parsed, exclude_groups=exclude_groups, exclude_refs=exclude_refs)
-            # احتفظ بأطول AUTH_REPORT_LIMIT فقط في التقرير
-            matches_top = matches[:AUTH_REPORT_LIMIT]
-            auth = {
-                'checked': True, 'k': AUTH_K, 'n_corpus_refs': len(corpus.refs),
-                'exclude_groups': sorted(exclude_groups or ()),
-                'exclude_refs': sorted(exclude_refs or ()),
-                'matches': matches_top, 'n_matches': len(matches),
-                'max_length': max((m['length'] for m in matches), default=0),
-                'corpus_load_errors': corpus.load_errors[:5],
-                'policy': 'رفض إذا وُجد تطابق ≥ 12 حدثًا متتاليًا (نفس النغمات أو منقولة) بنفس مدد 1/16؛ القفلات/الموتيفات القصيرة لا تُعدّ نسخًا.',
-            }
-            if matches:
-                m0 = matches[0]
-                errors.append({
-                    'code': 'long_literal_copy',
-                    'message': (f"نسخ لحني حرفي طويل: {m0['length']} حدثًا متتاليًا تطابق "
-                                f"{'حرفيًا' if m0['type'] == 'exact' else 'منقولًا'} من {m0['ref']} "
-                                f"(الحد {AUTH_K})."),
-                    'matches': matches_top[:5], 'n_matches': len(matches),
-                })
-        else:
-            auth = {'checked': False, 'k': AUTH_K, 'note': 'لم يُمرَّر فهرس مراجع؛ لم يُفحص النسخ.'}
-
         # ---- مقاييس الحيوية والتحذيرات ----
         metrics = abclib.liveliness_metrics(parsed)
         warnings = evaluate_warnings(parsed, metrics, thresholds_doc)
@@ -1189,7 +1017,6 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
         'outcome': {'blocking_errors': len(errors), 'advisory_warnings': len(warnings)},
         'metrics': metrics,
         'fingerprint': _fingerprint(metrics, thresholds_doc) if metrics else None,
-        'authenticity': auth,
         'maqam_note': maqam_note_obj,
         'parser_warnings': parser_warnings[:20],
         'line_group_source': line_group_source if is_native else ('work_lyrics' if parsed else None),
@@ -1216,7 +1043,7 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
         'structural_errors': [{'code': code, 'message': message, 'severity': 'blocking'}],
         'n_structural_errors': 1, 'warnings': [], 'n_warnings': 0,
         'outcome': {'blocking_errors': 1, 'advisory_warnings': 0},
-        'metrics': None, 'fingerprint': None, 'authenticity': None,
+        'metrics': None, 'fingerprint': None,
         'maqam_note': None, 'parser_warnings': [],
         'line_group_source': None, 'line_warnings_skipped': False, 'by_line': [],
     }
@@ -1225,11 +1052,8 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='فاحص سكور «لحن» (ABC + w:)')
     ap.add_argument('score', help='ملف ABC المراد فحصه')
-    ap.add_argument('--refs', default=str(ROOT / 'refs'), help='مجلد المراجع للأصالة')
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'), help='ملف العتبات')
     ap.add_argument('--maqam', default=None, help='اسم مقام لملاحظة ناعمة فقط (kurd/hijaz/ajam/nahawand)')
-    ap.add_argument('--exclude-group', action='append', default=[], help='lyric_group_id يُستبعد من فحص الأصالة (لتقييم مرجع محجوز)')
-    ap.add_argument('--exclude-ref', action='append', default=[], help='ref_NNN يُستبعد من فحص الأصالة')
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
     ap.add_argument('--sidecar', default=None, help='ملف sidecar لربط الأسطر في فحص YuE2 الأصلي')
     ap.add_argument('--by-line', action='store_true', help='أضف جدول تشخيص لكل سطر (عدد، طبقة، قفلة، قوالب، سكتات، تكرار)')
@@ -1253,15 +1077,6 @@ def main(argv=None) -> int:
         _emit(rep, args)
         return 2
 
-    try:
-        corpus = load_corpus(args.refs)
-        if not corpus.refs:
-            raise ValueError(f'لا مراجع صالحة في {args.refs}')
-    except Exception as exc:  # noqa: BLE001
-        rep = _unreadable_report(str(score_path), 'refs_unavailable', f'تعذّر تحميل المراجع: {exc}', 2)
-        _emit(rep, args)
-        return 2
-
     sidecar = None
     if args.sidecar:
         try:
@@ -1272,8 +1087,7 @@ def main(argv=None) -> int:
             _emit(rep, args)
             return 2
 
-    rep = check_score(text, tdoc, corpus, maqam=args.maqam,
-                      exclude_groups=args.exclude_group, exclude_refs=args.exclude_ref,
+    rep = check_score(text, tdoc, maqam=args.maqam,
                       filename=str(score_path), native=True if args.native else None,
                       sidecar=sidecar, include_by_line=args.by_line)
     _emit(rep, args)

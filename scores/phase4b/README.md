@@ -13,7 +13,7 @@
 | 4 | رِسَالَةٌ لِلسَّفَر | حجاز / Dm / 88 | مقبول — تحذير legacy 1 | مقبول — 16 تحذير |
 | 5 | سُوقُ الجُمُعَة | نهاوند / Cm / 104 | مقبول — تحذير legacy 1 | مقبول — 16 تحذير |
 
-- **الجديد:** `exit 0` في `check.py`، **0 أخطاء بنيوية** و**1 تحذير legacy** (`melisma_end_dominant`) في الخمس بعد حارس 0.1.1؛ الأصالة نظيفة (0 تطابق ≥12 حدثًا مع مراجع `refs/`)؛ المقام داخل السلم التقديري (0 نغمة خارج السلم — ملاحظة ناعمة فقط)؛ 111–114 نغمة، 20 مازورة (2 صمت افتتاح + 16 غناء + 2 صمت ختام)، 3–5 أربطة عبر المازورات، 8 أسطر لكل قصيدة.
+- **الجديد:** `exit 0` في `check.py`، **0 أخطاء بنيوية** و**1 تحذير legacy** (`melisma_end_dominant`) في الخمس بعد حارس 0.1.1؛ المقام داخل السلم التقديري (0 نغمة خارج السلم — ملاحظة ناعمة فقط)؛ 111–114 نغمة، 20 مازورة (2 صمت افتتاح + 16 غناء + 2 صمت ختام)، 3–5 أربطة عبر المازورات، 8 أسطر لكل قصيدة.
 - **القديم (خط الأساس الحرّ):** مقبول بنيويًا أيضًا، لكنه يجمع 16 تحذيرًا في كل قصيدة: `rhythm_top3_dominant, rhythm_top1_dominant, rhythm_template_run, line_starts_downbeat_share, line_starts_downbeat_run, line_start_pattern_dominant, melisma_end_dominant, range_narrow, leap_none, rest_share_low, no_barline_ties, no_interline_breath, line_register_flat, cadence_same_degree, adjacent_same_opening, motif_repeat_unchanged`.
 - **تنبيه أمانة:** «القديم» هنا **خط أساس حرّ مُحاكى** يتبع النمط الشائع للتأليف من الصفر بلا مكتبي (قالب إيقاعي واحد، بدايات على أول مازورة، بلا أربطة/نَفَس/سكتات، مدى ضيق، قفلة واحدة، موتيف حرفي مكرر) — وليس مخرج نموذج تاريخي محفوظ. الغرض منه قياس الفرق الآلي والسمعي مقابل نسخة المكتبي.
 - **القصائد الخمس جديدة:** كُتبت لهذا الاختبار، ولا سطر منها موجود في نصوص المراجع الـ177 (يفحصه `test_phase4b.py`).
@@ -47,7 +47,7 @@
 python3 scripts/phase4b_compose.py                  # يقرأ السجلات المحفوظة ويكتب new/old والتقارير
 python3 scripts/phase4b_compose.py --refresh-logs   # يعيد سؤال المكتبي من جديد
 python3 scripts/phase4b_audio.py                    # يعيد تركيب mp3 + طقم A/B
-python3 scripts/test_phase4b.py                     # 108 اختبارًا (المخرجات + YuE2 + الأصالة + الأصل + A/B)
+python3 scripts/test_phase4b.py                     # اختبارات (المخرجات + YuE2 + الأصل + A/B)
 python3 scripts/test_yue2.py                        # 52 اختبارًا لصيغة YuE2 الأصلية
 python3 scripts/phase4b_ab_score.py --answers scores/phase4b/ab/answers.json   # بعد إجابة A/B
 ```
