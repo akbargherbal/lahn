@@ -1771,6 +1771,7 @@ def _run_needs_file(lib: "Librarian", needs: list[dict], *, top_override=None,
     accum_used: list[str] = []
     for idx, raw in enumerate(needs):
         item = dict(raw)
+        output_need = dict(raw)
         if not independent:
             merged_used = list(accum_used) + list(item.get('used') or [])
             seen_set = set()
@@ -1782,7 +1783,7 @@ def _run_needs_file(lib: "Librarian", needs: list[dict], *, top_override=None,
             resp = lib.retrieve(item, top_override=top_override, top_max=top_max)
         except NeedError as exc:
             raise NeedError(f'needs[{idx}]: {exc}') from exc
-        results.append({'index': idx, 'need': item, 'response': resp})
+        results.append({'index': idx, 'need': output_need, 'response': resp})
         if not independent:
             for g in resp.get('groups') or []:
                 for c in g.get('candidates') or []:
