@@ -13,6 +13,7 @@ class SkillDocsTest(unittest.TestCase):
             "تعارضًا بين أنواع",
             "سكتات كاملة فقط",
             "abclib.syllabify",
+            "abclib.syllabify_tokens",
             "1–4 مازورات لكل مجموعة صوت",
             "قبل أول سطر من كل قسم",
             "--maqam \"{MAQAM}\"",

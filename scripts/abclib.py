@@ -63,6 +63,18 @@ def syllabify(word: str) -> list[str]:
     return syls
 
 
+def syllabify_tokens(text: str) -> list[str]:
+    """تقطيع نص حر (سطر أو أكثر) إلى رموز مقاطع بلا فراغات، جاهزة لسطر `w:`.
+
+    يقسم النص على الفراغات ثم يستدعي `syllabify` لكل كلمة؛ لا يعيد أي عنصر
+    يحوي فراغًا، بخلاف تمرير سطر كامل إلى `syllabify` (المخصّصة لكلمة واحدة).
+    """
+    tokens: list[str] = []
+    for word in str(text or '').split():
+        tokens.extend(syllabify(word))
+    return tokens
+
+
 def count_syllables(word: str) -> int:
     """عدد المقاطع = الحركات (فتحة/ضمة/كسرة/تنوين) + حروف المدّ (آ)."""
     return sum(1 for ch in word if ch in VOWELS) + word.count(MADDA)

@@ -176,10 +176,7 @@ def cmd_syllabify(args) -> int:
         text = sys.stdin.read()
     lines = []
     for line in text.splitlines():
-        words = line.split()
-        toks = []
-        for w in words:
-            toks.extend(abclib.syllabify(w))
+        toks = abclib.syllabify_tokens(line)
         if toks:
             lines.append(toks)
     if args.json:

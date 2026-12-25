@@ -44,6 +44,19 @@ class LineHelperTest(unittest.TestCase):
         cp2 = run_cli('syllabify', '--text', text)
         self.assertEqual(cp2.stdout.strip().split(), expected)
 
+    def test_syllabify_tokens_whitespace_safe(self):
+        text = 'يَا أَيُّهَا الْمُغْتَابُنَا'
+        expected = []
+        for w in text.split():
+            expected.extend(abclib.syllabify(w))
+        toks = abclib.syllabify_tokens(text)
+        self.assertEqual(toks, expected)
+        self.assertTrue(toks)
+        self.assertTrue(all(tok and not any(ch.isspace() for ch in tok) for tok in toks))
+        self.assertEqual(' '.join(toks).split(), toks)
+        # Raw syllabify is per-word by contract.
+        self.assertEqual(abclib.syllabify('يَا'), expected[:1])
+
     def test_format_line_valid_and_exact_tokens(self):
         doc = {
             'meter': '4/4', 'key': 'Dphr', 'section': 'verse', 'bpm': 90,
