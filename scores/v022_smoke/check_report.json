@@ -1,0 +1,332 @@
+{
+ "version": 1,
+ "checker": "scripts/check.py",
+ "filename": null,
+ "status": "accepted",
+ "exit_code": 0,
+ "dialect": "authoring",
+ "native_validation": null,
+ "native_errors": null,
+ "headline": "مقبول بنيويًا — 9 تحذير رتابة/حيوية",
+ "structural_errors": [],
+ "n_structural_errors": 0,
+ "warnings": [
+  {
+   "code": "rhythm_top3_dominant",
+   "severity": "advisory",
+   "message": "أكثر 3 قوالب إيقاعية تشغل 100.0% من المازورات (الحد 35%، وسيط البناء 23%).",
+   "value": 1.0,
+   "threshold": 0.35,
+   "positions": [
+    1
+   ],
+   "detail": {
+    "top3_templates": [
+     {
+      "template": [
+       2,
+       4,
+       8
+      ],
+      "share": 1.0
+     }
+    ],
+    "bars_preview": [
+     1
+    ],
+    "n_bars_top3": 1
+   }
+  },
+  {
+   "code": "rhythm_top1_dominant",
+   "severity": "advisory",
+   "message": "قالب إيقاعي واحد يشغل 100.0% من المازورات (الحد 19%).",
+   "value": 1.0,
+   "threshold": 0.19,
+   "positions": [
+    1
+   ],
+   "detail": {
+    "template": [
+     2,
+     4,
+     8
+    ],
+    "n_bars_top1": 1
+   }
+  },
+  {
+   "code": "line_starts_downbeat_share",
+   "severity": "advisory",
+   "message": "1 من 1 سطرًا (100.0%) تبدأ على أول مازورة (الحد 40%، وسيط البناء 4.5%).",
+   "value": 1.0,
+   "threshold": 0.4,
+   "positions": [
+    1
+   ],
+   "detail": {
+    "downbeat_lines_1based": [
+     1
+    ],
+    "n_downbeat_lines": 1,
+    "by_line": [
+     {
+      "line": 1,
+      "count": 1
+     }
+    ],
+    "affected_lines": [
+     1
+    ],
+    "affected_line_count": 1,
+    "top_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "code": "line_start_pattern_dominant",
+   "severity": "advisory",
+   "message": "1 من 1 سطرًا (100.0%) تبدأ عند نفس موضع الإيقاع (0 وحدة 1/16 من أول المازورة؛ الحد 90%).",
+   "value": 1.0,
+   "threshold": 0.9,
+   "positions": [
+    1
+   ],
+   "detail": {
+    "mode_offset_16": 0,
+    "lines_1based": [
+     1
+    ],
+    "n_mode_lines": 1,
+    "by_line": [
+     {
+      "line": 1,
+      "count": 1
+     }
+    ],
+    "affected_lines": [
+     1
+    ],
+    "affected_line_count": 1,
+    "top_lines": [
+     1
+    ]
+   }
+  },
+  {
+   "code": "range_narrow",
+   "severity": "advisory",
+   "message": "المدى الصوتي (p95−p05) 1.8 نصف تون (الحد الأدنى 10.1، وسيط البناء 15.15).",
+   "value": 1.8,
+   "threshold": 10.1,
+   "detail": {
+    "midi_min": 63,
+    "midi_max": 65
+   }
+  },
+  {
+   "code": "leap_none",
+   "severity": "advisory",
+   "message": "لا توجد أي قفزة > 4 أنصاف تون (0%، والحد الأدنى للمقبول > 0.0%)؛ لحن مسطّح الحركة.",
+   "value": 0.0,
+   "threshold": 0.0
+  },
+  {
+   "code": "rest_share_low",
+   "severity": "advisory",
+   "message": "نسبة السكتات 0.0% أقل من 15%.",
+   "value": 0.0,
+   "threshold": 0.15
+  },
+  {
+   "code": "line_register_flat",
+   "severity": "advisory",
+   "message": "تباعد متوسط طبقات الأسطر 0.0 نصف تون (الحد الأدنى 10.5)؛ كل الأسطر في طبقة واحدة تقريبًا.",
+   "value": 0.0,
+   "threshold": 10.5,
+   "detail": {
+    "line_mean_min": 64.33,
+    "line_mean_max": 64.33
+   }
+  },
+  {
+   "code": "cadence_same_degree",
+   "severity": "advisory",
+   "message": "أكثر درجة (pitch class 3) تتكرر في 100.0% من قفلات الأسطر (الحد 55%).",
+   "value": 1.0,
+   "threshold": 0.55,
+   "positions": [
+    1
+   ],
+   "detail": {
+    "dominant_pitch_class": 3,
+    "n_lines_dominant": 1,
+    "by_line": [
+     {
+      "line": 1,
+      "count": 1
+     }
+    ],
+    "affected_lines": [
+     1
+    ],
+    "affected_line_count": 1,
+    "top_lines": [
+     1
+    ]
+   }
+  }
+ ],
+ "n_warnings": 9,
+ "outcome": {
+  "blocking_errors": 0,
+  "advisory_warnings": 9
+ },
+ "metrics": {
+  "n_notes": 3,
+  "n_bars": 1,
+  "n_lines": 1,
+  "n_notes_out_of_vocal_range": null,
+  "midi_min": 63,
+  "midi_max": 65,
+  "range_semitones": 1.8,
+  "n_rhythm_bars": 1,
+  "same_template_run_max": 1,
+  "top1_rhythm_share": 1.0,
+  "top3_rhythm_share": 1.0,
+  "n_unique_rhythm_templates": 1,
+  "rhythm_top1_template": [
+   2,
+   4,
+   8
+  ],
+  "rhythm_top3": [
+   {
+    "template": [
+     2,
+     4,
+     8
+    ],
+    "share": 1.0
+   }
+  ],
+  "downbeat_line_starts": 1.0,
+  "downbeat_line_count": 1,
+  "downbeat_line_indices": [
+   0
+  ],
+  "max_consecutive_downbeat_starts": 1,
+  "max_consecutive_downbeat_start_at": 0,
+  "line_start_pattern_share": 1.0,
+  "line_start_pattern_mode_16": 0,
+  "line_start_pattern_line_indices": [
+   0
+  ],
+  "n_lines_with_notes": 1,
+  "melisma_line_share": 0.0,
+  "melisma_end_line_share": 0.0,
+  "melisma_end_line_indices": [],
+  "rest_share": 0.0,
+  "barline_tie_count": 0,
+  "barline_tie_share": 0.0,
+  "leap_gt4_count": 0,
+  "leap_gt4_share": 0.0,
+  "offbeat_share": 0.6667,
+  "n_syllables": 3,
+  "melisma_share": 0.0,
+  "notes_per_syllable": 1.0,
+  "line_mean_min": 64.33,
+  "line_mean_max": 64.33,
+  "line_mean_spread": 0.0,
+  "cadence_same_pc_share": 1.0,
+  "cadence_dominant_pc": 3,
+  "cadence_same_pitch_share": 1.0,
+  "exact3_max_repeat": 1,
+  "exact4_max_repeat": 0,
+  "exact5_max_repeat": 0
+ },
+ "fingerprint": {
+  "rhythm_top3": {
+   "value": 1.0,
+   "ref_median": 0.2257,
+   "templates": [
+    {
+     "template": [
+      2,
+      4,
+      8
+     ],
+     "share": 1.0
+    }
+   ]
+  },
+  "downbeat_line_starts": {
+   "value": 1.0,
+   "ref_median": 0.0455,
+   "ref_p25": 0.0312,
+   "ref_p75": 0.1333
+  },
+  "barline_ties": {
+   "count": 0,
+   "share": 0.0,
+   "ref_median_count": 13.0,
+   "ref_median_share": 0.0268
+  },
+  "range_semitones": {
+   "value": 1.8,
+   "ref_median": 15.15,
+   "ref_p25": 13.95,
+   "ref_p75": 17.0
+  },
+  "rest_share": {
+   "value": 0.0,
+   "ref_median": 0.3029,
+   "ref_p25": 0.2708,
+   "ref_p75": 0.3398
+  },
+  "leap_gt4_share": {
+   "value": 0.0,
+   "ref_median": 0.0556,
+   "ref_p25": 0.0465,
+   "ref_p75": 0.064
+  },
+  "offbeat_share": {
+   "value": 0.6667,
+   "ref_median": 0.6446,
+   "ref_p25": 0.5175,
+   "ref_p75": 0.7027
+  }
+ },
+ "maqam_note": {
+  "requested": "nahawand",
+  "status": "checked",
+  "name_ar": "نهاوند",
+  "scale_intervals": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "n_notes": 3,
+  "n_outside": 0,
+  "n_inside_or_unknown": 3,
+  "outside_share": 0.0,
+  "by_pitch_class": [],
+  "positions": [],
+  "positions_truncated": 0,
+  "note": "ملاحظة ناعمة فقط: النغمات خارج السلم التقديري للمقام المطلوب. المقام ليس شرط قبول ولا سبب إعادة كتابة."
+ },
+ "parser_warnings": [],
+ "line_group_source": "work_lyrics",
+ "line_warnings_skipped": false,
+ "thresholds_meta": {
+  "version": 1,
+  "split_seed": "lahn-split-v1",
+  "n_refs_build": 148,
+  "tier": "A"
+ }
+}

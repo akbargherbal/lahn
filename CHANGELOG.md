@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.2 — 2026-12-26
+
+Brings human pop material from YT500 into the bank as tier C and removes the long-copy originality feature entirely. No threshold, phrase cap, hard gate, or automatic-selection rule changed; tier-A `refs/`, `bank/cards.jsonl`, and `thresholds.json` are unchanged.
+
+### Tier C (YT500) bank enrichment
+- New `scripts/intake_c.py`: parses the 491 YT500 ABC shards, keeps only the `Vocal` voice (drops `Ins` and chord symbols), normalizes lines/bars to a JSONL source (`data/yt500/tracks.jsonl`, local/regenerable), and reports 491/495 tracks, 263,879 sounding notes (ties merged), 19,561 lines.
+- New `scripts/bank_c.py`: builds `bank/rhythm_templates_c.jsonl` (3,521), `bank/motifs_c.jsonl` (43,225), `bank/cadences_c.jsonl` (1,712), `bank/cards_c.jsonl`, and `bank/bank_report_c.json`. Cards carry `tier: "C"`, `style: "pop"`, `ref: yt_*`, `source_track_id`, `lyric_group_id`, and feature-key parity with tier A. No C blueprints, contours, or breath cards.
+- New `scripts/yt500_lyrics.py`: matches YT500 tracks to `lyrics.db` (264 matches, 213 synced), aligns synced lines to vocal lines by DP (210 tracks, 3,787 lines), and writes `bank/phrases_c.jsonl` (5,626 trusted phrase cards with valid ABC + `w:`; `lyrics_trusted`/`synced_lyrics` in features) merged into `bank/cards_c.jsonl` (54,084 C cards total).
+- `retrieve.py`, `plan_compile.py`, `line_helper.py`, and `plan_worksheet.py` load `bank/cards_c.jsonl` when present; optional `tiers`/`--tiers` filter; `split=build` keeps C cards; C cards populate `ref_group` from `lyric_group_id` for diversity. Provenance/worksheet/cards show tier and source; `plan_compile.py` records `card_meta` and appends `[tier C; <ref>]` only for non-A cards.
+- Install ships `bank/cards_c.jsonl`; docs and `SKILL.md` explain tier C usage.
+
+### Originality feature removed
+- `check.py`: removed `RefCorpus`, k-gram matching, `long_literal_copy`, `authenticity` report field, `--refs`/`--exclude-group`/`--exclude-ref` flags, and `load_corpus`.
+- `corrupt.py` no longer seeds copied phrases; tests, phase4b tools/reports, `retrieve.py` policy note, `SKILL.md`, and docs updated accordingly. Copying no longer blocks or is reported.
+
+### Tests
+- `test_check.py`, `test_retrieve.py` (59/59 + 25/25 CLI), `test_phase4b.py`, `test_yue2.py`, `test_line_helper.py`, `test_plan_compile.py`, `test_verify_provenance.py`, `test_plan_worksheet.py`, `test_plan_scaffold.py`, `test_intake_c.py`, `test_bank_c.py`, `test_yt500_lyrics.py`, `tests/test_install.py`, `tests/test_skill_docs.py`: all PASS.
+
 ## v0.2.1 — 2026-12-25
 
 Makes the bank-based middle layer fast, deliberate, and locally repairable. No hard gate, warning threshold, phrase cap, copy guard, or repair limit was relaxed; no automatic melody choice was added.

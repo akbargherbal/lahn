@@ -1,7 +1,7 @@
 # Implementation Plan — v0.2.2: bring the YT500 human corpus into the bank as tier C, and disable the copy gate
 
 **Date:** 2026-12-26
-**Status:** draft
+**Status:** released
 **Base:** `main` at `fbd6337`; version 0.2.1
 **Source:** owner request (2026-12-26): integrate YT500 into the bank, matched to the current bank-based workflow; and remove the originality (long-copy) feature entirely
 **One sentence:** Add human pop material from YT500 (491 tracks, 266,971 vocal notes) as tier-C cards (motifs, cadences, melismas, rhythm templates, and lyric-synced phrases for the ~214 matched tracks) and remove the long-copy originality feature completely from v0.2.2, without touching tier-A refs, thresholds, blueprints, or any other gate.

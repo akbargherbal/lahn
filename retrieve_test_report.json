@@ -4,7 +4,7 @@
  "bank": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/bank",
  "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
  "summary": {
-  "n_cards": 87005,
+  "n_cards": 92631,
   "unit_counts": {
    "blueprint": 177,
    "rhythm_template": 1821,
@@ -17,7 +17,7 @@
   },
   "n_refs": 668,
   "n_build_refs": 148,
-  "n_cards_build": 80581,
+  "n_cards_build": 86207,
   "n_tests": 59
  },
  "tests": [
@@ -42,7 +42,7 @@
    "pass": true,
    "tiers": {
     "A": 38547,
-    "C": 48458
+    "C": 54084
    },
    "has_c_file": true
   },
@@ -61,18 +61,18 @@
    "name": "build_split_148_refs",
    "pass": true,
    "n_refs": 148,
-   "n_cards": 80581
+   "n_cards": 86207
   },
   {
    "name": "build_split_keeps_C",
    "pass": true,
    "build_tiers": {
     "A": 32123,
-    "C": 48458
+    "C": 54084
    },
    "all_tiers": {
     "A": 38547,
-    "C": 48458
+    "C": 54084
    }
   },
   {
@@ -115,7 +115,7 @@
    "name": "retrieve_phrase_schema",
    "pass": true,
    "n": 4,
-   "n_eligible": 9204
+   "n_eligible": 14830
   },
   {
    "name": "retrieve_phrase_diversity",

@@ -1,0 +1,105 @@
+{
+ "format": "lahn-plan-manifest-v2",
+ "plan": {
+  "title": "smoke C",
+  "meter": "4/4",
+  "key": "C",
+  "bpm": 100,
+  "min_midi": 40,
+  "max_midi": 96,
+  "n_lines": 1,
+  "provenance": [
+   "motif yt_mt:00006 (tier C)"
+  ],
+  "provenance_generated": [],
+  "provenance_manual_unverified": true,
+  "motif_returns": []
+ },
+ "lines": [
+  {
+   "line": 1,
+   "section": "verse",
+   "source": "partial_bank",
+   "components": {
+    "rhythm": "bank",
+    "contour": "explicit",
+    "cadence": "bank"
+   },
+   "cards": {
+    "rhythm": "yt_rt:01077",
+    "contour": null,
+    "cadence": "yt_cd:00002"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": "strict",
+    "contour_fit": "strict",
+    "rhythm_fit_effect": {
+     "mode": "exact",
+     "source_len": 3,
+     "target_len": 3,
+     "changed": false,
+     "added": 0,
+     "removed": 0
+    },
+    "contour_fit_effect": {
+     "mode": "manual",
+     "source_len": 2,
+     "target_len": 2,
+     "changed": false,
+     "added": 0,
+     "removed": 0
+    },
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null
+   },
+   "card_meta": {
+    "rhythm": {
+     "id": "yt_rt:01077",
+     "tier": "C",
+     "ref": "yt_2tnAgz-juJc",
+     "source_track_id": "YT500/shard-02/0046_2tnAgz-juJc"
+    },
+    "cadence": {
+     "id": "yt_cd:00002",
+     "tier": "C",
+     "ref": "yt_ZLhWlUFmGMA",
+     "source_track_id": "YT500/shard-01/0044_ZLhWlUFmGMA"
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 1: rhythm yt_rt:01077 [tier C; yt_2tnAgz-juJc]; contour explicit (start 60); cadence yt_cd:00002 [tier C; yt_ZLhWlUFmGMA] — partial_bank",
+   "n_syllables": 3,
+   "n_notes": 3,
+   "tokens": [
+    "يا",
+    "ليل",
+    "يا"
+   ],
+   "pitches": [
+    65,
+    65,
+    63
+   ],
+   "durs_16": [
+    2,
+    4,
+    8
+   ],
+   "music_sha256": "7730dc3dbd9d82170df0a45620d7a665aa4e2287874b595fc73c7f4a295f854e",
+   "block_sha256": "2844128356d77647e5533d9ad7aaf6df75a7fd575bfadf8b2b0cd136b62ad748"
+  }
+ ],
+ "summary": {
+  "n_lines": 1,
+  "full_bank_lines": 0,
+  "partial_bank_lines": 1,
+  "free_lines": 0,
+  "full_bank_line_share": 0.0,
+  "partial_bank_line_share": 1.0,
+  "free_line_share": 0.0
+ }
+}

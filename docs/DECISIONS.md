@@ -22,3 +22,10 @@
 | 2026-12-25 | Add per-line/boundary/intra-line checker diagnostics and blocking/advisory labels; keep thresholds, warnings, and local repair limits unchanged. | accepted by owner |
 | 2026-12-25 | Add plan scaffold and atomic writes; keep manual plan path and all existing tools working. | accepted by owner |
 | 2026-12-25 | Keep autonomous planner, threshold changes, warning hiding, phrase-cap changes, and new beauty metrics out of scope for v0.2.1. | accepted by owner |
+| 2026-12-26 | Remove the long-copy originality feature entirely from v0.2.2 (code, flags, corpus, report fields, tests, docs); no originality checking for A or C. | accepted by owner |
+| 2026-12-26 | Add YT500 as tier C in separate bank files (`bank/*_c.jsonl`, `cards_c.jsonl`); leave tier-A refs, bank, thresholds and split unchanged. | accepted by owner |
+| 2026-12-26 | Limit tier C to motif/cadence/melisma/rhythm_template and lyric-trusted phrase; no C blueprint/contour/breath. | accepted by owner |
+| 2026-12-26 | Librarian defaults to existing tier policy; add optional `tiers`/`--tiers` filter; `split=build` keeps C. | accepted by owner |
+| 2026-12-26 | Tier-C phrase cards come only from confidently synced lyrics; no ASR this release. | accepted by owner |
+| 2026-12-26 | Provenance records card tier and source id for C-backed lines. | accepted by owner |
+| 2026-12-26 | Tier-C cards carry `lyric_group_id` and full A-equivalent schema/feature parity; all card loaders read `cards_c.jsonl` when present. | accepted by owner |

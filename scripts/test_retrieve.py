@@ -209,7 +209,7 @@ def main(argv=None) -> int:
         budget=ph_budget)
 
     # مطابقة أقرب لا تامة: مقتطف بسطرين ومطلوب 12 مقطعًا إجماليًا (المقتطف فيه ~22–26)
-    r_near = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'n_lines': 2})
+    r_near = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'n_lines': 2, 'tiers': 'A'})
     near_cs = r_near['groups'][0]['candidates']
     near_top = near_cs[0]
     add('near_match_not_exact',

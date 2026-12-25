@@ -1,0 +1,29 @@
+{
+ "title": "smoke C",
+ "meter": "4/4",
+ "key": "C",
+ "bpm": 100,
+ "provenance": [
+  "motif yt_mt:00006 (tier C)"
+ ],
+ "lines": [
+  {
+   "line": 1,
+   "section": "verse",
+   "lyrics": "يا ليل يا",
+   "rhythm": {
+    "card": "yt_rt:01077"
+   },
+   "contour": {
+    "steps": [
+     2,
+     1
+    ],
+    "start_midi": 60
+   },
+   "cadence": {
+    "card": "yt_cd:00002"
+   }
+  }
+ ]
+}
