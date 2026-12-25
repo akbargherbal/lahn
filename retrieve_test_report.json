@@ -663,7 +663,7 @@
   {
    "name": "cli_all",
    "pass": true,
-   "n": 15
+   "n": 17
   }
  ],
  "cli": {
@@ -797,6 +797,23 @@
     "pass": true,
     "rc": 0,
     "out_exists": true
+   },
+   {
+    "name": "brief_line",
+    "pass": true,
+    "rc": 0,
+    "n": 3,
+    "full_len": 4954,
+    "brief_len": 1585,
+    "stderr": ""
+   },
+   {
+    "name": "brief_batch",
+    "pass": true,
+    "rc": 0,
+    "full_len": 10425,
+    "brief_len": 3769,
+    "stderr": ""
    }
   ],
   "all_pass": true

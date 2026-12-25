@@ -1723,6 +1723,81 @@ def _read_need(args) -> dict:
     return doc
 
 
+BRIEF_SUMMARY_KEYS = {
+    'blueprint': ('n_lines', 'n_sections', 'peak_position_frac', 'calm_position_frac',
+                  'bpm', 'meters', 'section_roles'),
+    'rhythm_template': ('meter', 'template', 'n_notes', 'total_note_units_16',
+                        'first_rest_mode_16', 'offbeat_onset_share'),
+    'contour': ('n_notes', 'steps', 'shape', 'range_semitones', 'first_pitch',
+                'last_pitch', 'mean_pitch', 'role', 'entry'),
+    'phrase': ('n_lines', 'n_notes', 'n_syllables', 'shape', 'entry', 'energy'),
+    'motif': ('n_notes', 'steps', 'durs16', 'shape', 'range_semitones'),
+    'cadence': ('n_notes', 'steps', 'durs16', 'end_move', 'shape'),
+    'melisma': ('n_notes', 'steps', 'durs16', 'position', 'shape'),
+    'breath': ('category', 'gap_beats_median', 'next_entry'),
+}
+
+
+def _brief_candidate(c: dict) -> dict:
+    why = c.get('why') or []
+    if isinstance(why, list):
+        why = why[0] if why else ''
+    why = str(why).replace('\n', ' ').strip()
+    if len(why) > 220:
+        why = why[:217] + '...'
+    handles = c.get('adaptation_handles') or []
+    handle = str(handles[0]) if handles else ''
+    feat = c.get('features') or {}
+    keys = BRIEF_SUMMARY_KEYS.get(c.get('unit_type'), ())
+    summary = {k: feat[k] for k in keys if k in feat}
+    row = {
+        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'why': why, 'handle': handle, 'summary': summary,
+    }
+    if c.get('unit_type') in ('phrase', 'blueprint') and c.get('excerpt'):
+        prev = ' '.join(str(c['excerpt']).split())
+        row['preview'] = prev[:180] + ('...' if len(prev) > 180 else '')
+    return row
+
+
+def _brief_group(g: dict) -> dict:
+    out = {k: v for k, v in g.items() if k != 'candidates'}
+    out['candidates'] = [_brief_candidate(c) for c in g.get('candidates') or []]
+    return out
+
+
+def brief_report(rep: dict) -> dict:
+    """Reduce a librarian response to compact choice rows; keep full data modal."""
+    if not isinstance(rep, dict):
+        return rep
+    if rep.get('status') != 'ok' or 'groups' not in rep:
+        out = {k: rep[k] for k in ('version', 'status', 'error', 'notes') if k in rep}
+        out['brief'] = True
+        return out
+    out: dict = {'version': rep.get('version'), 'status': rep.get('status'), 'brief': True}
+    q = rep.get('query') or {}
+    if q:
+        keep_q = {}
+        for k in ('type', 'role', 'n_syllables', 'top', 'split',
+                  'used_count', 'used_phrase_count', 'seen_count'):
+            if k in q and q.get(k) is not None:
+                keep_q[k] = q[k]
+        if keep_q:
+            out['query'] = keep_q
+    for k in ('notes', 'n_candidates', 'repair', 'warning_codes_all', 'locations',
+              'distinct_rhythm_templates', 'n_distinct_rhythm_templates'):
+        if k in rep:
+            out[k] = rep[k]
+    out['groups'] = [_brief_group(g) for g in rep.get('groups') or []]
+    if 'results' in rep:
+        out['results'] = [
+            {'index': r.get('index'), 'need': r.get('need'),
+             'response': brief_report(r.get('response') or {})}
+            for r in rep.get('results') or []
+        ]
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description='المكتبي: استرجاع 3–5 بطاقات من بنك «لحن» لكل حاجة (بالمزايا لا بالمقام).',
@@ -1736,7 +1811,20 @@ def main(argv=None) -> int:
     ap.add_argument('--top', default=None, help='عدد البطاقات (3–5؛ يُحصر خارج ذلك)')
     ap.add_argument('--out', default=None, help='اكتب الاستجابة JSON هنا أيضًا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
+    ap.add_argument('--brief', action='store_true',
+                    help='صف مختصر لكل بطاقة (id/type/score/why/handle/summary) بدل الحمولة الكاملة')
     args = ap.parse_args(argv)
+
+    def _emit(report: dict, code: int) -> int:
+        if args.brief:
+            report = brief_report(report)
+        txt = json.dumps(report, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1)
+        if args.out:
+            Path(args.out).write_text(txt + '\n', encoding='utf-8')
+        print(txt)
+        return code
 
     try:
         need = _read_need(args)
@@ -1752,23 +1840,10 @@ def main(argv=None) -> int:
         bank = Bank(args.bank, thresholds_doc=tdoc, split=split)
         rep = retrieve(need, bank, top_override=args.top)
     except NeedError as exc:
-        rep = _error_report('invalid_need', str(exc))
-        txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
-                         indent=None if args.compact else 1)
-        print(txt)
-        return 2
+        return _emit(_error_report('invalid_need', str(exc)), 2)
     except Exception as exc:  # noqa: BLE001
-        rep = _error_report('bank_unavailable', f'{type(exc).__name__}: {exc}')
-        txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
-                         indent=None if args.compact else 1)
-        print(txt)
-        return 2
-    txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
-                     indent=None if args.compact else 1)
-    if args.out:
-        Path(args.out).write_text(txt + '\n', encoding='utf-8')
-    print(txt)
-    return 0
+        return _emit(_error_report('bank_unavailable', f'{type(exc).__name__}: {exc}'), 2)
+    return _emit(rep, 0)
 
 
 if __name__ == '__main__':

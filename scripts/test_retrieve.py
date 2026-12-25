@@ -576,6 +576,35 @@ def main(argv=None) -> int:
             and isinstance(j, dict) and j.get('status') == 'ok',
             rc=rc, out_exists=out_file.exists())
 
+    line_need = {'type': 'line', 'role': 'verse', 'energy': 0.55, 'n_syllables': 11,
+                 'shape': 'falling', 'entry': 'offbeat', 'top': 3}
+    rc_full, j_full, out_full, err_full = _run_cli(['--need', json.dumps(line_need), '--compact'])
+    brief_out = tmp_dir / 'brief_response.json'
+    rc_b, j_b, out_b, err_b = _run_cli(['--need', json.dumps(line_need), '--compact',
+                                        '--brief', '--out', str(brief_out)])
+    full_ids = [c.get('id') for g in (j_full or {}).get('groups', []) for c in g.get('candidates', [])]
+    brief_rows = [c for g in (j_b or {}).get('groups', []) for c in g.get('candidates', [])]
+    brief_ids = [c.get('id') for c in brief_rows]
+    brief_ok = (rc_b == 0 and (j_b or {}).get('brief') is True
+                and brief_ids == full_ids and bool(brief_rows)
+                and all({'id', 'type', 'score', 'why', 'handle', 'summary'} <= set(c) for c in brief_rows)
+                and all('features' not in c and 'adaptation_handles' not in c for c in brief_rows)
+                and 'policy' not in (j_b or {}) and len(out_b) < len(out_full)
+                and brief_out.exists() and brief_out.read_text(encoding='utf-8').strip() == out_b.strip())
+    add_cli('brief_line', brief_ok, rc=rc_b, n=len(brief_ids),
+            full_len=len(out_full), brief_len=len(out_b), stderr=err_b)
+
+    rc_bf, j_bf, out_bf, err_bf = _run_cli(['--need', json.dumps(batch_cli_need), '--compact'])
+    rc_bb, j_bb, out_bb, err_bb = _run_cli(['--need', json.dumps(batch_cli_need), '--compact', '--brief'])
+    nested = (j_bb or {}).get('results') or []
+    brief_batch_ok = (rc_bb == 0 and (j_bb or {}).get('brief') is True
+                      and len(nested) == 2
+                      and all((r.get('response') or {}).get('brief') is True for r in nested)
+                      and all('policy' not in (r.get('response') or {}) for r in nested)
+                      and len(out_bb) < len(out_bf))
+    add_cli('brief_batch', brief_batch_ok, rc=rc_bb, full_len=len(out_bf),
+            brief_len=len(out_bb), stderr=err_bb)
+
     add('cli_all', all(t['pass'] for t in cli_tests), n=len(cli_tests))
 
     # ------------------------------------------------------------------
