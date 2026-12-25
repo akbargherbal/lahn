@@ -2,8 +2,8 @@
  "version": 1,
  "generator": "scripts/test_phase4b.py",
  "phase_dir": "/content/lahn/scores/phase4b",
- "n_tests": 83,
- "n_passed": 83,
+ "n_tests": 108,
+ "n_passed": 108,
  "categories": {
   "ab": {
    "passed": 4,
@@ -48,6 +48,10 @@
   "retrieval": {
    "passed": 5,
    "total": 5
+  },
+  "yue2": {
+   "passed": 25,
+   "total": 25
   }
  },
  "poems": {
@@ -331,6 +335,41 @@
    "ties": 4
   },
   {
+   "name": "yue2_new_nur_al_atma_strict_valid",
+   "pass": true,
+   "errors": [],
+   "exists": true
+  },
+  {
+   "name": "yue2_new_nur_al_atma_sidecar_present",
+   "pass": true,
+   "exists": true
+  },
+  {
+   "name": "yue2_new_nur_al_atma_retains_lyrics_and_provenance",
+   "pass": true,
+   "labels": [
+    "intro",
+    "verse",
+    "pre-chorus",
+    "chorus",
+    "bridge",
+    "outro"
+   ]
+  },
+  {
+   "name": "yue2_new_nur_al_atma_check_native_accepted",
+   "pass": true,
+   "exit_code": 0,
+   "dialect": "yue2-native",
+   "errors": []
+  },
+  {
+   "name": "yue2_old_nur_al_atma_strict_valid",
+   "pass": true,
+   "exists": true
+  },
+  {
    "name": "new_layl_al_tufula_structurally_accepted",
    "pass": true,
    "new_exit": 0,
@@ -440,6 +479,42 @@
    "name": "new_layl_al_tufula_has_ties_and_breaths",
    "pass": true,
    "ties": 3
+  },
+  {
+   "name": "yue2_new_layl_al_tufula_strict_valid",
+   "pass": true,
+   "errors": [],
+   "exists": true
+  },
+  {
+   "name": "yue2_new_layl_al_tufula_sidecar_present",
+   "pass": true,
+   "exists": true
+  },
+  {
+   "name": "yue2_new_layl_al_tufula_retains_lyrics_and_provenance",
+   "pass": true,
+   "labels": [
+    "intro",
+    "bridge",
+    "verse",
+    "verse",
+    "chorus",
+    "bridge",
+    "outro"
+   ]
+  },
+  {
+   "name": "yue2_new_layl_al_tufula_check_native_accepted",
+   "pass": true,
+   "exit_code": 0,
+   "dialect": "yue2-native",
+   "errors": []
+  },
+  {
+   "name": "yue2_old_layl_al_tufula_strict_valid",
+   "pass": true,
+   "exists": true
   },
   {
    "name": "new_mawj_al_bahr_structurally_accepted",
@@ -553,6 +628,42 @@
    "ties": 5
   },
   {
+   "name": "yue2_new_mawj_al_bahr_strict_valid",
+   "pass": true,
+   "errors": [],
+   "exists": true
+  },
+  {
+   "name": "yue2_new_mawj_al_bahr_sidecar_present",
+   "pass": true,
+   "exists": true
+  },
+  {
+   "name": "yue2_new_mawj_al_bahr_retains_lyrics_and_provenance",
+   "pass": true,
+   "labels": [
+    "intro",
+    "verse",
+    "pre-chorus",
+    "chorus",
+    "chorus",
+    "bridge",
+    "outro"
+   ]
+  },
+  {
+   "name": "yue2_new_mawj_al_bahr_check_native_accepted",
+   "pass": true,
+   "exit_code": 0,
+   "dialect": "yue2-native",
+   "errors": []
+  },
+  {
+   "name": "yue2_old_mawj_al_bahr_strict_valid",
+   "pass": true,
+   "exists": true
+  },
+  {
    "name": "new_risala_lil_safar_structurally_accepted",
    "pass": true,
    "new_exit": 0,
@@ -664,6 +775,42 @@
    "ties": 4
   },
   {
+   "name": "yue2_new_risala_lil_safar_strict_valid",
+   "pass": true,
+   "errors": [],
+   "exists": true
+  },
+  {
+   "name": "yue2_new_risala_lil_safar_sidecar_present",
+   "pass": true,
+   "exists": true
+  },
+  {
+   "name": "yue2_new_risala_lil_safar_retains_lyrics_and_provenance",
+   "pass": true,
+   "labels": [
+    "intro",
+    "verse",
+    "pre-chorus",
+    "chorus",
+    "bridge",
+    "chorus",
+    "outro"
+   ]
+  },
+  {
+   "name": "yue2_new_risala_lil_safar_check_native_accepted",
+   "pass": true,
+   "exit_code": 0,
+   "dialect": "yue2-native",
+   "errors": []
+  },
+  {
+   "name": "yue2_old_risala_lil_safar_strict_valid",
+   "pass": true,
+   "exists": true
+  },
+  {
    "name": "new_suq_al_jumua_structurally_accepted",
    "pass": true,
    "new_exit": 0,
@@ -773,6 +920,42 @@
    "name": "new_suq_al_jumua_has_ties_and_breaths",
    "pass": true,
    "ties": 4
+  },
+  {
+   "name": "yue2_new_suq_al_jumua_strict_valid",
+   "pass": true,
+   "errors": [],
+   "exists": true
+  },
+  {
+   "name": "yue2_new_suq_al_jumua_sidecar_present",
+   "pass": true,
+   "exists": true
+  },
+  {
+   "name": "yue2_new_suq_al_jumua_retains_lyrics_and_provenance",
+   "pass": true,
+   "labels": [
+    "intro",
+    "verse",
+    "pre-chorus",
+    "chorus",
+    "verse",
+    "chorus",
+    "outro"
+   ]
+  },
+  {
+   "name": "yue2_new_suq_al_jumua_check_native_accepted",
+   "pass": true,
+   "exit_code": 0,
+   "dialect": "yue2-native",
+   "errors": []
+  },
+  {
+   "name": "yue2_old_suq_al_jumua_strict_valid",
+   "pass": true,
+   "exists": true
   },
   {
    "name": "provenance_nur_al_atma_every_line_has_cards",
@@ -920,7 +1103,9 @@
     "all_new_fewer_warnings": true,
     "all_phrase_le_3": true,
     "all_lines_have_cards": true,
-    "all_authenticity_clean": true
+    "all_authenticity_clean": true,
+    "all_new_yue2_native_accepted": true,
+    "all_old_yue2_native_accepted": true
    }
   },
   {

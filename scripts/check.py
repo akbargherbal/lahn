@@ -26,6 +26,8 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 import abclib  # noqa: E402
+import yue2_abc  # noqa: E402
+import yue2_check  # noqa: E402
 
 VERSION = 1
 VOCAL_MIDI_MIN = 40   # E2 — أوسع من كل المراجع (أدناها 53) ويرفض الشواذ الواضحة
@@ -582,6 +584,166 @@ def evaluate_warnings(parsed: dict, metrics: dict, thresholds_doc: dict) -> list
 
 
 # ---------------------------------------------------------------------------
+# 3b) Native YuE2 mode: validate dialect, analyze the Vocal voice
+# ---------------------------------------------------------------------------
+_NATIVE_NATURAL = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+_NATIVE_ACC = {'=': 0, '^': 1, '_': -1, '^^': 2, '__': -2}
+
+
+def _native_analysis_text(text: str) -> str:
+    """Rewrite a valid native score as explicit-accidental key-C ABC for analysis.
+
+    The native pitch convention matches YuE2 (accidentals propagate by letter
+    across octaves, tied continuations across a barline keep their pitch).  We
+    resolve each written token to its exact sounding pitch here and spell it
+    back with an explicit accidental, so the analysis parser never depends on
+    its own key-signature or accidental-scope conventions.  Chord symbols are
+    dropped; the notes/rests/barlines are preserved.  Non-Vocal voice lines are
+    left untouched (abclib ignores them when voice='Vocal').
+    """
+    out_lines: list[str] = []
+    key = 'C'
+    voice: str | None = None
+    pending = None  # (sounding pitch, written base) for tied continuations
+    for raw in text.splitlines():
+        s = raw.strip()
+        if s.startswith('V:'):
+            rest = s.split(':', 1)[1].strip()
+            voice = rest.split()[0] if rest else ''
+            out_lines.append(raw)
+            continue
+        if s.startswith('K:'):
+            if voice in (None, '', 'Vocal'):
+                rest = s.split(':', 1)[1].strip()
+                key = rest.split()[0] if rest else 'C'
+                out_lines.append('K:C')
+            else:
+                out_lines.append(raw)
+            continue
+        if not s or s.startswith('%') or re.match(r'^[A-Za-z]:', s):
+            out_lines.append(raw)
+            continue
+        if voice is not None and voice != 'Vocal':
+            out_lines.append(raw)
+            continue
+        parts = s.split('|')
+        rebuilt: list[str] = []
+        for seg in parts[:-1]:
+            local: dict[str, int] = {}
+            cursor = 0
+            tokens: list[str] = []
+            bar = seg.strip()
+            if re.fullmatch(r'Z([2-4])?', bar):
+                pending = None
+                rebuilt.append(bar)
+                continue
+            while cursor < len(seg):
+                ch = seg[cursor]
+                if ch.isspace():
+                    cursor += 1
+                    continue
+                m = yue2_abc.TOKEN.match(seg, cursor)
+                if m is None:
+                    raise ValueError(f'cannot analyze native token near {seg[cursor:cursor + 24]!r}')
+                cursor = m.end()
+                chord, inline_key = m.group('chord', 'key')
+                if chord is not None:
+                    continue
+                if inline_key is not None:
+                    key = inline_key
+                    local = {}
+                    continue
+                note, acc, octave, dur, tie = m.group('note', 'acc', 'oct', 'duration', 'tie')
+                if note == 'z':
+                    pending = None
+                    tokens.append('z' + dur)
+                    continue
+                letter = note.upper()
+                written = (_NATIVE_NATURAL[letter] + (12 if note.islower() else 0)
+                           + 12 * (octave.count("'") - octave.count(',')))
+                if acc:
+                    alt = _NATIVE_ACC[acc]
+                    local[letter] = alt
+                    pitch = written + alt
+                else:
+                    pitch = written + local.get(letter, yue2_abc.key_accidentals(key)[letter])
+                if pending is not None and not acc and written == pending[1]:
+                    pitch = pending[0]
+                delta = pitch - written
+                prefix = '=' if delta == 0 else '^' * delta if delta > 0 else '_' * (-delta)
+                token = prefix + note + octave + dur + tie
+                tokens.append(token)
+                pending = (pitch, written) if tie else None
+            rebuilt.append(''.join(tokens))
+        # Preserve the trailing plain barline (and any trailing empty segment).
+        rebuilt.append(parts[-1])
+        out_lines.append('|'.join(rebuilt))
+    return '\n'.join(out_lines) + '\n'
+
+
+def _native_group_spans(text: str) -> list[tuple[int, int]]:
+    """Return (start_bar_index, n_bars) for each native Vocal/Vocal group."""
+    lines = text.splitlines()
+    spans: list[tuple[int, int]] = []
+    cursor = 8  # after the exact native header
+    bar_idx = 0
+    while cursor < len(lines):
+        while cursor < len(lines) and lines[cursor].startswith('% '):
+            cursor += 1
+        if cursor >= len(lines):
+            break
+        if lines[cursor] != 'V: Vocal':
+            break
+        cursor += 1
+        while cursor < len(lines) and lines[cursor].startswith(('M:', 'K:')):
+            cursor += 1
+        if cursor >= len(lines):
+            break
+        music = lines[cursor].strip()
+        cursor += 1
+        n_bars = 0
+        if music.endswith('|'):
+            for bar in music[:-1].split('|'):
+                bar = bar.strip()
+                m = re.fullmatch(r'Z([2-4])?', bar)
+                n_bars += int(m.group(1) or 1) if m else 1
+        spans.append((bar_idx, n_bars))
+        bar_idx += n_bars
+        # skip Ins block (expect exact order; the strict parser already checked it)
+        if cursor < len(lines) and lines[cursor] == 'V: Ins':
+            cursor += 1
+            while cursor < len(lines) and lines[cursor].startswith(('M:', 'K:')):
+                cursor += 1
+            if cursor < len(lines):
+                cursor += 1
+    return spans
+
+
+def _parse_native_vocal(text: str, score_summary: dict | None = None) -> dict:
+    """Parse the Vocal voice of a valid native score into abclib's structure."""
+    clean = _native_analysis_text(text)
+    parsed = abclib.read_abc(clean, voice='Vocal', strict=True, require_lyrics=False)
+    if not parsed.get('ok'):
+        return parsed
+    spans = _native_group_spans(text)
+    events = parsed.get('events', [])
+    bars = parsed.get('bars', [])
+    groups = []
+    for start_bar, n_bars in spans:
+        if start_bar < 0 or start_bar >= len(bars) or n_bars <= 0:
+            continue
+        end_bar = min(len(bars), start_bar + n_bars)
+        t0 = int(bars[start_bar]['start'])
+        t1 = int(bars[end_bar - 1]['start']) + int(bars[end_bar - 1]['len'])
+        idxs = [i for i, e in enumerate(events) if t0 <= int(e['start']) < t1]
+        if idxs:
+            groups.append({'idx': len(groups), 'tokens': [], 'lyric_groups': None,
+                           'event_start': idxs[0], 'event_end': idxs[-1] + 1})
+    parsed['lyric_groups'] = groups
+    return parsed
+
+
+# ---------------------------------------------------------------------------
 # 4) الفحص الكامل
 # ---------------------------------------------------------------------------
 def _fingerprint(metrics: dict, thresholds_doc: dict) -> dict:
@@ -616,8 +778,12 @@ def _headline(status: str, n_errors: int, n_warnings: int) -> str:
 
 def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None,
                 maqam: str | None = None, exclude_groups=(), exclude_refs=(),
-                filename: str | None = None) -> dict:
-    """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية."""
+                filename: str | None = None, native: bool | None = None) -> dict:
+    """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية.
+
+    native=None auto-detects the exact native two-voice header; native=True forces
+    the strict YuE2 dialect gate, native=False forces authoring (w:) mode.
+    """
     errors: list[dict] = []
     warnings: list[dict] = []
     metrics: dict | None = None
@@ -625,19 +791,42 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
             'matches': [], 'n_matches': 0, 'max_length': 0}
     parsed = None
     parser_warnings: list[str] = []
+    is_native = bool(native) if native is not None else yue2_check.looks_native(text)
+    native_validation = None
 
-    try:
-        parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
-    except Exception as exc:  # noqa: BLE001
-        errors.append({'code': 'parse_exception', 'message': f'{type(exc).__name__}: {exc}'})
-        parsed = None
-    if parsed is not None:
-        parser_warnings = list(parsed.get('warnings') or [])
-        if not parsed.get('ok'):
-            for msg in parsed.get('errors') or ['ABC غير صالح']:
-                errors.append({'code': 'abc_structure', 'message': str(msg)})
-        elif not parsed.get('events'):
-            errors.append({'code': 'no_notes', 'message': 'السكور لا يحتوي أي نوتات غنائية.'})
+    if is_native:
+        native_validation = yue2_check.validate_text(text)
+        for err in native_validation.get('errors') or []:
+            e = dict(err)
+            e['code'] = 'yue2_' + str(e.get('code') or 'invalid')
+            errors.append(e)
+        parser_warnings = [w.get('message', str(w)) for w in (native_validation.get('warnings') or [])]
+        if native_validation.get('ok'):
+            try:
+                parsed = _parse_native_vocal(text, native_validation.get('summary'))
+            except Exception as exc:  # noqa: BLE001
+                errors.append({'code': 'parse_exception',
+                               'message': f'{type(exc).__name__}: {exc}'})
+                parsed = None
+            if parsed is not None:
+                if not parsed.get('ok'):
+                    for msg in parsed.get('errors') or ['ABC غير صالح']:
+                        errors.append({'code': 'native_vocal_parse', 'message': str(msg)})
+                elif not parsed.get('events'):
+                    errors.append({'code': 'no_notes', 'message': 'السكور لا يحتوي أي نوتات غنائية.'})
+    else:
+        try:
+            parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
+        except Exception as exc:  # noqa: BLE001
+            errors.append({'code': 'parse_exception', 'message': f'{type(exc).__name__}: {exc}'})
+            parsed = None
+        if parsed is not None:
+            parser_warnings = list(parsed.get('warnings') or [])
+            if not parsed.get('ok'):
+                for msg in parsed.get('errors') or ['ABC غير صالح']:
+                    errors.append({'code': 'abc_structure', 'message': str(msg)})
+            elif not parsed.get('events'):
+                errors.append({'code': 'no_notes', 'message': 'السكور لا يحتوي أي نوتات غنائية.'})
 
     if parsed is not None and parsed.get('ok') and parsed.get('events'):
         events = parsed['events']
@@ -700,6 +889,9 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
         'filename': filename,
         'status': status,
         'exit_code': exit_code,
+        'dialect': 'yue2-native' if is_native else 'authoring',
+        'native_validation': (native_validation or {}).get('summary') if is_native else None,
+        'native_errors': (native_validation or {}).get('errors') if is_native else None,
         'headline': _headline(status, len(errors), len(warnings)),
         'structural_errors': errors,
         'n_structural_errors': len(errors),
@@ -724,7 +916,8 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
     status = 'unreadable'
     return {
         'version': VERSION, 'checker': 'scripts/check.py', 'filename': filename,
-        'status': status, 'exit_code': exit_code, 'headline': _headline(status, 0, 0),
+        'status': status, 'exit_code': exit_code, 'dialect': None,
+        'native_validation': None, 'native_errors': None, 'headline': _headline(status, 0, 0),
         'structural_errors': [{'code': code, 'message': message}],
         'n_structural_errors': 1, 'warnings': [], 'n_warnings': 0,
         'metrics': None, 'fingerprint': None, 'authenticity': None,
@@ -741,12 +934,14 @@ def main(argv=None) -> int:
     ap.add_argument('--exclude-group', action='append', default=[], help='lyric_group_id يُستبعد من فحص الأصالة (لتقييم مرجع محجوز)')
     ap.add_argument('--exclude-ref', action='append', default=[], help='ref_NNN يُستبعد من فحص الأصالة')
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
+    ap.add_argument('--native', action='store_true', help='فرض فحص صيغة YuE2 الأصلية ثنائية الصوت')
     ap.add_argument('--compact', action='store_true', help='اطبع JSON بلا تنسيق')
     args = ap.parse_args(argv)
 
     score_path = Path(args.score)
     try:
-        text = score_path.read_text(encoding='utf-8')
+        # Preserve raw line endings/BOM so the strict native gate can reject them.
+        text = score_path.read_bytes().decode('utf-8')
     except (OSError, UnicodeDecodeError) as exc:
         rep = _unreadable_report(str(score_path), 'file_unreadable', f'تعذّر قراءة الملف: {exc}', 2)
         _emit(rep, args)
@@ -770,7 +965,7 @@ def main(argv=None) -> int:
 
     rep = check_score(text, tdoc, corpus, maqam=args.maqam,
                       exclude_groups=args.exclude_group, exclude_refs=args.exclude_ref,
-                      filename=str(score_path))
+                      filename=str(score_path), native=True if args.native else None)
     _emit(rep, args)
     return int(rep['exit_code'])
 

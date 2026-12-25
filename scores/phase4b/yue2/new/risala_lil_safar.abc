@@ -1,0 +1,43 @@
+X:1
+T:
+M:4/4
+L:1/32
+Q:1/4=88
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+Z|Z|z6D6_G4_G4_E2_E2_E2D2z4|C2D2C16B,2D2C2D2z4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+z4D4_G4=G4_G4_E4D2D2z4|C8C4D4C4A4G2A2z4|z8A2G2_G2_G2=G6_G2z4_E4-|_E2D4_E4_G4A8_G2_E2_G2z4|
+V: Ins
+Z|Z|Z|Z|
+% pre-chorus
+V: Vocal
+z4_G2=G4A4G4G4c4c2z4|B4A4B8B4B4c2_e2z4|
+V: Ins
+Z|Z|
+% chorus
+V: Vocal
+_e2g6c6d6c2d2z4_e4-|_e4_e4c6d2_e4a4g2a2z4|
+V: Ins
+Z|Z|
+% bridge
+V: Vocal
+z6d2c2B2A4A4G4A2z4G2-|G2_G2=G4A6A4G6A2G2z4|
+V: Ins
+Z|Z|
+% chorus
+V: Vocal
+z4G2c2c4d4d2c8d2z4|_e2_g2_e4_e4d4A4B6c2z4|
+V: Ins
+Z|Z|
+% outro
+V: Vocal
+z8A4G4_G2=G2_G2_E2z4_E4-|_E4_E6_G4D4D2_G2_E2D4z4|Z|Z|
+V: Ins
+Z|Z|Z|Z|

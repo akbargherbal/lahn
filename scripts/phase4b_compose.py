@@ -14,6 +14,7 @@ sys.path.insert(0, str(REPO / 'scripts'))
 import abclib  # noqa: E402
 import check  # noqa: E402
 import retrieve as R  # noqa: E402
+import yue2_export  # noqa: E402
 
 OUT_DEFAULT = REPO / 'scores' / 'phase4b'
 MAQAM_INTERVALS = {
@@ -806,6 +807,16 @@ def summarize_check(rep: dict, with_metrics: bool = True) -> dict:
     return out
 
 
+def _phase4b_sections(poem: dict) -> list[str]:
+    """Per-bar YuE2 section labels for the 2 + 2*lines + 2 bar layout."""
+    labels = ['intro', 'intro']
+    for line in poem['lines']:
+        label = yue2_export.normalize_label(line.get('role'), 'verse')
+        labels.extend([label, label])
+    labels.extend(['outro', 'outro'])
+    return labels
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--out-dir', default=str(OUT_DEFAULT))
@@ -819,7 +830,9 @@ def main(argv=None) -> int:
     poems_dir = out_dir / 'poems'
     new_dir = out_dir / 'new'
     old_dir = out_dir / 'old'
-    for d in (logs_dir, poems_dir, new_dir, old_dir):
+    yue2_new_dir = out_dir / 'yue2' / 'new'
+    yue2_old_dir = out_dir / 'yue2' / 'old'
+    for d in (logs_dir, poems_dir, new_dir, old_dir, yue2_new_dir, yue2_old_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     T = check.load_thresholds(REPO / 'thresholds.json')
@@ -847,14 +860,29 @@ def main(argv=None) -> int:
         old_text, old_audit = compose_old(poem)
         (new_dir / f'{slug}.abc').write_text(new_text, encoding='utf-8')
         (old_dir / f'{slug}.abc').write_text(old_text, encoding='utf-8')
+        # Deterministic YuE2-native deliverables + sidecars (authoring sources stay above).
+        sections = _phase4b_sections(poem)
+        yue2_new, side_new = yue2_export.export_score(new_text, sections=sections)
+        yue2_old, side_old = yue2_export.export_score(old_text, sections=sections)
+        (yue2_new_dir / f'{slug}.abc').write_text(yue2_new, encoding='utf-8', newline='\n')
+        (yue2_new_dir / f'{slug}.sidecar.json').write_text(
+            json.dumps(side_new, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        (yue2_old_dir / f'{slug}.abc').write_text(yue2_old, encoding='utf-8', newline='\n')
+        (yue2_old_dir / f'{slug}.sidecar.json').write_text(
+            json.dumps(side_old, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
         if args.no_check:
-            print(f'[{slug}] composed (no check)')
+            print(f'[{slug}] composed + exported (no check)')
             continue
         new_rep = check.check_score(new_text, T, corpus, maqam=poem['maqam_arg'], filename=f'new/{slug}.abc')
         old_rep = check.check_score(old_text, T, corpus, maqam=poem['maqam_arg'], filename=f'old/{slug}.abc')
+        yue2_new_rep = check.check_score(yue2_new, T, corpus, maqam=poem['maqam_arg'],
+                                         filename=f'yue2/new/{slug}.abc', native=True)
+        yue2_old_rep = check.check_score(yue2_old, T, corpus, maqam=poem['maqam_arg'],
+                                         filename=f'yue2/old/{slug}.abc', native=True)
         rec = {
             'poem': slug, 'title': poem['title'],
             'new': summarize_check(new_rep), 'old': summarize_check(old_rep),
+            'yue2_new': summarize_check(yue2_new_rep), 'yue2_old': summarize_check(yue2_old_rep),
             'new_audit': new_audit,
             'phrase_count': 1,
             'improvement': {
@@ -866,6 +894,8 @@ def main(argv=None) -> int:
         results.append(rec)
         print(f"[{slug}] new rc={new_rep['exit_code']} warns={new_rep['n_warnings']} {[w['code'] for w in new_rep['warnings']]}")
         print(f"           old rc={old_rep['exit_code']} warns={old_rep['n_warnings']} {[w['code'] for w in old_rep['warnings']]}")
+        print(f"           yue2 native rc={yue2_new_rep['exit_code']}/{yue2_old_rep['exit_code']} "
+              f"warns={yue2_new_rep['n_warnings']}/{yue2_old_rep['n_warnings']}")
         m = new_rep.get('metrics') or {}
         print(f"           new metrics: range={m.get('range_semitones')} spread={m.get('line_mean_spread')} leaps={m.get('leap_gt4_share')} rest={m.get('rest_share')} ties={m.get('barline_tie_count')} top1={m.get('top1_rhythm_share')} top3={m.get('top3_rhythm_share')} cad={m.get('cadence_same_pc_share')} adj={m.get('adjacent_same_opening_share')} mel={m.get('melisma_share')}")
         print(f"           new maqam outside: {(new_rep.get('maqam_note') or {}).get('n_outside')}/{(new_rep.get('maqam_note') or {}).get('n_notes')}")
@@ -881,6 +911,8 @@ def main(argv=None) -> int:
             'all_phrase_le_3': all(r['phrase_count'] <= 3 for r in results),
             'all_lines_have_cards': all(all(l['cards'] for l in r['new_audit']['lines']) for r in results),
             'all_authenticity_clean': all(r['new']['n_matches'] == 0 for r in results),
+            'all_new_yue2_native_accepted': all(r.get('yue2_new', {}).get('exit_code') == 0 for r in results),
+            'all_old_yue2_native_accepted': all(r.get('yue2_old', {}).get('exit_code') == 0 for r in results),
             'poems': results,
         }
         (out_dir / 'phase4b_report.json').write_text(json.dumps(agg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

@@ -26,6 +26,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import retrieve as R  # noqa: E402
+import yue2_check  # noqa: E402
 import phase4b_ab_score as ABS  # noqa: E402
 
 VERSION = 1
@@ -144,6 +145,32 @@ def main(argv=None) -> int:
         add(f'new_{slug}_has_ties_and_breaths',
             sum(1 for e in p['events'] if e.get('crosses_bar')) >= 3,
             ties=sum(1 for e in p['events'] if e.get('crosses_bar')))
+        # YuE2-native deliverable + sidecar
+        yn_path = phase_dir / 'yue2' / 'new' / f'{slug}.abc'
+        ys_path = phase_dir / 'yue2' / 'new' / f'{slug}.sidecar.json'
+        yn_text = yn_path.read_text(encoding='utf-8') if yn_path.exists() else ''
+        yv = yue2_check.validate_text(yn_text) if yn_text else {'ok': False, 'errors': [{'code': 'missing'}]}
+        add(f'yue2_new_{slug}_strict_valid', yv.get('ok') is True,
+            errors=(yv.get('errors') or [])[:5], exists=yn_path.exists())
+        add(f'yue2_new_{slug}_sidecar_present',
+            ys_path.exists() and len((json.loads(ys_path.read_text(encoding='utf-8'))
+                                       .get('lyrics') or [])) == 8,
+            exists=ys_path.exists())
+        add(f'yue2_new_{slug}_retains_lyrics_and_provenance', bool(yn_text)
+            and 'w:' not in yn_text and not any(line.startswith('% ') and line[2:].strip() not in yue2_check.ALLOWED_LABELS
+                                                for line in yn_text.splitlines()),
+            labels=(yv.get('summary') or {}).get('section_labels'))
+        yn_rep = check.check_score(yn_text, T, corpus, maqam=MAQAM_ARGS[slug],
+                                   filename=f'yue2/new/{slug}.abc', native=True) if yn_text else {}
+        add(f'yue2_new_{slug}_check_native_accepted',
+            yn_rep.get('exit_code') == 0 and yn_rep.get('dialect') == 'yue2-native'
+            and (yn_rep.get('authenticity') or {}).get('n_matches') == 0,
+            exit_code=yn_rep.get('exit_code'), dialect=yn_rep.get('dialect'),
+            errors=(yn_rep.get('structural_errors') or [])[:3])
+        yo_path = phase_dir / 'yue2' / 'old' / f'{slug}.abc'
+        yo_text = yo_path.read_text(encoding='utf-8') if yo_path.exists() else ''
+        yov = yue2_check.validate_text(yo_text) if yo_text else {'ok': False}
+        add(f'yue2_old_{slug}_strict_valid', yov.get('ok') is True, exists=yo_path.exists())
 
     # 3) سجل الأصل وبطاقاته
     for slug in SLUGS:
@@ -187,10 +214,13 @@ def main(argv=None) -> int:
         agg.get('all_new_structurally_accepted') is True and agg.get('all_new_zero_structural_errors') is True
         and agg.get('all_old_structurally_accepted') is True and agg.get('all_new_fewer_warnings') is True
         and agg.get('all_phrase_le_3') is True and agg.get('all_lines_have_cards') is True
-        and agg.get('all_authenticity_clean') is True and agg.get('n_poems') == 5,
+        and agg.get('all_authenticity_clean') is True and agg.get('n_poems') == 5
+        and agg.get('all_new_yue2_native_accepted') is True
+        and agg.get('all_old_yue2_native_accepted') is True,
         flags={k: agg.get(k) for k in ('n_poems', 'all_new_structurally_accepted', 'all_new_zero_structural_errors',
                                         'all_old_structurally_accepted', 'all_new_fewer_warnings',
-                                        'all_phrase_le_3', 'all_lines_have_cards', 'all_authenticity_clean')})
+                                        'all_phrase_le_3', 'all_lines_have_cards', 'all_authenticity_clean',
+                                        'all_new_yue2_native_accepted', 'all_old_yue2_native_accepted')})
 
     # 5) CLI للفاحص على النسخ الجديدة (رمز 0 + لا تحذيرات)
     for slug in SLUGS:

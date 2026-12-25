@@ -22,9 +22,14 @@ ALLOWLIST=(
   SKILL.md
   docs/المكتبي-والاسترجاع.md
   docs/منهج-التكييف-والبنك.md
+  docs/خطة-تصدير-YuE2-والتحقق.md
   scripts/abclib.py
   scripts/retrieve.py
   scripts/check.py
+  scripts/yue2_abc.py
+  scripts/yue2_check.py
+  scripts/yue2_export.py
+  scripts/YUE2_ABC_LICENSE.txt
   thresholds.json
   bank/README.md
   bank/cards.jsonl

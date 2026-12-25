@@ -34,6 +34,7 @@ FORBIDDEN = [
     'scripts/test_retrieve.py', 'scripts/test_check.py', 'scripts/phase4b_compose.py',
     'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
+    'scripts/test_yue2.py',
     'docs/الفاحص-والعتبات.md', 'docs/data-tiers.md', 'docs/data-inventory.md',
     '.git', '__pycache__',
 ]
@@ -93,9 +94,12 @@ class InstallTests(unittest.TestCase):
     def test_list_names_allowlist_and_copies_nothing(self):
         listed = listed_files()
         for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
-                    'scripts/abclib.py', 'thresholds.json', 'bank/cards.jsonl',
+                    'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
+                    'scripts/yue2_export.py', 'scripts/YUE2_ABC_LICENSE.txt',
+                    'thresholds.json', 'bank/cards.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
-                    'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md'):
+                    'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
+                    'docs/خطة-تصدير-YuE2-والتحقق.md'):
             self.assertIn(rel, listed)
         for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
                     'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl'):
@@ -223,6 +227,31 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(auth.get('n_corpus_refs'), 177)
             self.assertEqual(auth.get('n_matches'), 0)
             self.assertEqual((c.get('maqam_note') or {}).get('n_outside'), 0)
+            # export to native YuE2 and validate with the installed tools
+            native_out = work / 'native.abc'
+            side_out = work / 'native.sidecar.json'
+            ep = subprocess.run([sys.executable, str(dest / 'scripts' / 'yue2_export.py'),
+                                 str(EXAMPLE), '-o', str(native_out), '--sidecar', str(side_out)],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(ep.returncode, 0, ep.stderr)
+            self.assertTrue(native_out.is_file() and side_out.is_file())
+            side = json.loads(side_out.read_text(encoding='utf-8'))
+            self.assertEqual(len(side.get('lyrics') or []), 8)
+            yp = subprocess.run([sys.executable, str(dest / 'scripts' / 'yue2_check.py'),
+                                 str(native_out), '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(yp.returncode, 0, yp.stderr)
+            self.assertTrue(json.loads(yp.stdout).get('ok'))
+            np = subprocess.run([sys.executable, str(dest / 'scripts' / 'check.py'),
+                                 str(native_out), '--maqam', 'nahawand', '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(np.returncode, 0, np.stderr)
+            nr = json.loads(np.stdout)
+            self.assertEqual(nr.get('dialect'), 'yue2-native')
+            self.assertEqual(nr.get('status'), 'accepted')
 
 
 if __name__ == '__main__':
