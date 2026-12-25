@@ -195,3 +195,10 @@
 | `audio16k.wav` (9MB)، `cqt_abs.npy` (25MB)، `cqt_times.npy`، `librosa_beats.npy` | — | تُعاد من `track/audio/…mp3` |
 | `v3_sample.zip` | 105KB | `TRANSCRIPTS/v3_arabmaqamrock_dataset/kurd_antara_mullaq_21072026_007_982e3dca.zip` |
 | `yt_sample/` | — | `TRANSCRIPTS/YT500/YT500/shard-01/0044_ZLhWlUFmGMA.tar.gz` |
+
+## YT500 shard schema (inspected 2026-12-26)
+
+- `shard-*.json` (25 files): `{version, artist:"YT500", album, generated_at, ..., tracks:[...]}`.
+- Track keys include `track_id`, `artist`, `source_artist`, `title`, `video_id`, `duration_s`, `transcribe_status` (`ok` 491 / `no-abc` 4), `abc` and `abc_melody` (SheetSage2 native YuE2 two-voice ABC, `V: Vocal` + `V: Ins`, chord symbols in Vocal, `% section` labels; 0 with `w:`), `key`, `tempo_bpm`, `meters`, `sections`, `notes_vocal` (sum 266,971), `notes_ins`, `qc`.
+- Pitch content parses with `scripts/yue2_abc.py`; tied continuations merge to sounding notes (263,879 after merge). Normalized source: `scripts/intake_c.py` -> `data/yt500/tracks.jsonl` (vocal only, lines = printed vocal music lines, sections from `%` labels).
+- `lyrics.db.gz` -> SQLite tables `artists`, `songs`, `lyrics` (2,847 rows: plain 1,735 / synced 1,112 in LRC `[mm:ss.xx]`; 13 artists).

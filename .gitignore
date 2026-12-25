@@ -6,3 +6,8 @@ __pycache__/
 *.tar
 *.tar.gz
 local_workspace
+# local raw data (tier C source)
+data/yt_abc/
+data/lyrics.db
+data/yt500/tracks.jsonl
+data/yt500/intake_c_report.json
