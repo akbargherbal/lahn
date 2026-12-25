@@ -38,6 +38,7 @@ ALLOWLIST=(
   thresholds.json
   bank/README.md
   bank/cards.jsonl
+  bank/cards_c.jsonl
   bank/blueprints.jsonl
   refs/README.md
   'refs/ref_*.abc'

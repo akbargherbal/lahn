@@ -86,7 +86,7 @@ def assert_deployed(test: unittest.TestCase, dest: Path, listed: list[str]):
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.abc'))), 177)
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.json'))), 177)
     test.assertEqual(sorted(p.name for p in (dest / 'bank').iterdir() if p.is_file()),
-                     ['README.md', 'blueprints.jsonl', 'cards.jsonl'])
+                     ['README.md', 'blueprints.jsonl', 'cards.jsonl', 'cards_c.jsonl'])
     front = (dest / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
     test.assertTrue(any(line.strip() == 'name: ' + SKILL_ID for line in front.splitlines()))
 
@@ -100,7 +100,7 @@ class InstallTests(unittest.TestCase):
                     'scripts/plan_scaffold.py', 'scripts/plan_worksheet.py',
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
                     'scripts/YUE2_ABC_LICENSE.txt',
-                    'thresholds.json', 'bank/cards.jsonl',
+                    'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
                     'docs/خطة-تصدير-YuE2-والتحقق.md'):
