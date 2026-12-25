@@ -1,6 +1,6 @@
-# Progress — v0.1.1
+# Progress — v0.2.0
 
-- **Last item:** W6 release v0.1.1
-- **Next item:** none (released)
-- **Suite:** all green
+- **Last item:** W0 baseline and branch
+- **Next item:** W1 native analyzer key correctness
+- **Suite:** all green at baseline
 - **Open questions:** none
