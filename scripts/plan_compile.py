@@ -83,26 +83,30 @@ def _float_value(v, label: str) -> float:
 def _load_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict]:
     if not card_ids:
         return {}
-    path = bank_dir / 'cards.jsonl'
-    try:
-        fh = path.open(encoding='utf-8')
-    except OSError as exc:
-        raise OSError(f'تعذّر فتح البنك: {exc}') from exc
+    paths = [bank_dir / 'cards.jsonl']
+    if (bank_dir / 'cards_c.jsonl').exists():
+        paths.append(bank_dir / 'cards_c.jsonl')
+    for path in paths:
+        if not path.exists():
+            raise OSError(f'تعذّر فتح البنك: {path}')
     cards: dict[str, dict] = {}
     ids = sorted(card_ids)
-    with fh:
-        for line in fh:
-            if not line.strip() or not any(cid in line for cid in ids):
-                continue
-            try:
-                card = json.loads(line)
-            except Exception as exc:  # noqa: BLE001
-                raise PlanError(f'سطر بطاقة غير صالح في {path}: {exc}') from exc
-            cid = card.get('id')
-            if cid in card_ids and cid not in cards:
-                cards[cid] = card
-                if len(cards) == len(card_ids):
-                    break
+    for path in paths:
+        with path.open(encoding='utf-8') as fh:
+            for line in fh:
+                if not line.strip() or not any(cid in line for cid in ids):
+                    continue
+                try:
+                    card = json.loads(line)
+                except Exception as exc:  # noqa: BLE001
+                    raise PlanError(f'سطر بطاقة غير صالح في {path}: {exc}') from exc
+                cid = card.get('id')
+                if cid in card_ids and cid not in cards:
+                    cards[cid] = card
+                    if len(cards) == len(card_ids):
+                        break
+        if len(cards) == len(card_ids):
+            break
     missing = sorted(card_ids - set(cards))
     if missing:
         raise PlanError('بطاقات غير موجودة في البنك: ' + '، '.join(missing))
@@ -245,6 +249,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'override_last_midi': None,
     }
 
+    card_meta = {}
     if is_free:
         free = ldoc.get('free')
         if not isinstance(free, dict):
@@ -488,6 +493,17 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if transforms['override_last_midi'] is not None:
                 cpart += f" (last {transforms['override_last_midi']})"
             parts.append(cpart)
+        for comp in ('rhythm', 'contour', 'cadence'):
+            cid = cards_used.get(comp)
+            if cid and cid in cards:
+                cobj = cards[cid]
+                t = str(cobj.get('tier', 'A')).upper()
+                card_meta[comp] = {'id': cid, 'tier': t, 'ref': cobj.get('ref'),
+                                   'source_track_id': cobj.get('source_track_id')}
+                if t != 'A':
+                    suffix = f" [tier {t}; {cobj.get('ref')}]"
+                    parts = [p + suffix if p.startswith(comp + ' ') and suffix not in p else p
+                             for p in parts]
         provenance = f"line {line_no}: " + '; '.join(parts) + f' — {source}'
 
     if len(pitches) != n_notes or len(durs_16) != n_notes:
@@ -510,6 +526,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'components': components,
         'cards': cards_used, 'transforms': transforms,
         'free_reason': free_reason, 'provenance': provenance,
+        'card_meta': card_meta,
         'tokens': tokens, 'n_syllables': len(syllables), 'n_notes': n_notes,
         'pitches': pitches, 'durs_16': durs_16, 'items': items,
     }
@@ -656,6 +673,7 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'line': row['line'], 'section': row['section'], 'source': row['source'],
             'components': row['components'],
             'cards': row['cards'], 'transforms': row['transforms'],
+            'card_meta': row.get('card_meta') or {},
             'free_reason': row['free_reason'],
             'provenance': row['provenance'],
             'n_syllables': row['n_syllables'], 'n_notes': row['n_notes'],

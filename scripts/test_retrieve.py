@@ -141,11 +141,21 @@ def main(argv=None) -> int:
     # ------------------------------------------------------------------
     # 1) البنك
     # ------------------------------------------------------------------
-    counts = {t: len(bank.by_type.get(t, [])) for t in EXPECTED_COUNTS}
-    add('bank_counts', counts == EXPECTED_COUNTS and len(bank.by_id) == EXPECTED_TOTAL,
-        counts=counts, total=len(bank.by_id), expected_total=EXPECTED_TOTAL)
-    add('bank_all_tier_A', dict(bank.tier_counts) == {'A': EXPECTED_TOTAL}, tiers=dict(bank.tier_counts))
-    add('bank_refs_177', len(bank.ref_group) == 177, n_refs=len(bank.ref_group))
+    a_counts = {}
+    for t in EXPECTED_COUNTS:
+        a_counts[t] = sum(1 for c in bank.by_type.get(t, []) if str(c.get('tier', 'A')).upper() == 'A')
+    a_total = sum(a_counts.values())
+    has_c = (bank_dir / 'cards_c.jsonl').exists()
+    c_total = bank.tier_counts.get('C', 0)
+    add('bank_counts_A_baseline', a_counts == EXPECTED_COUNTS and a_total == EXPECTED_TOTAL,
+        counts=a_counts, total_A=a_total, expected_total=EXPECTED_TOTAL)
+    add('bank_tiers_A_and_optional_C',
+        dict(bank.tier_counts).get('A', 0) == EXPECTED_TOTAL
+        and (not has_c or c_total > 0)
+        and len(bank.by_id) == a_total + c_total,
+        tiers=dict(bank.tier_counts), has_c_file=has_c)
+    a_refs = {r for r in bank.ref_group if r.startswith('ref_')}
+    add('bank_refs_177', len(a_refs) == 177, n_refs_A=len(a_refs), n_groups_total=len(bank.ref_group))
     # لا مقام في الفهرس
     maqam_lines = 0
     with (bank_dir / 'cards.jsonl').open(encoding='utf-8') as fh:
@@ -155,10 +165,14 @@ def main(argv=None) -> int:
     add('bank_no_maqam_index', maqam_lines == 0, lines_with_maqam=maqam_lines)
 
     bank_build = R.Bank(bank_dir, thresholds_doc=T, split='build')
-    build_refs = set(bank_build.ref_group) | {c.get('ref') for c in bank_build.by_id.values() if c.get('ref')}
+    build_refs = {r for r in bank_build.ref_group if r.startswith('ref_')} | {
+        c.get('ref') for c in bank_build.by_id.values()
+        if c.get('ref') and str(c.get('tier', 'A')).upper() != 'C'}
     add('build_split_148_refs', len(build_refs) == EXPECTED_BUILD_REFS
         and build_refs.issubset(set(T['split']['build_refs'])),
         n_refs=len(build_refs), n_cards=len(bank_build.by_id))
+    add('build_split_keeps_C', (not has_c) or bank_build.tier_counts.get('C', 0) == c_total,
+        build_tiers=dict(bank_build.tier_counts), all_tiers=dict(bank.tier_counts))
 
     # ------------------------------------------------------------------
     # 2) الاسترجاع لكل نوع: 3–5 بطاقات + حقول + تنويع + مطابقة أقرب
@@ -368,6 +382,63 @@ def main(argv=None) -> int:
     add('tier_mini_contour_no_C', _ids(m_ct) == ['ct:testA'] and 'ct:testC' not in _ids(m_ct),
         ids=_ids(m_ct))
     add('tier_mini_motif_C_allowed', 'mt:testC' in _ids(m_mt), ids=_ids(m_mt))
+
+    # C cards in separate cards_c.jsonl + tiers filter + lyric_group_id grouping
+    cdir = tmp_dir / 'bank_c'
+    cdir.mkdir(parents=True, exist_ok=True)
+    def mk_a(unit_type, cid):
+        c = copy.deepcopy(bank.by_type[unit_type][0])
+        c['id'] = cid
+        c['tier'] = 'A'
+        return c
+    bp_a, ct_a, mt_a, ph_a = (mk_a('blueprint', 'bp:testA'), mk_a('contour', 'ct:testA'),
+                              mk_a('motif', 'mt:testA'), mk_a('phrase', 'ph:testA'))
+    ph_c_unt = mk_a('phrase', 'ph:testC_unt'); ph_c_unt['tier'] = 'C'
+    ph_c_tru = mk_a('phrase', 'ph:testC_tru'); ph_c_tru['tier'] = 'C'
+    ph_c_tru['features']['lyrics_trusted'] = True
+    a_cards = [bp_a, ct_a, mt_a, ph_a]
+    with (cdir / 'cards.jsonl').open('w', encoding='utf-8') as fh:
+        for c in a_cards:
+            fh.write(json.dumps(c, ensure_ascii=False) + '\n')
+    with (cdir / 'blueprints.jsonl').open('w', encoding='utf-8') as fh:
+        for bp in bank.by_type['blueprint'][:1]:
+            fh.write(json.dumps(bp, ensure_ascii=False) + '\n')
+    def mk_c(unit_type, cid, ref='yt_v1'):
+        src = bank.by_type[unit_type][0]
+        c = copy.deepcopy(src)
+        c['id'] = cid
+        c['tier'] = 'C'
+        c['ref'] = ref
+        c['lyric_group_id'] = ref
+        c['source_track_id'] = 'YT500/t/' + ref
+        return c
+    c_cards = [mk_c('motif', 'yt_mt:1', 'yt_v1'), mk_c('motif', 'yt_mt:2', 'yt_v2'),
+               mk_c('cadence', 'yt_cd:1', 'yt_v1'), mk_c('rhythm_template', 'yt_rt:1', 'yt_v1')]
+    with (cdir / 'cards_c.jsonl').open('w', encoding='utf-8') as fh:
+        for c in c_cards:
+            fh.write(json.dumps(c, ensure_ascii=False) + '\n')
+    cb = R.Bank(cdir, thresholds_doc=T, split='all')
+    clib = R.Librarian(cb)
+    add('bank_c_loaded_and_grouped', cb.tier_counts.get('C') == 4
+        and cb.ref_group.get('yt_v1') == 'yt_v1' and cb.ref_group.get('yt_v2') == 'yt_v2',
+        tiers=dict(cb.tier_counts), groups={k: cb.ref_group.get(k) for k in ('yt_v1', 'yt_v2')})
+    r_only_c = clib.retrieve({'type': 'motif', 'n_notes': 4, 'top': 4, 'tiers': 'C'})
+    add('tiers_filter_C_only', _ids(r_only_c) and all(i.startswith('yt_') for i in _ids(r_only_c)),
+        ids=_ids(r_only_c))
+    r_only_a = clib.retrieve({'type': 'motif', 'n_notes': 4, 'top': 4, 'tiers': 'A'})
+    add('tiers_filter_A_only', _ids(r_only_a) == ['mt:testA'], ids=_ids(r_only_a))
+    r_bad_tier = clib.retrieve({'type': 'motif', 'n_notes': 4, 'tiers': 'Z'}) if False else None
+    try:
+        clib.retrieve({'type': 'motif', 'n_notes': 4, 'tiers': 'Z'})
+        bad_tier_ok = False
+    except Exception as exc:  # noqa: BLE001
+        bad_tier_ok = 'tiers' in str(exc)
+    add('tiers_invalid_rejected', bad_tier_ok)
+    r_no_c_for_contour = clib.retrieve({'type': 'contour', 'tiers': 'C'})
+    add('tiers_never_C_for_contour', _ids(r_no_c_for_contour) == [], ids=_ids(r_no_c_for_contour))
+    c_build = R.Bank(cdir, thresholds_doc=T, split='build')
+    add('split_build_keeps_cards_c', c_build.tier_counts.get('C') == 4,
+        build_tiers=dict(c_build.tier_counts))
 
     # ------------------------------------------------------------------
     # 5) الإصلاح: خريطة 16 كودًا، حدود الرد، تعديلات السياق
@@ -709,7 +780,7 @@ def main(argv=None) -> int:
         'version': VERSION, 'generator': 'scripts/test_retrieve.py',
         'bank': str(bank_dir), 'thresholds': str(thresholds_path),
         'summary': {
-            'n_cards': len(bank.by_id), 'unit_counts': counts, 'n_refs': len(bank.ref_group),
+            'n_cards': len(bank.by_id), 'unit_counts': a_counts, 'n_refs': len(bank.ref_group),
             'n_build_refs': len(build_refs), 'n_cards_build': len(bank_build.by_id),
             'n_tests': len(tests),
         },

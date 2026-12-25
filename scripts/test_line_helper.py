@@ -166,6 +166,21 @@ class LineHelperTest(unittest.TestCase):
             self.assertEqual(rep['exit_code'], 0, rep['structural_errors'])
             self.assertNotIn('authenticity', rep)
 
+    def test_load_C_phrase_card_from_cards_c(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            (td / 'cards.jsonl').write_text('', encoding='utf-8')
+            line = next(l for l in (ROOT / 'bank' / 'cards.jsonl').read_text(encoding='utf-8').splitlines()
+                        if '"ref_001:e01"' in l)
+            c = json.loads(line)
+            c['id'] = 'yt_ph:test'
+            c['tier'] = 'C'
+            c['ref'] = 'yt_v1'
+            (td / 'cards_c.jsonl').write_text(json.dumps(c, ensure_ascii=False) + '\n', encoding='utf-8')
+            got = __import__('line_helper')._load_card('yt_ph:test', td)
+            self.assertEqual(got['tier'], 'C')
+            self.assertEqual(got['ref'], 'yt_v1')
+
     def test_adapt_phrase_rejects_bad_token_count(self):
         doc = {'semitones': 0, 'tokens': ['وَ']}
         with tempfile.TemporaryDirectory() as tmp:

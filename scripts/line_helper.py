@@ -238,20 +238,23 @@ def cmd_format_line(args) -> int:
 
 
 def _load_card(card_id: str, bank_dir: Path) -> dict:
-    path = bank_dir / 'cards.jsonl'
-    try:
-        fh = path.open(encoding='utf-8')
-    except OSError as exc:
-        raise HelperError(f'تعذّر فتح البنك: {exc}') from exc
-    with fh:
-        for line in fh:
-            if not line.strip():
-                continue
-            c = json.loads(line)
-            if c.get('id') == card_id:
-                if c.get('unit_type') != 'phrase':
-                    raise HelperError(f'البطاقة {card_id} ليست phrase (نوعها {c.get("unit_type")}).')
-                return c
+    paths = [bank_dir / 'cards.jsonl']
+    if (bank_dir / 'cards_c.jsonl').exists():
+        paths.append(bank_dir / 'cards_c.jsonl')
+    for path in paths:
+        try:
+            fh = path.open(encoding='utf-8')
+        except OSError as exc:
+            raise HelperError(f'تعذّر فتح البنك: {exc}') from exc
+        with fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                c = json.loads(line)
+                if c.get('id') == card_id:
+                    if c.get('unit_type') != 'phrase':
+                        raise HelperError(f'البطاقة {card_id} ليست phrase (نوعها {c.get("unit_type")}).')
+                    return c
     raise HelperError(f'لم تُوجد البطاقة: {card_id}')
 
 

@@ -295,6 +295,43 @@ class PlanCompileTest(unittest.TestCase):
         with self.assertRaises(P.PlanError):
             P.compile_plan(plan2, BANK)
 
+    def test_compile_C_card_records_tier_and_source(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            bank_dir = td / 'bank'
+            bank_dir.mkdir()
+            cards = {}
+            with (BANK / 'cards.jsonl').open(encoding='utf-8') as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    if any(f'"{cid}"' in line for cid in (RT, CT, CD)):
+                        c = json.loads(line)
+                        cards[c['id']] = c
+            with (bank_dir / 'cards.jsonl').open('w', encoding='utf-8') as fh:
+                for cid in (CT, CD):
+                    fh.write(json.dumps(cards[cid], ensure_ascii=False) + '\n')
+            c_rt = dict(cards[RT])
+            c_rt['id'] = 'yt_rt:test'
+            c_rt['tier'] = 'C'
+            c_rt['ref'] = 'yt_v1'
+            c_rt['lyric_group_id'] = 'yt_v1'
+            c_rt['source_track_id'] = 'YT500/t/v1'
+            with (bank_dir / 'cards_c.jsonl').open('w', encoding='utf-8') as fh:
+                fh.write(json.dumps(c_rt, ensure_ascii=False) + '\n')
+            plan = base_plan()
+            plan['provenance'] = []
+            plan['lines'] = [plan['lines'][0]]
+            plan['lines'][0]['rhythm'] = {'card': 'yt_rt:test'}
+            text, man = P.compile_plan(plan, bank_dir)
+            row = man['lines'][0]
+            self.assertEqual(row['card_meta']['rhythm']['tier'], 'C')
+            self.assertEqual(row['card_meta']['rhythm']['ref'], 'yt_v1')
+            self.assertEqual(row['card_meta']['rhythm']['source_track_id'], 'YT500/t/v1')
+            self.assertIn('[tier C; yt_v1]', row['provenance'])
+            self.assertIn('[tier C; yt_v1]', text)
+            self.assertEqual(row['source'], 'full_bank')
+
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)

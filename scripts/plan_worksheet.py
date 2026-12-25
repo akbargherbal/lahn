@@ -138,7 +138,8 @@ def _rhythm_row(c: dict, n_notes: int, used_set: set[str]) -> dict:
     tmpl = list(tmpl) if isinstance(tmpl, list) else []
     mode, preview, added, removed = _fit_preview(tmpl, n_notes)
     return {
-        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
+        'score': c.get('score'),
         'why': _short_why(c),
         'meter': feat.get('meter'),
         'template': tmpl,
@@ -159,7 +160,8 @@ def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
     mode, preview, added, removed = _fit_preview(steps, required)
     geo = _contour_geometry(preview, min_midi, max_midi, prev_end_midi)
     return {
-        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
+        'score': c.get('score'),
         'why': _short_why(c),
         'steps_len': len(steps), 'required_steps': required,
         'fit': _fit_obj(mode, added, removed),
@@ -198,7 +200,8 @@ def _cadence_row(c: dict, n_notes: int, reference_last, min_midi: int,
             final_pitch = last_p
             fits = all(min_midi <= p <= max_midi for p in seg)
     return {
-        'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
+        'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
+        'score': c.get('score'),
         'why': _short_why(c),
         'steps': steps, 'covers_notes': k,
         'valid_for_line': valid_for_line,
@@ -261,6 +264,7 @@ def _line_params(ldoc: dict, idx: int, header: dict) -> dict:
         'end_move': ldoc.get('end_move'), 'final_long': ldoc.get('final_long'),
         'melisma_end': ldoc.get('melisma_end'),
         'top': ldoc.get('top'),
+        'tiers': ldoc.get('tiers'),
     }
 
 
@@ -293,6 +297,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'min_midi': min_midi, 'max_midi': max_midi,
         'default_section': doc.get('default_section'),
     }
+    header_tiers = doc.get('tiers')
     lib = R.Librarian(bank)
     accum_seen: list[str] = []
     out_lines = []
@@ -313,6 +318,9 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         used_set = set(used_line)
         seen_line = [] if independent else list(accum_seen)
         base = {'top': top, 'used': used_line, 'seen': seen_line}
+        tiers = p.get('tiers') if p.get('tiers') is not None else header_tiers
+        if tiers is not None:
+            base['tiers'] = tiers
         if p['entry']:
             base['entry'] = p['entry']
         if p['shape']:
@@ -422,6 +430,7 @@ def main(argv=None) -> int:
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'),
                     help='ملف thresholds.json للترتيب/الحيوية')
     ap.add_argument('--top', default=None, help='عدد المرشحين لكل نوع لكل سطر (3–5)')
+    ap.add_argument('--tiers', default=None, help='فلتر طبقات البطاقات: A/B/C أو قائمة بفواصل')
     ap.add_argument('--independent', action='store_true',
                     help='لا تورّث seen بين الأسطر')
     ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
@@ -445,6 +454,9 @@ def main(argv=None) -> int:
                 raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
         else:
             doc = _read_input(args.input)
+        if args.tiers is not None:
+            doc = dict(doc)
+            doc['tiers'] = args.tiers
         top_override = None
         if args.top is not None:
             top_override = _int_value(args.top, '--top', minimum=1)

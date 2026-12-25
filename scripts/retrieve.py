@@ -648,20 +648,28 @@ class Bank:
         cards_file = self.bank_dir / 'cards.jsonl'
         if not cards_file.exists():
             raise FileNotFoundError(f'ملف البطاقات غير موجود: {cards_file}')
-        with cards_file.open(encoding='utf-8') as fh:
-            for line in fh:
-                if not line.strip():
-                    continue
-                c = json.loads(line)
-                if c.get('unit_type') not in UNIT_TYPES:
-                    continue
-                if allowed_refs is not None and c.get('ref') not in allowed_refs:
-                    continue
-                if c.get('id') in self.by_id:
-                    continue
-                self.by_id[c['id']] = c
-                self.by_type[c['unit_type']].append(c)
-                self.tier_counts[str(c.get('tier', 'A')).upper()] += 1
+        card_files = [cards_file]
+        cards_c = self.bank_dir / 'cards_c.jsonl'
+        if cards_c.exists():
+            card_files.append(cards_c)
+        for cf in card_files:
+            with cf.open(encoding='utf-8') as fh:
+                for line in fh:
+                    if not line.strip():
+                        continue
+                    c = json.loads(line)
+                    if c.get('unit_type') not in UNIT_TYPES:
+                        continue
+                    tier = str(c.get('tier', 'A')).upper()
+                    if allowed_refs is not None and tier != 'C' and c.get('ref') not in allowed_refs:
+                        continue
+                    if c.get('id') in self.by_id:
+                        continue
+                    self.by_id[c['id']] = c
+                    self.by_type[c['unit_type']].append(c)
+                    self.tier_counts[tier] += 1
+                    if c.get('ref') and c.get('lyric_group_id') and c['ref'] not in self.ref_group:
+                        self.ref_group[c['ref']] = c['lyric_group_id']
 
     def used_info(self, used_ids: list[str]) -> dict:
         cards = [self.by_id[i] for i in used_ids if i in self.by_id]
@@ -713,6 +721,21 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
     n['split'] = str(n.get('split') or 'all').strip().lower()
     if n['split'] not in ('all', 'build'):
         raise NeedError("split يجب أن يكون all أو build.")
+    raw_tiers = n.get('tiers')
+    if raw_tiers is None or raw_tiers == '':
+        n['tiers'] = None
+    else:
+        vals = raw_tiers if isinstance(raw_tiers, (list, tuple)) else str(raw_tiers).split(',')
+        tiers = []
+        for x in vals:
+            t = str(x).strip().upper()
+            if not t:
+                continue
+            if t not in ('A', 'B', 'C'):
+                raise NeedError("tiers يجب أن تكون من A/B/C.")
+            if t not in tiers:
+                tiers.append(t)
+        n['tiers'] = tiers or None
     n['used'] = _norm_used(n)
     seen_raw = n.get('seen')
     n['seen'] = _norm_used({'used': seen_raw}) if seen_raw is not None else []
@@ -1247,6 +1270,9 @@ class Librarian:
     def _hard_filter(self, c, unit_type, need) -> bool:
         f = c.get('features') or {}
         if not tier_allowed(unit_type, c.get('tier'), f):
+            return False
+        allowed_tiers = need.get('tiers')
+        if allowed_tiers and str(c.get('tier', 'A')).upper() not in allowed_tiers:
             return False
         if unit_type == 'cadence' and need.get('avoid_same_end') and _norm_end_dir(f.get('end_move')) == 'same':
             return False
@@ -1864,7 +1890,7 @@ def brief_report(rep: dict) -> dict:
     if q:
         keep_q = {}
         for k in ('type', 'role', 'n_syllables', 'top', 'split',
-                  'used_count', 'used_phrase_count', 'seen_count'):
+                  'used_count', 'used_phrase_count', 'seen_count', 'tiers'):
             if k in q and q.get(k) is not None:
                 keep_q[k] = q[k]
         if keep_q:
@@ -1898,6 +1924,7 @@ def main(argv=None) -> int:
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl + blueprints.jsonl)')
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'), help='ملف thresholds.json (للترتيب/الحيوية وsplit=build)')
     ap.add_argument('--split', default=None, help='all: كل المراجع المتاحة؛ build: مجموعة البناء فقط')
+    ap.add_argument('--tiers', default=None, help='فلتر طبقات البطاقات: A أو B أو C أو قائمة بفواصل (A,B,C)')
     ap.add_argument('--top', default=None, help='عدد البطاقات (3–5؛ يُحصر خارج ذلك)')
     ap.add_argument('--out', default=None, help='اكتب الاستجابة JSON هنا أيضًا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
@@ -1936,6 +1963,8 @@ def main(argv=None) -> int:
             needs = _read_needs_file(args.needs_file)
             if args.split is not None:
                 needs = [dict(x, split=args.split) for x in needs]
+            if args.tiers is not None:
+                needs = [dict(x, tiers=args.tiers) for x in needs]
             splits = {str(x.get('split') or 'all').strip().lower() for x in needs}
             if len(splits) > 1:
                 raise NeedError('كل حاجات الملف يجب أن تستعمل نفس split.')
@@ -1961,6 +1990,9 @@ def main(argv=None) -> int:
         if args.split is not None:
             need = dict(need)
             need['split'] = args.split
+        if args.tiers is not None:
+            need = dict(need)
+            need['tiers'] = args.tiers
         split = str(need.get('split') or 'all').strip().lower()
         if split not in ('all', 'build'):
             raise NeedError('split يجب أن يكون all أو build.')

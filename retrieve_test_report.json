@@ -4,7 +4,7 @@
  "bank": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/bank",
  "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
  "summary": {
-  "n_cards": 38547,
+  "n_cards": 87005,
   "unit_counts": {
    "blueprint": 177,
    "rhythm_template": 1821,
@@ -15,14 +15,14 @@
    "melisma": 1843,
    "breath": 10
   },
-  "n_refs": 177,
+  "n_refs": 668,
   "n_build_refs": 148,
-  "n_cards_build": 32123,
-  "n_tests": 52
+  "n_cards_build": 80581,
+  "n_tests": 59
  },
  "tests": [
   {
-   "name": "bank_counts",
+   "name": "bank_counts_A_baseline",
    "pass": true,
    "counts": {
     "blueprint": 177,
@@ -34,20 +34,23 @@
     "melisma": 1843,
     "breath": 10
    },
-   "total": 38547,
+   "total_A": 38547,
    "expected_total": 38547
   },
   {
-   "name": "bank_all_tier_A",
+   "name": "bank_tiers_A_and_optional_C",
    "pass": true,
    "tiers": {
-    "A": 38547
-   }
+    "A": 38547,
+    "C": 48458
+   },
+   "has_c_file": true
   },
   {
    "name": "bank_refs_177",
    "pass": true,
-   "n_refs": 177
+   "n_refs_A": 177,
+   "n_groups_total": 668
   },
   {
    "name": "bank_no_maqam_index",
@@ -58,7 +61,19 @@
    "name": "build_split_148_refs",
    "pass": true,
    "n_refs": 148,
-   "n_cards": 32123
+   "n_cards": 80581
+  },
+  {
+   "name": "build_split_keeps_C",
+   "pass": true,
+   "build_tiers": {
+    "A": 32123,
+    "C": 48458
+   },
+   "all_tiers": {
+    "A": 38547,
+    "C": 48458
+   }
   },
   {
    "name": "retrieve_blueprint_schema",
@@ -76,7 +91,7 @@
    "name": "retrieve_rhythm_template_schema",
    "pass": true,
    "n": 4,
-   "n_eligible": 1821
+   "n_eligible": 5342
   },
   {
    "name": "retrieve_rhythm_template_diversity",
@@ -112,7 +127,7 @@
    "name": "retrieve_motif_schema",
    "pass": true,
    "n": 4,
-   "n_eligible": 19348
+   "n_eligible": 62573
   },
   {
    "name": "retrieve_motif_diversity",
@@ -124,7 +139,7 @@
    "name": "retrieve_cadence_schema",
    "pass": true,
    "n": 4,
-   "n_eligible": 1152
+   "n_eligible": 2864
   },
   {
    "name": "retrieve_cadence_diversity",
@@ -330,7 +345,7 @@
    ],
    "notes_99": [
     "حُصر top في 3–5 (طُلب 99).",
-    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+    "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
    ]
   },
   {
@@ -452,7 +467,7 @@
    "notes": [
     "طلب السطر تضمّن مقتطفًا لكن حد المقتطفات الثلاثة مكتمل؛ استُبدل بالقالب/الكنتور.",
     "حد المقتطفات مكتمل (3/3)؛ لا مقتطفات في هذا الطلب.",
-    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+    "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
    ]
   },
   {
@@ -489,6 +504,50 @@
     "mt:testA",
     "mt:testC"
    ]
+  },
+  {
+   "name": "bank_c_loaded_and_grouped",
+   "pass": true,
+   "tiers": {
+    "A": 4,
+    "C": 4
+   },
+   "groups": {
+    "yt_v1": "yt_v1",
+    "yt_v2": "yt_v2"
+   }
+  },
+  {
+   "name": "tiers_filter_C_only",
+   "pass": true,
+   "ids": [
+    "yt_mt:1",
+    "yt_mt:2"
+   ]
+  },
+  {
+   "name": "tiers_filter_A_only",
+   "pass": true,
+   "ids": [
+    "mt:testA"
+   ]
+  },
+  {
+   "name": "tiers_invalid_rejected",
+   "pass": true
+  },
+  {
+   "name": "tiers_never_C_for_contour",
+   "pass": true,
+   "ids": []
+  },
+  {
+   "name": "split_build_keeps_cards_c",
+   "pass": true,
+   "build_tiers": {
+    "A": 4,
+    "C": 4
+   }
   },
   {
    "name": "repair_map_covers_18_codes",
@@ -634,7 +693,7 @@
    "pass": true,
    "notes": [
     "تحذيرات غير معروفة للمكتبي (تُركت للوكيل): bogus_code",
-    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build.",
+    "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build.",
     "أعد سؤال المكتبي في المواضع المعلَّمة فقط، ثم أعد الفحص (حتى 3 محاولات)."
    ]
   },
@@ -644,7 +703,7 @@
    "notes": [
     "المقام غير مفهرس في البنك (الفهرس بالمزايا فقط)؛ استخدم check.py --maqam للملاحظة الناعمة.",
     "المزاج يُترجم إلى role/energy/entry هنا ولا يُفهرس كعمود مستقل.",
-    "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+    "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
    ]
   },
   {
@@ -732,7 +791,7 @@
     "n": 5,
     "notes": [
      "حُصر top في 3–5 (طُلب 99).",
-     "الاسترجاع من كل المراجع المتاحة في البنك (177 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
+     "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
     ]
    },
    {
@@ -902,6 +961,7 @@
   "seen_all": true,
   "split_all": true,
   "tier_all": true,
+  "tiers_all": true,
   "top_all": true,
   "cli_tests_all": true
  },

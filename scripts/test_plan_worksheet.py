@@ -239,5 +239,20 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual(bank_cls.call_count, 1)
 
 
+    def test_tier_filter_and_tier_in_rows(self):
+        doc = base_doc()
+        rep_a = W.run_worksheet(dict(doc, tiers='A'), self.bank)
+        line = rep_a['lines'][0]
+        tiers_a = {r['tier'] for k in ('rhythm', 'contour', 'cadence') for r in line[k]}
+        self.assertEqual(tiers_a, {'A'})
+        rep_c = W.run_worksheet(dict(doc, tiers='C'), self.bank)
+        line_c = rep_c['lines'][0]
+        c_sets = [line_c[k] for k in ('rhythm', 'contour', 'cadence')]
+        self.assertTrue(any(c_sets))
+        for rows in c_sets:
+            self.assertTrue(all(r['tier'] == 'C' for r in rows))
+        self.assertEqual(line_c['contour'], [])
+
+
 if __name__ == '__main__':
     unittest.main()
