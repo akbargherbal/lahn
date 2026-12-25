@@ -178,7 +178,7 @@ def q16x(off16: float) -> int:
     return max(0, int(round(float(off16))))
 
 
-def finalize_rhythm(groups: dict) -> list[dict]:
+def finalize_rhythm(groups: dict, track_of: dict | None = None) -> list[dict]:
     items = sorted(groups.items(), key=lambda kv: (-kv[1]['count'], kv[0][1] or '', kv[0][0]))
     recs = []
     for idx, (key, g) in enumerate(items, 1):
@@ -197,7 +197,7 @@ def finalize_rhythm(groups: dict) -> list[dict]:
         }
         recs.append({
             'id': f'yt_rt:{idx:05d}', 'unit_type': 'rhythm_template', 'tier': TIER,
-            'style': 'pop', 'ref': ref0, 'source_track_id': None, 'pkl_row': None,
+            'style': 'pop', 'ref': ref0, 'source_track_id': (track_of or {}).get(ref0), 'pkl_row': None,
             'lyric_group_id': ref0, 'lines': exs[0]['lines'] if exs else [],
             'occurrences': g['count'], 'n_refs': len(g['refs']), 'examples': exs,
             'features': feat, 'adaptation_handles': bank_a.ADAPT['rhythm_template'],
@@ -312,7 +312,7 @@ def main(argv=None) -> int:
     track_of = {}
     for tr in tracks:
         track_of[ref_of(tr['track_id'], tr.get('video_id'))] = tr['track_id']
-    rhythm = finalize_rhythm(groups['rhythm'])
+    rhythm = finalize_rhythm(groups['rhythm'], track_of)
     motifs = finalize_motifs(groups['motif'], track_of)
     cadences = finalize_cadences(groups['cadence'], track_of)
     all_units = rhythm + motifs + cadences

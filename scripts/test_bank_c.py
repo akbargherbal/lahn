@@ -49,7 +49,7 @@ class BankCTest(unittest.TestCase):
 
     def test_units_types_and_fields(self):
         g = bank_c.build_units(self.tracks)
-        rhythm = bank_c.finalize_rhythm(g['rhythm'])
+        rhythm = bank_c.finalize_rhythm(g['rhythm'], {'yt_v1': 'YT/t1', 'yt_v2': 'YT/t2'})
         motifs = bank_c.finalize_motifs(g['motif'], {'yt_v1': 'YT/t1', 'yt_v2': 'YT/t2'})
         cadences = bank_c.finalize_cadences(g['cadence'], {'yt_v1': 'YT/t1', 'yt_v2': 'YT/t2'})
         cards = bank_c.make_cards(rhythm + motifs + cadences)
@@ -77,7 +77,7 @@ class BankCTest(unittest.TestCase):
 
     def test_feature_schema_parity_with_a(self):
         g = bank_c.build_units(self.tracks)
-        units = (bank_c.finalize_rhythm(g['rhythm'])
+        units = (bank_c.finalize_rhythm(g['rhythm'], {'yt_v1': 'YT/t1'})
                  + bank_c.finalize_motifs(g['motif'], {'yt_v1': 'YT/t1'})
                  + bank_c.finalize_cadences(g['cadence'], {'yt_v1': 'YT/t1'}))
         cards = bank_c.make_cards(units)
