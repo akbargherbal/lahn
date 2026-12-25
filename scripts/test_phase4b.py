@@ -26,6 +26,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 import retrieve as R  # noqa: E402
+import phase4b_ab_score as ABS  # noqa: E402
 
 VERSION = 1
 SLUGS = ['nur_al_atma', 'layl_al_tufula', 'mawj_al_bahr', 'risala_lil_safar', 'suq_al_jumua']
@@ -228,6 +229,27 @@ def main(argv=None) -> int:
         add('ab_readme_template_present',
             (ab_dir / 'README.md').exists() and (ab_dir / 'answers_template.json').exists()
             and 'blind_map.json' in (ab_dir / 'README.md').read_text(encoding='utf-8'))
+        # حساب النتيجة: 5/5 و4/5 ناجحان، 3/5 فاشل، و«لا فرق» لا تُحسب جديدة
+        def _ans_for(n_new, replay='نعم'):
+            rows = []
+            for i, m in enumerate(items):
+                pm = bmap['poems'][m['slug']]
+                good = 'A' if pm['A'] == 'new' else 'B'
+                bad = 'B' if good == 'A' else 'A'
+                pref = good if i < n_new else (bad if i < 4 else 'لا فرق')
+                rows.append({'slug': m['slug'], 'preferred': pref, 'would_replay': replay})
+            return {'responses': rows}
+        r5 = ABS.score(_ans_for(5), bmap)
+        r4 = ABS.score(_ans_for(4), bmap)
+        r3 = ABS.score(_ans_for(3), bmap)
+        r4_noreplay = ABS.score(_ans_for(4, replay='لا'), bmap)
+        add('ab_scorer_logic_4of5_and_replay',
+            r5['pass'] is True and r4['pass'] is True and r3['pass'] is False
+            and r4['n_preferred_new'] == 4 and r3['n_preferred_new'] == 3
+            and r4_noreplay['pass'] is False and r4_noreplay['criterion_preferred_new_ge_4of5'] is True
+            and r4_noreplay['criterion_replay_new_ge_4of5'] is False,
+            five=(r5['n_preferred_new'], r5['pass']), four=(r4['n_preferred_new'], r4['pass']),
+            three=(r3['n_preferred_new'], r3['pass']), four_no_replay=(r4_noreplay['n_preferred_new'], r4_noreplay['pass']))
     else:
         add('ab_ten_mp3_present', False, reason='manifest/blind_map missing')
         add('ab_blind_map_consistent_balanced', False)

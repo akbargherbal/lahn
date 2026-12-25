@@ -2,12 +2,12 @@
  "version": 1,
  "generator": "scripts/test_phase4b.py",
  "phase_dir": "/content/lahn/scores/phase4b",
- "n_tests": 82,
- "n_passed": 82,
+ "n_tests": 83,
+ "n_passed": 83,
  "categories": {
   "ab": {
-   "passed": 3,
-   "total": 3
+   "passed": 4,
+   "total": 4
   },
   "aggregate": {
    "passed": 1,
@@ -983,6 +983,26 @@
   {
    "name": "ab_readme_template_present",
    "pass": true
+  },
+  {
+   "name": "ab_scorer_logic_4of5_and_replay",
+   "pass": true,
+   "five": [
+    5,
+    true
+   ],
+   "four": [
+    4,
+    true
+   ],
+   "three": [
+    3,
+    false
+   ],
+   "four_no_replay": [
+    4,
+    false
+   ]
   }
  ],
  "pass": true
