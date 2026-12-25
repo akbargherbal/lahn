@@ -187,6 +187,31 @@ def main() -> int:
         and sidecar['native']['ins_notes_added'] is False
         and 'rests' in sidecar['native']['ins_strategy'])
 
+    # Section labels: provenance comments never change the label; explicit syntax works.
+    label_src = """X:1
+T:Labels
+M:4/4
+L:1/16
+Q:1/4=90
+K:C
+% verse
+% أصل السطر 1 (chorus | ذروة): بطاقة
+C4 D4 E4 F4 |
+w: a b c d
+% section: chorus
+% source: outro | peak
+G4 A4 B4 C4 |
+w: e f g h
+"""
+    _, label_side = yue2_export.export_score(label_src)
+    add('exporter_ignores_provenance_role_words',
+        label_side['native']['sections_by_bar'][:2] == ['verse', 'chorus'],
+        labels=label_side['native']['sections_by_bar'])
+    add('exporter_accepts_explicit_section_syntax',
+        yue2_export.section_label_from_comment('section: chorus') == 'chorus'
+        and yue2_export.section_label_from_comment('قسم: ذروة') == 'chorus'
+        and yue2_export.section_label_from_comment('source: chorus') is None)
+
     # Enharmonic octave boundaries must keep exact sounding MIDI pitch.
     boundary_src = """X:1
 T:Boundary
@@ -241,6 +266,29 @@ w: a b c d
         and rep['authenticity']['checked'] is True
         and rep['maqam_note']['status'] == 'checked',
         n_metrics=(rep.get('metrics') or {}).get('n_notes'))
+    work_rep = check.check_score(AUTHORING, T, corpus, maqam='nahawand', native=False,
+                                 include_by_line=True)
+    native_side_rep = check.check_score(native, T, corpus, maqam='nahawand', native=True,
+                                        sidecar=sidecar, include_by_line=True)
+    add('check_native_with_sidecar_matches_work_warnings',
+        [w['code'] for w in native_side_rep['warnings']] == [w['code'] for w in work_rep['warnings']]
+        and native_side_rep['line_group_source'] == 'sidecar'
+        and native_side_rep['line_warnings_skipped'] is False,
+        work=[w['code'] for w in work_rep['warnings']],
+        native=[w['code'] for w in native_side_rep['warnings']])
+    add('check_native_without_sidecar_skips_line_warnings',
+        rep.get('line_group_source') == 'none'
+        and rep.get('line_warnings_skipped') is True
+        and not any(w['code'] in ('cadence_same_degree', 'line_register_flat',
+                                  'adjacent_same_opening', 'line_starts_downbeat_share',
+                                  'motif_repeat_unchanged')
+                    for w in rep['warnings'])
+        and any('sidecar' in m for m in rep.get('parser_warnings') or []),
+        source=rep.get('line_group_source'), codes=[w['code'] for w in rep['warnings']])
+    add('check_by_line_matches_line_count',
+        len(work_rep.get('by_line') or []) == len(sidecar.get('lyrics') or []),
+        n_by_line=len(work_rep.get('by_line') or []),
+        n_lyrics=len(sidecar.get('lyrics') or []))
 
     # Native check must analyze exact sounding pitches for flat-heavy keys too.
     flat_key_ok = True
@@ -360,6 +408,35 @@ w: a b c d
             pass
         add('cli_check_ok', cp2.returncode == 0 and (js or {}).get('ok') is True,
             rc=cp2.returncode, err=cp2.stderr[-200:])
+        # check.py on native with sidecar + by-line
+        cp_general = subprocess.run([sys.executable, str(HERE / 'check.py'), str(out),
+                                     '--sidecar', str(side), '--by-line', '--compact'],
+                                    capture_output=True, text=True, encoding='utf-8')
+        gj = None
+        try:
+            gj = json.loads(cp_general.stdout)
+        except Exception:  # noqa: BLE001
+            pass
+        add('cli_check_native_sidecar_by_line',
+            cp_general.returncode == 0 and gj is not None
+            and gj.get('line_group_source') == 'sidecar'
+            and len(gj.get('by_line') or []) > 0
+            and 'bar_templates' in gj['by_line'][0],
+            rc=cp_general.returncode,
+            line_source=(gj or {}).get('line_group_source'))
+        cp_noside = subprocess.run([sys.executable, str(HERE / 'check.py'), str(out),
+                                    '--compact'],
+                                   capture_output=True, text=True, encoding='utf-8')
+        nsj = None
+        try:
+            nsj = json.loads(cp_noside.stdout)
+        except Exception:  # noqa: BLE001
+            pass
+        add('cli_check_native_without_sidecar_skips_lines',
+            cp_noside.returncode == 0 and nsj is not None
+            and nsj.get('line_warnings_skipped') is True,
+            rc=cp_noside.returncode,
+            skipped=(nsj or {}).get('line_warnings_skipped'))
         # Raw-file hygiene must reject BOM/CRLF on disk (not only in-memory strings).
         for bad_name, bad_bytes in (
             ('bom_file', b'\xef\xbb\xbf' + native.encode('utf-8')),

@@ -1,8 +1,8 @@
 {
  "version": 1,
  "generator": "scripts/test_check.py",
- "thresholds": "/content/lahn/thresholds.json",
- "refs": "/content/lahn/refs",
+ "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
+ "refs": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/refs",
  "split": {
   "n_groups_build": 90,
   "n_groups_test": 22,
@@ -431,6 +431,23 @@
   "does_not_change_exit_code": true,
   "soft_note_only": "ملاحظة ناعمة فقط: النغمات خارج السلم التقديري للمقام المطلوب. المقام ليس شرط قبول ولا سبب إعادة كتابة."
  },
+ "by_line": {
+  "ref": "ref_018",
+  "rows_ok": true,
+  "n_rows": 32,
+  "fields": [
+   "bar_templates",
+   "event_count",
+   "final_pitch",
+   "final_pitch_class",
+   "line",
+   "mean_pitch",
+   "repeat4_max",
+   "repeat5_max",
+   "rest_count",
+   "warning_codes"
+  ]
+ },
  "cli": {
   "tests": [
    {
@@ -460,6 +477,15 @@
     "expected": 2,
     "pass": true,
     "stderr_tail": ""
+   },
+   {
+    "name": "by_line_table",
+    "returncode": 0,
+    "expected": 0,
+    "pass": true,
+    "stderr_tail": "",
+    "rows_ok": true,
+    "n_rows": 32
    }
   ],
   "all_pass": true

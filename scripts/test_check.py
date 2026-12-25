@@ -273,6 +273,25 @@ def main(argv=None) -> int:
     ok_nf = rc_nf == 2 and isinstance(j_nf, dict) and j_nf.get('status') == 'unreadable'
     cli_tests.append({'name': 'missing_file', 'returncode': rc_nf, 'expected': 2,
                       'pass': ok_nf, 'stderr_tail': err_nf})
+
+    # 5e) --by-line: جدول لكل سطر يطابق عدد الأسطر ومجموع الأحداث
+    by_rep = check.check_score((refs_dir / f'{rid0}.abc').read_text(encoding='utf-8'), T, corpus,
+                               exclude_groups=[gid0], filename=f'{rid0}.abc', include_by_line=True)
+    rows = by_rep.get('by_line') or []
+    rows_ok = (len(rows) == (by_rep.get('metrics') or {}).get('n_lines')
+               and sum(r['event_count'] for r in rows) == (by_rep.get('metrics') or {}).get('n_notes')
+               and all({'line', 'event_count', 'mean_pitch', 'final_pitch', 'bar_templates',
+                        'rest_count', 'repeat4_max', 'warning_codes'} <= set(r) for r in rows))
+    rc_by, j_by, err_by = _run_cli([str(refs_dir / f'{rid0}.abc'), '--refs', str(refs_dir),
+                                    '--thresholds', str(thresholds_path), '--exclude-group', gid0,
+                                    '--by-line', '--compact'])
+    ok_by = (rc_by == 0 and isinstance(j_by, dict)
+             and len(j_by.get('by_line') or []) == (by_rep.get('metrics') or {}).get('n_lines'))
+    cli_tests.append({'name': 'by_line_table', 'returncode': rc_by, 'expected': 0,
+                      'pass': ok_by and rows_ok, 'stderr_tail': err_by,
+                      'rows_ok': rows_ok, 'n_rows': len(rows)})
+    rep['by_line'] = {'ref': rid0, 'rows_ok': rows_ok, 'n_rows': len(rows),
+                      'fields': sorted(rows[0].keys()) if rows else []}
     rep['cli'] = {'tests': cli_tests, 'all_pass': all(x['pass'] for x in cli_tests)}
 
     # ------------------------------------------------------------------

@@ -743,6 +743,91 @@ def _parse_native_vocal(text: str, score_summary: dict | None = None) -> dict:
     return parsed
 
 
+def _groups_from_sidecar(sidecar: dict | None, events: list[dict]) -> list[dict] | None:
+    """Build lyric line groups from an exported sidecar, or None if unusable."""
+    if not isinstance(sidecar, dict):
+        return None
+    lyrics = sidecar.get('lyrics')
+    if not isinstance(lyrics, list) or not lyrics:
+        return None
+    groups = []
+    for i, g in enumerate(lyrics):
+        if not isinstance(g, dict):
+            return None
+        try:
+            a, b = int(g.get('event_start')), int(g.get('event_end'))
+        except (TypeError, ValueError):
+            return None
+        if a < 0 or b <= a or b > len(events):
+            return None
+        groups.append({'idx': i, 'tokens': list(g.get('tokens') or []),
+                       'event_start': a, 'event_end': b})
+    return groups
+
+
+def _by_line_report(parsed: dict, warnings: list[dict]) -> list[dict]:
+    """Per-line locator table: counts, pitch stats, bar shapes, rests, repeats."""
+    events = parsed.get('events', [])
+    bars = parsed.get('bars', [])
+    groups = parsed.get('lyric_groups', [])
+    line_warn_codes = {
+        'line_starts_downbeat_share', 'line_starts_downbeat_run',
+        'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged',
+    }
+    codes_by_line: dict[int, list[str]] = collections.defaultdict(list)
+    for w in warnings:
+        code = w.get('code')
+        if code not in line_warn_codes:
+            continue
+        for pos in w.get('positions') or []:
+            if isinstance(pos, dict):
+                ln = pos.get('line')
+            else:
+                ln = pos
+            try:
+                ln = int(ln)
+            except (TypeError, ValueError):
+                continue
+            if ln not in codes_by_line or code not in codes_by_line[ln]:
+                codes_by_line[ln].append(code)
+    rows = []
+    for li, g in enumerate(groups, 1):
+        a, b = int(g.get('event_start', 0)), int(g.get('event_end', 0))
+        es = events[a:b] if 0 <= a < b <= len(events) else []
+        if not es:
+            continue
+        pitches = [int(e['midi']) for e in es]
+        t0 = int(es[0]['start'])
+        t1 = max(int(e['start']) + int(e['dur']) for e in es)
+        touched = [bar for bar in bars
+                   if int(bar.get('start', 0)) < t1 and int(bar.get('start', 0)) + int(bar.get('len', 0)) > t0]
+        templates = []
+        rest_count = 0
+        for bar in touched:
+            tmpl = list(abclib.bar_rhythm_template(bar))
+            if tmpl:
+                templates.append(tmpl)
+            rest_count += sum(1 for tok in (bar.get('tokens') or [])
+                              if isinstance(tok, dict) and tok.get('kind') == 'rest')
+        sig4 = collections.Counter(tuple((int(e['midi']), abclib._q16(e['dur'])) for e in es[i:i + 4])
+                                   for i in range(max(0, len(es) - 3)))
+        sig5 = collections.Counter(tuple((int(e['midi']), abclib._q16(e['dur'])) for e in es[i:i + 5])
+                                   for i in range(max(0, len(es) - 4)))
+        rows.append({
+            'line': li,
+            'event_count': len(es),
+            'mean_pitch': round(sum(pitches) / len(pitches), 2),
+            'final_pitch': pitches[-1],
+            'final_pitch_class': pitches[-1] % 12,
+            'bar_templates': templates,
+            'rest_count': rest_count,
+            'repeat4_max': max(sig4.values()) if sig4 else 0,
+            'repeat5_max': max(sig5.values()) if sig5 else 0,
+            'warning_codes': sorted(codes_by_line.get(li, [])),
+        })
+    return rows
+
+
 # ---------------------------------------------------------------------------
 # 4) الفحص الكامل
 # ---------------------------------------------------------------------------
@@ -778,11 +863,14 @@ def _headline(status: str, n_errors: int, n_warnings: int) -> str:
 
 def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None,
                 maqam: str | None = None, exclude_groups=(), exclude_refs=(),
-                filename: str | None = None, native: bool | None = None) -> dict:
+                filename: str | None = None, native: bool | None = None,
+                sidecar: dict | None = None, include_by_line: bool = False) -> dict:
     """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية.
 
     native=None auto-detects the exact native two-voice header; native=True forces
     the strict YuE2 dialect gate, native=False forces authoring (w:) mode.
+    In native mode, sidecar lyric groups are used for line-based metrics. If no
+    usable sidecar is given, line-only warnings are skipped.
     """
     errors: list[dict] = []
     warnings: list[dict] = []
@@ -793,6 +881,8 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
     parser_warnings: list[str] = []
     is_native = bool(native) if native is not None else yue2_check.looks_native(text)
     native_validation = None
+    line_group_source = None
+    line_warnings_skipped = False
 
     if is_native:
         native_validation = yue2_check.validate_text(text)
@@ -814,6 +904,17 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
                         errors.append({'code': 'native_vocal_parse', 'message': str(msg)})
                 elif not parsed.get('events'):
                     errors.append({'code': 'no_notes', 'message': 'السكور لا يحتوي أي نوتات غنائية.'})
+                else:
+                    groups = _groups_from_sidecar(sidecar, parsed['events'])
+                    if groups is not None:
+                        parsed['lyric_groups'] = groups
+                        line_group_source = 'sidecar'
+                    else:
+                        parsed['lyric_groups'] = []
+                        line_group_source = 'none'
+                        line_warnings_skipped = True
+                        parser_warnings.append(
+                            'لا يوجد sidecar صالح لمحاذاة الأسطر؛ تخطّي تحذيرات الأسطر في وضع YuE2 الأصلي.')
     else:
         try:
             parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
@@ -902,6 +1003,8 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
         'authenticity': auth,
         'maqam_note': maqam_note_obj,
         'parser_warnings': parser_warnings[:20],
+        'line_group_source': line_group_source if is_native else ('work_lyrics' if parsed else None),
+        'line_warnings_skipped': line_warnings_skipped,
         'thresholds_meta': {
             'version': thresholds_doc.get('version'),
             'split_seed': thresholds_doc.get('split', {}).get('seed'),
@@ -909,6 +1012,9 @@ def check_score(text: str, thresholds_doc: dict, corpus: RefCorpus | None = None
             'tier': thresholds_doc.get('tier'),
         },
     }
+    if include_by_line:
+        report['by_line'] = _by_line_report(parsed, warnings) if (
+            parsed is not None and parsed.get('ok') and parsed.get('events')) else []
     return report
 
 
@@ -922,6 +1028,7 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
         'n_structural_errors': 1, 'warnings': [], 'n_warnings': 0,
         'metrics': None, 'fingerprint': None, 'authenticity': None,
         'maqam_note': None, 'parser_warnings': [],
+        'line_group_source': None, 'line_warnings_skipped': False, 'by_line': [],
     }
 
 
@@ -934,6 +1041,8 @@ def main(argv=None) -> int:
     ap.add_argument('--exclude-group', action='append', default=[], help='lyric_group_id يُستبعد من فحص الأصالة (لتقييم مرجع محجوز)')
     ap.add_argument('--exclude-ref', action='append', default=[], help='ref_NNN يُستبعد من فحص الأصالة')
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
+    ap.add_argument('--sidecar', default=None, help='ملف sidecar لربط الأسطر في فحص YuE2 الأصلي')
+    ap.add_argument('--by-line', action='store_true', help='أضف جدول تشخيص لكل سطر (عدد، طبقة، قفلة، قوالب، سكتات، تكرار)')
     ap.add_argument('--native', action='store_true', help='فرض فحص صيغة YuE2 الأصلية ثنائية الصوت')
     ap.add_argument('--compact', action='store_true', help='اطبع JSON بلا تنسيق')
     args = ap.parse_args(argv)
@@ -963,9 +1072,20 @@ def main(argv=None) -> int:
         _emit(rep, args)
         return 2
 
+    sidecar = None
+    if args.sidecar:
+        try:
+            sidecar = json.loads(Path(args.sidecar).read_text(encoding='utf-8'))
+        except Exception as exc:  # noqa: BLE001
+            rep = _unreadable_report(str(score_path), 'sidecar_unreadable',
+                                     f'تعذّر قراءة الـsidecar: {exc}', 2)
+            _emit(rep, args)
+            return 2
+
     rep = check_score(text, tdoc, corpus, maqam=args.maqam,
                       exclude_groups=args.exclude_group, exclude_refs=args.exclude_ref,
-                      filename=str(score_path), native=True if args.native else None)
+                      filename=str(score_path), native=True if args.native else None,
+                      sidecar=sidecar, include_by_line=args.by_line)
     _emit(rep, args)
     return int(rep['exit_code'])
 

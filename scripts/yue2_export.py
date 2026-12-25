@@ -117,6 +117,31 @@ def normalize_label(label: str | None, default: str = 'verse') -> str:
     return default
 
 
+_PROVENANCE_PREFIXES = ('أصل', 'اصل', 'origin', 'source', 'provenance', 'lyrics:', 'poem:', 'نص:', 'كلمات:')
+
+
+def is_provenance_comment(comment: str) -> bool:
+    """True for source/lyrics comments that must never set a section label."""
+    low = comment.strip().lower()
+    return any(low.startswith(p) for p in _PROVENANCE_PREFIXES)
+
+
+def section_label_from_comment(comment: str) -> str | None:
+    """Read a section label only from an explicit section comment.
+
+    Accepted forms: `% section: verse`, `% section verse`, `% قسم: verse`,
+    plain role words (`% verse`), and the older structured line comments.
+    Provenance comments are ignored.
+    """
+    s = comment.strip()
+    if not s or is_provenance_comment(s):
+        return None
+    explicit = re.match(r'^(?:section|قسم)\s*[:：-]?\s*(.+)$', s, re.IGNORECASE)
+    if explicit:
+        return infer_role_label(explicit.group(1).strip())
+    return infer_role_label(s)
+
+
 def infer_role_label(comment: str) -> str | None:
     """Infer a section label from an authoring comment without exposing it."""
     s = comment.strip()
@@ -263,7 +288,7 @@ def _extract_sections_from_source(text: str, n_bars: int, default: str = 'verse'
         if not s:
             continue
         if s.startswith('%'):
-            lab = infer_role_label(s[1:].strip())
+            lab = section_label_from_comment(s[1:].strip())
             if lab:
                 pending = lab
             continue
