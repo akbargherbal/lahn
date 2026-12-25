@@ -59,7 +59,7 @@
 - **2026-12-25:** نُسخ مجلد `gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars` كاملًا إلى:
   `gs://akbar-december-2024-backup/TRANSCRIPTS/five_stars` (فيه `v1/…` بنفس البنية).
   - الأمر: `gcloud storage rsync --recursive "$SRC" "$DST"` (وليس gsutil).
-  - الحجم: **1,213,076,219 بايت (~1.13 GiB)** حسب `gcloud storage du -s` للمصدر وللنسخة (متطابقان)؛ **6,408 مدخلًا** في `gcloud storage ls -r` لكل منهما (تطابق الحجم والعدد).
+  - الحجم: **1,213,076,219 بايت (~1.13 GiB)** حسب `gcloud storage du -s` للمصدر وللنسخة (متطابقان)؛ **6,408 مدخلًا** في `gcloud storage ls -r` لكل منهما، ومقارنة الأسماء سطرًا بسطر أعطت **0 فرق في الاتجاهين** (6,408/6,408؛ فحص 2026-12-25).
   - المصدر القديم `arabmaqamrock/datasets/five_stars/` باقٍ كما هو (لم يُحذف).
 - الهدف: **كل الترانزكربتات/الـ177 تحت `TRANSCRIPTS/`** بجوار `v3_arabmaqamrock_dataset/` و`YT500/`.
 
