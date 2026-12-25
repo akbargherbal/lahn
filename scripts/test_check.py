@@ -18,6 +18,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -299,6 +300,37 @@ def main(argv=None) -> int:
                       'rows_ok': rows_ok, 'n_rows': len(rows)})
     rep['by_line'] = {'ref': rid0, 'rows_ok': rows_ok, 'n_rows': len(rows),
                       'fields': sorted(rows[0].keys()) if rows else []}
+
+    # 5f) regresion: native key header order (V: Vocal, V: Ins, K:Bb) must agree
+    # with authoring-mode maqam analysis for an in-scale Bb/Ajam line.
+    with tempfile.TemporaryDirectory(prefix='check_native_key_', dir='/tmp/opencode') as tmp:
+        td = Path(tmp)
+        work = td / 'work.abc'
+        score = td / 'score.abc'
+        sidecar = td / 'score.sidecar.json'
+        work.write_text(
+            'X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=96\nK:Bb\n'
+            '% section: verse\n% provenance: regression test\n'
+            'B32|c32|\nw: يَا أَ\n',
+            encoding='utf-8')
+        exp = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts' / 'yue2_export.py'), str(work),
+             '-o', str(score), '--sidecar', str(sidecar)],
+            capture_output=True, text=True, encoding='utf-8', timeout=120)
+        rc_w, j_w, _ = _run_cli([str(work), '--compact', '--maqam', 'Ajam'])
+        rc_n, j_n, _ = _run_cli([str(score), '--compact', '--maqam', 'Ajam',
+                                 '--sidecar', str(sidecar)])
+        out_w = ((j_w or {}).get('maqam_note') or {}).get('n_outside')
+        out_n = ((j_n or {}).get('maqam_note') or {}).get('n_outside')
+        ok_native_key = (exp.returncode == 0 and rc_w == 0 and rc_n == 0
+                         and out_w == 0 and out_n == 0
+                         and (j_n or {}).get('dialect') == 'yue2-native')
+    cli_tests.append({'name': 'native_key_header_order', 'returncode': rc_n, 'expected': 0,
+                      'pass': ok_native_key, 'authoring_outside': out_w,
+                      'native_outside': out_n, 'stderr_tail': exp.stderr[-400:]})
+    rep['native_key_regression'] = {'pass': ok_native_key, 'authoring_outside': out_w,
+                                    'native_outside': out_n,
+                                    'export_returncode': exp.returncode}
     rep['cli'] = {'tests': cli_tests, 'all_pass': all(x['pass'] for x in cli_tests)}
 
     # ------------------------------------------------------------------
@@ -313,6 +345,7 @@ def main(argv=None) -> int:
         'new_uniform_warning_positions': all(x.get('new_warning_positions_ok', True) for x in warn_seeds),
         'long_span_only_k12': bool(rep['long_span_boundary']['pass']),
         'cli_exit_codes_0_1_2': bool(rep['cli']['all_pass']),
+        'native_key_header_order_agrees': bool(rep['native_key_regression']['pass']),
         'maqam_soft_note_does_not_change_exit': bool(rep['maqam_soft_note']['does_not_change_exit_code'])
                                                and rep['maqam_soft_note']['maqam_status'] == 'checked',
     }

@@ -632,8 +632,10 @@ def _native_analysis_text(text: str) -> str:
     left untouched (abclib ignores them when voice='Vocal').
     """
     out_lines: list[str] = []
-    key = 'C'
     voice: str | None = None
+    key = 'C'  # current Vocal analysis key
+    voice_keys: dict[str, str] = {}
+    seen_music = False
     pending = None  # (sounding pitch, written base) for tied continuations
     for raw in text.splitlines():
         s = raw.strip()
@@ -643,19 +645,32 @@ def _native_analysis_text(text: str) -> str:
             out_lines.append(raw)
             continue
         if s.startswith('K:'):
-            if voice in (None, '', 'Vocal'):
-                rest = s.split(':', 1)[1].strip()
-                key = rest.split()[0] if rest else 'C'
-                out_lines.append('K:C')
+            rest = s.split(':', 1)[1].strip()
+            new_key = rest.split()[0] if rest else 'C'
+            if not seen_music:
+                # Header key (exported after both V: lines, so voice may be Ins):
+                # applies to both voices until a voice block sets its own key.
+                key = new_key
+                voice_keys['Vocal'] = new_key
+                voice_keys['Ins'] = new_key
+            elif voice in (None, '', 'Vocal'):
+                key = new_key
+                voice_keys['Vocal'] = new_key
             else:
-                out_lines.append(raw)
+                voice_keys[voice] = new_key
+            # Keep the key in the analysis text so the maqam check knows the
+            # tonic. Vocal notes are rewritten with explicit accidentals, so
+            # the key signature will not double-apply.
+            out_lines.append(f'K:{new_key}')
             continue
         if not s or s.startswith('%') or re.match(r'^[A-Za-z]:', s):
             out_lines.append(raw)
             continue
         if voice is not None and voice != 'Vocal':
+            seen_music = True
             out_lines.append(raw)
             continue
+        seen_music = True
         parts = s.split('|')
         rebuilt: list[str] = []
         for seg in parts[:-1]:
@@ -681,6 +696,7 @@ def _native_analysis_text(text: str) -> str:
                     continue
                 if inline_key is not None:
                     key = inline_key
+                    voice_keys['Vocal'] = inline_key
                     local = {}
                     continue
                 note, acc, octave, dur, tie = m.group('note', 'acc', 'oct', 'duration', 'tie')

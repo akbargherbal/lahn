@@ -529,6 +529,12 @@
    "warning_codes"
   ]
  },
+ "native_key_regression": {
+  "pass": true,
+  "authoring_outside": 0,
+  "native_outside": 0,
+  "export_returncode": 0
+ },
  "cli": {
   "tests": [
    {
@@ -567,6 +573,15 @@
     "stderr_tail": "",
     "rows_ok": true,
     "n_rows": 32
+   },
+   {
+    "name": "native_key_header_order",
+    "returncode": 0,
+    "expected": 0,
+    "pass": true,
+    "authoring_outside": 0,
+    "native_outside": 0,
+    "stderr_tail": ""
    }
   ],
   "all_pass": true
@@ -579,6 +594,7 @@
   "new_uniform_warning_positions": true,
   "long_span_only_k12": true,
   "cli_exit_codes_0_1_2": true,
+  "native_key_header_order_agrees": true,
   "maqam_soft_note_does_not_change_exit": true
  },
  "pass": true
