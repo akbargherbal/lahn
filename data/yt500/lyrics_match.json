@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "generator": "scripts/yt500_lyrics.py",
+ "tracks": 491,
+ "matched": 264,
+ "synced_matched": 213,
+ "aligned": 210,
+ "lrc_lines": 7852,
+ "aligned_lines": 3787,
+ "flagged": 0,
+ "phrases_c": 5626,
+ "phrases_by_lines": {
+  "2": 2543,
+  "3": 1800,
+  "4": 1283
+ },
+ "cards_c_total": 54084
+}

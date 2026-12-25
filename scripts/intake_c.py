@@ -127,7 +127,7 @@ def _attach_notes(lines: list[dict], bars: list, notes: list) -> list[dict]:
         for e in evs:
             e['start16'] = round(e['start16'] - base, 4)
             e['dur16'] = round(e['dur16'], 4)
-        out.append({**ln, 'notes': evs, 'bars': bar_recs})
+        out.append({**ln, 'start16': round(base, 4), 'notes': evs, 'bars': bar_recs})
     return out
 
 
