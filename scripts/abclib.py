@@ -1000,6 +1000,7 @@ def liveliness_metrics(parsed: dict) -> dict:
 
     # ---- الأسطر: مواضع البداية، الكنتور، القفلات ----
     line_evs: list[list[dict]] = []
+    line_tokens: list[list[str]] = []
     gstarts: list[int] = []
     for g in groups:
         es = _line_events(events, g)
@@ -1007,6 +1008,10 @@ def liveliness_metrics(parsed: dict) -> dict:
             continue
         line_evs.append(es)
         gstarts.append(int(es[0]['start']))
+        toks = [str(x) for x in (g.get('tokens') or g.get('lyric_groups') or []) if x is not None]
+        if not toks:
+            toks = [str(e.get('lyric')) for e in es if e.get('lyric') is not None]
+        line_tokens.append(toks)
     bar_starts = {int(b['start']) for b in bars}
     if gstarts:
         flags = [t in bar_starts for t in gstarts]
@@ -1023,7 +1028,35 @@ def liveliness_metrics(parsed: dict) -> dict:
                 best_end = i
         out['max_consecutive_downbeat_starts'] = best
         out['max_consecutive_downbeat_start_at'] = (best_end - best + 1) if best else None
+        # Same entry/rest offset from bar start on most lines (safe repeated habit).
+        if bars:
+            sorted_starts = sorted(int(b['start']) for b in bars)
+            sigs = []
+            for t in gstarts:
+                i = max(0, min(bisect.bisect_right(sorted_starts, t) - 1, len(sorted_starts) - 1))
+                loc = t - sorted_starts[i]
+                sigs.append(max(0, int(round(loc / 2.0))))
+            if sigs:
+                c = Counter(sigs)
+                mode, count = c.most_common(1)[0]
+                out['line_start_pattern_share'] = _r(count / len(sigs))
+                out['line_start_pattern_mode_16'] = mode
+                out['line_start_pattern_line_indices'] = [i for i, s in enumerate(sigs) if s == mode]
     out['n_lines_with_notes'] = len(line_evs)
+
+    # ---- المليسما على مستوى السطر (وجودها / في نهاية السطر) ----
+    if line_tokens:
+        any_flags = []
+        end_flags = []
+        for toks in line_tokens:
+            if not toks:
+                continue
+            any_flags.append(any(_is_melisma_token(t) for t in toks))
+            end_flags.append(_is_melisma_token(toks[-1]))
+        if any_flags:
+            out['melisma_line_share'] = _r(sum(any_flags) / len(any_flags))
+            out['melisma_end_line_share'] = _r(sum(end_flags) / len(end_flags))
+            out['melisma_end_line_indices'] = [i for i, f in enumerate(end_flags) if f]
 
     # ---- السكتات داخل المدى الغنائي النشط ----
     first_start = min(int(e['start']) for e in events)

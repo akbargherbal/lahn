@@ -491,7 +491,7 @@
    ]
   },
   {
-   "name": "repair_map_covers_16_codes",
+   "name": "repair_map_covers_18_codes",
    "pass": true,
    "codes": [
     "adjacent_same_opening",
@@ -499,8 +499,10 @@
     "leap_gt4_high",
     "leap_none",
     "line_register_flat",
+    "line_start_pattern_dominant",
     "line_starts_downbeat_run",
     "line_starts_downbeat_share",
+    "melisma_end_dominant",
     "motif_repeat_unchanged",
     "no_barline_ties",
     "no_interline_breath",

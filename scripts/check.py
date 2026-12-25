@@ -420,6 +420,36 @@ def evaluate_warnings(parsed: dict, metrics: dict, thresholds_doc: dict) -> list
             detail={'lines_1based': rng},
         ))
 
+    # ---- رتابة الخيار الآمن: نفس موضع بداية السطر، ومليسما في نهاية أغلب الأسطر ----
+    lsp = th.get('line_start_pattern_share', {})
+    if ('line_start_pattern_share' in metrics
+            and lsp.get('warn_high') is not None
+            and metrics['line_start_pattern_share'] > lsp['warn_high']):
+        pos_lines = [int(x) + 1 for x in metrics.get('line_start_pattern_line_indices', [])]
+        warnings.append(_warning(
+            'line_start_pattern_dominant',
+            f"{len(pos_lines)} من {metrics.get('n_lines_with_notes', 0)} سطرًا "
+            f"({metrics['line_start_pattern_share'] * 100:.1f}%) تبدأ عند نفس موضع الإيقاع "
+            f"({metrics.get('line_start_pattern_mode_16')} وحدة 1/16 من أول المازورة؛ "
+            f"الحد {lsp['warn_high'] * 100:.0f}%).",
+            value=metrics['line_start_pattern_share'], threshold=lsp['warn_high'],
+            positions=pos_lines[:30],
+            detail={'mode_offset_16': metrics.get('line_start_pattern_mode_16'),
+                    'lines_1based': pos_lines[:30], 'n_mode_lines': len(pos_lines)}))
+    me = th.get('melisma_end_line_share', {})
+    if ('melisma_end_line_share' in metrics
+            and me.get('warn_high') is not None
+            and metrics['melisma_end_line_share'] > me['warn_high']):
+        pos_lines = [int(x) + 1 for x in metrics.get('melisma_end_line_indices', [])]
+        warnings.append(_warning(
+            'melisma_end_dominant',
+            f"{len(pos_lines)} من {metrics.get('n_lines_with_notes', 0)} سطرًا "
+            f"({metrics['melisma_end_line_share'] * 100:.1f}%) تنتهي بمليسما (رمز `_` في آخر السطر؛ "
+            f"الحد {me['warn_high'] * 100:.0f}%).",
+            value=metrics['melisma_end_line_share'], threshold=me['warn_high'],
+            positions=pos_lines[:30],
+            detail={'lines_1based': pos_lines[:30], 'n_end_melisma_lines': len(pos_lines)}))
+
     # ---- المدى والقفزات ----
     rng_t = th.get('range_semitones', {})
     if 'range_semitones' in metrics and rng_t.get('warn_low') is not None and metrics['range_semitones'] < rng_t['warn_low']:

@@ -376,8 +376,9 @@ def main(argv=None) -> int:
                  'line_starts_downbeat_share', 'line_starts_downbeat_run', 'range_narrow',
                  'leap_gt4_high', 'leap_none', 'rest_share_low', 'rest_share_high',
                  'no_barline_ties', 'no_interline_breath', 'line_register_flat',
-                 'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged']
-    add('repair_map_covers_16_codes',
+                 'cadence_same_degree', 'adjacent_same_opening', 'motif_repeat_unchanged',
+                 'line_start_pattern_dominant', 'melisma_end_dominant']
+    add('repair_map_covers_18_codes',
         set(all_codes) == set(R.REPAIR_MAP) and all(v for v in R.REPAIR_MAP.values()),
         codes=sorted(R.REPAIR_MAP))
 

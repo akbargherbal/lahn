@@ -1,6 +1,6 @@
 # Progress — v0.1.1
 
-- **Last item:** W4 mechanical helpers for writing and adapting lines
-- **Next item:** W5 quality guardrails and warning wording
-- **Suite:** line_helper 6/6, install 9/9, retrieve 52/52, check/yue2/phase4b green
+- **Last item:** W5 quality guardrails and warning wording
+- **Next item:** W6 release v0.1.1
+- **Suite:** check (12/12 seeds), retrieve 52/52, yue2 52/52, phase4b PASS, line_helper 6/6, install 9/9, docs green
 - **Open questions:** none

@@ -44,6 +44,7 @@ DIST_METRICS = [
     'cadence_same_pitch_share', 'adjacent_same_opening_share',
     'adjacent_same_opening_count', 'exact4_max_repeat', 'exact5_max_repeat',
     'interline_breath_share', 'positive_breaths',
+    'line_start_pattern_share', 'melisma_line_share', 'melisma_end_line_share',
 ]
 
 METRIC_DEFINITIONS = {
@@ -72,6 +73,9 @@ METRIC_DEFINITIONS = {
     'exact5_max_repeat': 'أكبر عدد مرات ظهور موتيف حرفي من 5 نوتات (MIDI + مدة 1/16) داخل سطور المرجع',
     'interline_breath_share': 'حصة الفجوات الموجبة (> 0 tick) بين نهاية سطر وبداية التالي بين كل أزواج الأسطر المتجاورة',
     'positive_breaths': 'عدد الفجوات الموجبة بين الأسطر المتجاورة',
+    'line_start_pattern_share': 'حصة الأسطر التي تبدأ عند نفس موضع الإيقاع داخل المازورة (1/16) — أكثر موضع شيوعًا',
+    'melisma_line_share': 'حصة الأسطر التي تحوي مليسما (رمز _/ *) في أي موضع',
+    'melisma_end_line_share': 'حصة الأسطر التي تنتهي بمليسما (آخر رمز _/ *)',
 }
 
 
@@ -189,6 +193,16 @@ def make_thresholds(build_dists: dict) -> dict:
         'warn_gt': max(5, int(math.ceil(p95('exact5_max_repeat')))),
         'build_p95': d['exact5_max_repeat']['p95'],
         'basis': 'تكرار موتيف حرفي من 5 نوتات أكثر من p95 البناء (بحد أدنى 5 مرات)',
+    })
+    add('line_start_pattern_share', {
+        'warn_high': max(0.90, _ceil2(p95('line_start_pattern_share'))),
+        'build_p95': d['line_start_pattern_share']['p95'],
+        'basis': 'أعلى من p95 البناء (بحد أدنى 90%)؛ كل الأسطر تبدأ بنفس موضع الإيقاع/السكتة — رتابة الخيار الآمن من الطرف الآخر',
+    })
+    add('melisma_end_line_share', {
+        'warn_high': max(0.65, _ceil2(p95('melisma_end_line_share'))),
+        'build_p95': d['melisma_end_line_share']['p95'],
+        'basis': 'أعلى من p95 البناء (بحد أدنى 65%)؛ أغلب الأسطر تنتهي بمليسما (إلحاق كل الزوائد بآخر مقطع)',
     })
     return th
 

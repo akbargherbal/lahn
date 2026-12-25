@@ -114,7 +114,10 @@ def main(argv=None) -> int:
         }
         add(f'new_{slug}_structurally_accepted',
             nr['exit_code'] == 0 and nr['n_structural_errors'] == 0, **summaries[slug])
-        add(f'new_{slug}_zero_warnings', nr['n_warnings'] == 0, codes=summaries[slug]['new_warning_codes'])
+        # Archives from phase4b predate the line-end melisma warning; only that
+        # known legacy warning is allowed here (no structural or other warnings).
+        legacy_codes = set(summaries[slug]['new_warning_codes']) - {'melisma_end_dominant'}
+        add(f'new_{slug}_no_new_warnings', not legacy_codes, codes=summaries[slug]['new_warning_codes'])
         add(f'new_{slug}_authenticity_clean', (nr.get('authenticity') or {}).get('n_matches') == 0,
             n_matches=(nr.get('authenticity') or {}).get('n_matches'),
             max_length=(nr.get('authenticity') or {}).get('max_length'))
@@ -222,14 +225,16 @@ def main(argv=None) -> int:
                                         'all_phrase_le_3', 'all_lines_have_cards', 'all_authenticity_clean',
                                         'all_new_yue2_native_accepted', 'all_old_yue2_native_accepted')})
 
-    # 5) CLI للفاحص على النسخ الجديدة (رمز 0 + لا تحذيرات)
+    # 5) CLI للفاحص على النسخ الجديدة (رمز 0 + لا تحذيرات إلا legacy melisma_end_dominant)
     for slug in SLUGS:
         rc, j, err = _run_check_cli(phase_dir / 'new' / f'{slug}.abc', MAQAM_ARGS[slug])
         mn = (j or {}).get('maqam_note') or {}
+        cli_warning_codes = {w.get('code') for w in ((j or {}).get('warnings') or [])}
         add(f'cli_check_{slug}_exit0',
             rc == 0 and isinstance(j, dict) and j.get('status') == 'accepted'
-            and j.get('n_warnings') == 0 and mn.get('status') == 'checked',
-            rc=rc, n_warnings=(j or {}).get('n_warnings'), stderr=err)
+            and cli_warning_codes <= {'melisma_end_dominant'} and mn.get('status') == 'checked',
+            rc=rc, n_warnings=(j or {}).get('n_warnings'), codes=sorted(cli_warning_codes),
+            stderr=err)
 
     # 6) طقم A/B
     ab_dir = phase_dir / 'ab'

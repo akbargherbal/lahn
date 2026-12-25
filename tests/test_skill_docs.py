@@ -16,6 +16,10 @@ class SkillDocsTest(unittest.TestCase):
             "قبل أول سطر من كل قسم",
             "--maqam \"{MAQAM}\"",
             "سيمفونيك ميتال",
+            "التحذيرات ليست هدف صفر",
+            "لمجرد تحريك رقم إحصائي",
+            "--by-line",
+            "line_helper.py",
         ]
         for phrase in required:
             with self.subTest(phrase=phrase):

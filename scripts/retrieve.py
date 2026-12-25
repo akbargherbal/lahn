@@ -177,6 +177,8 @@ REPAIR_MAP = {
     'cadence_same_degree': ['cadence'],
     'adjacent_same_opening': ['contour', 'rhythm_template'],
     'motif_repeat_unchanged': ['motif'],
+    'line_start_pattern_dominant': ['rhythm_template', 'contour'],
+    'melisma_end_dominant': ['melisma', 'cadence'],
 }
 REPAIR_PRIMARY = {code: types[0] for code, types in REPAIR_MAP.items()}
 REPAIR_AR = {
@@ -188,6 +190,8 @@ REPAIR_AR = {
     'no_interline_breath': 'لا نَفَس بين الأسطر', 'line_register_flat': 'طبقات الأسطر مسطحة',
     'cadence_same_degree': 'قفلات على درجة واحدة', 'adjacent_same_opening': 'افتتاحيات متجاورة متشابهة',
     'motif_repeat_unchanged': 'موتيف حرفي مكرر بلا تغيير',
+    'line_start_pattern_dominant': 'كل الأسطر تبدأ بنفس موضع السكتة/الدخول',
+    'melisma_end_dominant': 'أغلب الأسطر تنتهي بمليسما',
 }
 
 FEATURE_KEYS = {
@@ -1599,6 +1603,8 @@ class Librarian:
             for code in wcodes:
                 if code in ('line_starts_downbeat_share', 'line_starts_downbeat_run', 'adjacent_same_opening'):
                     ctx['entry'] = 'offbeat'
+                if code == 'line_start_pattern_dominant':
+                    ctx['entry'] = 'downbeat'
                 if code == 'range_narrow':
                     ctx.setdefault('range_semitones', 16.0)
                 if code == 'leap_none':
@@ -1609,6 +1615,8 @@ class Librarian:
                     ctx['positive_gap_only'] = True
                 if code == 'cadence_same_degree':
                     ctx['avoid_same_end'] = True
+                if code == 'melisma_end_dominant':
+                    ctx['position'] = 'internal'
             ctx['type'] = ut
             ctx['_line_with_include'] = False
             g = self.group(ut, ctx, quotas[ut], used_info)

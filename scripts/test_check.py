@@ -182,12 +182,19 @@ def main(argv=None) -> int:
         wcodes = [w['code'] for w in r['warnings']]
         expected = list(s.get('expected_warning_codes') or [])
         missing = [c for c in expected if c not in wcodes]
+        new_codes = {'line_start_pattern_dominant', 'melisma_end_dominant'}
+        new_positions_ok = all(
+            bool(w.get('positions'))
+            for w in r['warnings']
+            if w['code'] in new_codes and w['code'] in expected
+        )
         warn_seeds.append({
             'name': s['name'], 'defect': s['defect'],
             'exit_code': r['exit_code'], 'status': r['status'],
             'expected_warning_codes': expected, 'missing_warning_codes': missing,
             'detected': not missing, 'structurally_accepted': r['exit_code'] == 0,
             'warning_codes': wcodes,
+            'new_warning_positions_ok': new_positions_ok,
             'n_structural_errors': r['n_structural_errors'],
         })
     rep['warning_seeds'] = {
@@ -303,6 +310,7 @@ def main(argv=None) -> int:
         'structural_expected_codes_ge_95pct': struct_total > 0 and struct_code_hits / struct_total >= 0.95,
         'warning_seeds_all_accepted_and_detected': (len(warn_seeds) > 0 and bool(rep['warning_seeds']['all_accepted'])
                                                    and bool(rep['warning_seeds']['all_detected'])),
+        'new_uniform_warning_positions': all(x.get('new_warning_positions_ok', True) for x in warn_seeds),
         'long_span_only_k12': bool(rep['long_span_boundary']['pass']),
         'cli_exit_codes_0_1_2': bool(rep['cli']['all_pass']),
         'maqam_soft_note_does_not_change_exit': bool(rep['maqam_soft_note']['does_not_change_exit_code'])

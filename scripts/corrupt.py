@@ -6,7 +6,8 @@
   رمز w: ناقص/محذوف، نغمة خارج المدى الصوتي، انقطاع ملف، جملة منسوخة طويلًا.
 - بذور رتابة (يجب أن يقبلها بنيويًا ويلتقط تحذيراتها): إيقاع متكرر، مدى ضيق،
   كل الأسطر على أول مازورة، بلا أربطة عبر المازورات، قفلات على درجة واحدة،
-  افتتاحيات متطابقة، موتيف حرفي مكرر، طبقات مسطحة، سكتات كثيفة، بلا نَفَس.
+  افتتاحيات متطابقة، موتيف حرفي مكرر، طبقات مسطحة، سكتات كثيفة، بلا نَفَس،
+  سكتة في بداية كل سطر بنفس الموضع، ومليسما في نهاية كل سطر.
 
 الاستعمال:
   python3 scripts/corrupt.py --out /tmp/lahn_corruptions
@@ -286,6 +287,25 @@ def seed_warn_no_breath() -> str:
     return synth_abc('corrupt: no breath between lines', bars,
                      comments=['بذرة رتابة: 20 سطرًا متلاصقًا بلا أي فجوة نَفَس موجبة'])
 
+
+def seed_warn_rest_every_line() -> str:
+    """كل سطر يبدأ بسكتة z2 في نفس الموضع (بعد سكتة) — الخيار الآمن المكرر."""
+    bars = []
+    for i in range(20):
+        # z2 + 7 نوتات × 2 = 16 وحدة 1/16 (مازورة 4/4)
+        bars.append((['z2', 'C2', 'D2', 'E2', 'F2', 'G2', 'A2', 'B2'], None))
+    return synth_abc('corrupt: rest at every line start', bars,
+                     comments=['بذرة رتابة: كل الأسطر تبدأ بسكتة z2 في نفس الموضع داخل المازورة'])
+
+
+def seed_warn_melisma_every_line() -> str:
+    """كل سطر ينتهي بمليسما (آخر رمز _) — إلحاق كل الزوائد بآخر الشطر."""
+    bars = []
+    for i in range(20):
+        bars.append((_bar_quarters(['C', 'D', 'E', 'F']), ['لا', 'يا', 'ما', '_']))
+    return synth_abc('corrupt: melisma at every line end', bars,
+                     comments=['بذرة رتابة: كل الأسطر العشرين تنتهي بمليسما (آخر رمز _)'])
+
 WARNING_SEEDS = [
     ('repetitive_rhythm', seed_warn_repetitive_rhythm,
      ['rhythm_top3_dominant', 'rhythm_top1_dominant', 'rhythm_template_run']),
@@ -307,6 +327,10 @@ WARNING_SEEDS = [
      ['rest_share_high']),
     ('no_breath', seed_warn_no_breath,
      ['no_interline_breath']),
+    ('rest_every_line', seed_warn_rest_every_line,
+     ['line_start_pattern_dominant']),
+    ('melisma_every_line', seed_warn_melisma_every_line,
+     ['melisma_end_dominant']),
 ]
 
 STRUCTURAL_DEFECTS = [
