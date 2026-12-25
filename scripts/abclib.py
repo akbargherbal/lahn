@@ -915,3 +915,216 @@ def features_from_events(events: list[dict], bars: list[dict], groups: list[dict
 
 
 # === APPEND ===
+
+
+# ---------------------------------------------------------------------------
+# 6) مقاييس الحيوية/الرتابة على مستوى السكور (مشتركة بين stats.py و check.py)
+# ---------------------------------------------------------------------------
+
+def _q16(dur_ticks: float) -> int:
+    """تكميم المدة إلى وحدات 1/16 (tick=1/32) بحد أدنى وحدة واحدة."""
+    return max(1, int(round(float(dur_ticks) / 2.0)))
+
+
+def _line_events(events: list[dict], group: dict) -> list[dict]:
+    a = int(group.get('event_start', 0))
+    b = int(group.get('event_end', 0))
+    if a < 0 or b <= a or a >= len(events):
+        return []
+    return events[a:min(b, len(events))]
+
+
+def _max_exact_motif_repeat(line_evs: list[list[dict]], k: int) -> int:
+    c = Counter()
+    for es in line_evs:
+        for i in range(len(es) - k + 1):
+            sig = tuple((int(e['midi']), _q16(e['dur'])) for e in es[i:i + k])
+            c[sig] += 1
+    return max(c.values()) if c else 0
+
+
+def liveliness_metrics(parsed: dict) -> dict:
+    """مقاييس الحيوية/الرتابة لسكور مقروء بـ read_abc.
+
+    التعريفات هنا هي المرجع الوحيد الذي تستعمله stats.py (للتوزيعات) و check.py
+    (للتحذيرات) حتى لا تختلف العتبات عن القياس.
+    """
+    events = parsed.get('events', [])
+    bars = parsed.get('bars', [])
+    groups = parsed.get('lyric_groups', [])
+    N = len(events)
+    out: dict = {
+        'n_notes': N, 'n_bars': len(bars), 'n_lines': len(groups),
+        'n_notes_out_of_vocal_range': None,
+    }
+    if N == 0:
+        return out
+    pitches = [int(e['midi']) for e in events]
+    out['midi_min'] = min(pitches)
+    out['midi_max'] = max(pitches)
+    out['range_semitones'] = _r(percentile(pitches, 95) - percentile(pitches, 5))
+
+    # ---- قوالب الإيقاع على مستوى المازورة (المازورات ذات النوتات فقط) ----
+    tmpls = []
+    same_run_max = 0
+    run = 0
+    prev_t = None
+    for b in bars:
+        if b.get('kind') != 'notes':
+            run = 0
+            prev_t = None
+            continue
+        t = tuple(bar_rhythm_template(b))
+        if not t:
+            run = 0
+            prev_t = None
+            continue
+        tmpls.append(t)
+        if t == prev_t:
+            run += 1
+        else:
+            run = 1
+            prev_t = t
+        same_run_max = max(same_run_max, run)
+    out['n_rhythm_bars'] = len(tmpls)
+    out['same_template_run_max'] = same_run_max
+    if tmpls:
+        c = Counter(tmpls)
+        tot = len(tmpls)
+        top = c.most_common(3)
+        out['top1_rhythm_share'] = _r(top[0][1] / tot)
+        out['top3_rhythm_share'] = _r(sum(v for _, v in top) / tot)
+        out['n_unique_rhythm_templates'] = len(c)
+        out['rhythm_top1_template'] = list(top[0][0])
+        out['rhythm_top3'] = [{'template': list(k), 'share': _r(v / tot)} for k, v in top]
+
+    # ---- الأسطر: مواضع البداية، الكنتور، القفلات ----
+    line_evs: list[list[dict]] = []
+    gstarts: list[int] = []
+    for g in groups:
+        es = _line_events(events, g)
+        if not es:
+            continue
+        line_evs.append(es)
+        gstarts.append(int(es[0]['start']))
+    bar_starts = {int(b['start']) for b in bars}
+    if gstarts:
+        flags = [t in bar_starts for t in gstarts]
+        out['downbeat_line_starts'] = _r(sum(flags) / len(flags))
+        out['downbeat_line_count'] = sum(flags)
+        out['downbeat_line_indices'] = [i for i, f in enumerate(flags) if f]
+        cur = 0
+        best = 0
+        best_end = -1
+        for i, f in enumerate(flags):
+            cur = cur + 1 if f else 0
+            if cur > best:
+                best = cur
+                best_end = i
+        out['max_consecutive_downbeat_starts'] = best
+        out['max_consecutive_downbeat_start_at'] = (best_end - best + 1) if best else None
+    out['n_lines_with_notes'] = len(line_evs)
+
+    # ---- السكتات داخل المدى الغنائي النشط ----
+    first_start = min(int(e['start']) for e in events)
+    last_end = max(int(e['start']) + int(e['dur']) for e in events)
+    span = last_end - first_start
+    if span > 0:
+        note_time = sum(int(e['dur']) for e in events)
+        out['rest_share'] = _r(max(0.0, min(1.0, 1.0 - note_time / span)))
+
+    # ---- الأربطة العابرة لخطوط المازورات ----
+    n_ties = sum(1 for e in events if e.get('crosses_bar'))
+    out['barline_tie_count'] = n_ties
+    out['barline_tie_share'] = _r(n_ties / N)
+
+    # ---- القفزات > 4 أنصاف تون ----
+    if N > 1:
+        leaps = sum(1 for a, b in zip(pitches, pitches[1:]) if abs(a - b) > 4)
+        out['leap_gt4_count'] = leaps
+        out['leap_gt4_share'] = _r(leaps / (N - 1))
+
+    # ---- بدايات النوتات خارج ضربة الربع (8 ticks) داخل المازورة ----
+    if bars:
+        starts = [int(b['start']) for b in bars]
+        off = 0
+        for e in events:
+            i = bisect.bisect_right(starts, int(e['start'])) - 1
+            bi = max(0, min(i, len(bars) - 1))
+            if (int(e['start']) - starts[bi]) % 8 != 0:
+                off += 1
+        out['offbeat_share'] = _r(off / N)
+
+    # ---- المليسما ----
+    flat = [e.get('lyric') for e in events if e.get('lyric') is not None]
+    if flat:
+        S = sum(1 for t in flat if not _is_melisma_token(t))
+        out['n_syllables'] = S
+        out['melisma_share'] = _r((N - S) / N) if N else None
+        out['notes_per_syllable'] = _r(N / S, 3) if S else None
+
+    # ---- توزيع الطبقات بين الأسطر وقفلاتها ----
+    if line_evs:
+        means = [statistics.mean(int(e['midi']) for e in es) for es in line_evs]
+        out['line_mean_min'] = _r(min(means), 2)
+        out['line_mean_max'] = _r(max(means), 2)
+        out['line_mean_spread'] = _r(max(means) - min(means), 2)
+        finals = [int(es[-1]['midi']) for es in line_evs]
+        pcs = [p % 12 for p in finals]
+        c_pc = Counter(pcs)
+        c_exact = Counter(finals)
+        out['cadence_same_pc_share'] = _r(max(c_pc.values()) / len(pcs))
+        out['cadence_dominant_pc'] = c_pc.most_common(1)[0][0]
+        out['cadence_same_pitch_share'] = _r(max(c_exact.values()) / len(finals))
+
+    # ---- تشابه افتتاحيات الأسطر المتجاورة (أول 3 نوتات: خطوات + مدد 1/16) ----
+    sigs: list = []
+    for es in line_evs:
+        if len(es) >= 3:
+            seg = es[:3]
+            steps = tuple(int(seg[i + 1]['midi']) - int(seg[i]['midi']) for i in range(2))
+            durs = tuple(_q16(e['dur']) for e in seg)
+            sigs.append((steps, durs))
+        else:
+            sigs.append(None)
+    if len(sigs) >= 2:
+        n_adj = sum(1 for a, b in zip(sigs, sigs[1:]) if a is not None and a == b)
+        out['adjacent_same_opening_count'] = n_adj
+        out['adjacent_same_opening_share'] = _r(n_adj / (len(sigs) - 1))
+
+    # ---- تكرار موتيف حرفي (MIDI + مدة 1/16) 4 أو 5 نوتات داخل السطور ----
+    out['exact3_max_repeat'] = _max_exact_motif_repeat(line_evs, 3)
+    out['exact4_max_repeat'] = _max_exact_motif_repeat(line_evs, 4)
+    out['exact5_max_repeat'] = _max_exact_motif_repeat(line_evs, 5)
+
+    # ---- النَّفَس بين الأسطر المتجاورة ----
+    if len(line_evs) >= 2:
+        gaps = []
+        for prev, cur in zip(line_evs, line_evs[1:]):
+            prev_end = int(prev[-1]['start']) + int(prev[-1]['dur'])
+            gaps.append(int(cur[0]['start']) - prev_end)
+        n_pos = sum(1 for g in gaps if g > 0)
+        out['interline_pairs'] = len(gaps)
+        out['positive_breaths'] = n_pos
+        out['interline_breath_share'] = _r(n_pos / len(gaps))
+        out['interline_gap_max_beats'] = _r(max(gaps) / 8.0, 3)
+    return out
+
+
+def pct_summary(values: list[float]) -> dict:
+    """ملخص توزيع: n، أدنى/أعلى، متوسط، ومئينات 5/25/50/75/95."""
+    vals = [float(v) for v in values if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    if not vals:
+        return {'n': 0}
+    vals_s = sorted(vals)
+    return {
+        'n': len(vals),
+        'mean': _r(statistics.mean(vals)),
+        'min': _r(min(vals)),
+        'p05': _r(percentile(vals_s, 5)),
+        'p25': _r(percentile(vals_s, 25)),
+        'median': _r(statistics.median(vals_s)),
+        'p75': _r(percentile(vals_s, 75)),
+        'p95': _r(percentile(vals_s, 95)),
+        'max': _r(max(vals)),
+    }

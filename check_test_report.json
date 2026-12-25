@@ -1,0 +1,477 @@
+{
+ "version": 1,
+ "generator": "scripts/test_check.py",
+ "thresholds": "/content/lahn/thresholds.json",
+ "refs": "/content/lahn/refs",
+ "split": {
+  "n_groups_build": 90,
+  "n_groups_test": 22,
+  "n_refs_build": 148,
+  "n_refs_test": 29,
+  "seed": "lahn-split-v1"
+ },
+ "heldout": {
+  "n": 29,
+  "accepted": 29,
+  "accept_rate": 1.0,
+  "rejected": [],
+  "accepted_with_warnings": 12,
+  "total_warnings": 16,
+  "warnings_by_code": {
+   "line_register_flat": 3,
+   "rhythm_top3_dominant": 2,
+   "rhythm_top1_dominant": 2,
+   "range_narrow": 1,
+   "line_starts_downbeat_run": 3,
+   "motif_repeat_unchanged": 4,
+   "adjacent_same_opening": 1
+  },
+  "max_warnings_on_one_ref": 2
+ },
+ "corruptions": {
+  "counts": {
+   "structural": 203,
+   "warning": 10,
+   "copy": 29,
+   "map_errors": 0
+  },
+  "dir": "/tmp/opencode/check_test_corruptions"
+ },
+ "structural": {
+  "n": 203,
+  "rejected": 203,
+  "reject_rate": 1.0,
+  "expected_code_hits": 203,
+  "expected_code_hit_rate": 1.0,
+  "by_defect": {
+   "bar_short": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "abc_structure": 87
+    },
+    "samples_not_hit": []
+   },
+   "copied_phrase": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "long_literal_copy": 29
+    },
+    "samples_not_hit": []
+   },
+   "extra_syllable": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "abc_structure": 58
+    },
+    "samples_not_hit": []
+   },
+   "missing_w_lines": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "abc_structure": 29
+    },
+    "samples_not_hit": []
+   },
+   "out_of_range": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "out_of_vocal_range": 29
+    },
+    "samples_not_hit": []
+   },
+   "truncated": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "abc_structure": 61
+    },
+    "samples_not_hit": []
+   },
+   "w_missing_token": {
+    "n": 29,
+    "rejected": 29,
+    "reject_rate": 1.0,
+    "expected_code_hits": 29,
+    "exit_counts": {
+     "1": 29
+    },
+    "error_codes": {
+     "abc_structure": 29
+    },
+    "samples_not_hit": []
+   }
+  }
+ },
+ "warning_seeds": {
+  "n": 10,
+  "structurally_accepted": 10,
+  "detected": 10,
+  "all_detected": true,
+  "all_accepted": true,
+  "seeds": [
+   {
+    "name": "seed__warn_repetitive_rhythm",
+    "defect": "repetitive_rhythm",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_narrow_range",
+    "defect": "narrow_range",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "range_narrow",
+     "leap_none",
+     "line_register_flat"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "range_narrow",
+     "leap_none",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "cadence_same_degree"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_all_downbeat",
+    "defect": "all_downbeat",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_no_barline_ties",
+    "defect": "no_barline_ties",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "no_barline_ties"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_same_cadence",
+    "defect": "same_cadence",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "cadence_same_degree"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "cadence_same_degree"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_same_opening",
+    "defect": "same_opening",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "adjacent_same_opening"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "adjacent_same_opening"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_repeated_motif",
+    "defect": "repeated_motif",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "motif_repeat_unchanged"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "range_narrow",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "cadence_same_degree",
+     "adjacent_same_opening",
+     "motif_repeat_unchanged"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_line_register_flat",
+    "defect": "line_register_flat",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "line_register_flat",
+     "leap_gt4_high"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "cadence_same_degree",
+     "motif_repeat_unchanged"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_rest_high",
+    "defect": "rest_high",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "rest_share_high"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "range_narrow",
+     "leap_none",
+     "rest_share_high",
+     "no_barline_ties",
+     "line_register_flat",
+     "cadence_same_degree"
+    ],
+    "n_structural_errors": 0
+   },
+   {
+    "name": "seed__warn_no_breath",
+    "defect": "no_breath",
+    "exit_code": 0,
+    "status": "accepted",
+    "expected_warning_codes": [
+     "no_interline_breath"
+    ],
+    "missing_warning_codes": [],
+    "detected": true,
+    "structurally_accepted": true,
+    "warning_codes": [
+     "rhythm_top3_dominant",
+     "rhythm_top1_dominant",
+     "rhythm_template_run",
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "leap_gt4_high",
+     "rest_share_low",
+     "no_barline_ties",
+     "no_interline_breath",
+     "line_register_flat",
+     "motif_repeat_unchanged"
+    ],
+    "n_structural_errors": 0
+   }
+  ]
+ },
+ "long_span_boundary": {
+  "ref": "ref_001",
+  "k": 12,
+  "n_matches_11_events": 0,
+  "n_matches_12_events": 2,
+  "max_len_12_events": 12,
+  "pass": true
+ },
+ "maqam_soft_note": {
+  "ref": "ref_018",
+  "requested": "kurd",
+  "exit_code_with_maqam": 0,
+  "exit_code_without_maqam": 0,
+  "status": "accepted",
+  "maqam_status": "checked",
+  "n_notes": 511,
+  "n_outside": 95,
+  "outside_share": 0.1859,
+  "does_not_change_exit_code": true,
+  "soft_note_only": "ملاحظة ناعمة فقط: النغمات خارج السلم التقديري للمقام المطلوب. المقام ليس شرط قبول ولا سبب إعادة كتابة."
+ },
+ "cli": {
+  "tests": [
+   {
+    "name": "heldout_ref_with_soft_maqam",
+    "returncode": 0,
+    "expected": 0,
+    "pass": true,
+    "stderr_tail": ""
+   },
+   {
+    "name": "structural_out_of_range",
+    "returncode": 1,
+    "expected": 1,
+    "pass": true,
+    "stderr_tail": ""
+   },
+   {
+    "name": "copied_phrase",
+    "returncode": 1,
+    "expected": 1,
+    "pass": true,
+    "stderr_tail": ""
+   },
+   {
+    "name": "missing_file",
+    "returncode": 2,
+    "expected": 2,
+    "pass": true,
+    "stderr_tail": ""
+   }
+  ],
+  "all_pass": true
+ },
+ "acceptance": {
+  "heldout_100pct_structurally_accepted": true,
+  "structural_reject_ge_95pct": true,
+  "structural_expected_codes_ge_95pct": true,
+  "warning_seeds_all_accepted_and_detected": true,
+  "long_span_only_k12": true,
+  "cli_exit_codes_0_1_2": true,
+  "maqam_soft_note_does_not_change_exit": true
+ },
+ "pass": true
+}
