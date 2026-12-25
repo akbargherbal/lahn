@@ -87,11 +87,17 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         else:
             issues.append({'line': mline.get('line', idx + 1), 'code': 'line_mismatch',
                            'fields': fields})
+        transforms = mline.get('transforms') or {}
         lines_report.append({
             'line': mline.get('line', idx + 1),
             'section': mline.get('section'),
             'source': mline.get('source'),
+            'components': mline.get('components'),
             'cards': mline.get('cards'),
+            'fit_effects': {
+                'rhythm': transforms.get('rhythm_fit_effect'),
+                'contour': transforms.get('contour_fit_effect'),
+            },
             'verified': ok,
             'provenance': mline.get('provenance'),
         })
@@ -101,15 +107,22 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         issues.append({'code': 'work_text_mismatch',
                        'message': 'الملف يختلف عن ناتج ترجمة الخطة (ترويسة أو سطور إضافية).'})
     n_lines = len(exp_blocks)
+    msum = manifest['summary']
     summary = {
         'n_lines': n_lines,
         'verified_lines': verified,
         'verified_share': (verified / n_lines) if n_lines else 0.0,
-        'bank_lines': manifest['summary']['bank_lines'],
-        'free_lines': manifest['summary']['free_lines'],
-        'bank_line_share': manifest['summary']['bank_line_share'],
-        'free_line_share': manifest['summary']['free_line_share'],
+        'full_bank_lines': msum.get('full_bank_lines', 0),
+        'partial_bank_lines': msum.get('partial_bank_lines', 0),
+        'free_lines': msum.get('free_lines', 0),
+        'full_bank_line_share': msum.get('full_bank_line_share', 0.0),
+        'partial_bank_line_share': msum.get('partial_bank_line_share', 0.0),
+        'free_line_share': msum.get('free_line_share', 0.0),
     }
+    plan_meta = manifest.get('plan') or {}
+    manual_prov = plan_meta.get('provenance') or []
+    generated_prov = plan_meta.get('provenance_generated') or []
+    manual_unverified = bool(plan_meta.get('provenance_manual_unverified'))
     ok_all = (not issues) and verified == n_lines and n_lines > 0
     return {
         'version': 1,
@@ -117,6 +130,12 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'status': 'ok' if ok_all else 'mismatch',
         'pass': ok_all,
         'summary': summary,
+        'manual_provenance_unverified': manual_unverified,
+        'score_provenance': {
+            'manual_count': len(manual_prov),
+            'generated_count': len(generated_prov),
+            'manual_unverified': manual_unverified,
+        },
         'issues': issues,
         'lines': lines_report,
     }

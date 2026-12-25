@@ -41,11 +41,20 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['summary']['n_lines'], 3)
         self.assertEqual(rep['summary']['verified_lines'], 3)
         self.assertAlmostEqual(rep['summary']['verified_share'], 1.0)
-        self.assertEqual(rep['summary']['bank_lines'], 2)
+        self.assertEqual(rep['summary']['full_bank_lines'], 2)
+        self.assertEqual(rep['summary']['partial_bank_lines'], 0)
         self.assertEqual(rep['summary']['free_lines'], 1)
-        self.assertAlmostEqual(rep['summary']['bank_line_share'], 2 / 3)
+        self.assertAlmostEqual(rep['summary']['full_bank_line_share'], 2 / 3)
+        self.assertAlmostEqual(rep['summary']['free_line_share'], 1 / 3)
         self.assertTrue(all(r['verified'] for r in rep['lines']))
         self.assertEqual(rep['lines'][2]['source'], 'free')
+        self.assertEqual(rep['lines'][0]['components'],
+                         {'rhythm': 'bank', 'contour': 'bank', 'cadence': 'bank'})
+        self.assertEqual(rep['lines'][0]['fit_effects']['rhythm']['mode'], 'exact')
+        self.assertEqual(rep['lines'][1]['fit_effects']['rhythm']['mode'], 'cycle')
+        self.assertTrue(rep['lines'][1]['fit_effects']['contour']['changed'])
+        self.assertTrue(rep['manual_provenance_unverified'])
+        self.assertEqual(rep['score_provenance']['manual_count'], 2)
 
     def test_edit_note_or_provenance_fails(self):
         edited = self.text.replace('C4C4_D4C4F,4=D4|', 'C4C4_D4C4F,4=E4|', 1)
@@ -82,10 +91,28 @@ class VerifyProvenanceTest(unittest.TestCase):
         text, _ = PC.compile_plan(plan, BANK)
         rep = V.verify(text, plan, BANK)
         self.assertTrue(rep['pass'], rep['issues'])
-        self.assertEqual(rep['summary']['bank_lines'], 0)
+        self.assertEqual(rep['summary']['full_bank_lines'], 0)
+        self.assertEqual(rep['summary']['partial_bank_lines'], 0)
         self.assertEqual(rep['summary']['free_lines'], 1)
         self.assertAlmostEqual(rep['summary']['free_line_share'], 1.0)
-        self.assertAlmostEqual(rep['summary']['bank_line_share'], 0.0)
+        self.assertAlmostEqual(rep['summary']['full_bank_line_share'], 0.0)
+
+    def test_partial_bank_and_generated_provenance_report(self):
+        plan = TP.base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        plan['provenance'] = []
+        plan['motif_returns'] = [{'lines': [1]}]
+        plan['lines'][0]['contour'] = {'steps': [0] * 7, 'start_midi': 60}
+        text, _ = PC.compile_plan(plan, BANK)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['summary']['partial_bank_lines'], 1)
+        self.assertEqual(rep['summary']['full_bank_lines'], 0)
+        self.assertEqual(rep['lines'][0]['source'], 'partial_bank')
+        self.assertEqual(rep['lines'][0]['components']['contour'], 'explicit')
+        self.assertFalse(rep['manual_provenance_unverified'])
+        self.assertEqual(rep['score_provenance']['manual_count'], 0)
+        self.assertEqual(rep['score_provenance']['generated_count'], 1)
 
     def test_cli_exit_codes_and_out(self):
         with tempfile.TemporaryDirectory(prefix='verify_prov_', dir='/tmp/opencode') as tmp:

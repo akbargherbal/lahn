@@ -79,14 +79,20 @@ class PlanCompileTest(unittest.TestCase):
         self.assertEqual(man['plan']['provenance'][1], 'motif mt:01007 returns')
         self.assertEqual([r['line'] for r in man['lines']], [1, 2, 3])
         self.assertEqual(man['summary']['n_lines'], 3)
-        self.assertEqual(man['summary']['bank_lines'], 2)
+        self.assertEqual(man['summary']['full_bank_lines'], 2)
+        self.assertEqual(man['summary']['partial_bank_lines'], 0)
         self.assertEqual(man['summary']['free_lines'], 1)
-        self.assertAlmostEqual(man['summary']['bank_line_share'], 2 / 3)
+        self.assertAlmostEqual(man['summary']['full_bank_line_share'], 2 / 3)
+        self.assertAlmostEqual(man['summary']['free_line_share'], 1 / 3)
 
         l1, l2, l3 = man['lines']
         # line 1: exact card data, cadence applied backward from override 60
-        self.assertEqual(l1['source'], 'bank')
+        self.assertEqual(l1['source'], 'full_bank')
+        self.assertEqual(l1['components'], {'rhythm': 'bank', 'contour': 'bank', 'cadence': 'bank'})
         self.assertEqual(l1['cards'], {'rhythm': RT, 'contour': CT, 'cadence': CD})
+        self.assertEqual(l1['transforms']['rhythm_fit_effect']['mode'], 'exact')
+        self.assertFalse(l1['transforms']['rhythm_fit_effect']['changed'])
+        self.assertEqual(l1['transforms']['contour_fit_effect']['mode'], 'exact')
         self.assertEqual(l1['durs_16'], [2] * 8)
         self.assertEqual(l1['n_notes'], 8)
         base_p = [60]
@@ -95,11 +101,22 @@ class PlanCompileTest(unittest.TestCase):
         base_p[-3:] = [62, 60, 60]
         self.assertEqual(l1['pitches'], base_p)
         self.assertEqual(l1['tokens'], abclib.syllabify_tokens('يَا أَيُّهَا الْمُغْتَابُنَا'))
-        self.assertIn('bank-backed', l1['provenance'])
+        self.assertIn('full_bank', l1['provenance'])
         self.assertIn(RT, l1['provenance'])
 
         # line 2: explicit cycle fit and melisma positions chosen by caller
         self.assertEqual(l2['cards'], {'rhythm': RT, 'contour': CT, 'cadence': None})
+        self.assertEqual(l2['components'], {'rhythm': 'bank', 'contour': 'bank', 'cadence': 'none'})
+        self.assertEqual(l2['source'], 'full_bank')
+        reff = l2['transforms']['rhythm_fit_effect']
+        self.assertEqual(reff['mode'], 'cycle')
+        self.assertEqual((reff['source_len'], reff['target_len']), (8, 12))
+        self.assertTrue(reff['changed'])
+        self.assertEqual((reff['added'], reff['removed']), (4, 0))
+        ceff = l2['transforms']['contour_fit_effect']
+        self.assertEqual(ceff['mode'], 'cycle')
+        self.assertEqual((ceff['source_len'], ceff['target_len']), (7, 11))
+        self.assertTrue(ceff['changed'])
         self.assertEqual(l2['durs_16'], [2] * 12)
         self.assertEqual(l2['n_notes'], 12)
         steps = [0, 1, -1, -7, 2, 1, 2, 0, 1, -1, -7]
@@ -182,6 +199,102 @@ class PlanCompileTest(unittest.TestCase):
                 with self.assertRaises(P.PlanError):
                     P.compile_plan(plan, BANK)
 
+    def test_explicit_adaptation_beside_card_is_truthful(self):
+        plan = base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        line = plan['lines'][0]
+        line['rhythm']['durs_16'] = [1] * 8
+        line['contour']['steps'] = [0] * 7
+        line['cadence'] = {'card': CD, 'override_last_midi': 60}
+        _, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['source'], 'full_bank')
+        self.assertEqual(row['components'], {'rhythm': 'bank_adapted', 'contour': 'bank_adapted',
+                                             'cadence': 'bank'})
+        self.assertEqual(row['cards']['rhythm'], RT)
+        self.assertEqual(row['cards']['contour'], CT)
+        reff = row['transforms']['rhythm_fit_effect']
+        ceff = row['transforms']['contour_fit_effect']
+        self.assertEqual(reff['mode'], 'manual')
+        self.assertTrue(reff['changed'])
+        self.assertEqual((reff['source_len'], reff['target_len']), (8, 8))
+        self.assertEqual(ceff['mode'], 'manual')
+        self.assertTrue(ceff['changed'])
+        self.assertIn('manual', row['provenance'])
+        self.assertIn('full_bank', row['provenance'])
+
+    def test_partial_bank_and_explicit_only_lines(self):
+        plan = base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        line = plan['lines'][0]
+        # bank rhythm + bank cadence + explicit contour (no contour card)
+        line['contour'] = {'steps': [0] * 7, 'start_midi': 60}
+        _, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['source'], 'partial_bank')
+        self.assertEqual(row['components'], {'rhythm': 'bank', 'contour': 'explicit',
+                                             'cadence': 'bank'})
+        self.assertIn('partial_bank', row['provenance'])
+        self.assertEqual(man['summary']['partial_bank_lines'], 1)
+        self.assertEqual(man['summary']['full_bank_lines'], 0)
+
+        plan2 = base_plan()
+        plan2['lines'] = [plan2['lines'][0]]
+        line2 = plan2['lines'][0]
+        line2['rhythm'] = {'template': [2] * 8}
+        line2['contour'] = {'steps': [0] * 7, 'start_midi': 60}
+        line2.pop('cadence', None)
+        _, man2 = P.compile_plan(plan2, BANK)
+        row2 = man2['lines'][0]
+        self.assertEqual(row2['source'], 'free')
+        self.assertEqual(row2['components'], {'rhythm': 'explicit', 'contour': 'explicit',
+                                              'cadence': 'none'})
+        self.assertEqual(man2['summary']['free_lines'], 1)
+
+    def test_motif_returns_generated_from_compiled_facts(self):
+        plan = base_plan()
+        plan['provenance'] = []
+        plan['motif_returns'] = [{'lines': [1, 2]}]
+        text, man = P.compile_plan(plan, BANK)
+        gen = man['plan']['provenance_generated']
+        self.assertEqual(len(gen), 1)
+        self.assertIn('motif returns [1, 2]', gen[0])
+        self.assertIn('line 1 start=60 end=60', gen[0])
+        self.assertIn(f'cadence={CD}', gen[0])
+        self.assertIn(f'rhythm={RT}', gen[0])
+        self.assertIn(f'% provenance: {gen[0]}', text)
+        self.assertEqual(len(man['plan']['motif_returns'][0]['facts']), 2)
+        self.assertFalse(man['plan']['provenance_manual_unverified'])
+
+        plan2 = base_plan()
+        plan2['provenance'] = []
+        plan2['motif_returns'] = [{'lines': [1, 2]}]
+        plan2['lines'][1]['contour']['start_midi'] = 67
+        _, man2 = P.compile_plan(plan2, BANK)
+        self.assertNotEqual(gen[0], man2['plan']['provenance_generated'][0])
+        self.assertIn('line 2 start=67', man2['plan']['provenance_generated'][0])
+
+        bad = base_plan()
+        bad['motif_returns'] = [{'lines': [1, 99]}]
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(bad, BANK)
+        bad2 = base_plan()
+        bad2['motif_returns'] = [{'lines': [1, 1]}]
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(bad2, BANK)
+
+    def test_explicit_list_wrong_length_rejected(self):
+        plan = base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        plan['lines'][0]['rhythm']['durs_16'] = [1] * 7
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(plan, BANK)
+        plan2 = base_plan()
+        plan2['lines'] = [plan2['lines'][0]]
+        plan2['lines'][0]['contour']['steps'] = [0] * 6
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(plan2, BANK)
+
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)
@@ -194,7 +307,7 @@ class PlanCompileTest(unittest.TestCase):
             self.assertEqual(cp.returncode, 0, cp.stderr)
             self.assertTrue(work_path.exists())
             man = json.loads(man_path.read_text(encoding='utf-8'))
-            self.assertEqual(man['format'], 'lahn-plan-manifest-v1')
+            self.assertEqual(man['format'], 'lahn-plan-manifest-v2')
             self.assertEqual(man['summary']['free_lines'], 1)
 
             bad = base_plan()

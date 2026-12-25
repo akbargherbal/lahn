@@ -138,6 +138,24 @@ def _fit_list(src: list, target_len: int, fit: str, label: str, line_no: int) ->
         f'عدّل مواضع المليسما/البطاقة أو اضبط fit="cycle" صراحةً.')
 
 
+def _fit_effect(source_list, target_list, mode: str) -> dict:
+    src = list(source_list) if isinstance(source_list, list) else None
+    tgt = list(target_list) if isinstance(target_list, list) else None
+    src_len = len(src) if src is not None else None
+    tgt_len = len(tgt) if tgt is not None else 0
+    changed = bool(src is not None and tgt is not None and src != tgt)
+    added = max(0, tgt_len - (src_len or 0))
+    removed = max(0, (src_len or 0) - tgt_len)
+    return {
+        'mode': mode,
+        'source_len': src_len,
+        'target_len': tgt_len,
+        'changed': changed,
+        'added': added,
+        'removed': removed,
+    }
+
+
 def _choose_octave_shift(vals: list[int], min_midi: int, max_midi: int,
                          target_mean, line_no: int) -> tuple[int, list[int]]:
     best = None
@@ -213,11 +231,14 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             f'line {line_no}: لا مصدر لحني. أعطِ rhythm/contour/cadence أو free مع notes وreason.')
 
     cards_used: dict[str, str | None] = {'rhythm': None, 'contour': None, 'cadence': None}
+    components: dict[str, str] = {'rhythm': 'none', 'contour': 'none', 'cadence': 'none'}
     transforms: dict = {
         'entry_rest_16': 0,
         'melisma_positions': melisma_positions,
         'rhythm_fit': None,
         'contour_fit': None,
+        'rhythm_fit_effect': None,
+        'contour_fit_effect': None,
         'transpose_semitones': 0,
         'octave_shift': 0,
         'target_mean_midi': None,
@@ -248,6 +269,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             pitches.append(_int_value(note['midi'], f'line {line_no}: free.notes[{ni}].midi'))
             durs_16.append(_int_value(note['dur_16'], f'line {line_no}: free.notes[{ni}].dur_16', minimum=1))
         source = 'free'
+        components = {'rhythm': 'none', 'contour': 'none', 'cadence': 'none'}
         provenance = f'line {line_no}: free — reason: {reason}'
         free_reason = reason
         entry_rest_16 = 0
@@ -269,18 +291,53 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         rhythm_fit = str(rhythm.get('fit') or 'strict')
         transforms['rhythm_fit'] = rhythm_fit
         rcard_id = rhythm.get('card')
-        if rcard_id is not None and str(rcard_id).strip():
+        rcard_present = rcard_id is not None and str(rcard_id).strip() != ''
+        card_durs = None
+        if rcard_present:
             rcard = _card(cards, str(rcard_id).strip(), 'rhythm_template', line_no)
             cards_used['rhythm'] = rcard['id']
-            src_durs = (rcard.get('features') or {}).get('template')
-            if src_durs is None and 'durs_16' in rhythm:
-                src_durs = rhythm['durs_16']
+            card_durs = (rcard.get('features') or {}).get('template')
+            if card_durs is not None and not isinstance(card_durs, list):
+                card_durs = None
+        explicit_durs = rhythm.get('durs_16', rhythm.get('template'))
+        if explicit_durs is not None:
+            if not isinstance(explicit_durs, list) or not explicit_durs:
+                raise PlanError(f'line {line_no}: rhythm.durs_16/template قائمة غير فارغة مطلوبة.')
+            if len(explicit_durs) != n_notes:
+                raise PlanError(
+                    f'line {line_no}: طول rhythm.durs_16/template ({len(explicit_durs)}) '
+                    f'لا يساوي المطلوب ({n_notes}). عدّل القائمة صراحةً أو استعمل fit="cycle" مع بطاقة فقط.')
+            durs_16 = [_int_value(d, f'line {line_no}: rhythm duration', minimum=1)
+                       for d in explicit_durs]
+            if rcard_present:
+                if card_durs is not None and list(card_durs) == durs_16:
+                    components['rhythm'] = 'bank'
+                    rhythm_effect = _fit_effect(card_durs, durs_16, 'exact')
+                else:
+                    components['rhythm'] = 'bank_adapted'
+                    rhythm_effect = _fit_effect(card_durs, durs_16, 'manual')
+            else:
+                components['rhythm'] = 'explicit'
+                rhythm_effect = _fit_effect(durs_16, durs_16, 'manual')
         else:
-            src_durs = rhythm.get('template', rhythm.get('durs_16'))
-        if not isinstance(src_durs, list) or not src_durs:
-            raise PlanError(f'line {line_no}: rhythm.card لا يحوي features.template، أو مرّر rhythm.template.')
-        durs_16 = _fit_list(src_durs, n_notes, rhythm_fit, 'rhythm.template', line_no)
-        durs_16 = [_int_value(d, f'line {line_no}: rhythm duration', minimum=1) for d in durs_16]
+            if rcard_present:
+                src_durs = card_durs
+                if not isinstance(src_durs, list) or not src_durs:
+                    raise PlanError(f'line {line_no}: rhythm.card لا يحوي features.template، أو مرّر rhythm.template.')
+                durs_16 = _fit_list(src_durs, n_notes, rhythm_fit, 'rhythm.template', line_no)
+                durs_16 = [_int_value(d, f'line {line_no}: rhythm duration', minimum=1) for d in durs_16]
+                if len(src_durs) == n_notes:
+                    components['rhythm'] = 'bank'
+                    rhythm_effect = _fit_effect(src_durs, durs_16, 'exact')
+                elif rhythm_fit == 'cycle':
+                    components['rhythm'] = 'bank'
+                    rhythm_effect = _fit_effect(src_durs, durs_16, 'cycle')
+                else:
+                    components['rhythm'] = 'bank'
+                    rhythm_effect = _fit_effect(src_durs, durs_16, 'manual')
+            else:
+                raise PlanError(f'line {line_no}: rhythm.card مطلوب أو rhythm.template/durs_16 صريحة.')
+        transforms['rhythm_fit_effect'] = rhythm_effect
 
         # Contour (steps in semitones)
         if 'start_midi' not in contour or contour.get('start_midi') is None:
@@ -289,20 +346,55 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         contour_fit = str(contour.get('fit') or 'strict')
         transforms['contour_fit'] = contour_fit
         ccard_id = contour.get('card')
-        if ccard_id is not None and str(ccard_id).strip():
+        ccard_present = ccard_id is not None and str(ccard_id).strip() != ''
+        card_steps = None
+        if ccard_present:
             ccard = _card(cards, str(ccard_id).strip(), 'contour', line_no)
             cards_used['contour'] = ccard['id']
-            src_steps = (ccard.get('features') or {}).get('steps')
-            if src_steps is None and 'steps' in contour:
-                src_steps = contour['steps']
+            card_steps = (ccard.get('features') or {}).get('steps')
+            if card_steps is not None and not isinstance(card_steps, list):
+                card_steps = None
+        explicit_steps = contour.get('steps')
+        required_steps = max(0, n_notes - 1)
+        if explicit_steps is not None:
+            if not isinstance(explicit_steps, list):
+                raise PlanError(f'line {line_no}: contour.steps يجب أن تكون قائمة.')
+            if len(explicit_steps) != required_steps:
+                raise PlanError(
+                    f'line {line_no}: طول contour.steps ({len(explicit_steps)}) '
+                    f'لا يساوي المطلوب ({required_steps}). عدّل القائمة صراحةً أو استعمل fit="cycle" مع بطاقة فقط.')
+            steps = [_int_value(s, f'line {line_no}: contour step') for s in explicit_steps]
+            if ccard_present:
+                if card_steps is not None and list(card_steps) == steps:
+                    components['contour'] = 'bank'
+                    contour_effect = _fit_effect(card_steps, steps, 'exact')
+                else:
+                    components['contour'] = 'bank_adapted'
+                    contour_effect = _fit_effect(card_steps, steps, 'manual')
+            else:
+                components['contour'] = 'explicit'
+                contour_effect = _fit_effect(steps, steps, 'manual')
         else:
-            src_steps = contour.get('steps')
-        if src_steps is None:
-            src_steps = []
-        if not isinstance(src_steps, list):
-            raise PlanError(f'line {line_no}: contour.steps يجب أن تكون قائمة.')
-        steps = _fit_list(src_steps, n_notes - 1, contour_fit, 'contour.steps', line_no)
-        steps = [_int_value(s, f'line {line_no}: contour step') for s in steps]
+            if ccard_present:
+                src_steps = card_steps if isinstance(card_steps, list) else []
+                steps = _fit_list(src_steps, required_steps, contour_fit, 'contour.steps', line_no)
+                steps = [_int_value(s, f'line {line_no}: contour step') for s in steps]
+                if len(src_steps) == required_steps:
+                    components['contour'] = 'bank'
+                    contour_effect = _fit_effect(src_steps, steps, 'exact')
+                elif contour_fit == 'cycle':
+                    components['contour'] = 'bank'
+                    contour_effect = _fit_effect(src_steps, steps, 'cycle')
+                else:
+                    components['contour'] = 'bank'
+                    contour_effect = _fit_effect(src_steps, steps, 'manual')
+            else:
+                if required_steps != 0 or 'steps' not in contour:
+                    raise PlanError(f'line {line_no}: contour.card مطلوب أو contour.steps صريحة بطول {required_steps}.')
+                steps = []
+                components['contour'] = 'explicit'
+                contour_effect = _fit_effect(steps, steps, 'manual')
+        transforms['contour_fit_effect'] = contour_effect
         pitches = [start_midi]
         for st in steps:
             pitches.append(pitches[-1] + st)
@@ -334,6 +426,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 raise PlanError(f'line {line_no}: cadence.card مطلوب.')
             ccard = _card(cards, str(cd_id).strip(), 'cadence', line_no)
             cards_used['cadence'] = ccard['id']
+            components['cadence'] = 'bank'
             csteps = (ccard.get('features') or {}).get('steps')
             if not isinstance(csteps, list):
                 raise PlanError(f'line {line_no}: بطاقة القفلة {ccard["id"]} بلا features.steps.')
@@ -353,13 +446,26 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             pitches = pitches[:-k] + cpitches
             transforms['override_last_midi'] = override
 
-        source = 'bank' if any(cards_used.values()) else 'free'
+        present_comps = [v for v in components.values() if v != 'none']
+        has_card = any(v in ('bank', 'bank_adapted') for v in present_comps)
+        has_explicit = any(v == 'explicit' for v in present_comps)
+        if has_card and has_explicit:
+            source = 'partial_bank'
+        elif has_card and not has_explicit:
+            source = 'full_bank'
+        else:
+            source = 'free'
         parts = []
         if cards_used['rhythm']:
-            parts.append(f"rhythm {cards_used['rhythm']}"
-                         + (f" (fit {rhythm_fit})" if rhythm_fit != 'strict' else ''))
+            rpart = f"rhythm {cards_used['rhythm']}"
+            reff = transforms.get('rhythm_fit_effect') or {}
+            if components['rhythm'] == 'bank_adapted':
+                rpart += f" (manual {reff.get('source_len')}→{reff.get('target_len')})"
+            elif reff.get('mode') == 'cycle':
+                rpart += f" (cycle {reff.get('source_len')}→{reff.get('target_len')})"
+            parts.append(rpart)
         else:
-            parts.append('rhythm explicit')
+            parts.append(f"rhythm explicit ({len(durs_16)} notes)")
         if cards_used['contour']:
             cpart = f"contour {cards_used['contour']} (start {start_midi}"
             if transforms['transpose_semitones']:
@@ -369,6 +475,11 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if transforms['target_mean_midi'] is not None:
                 cpart += f", target_mean {transforms['target_mean_midi']:g}"
             cpart += ')'
+            ceff = transforms.get('contour_fit_effect') or {}
+            if components['contour'] == 'bank_adapted':
+                cpart += f" (manual {ceff.get('source_len')}→{ceff.get('target_len')})"
+            elif ceff.get('mode') == 'cycle':
+                cpart += f" (cycle {ceff.get('source_len')}→{ceff.get('target_len')})"
             parts.append(cpart)
         else:
             parts.append(f"contour explicit (start {start_midi})")
@@ -377,8 +488,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if transforms['override_last_midi'] is not None:
                 cpart += f" (last {transforms['override_last_midi']})"
             parts.append(cpart)
-        style = 'bank-backed' if source == 'bank' else 'explicit'
-        provenance = f"line {line_no}: " + '; '.join(parts) + f' — {style}'
+        provenance = f"line {line_no}: " + '; '.join(parts) + f' — {source}'
 
     if len(pitches) != n_notes or len(durs_16) != n_notes:
         raise PlanError(f'line {line_no}: عدم تطابق داخلي بين النغمات/المدد/الرموز.')
@@ -397,6 +507,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         items.append(('note', int(p), int(d) * 2))
     return {
         'line': line_no, 'section': section, 'source': source,
+        'components': components,
         'cards': cards_used, 'transforms': transforms,
         'free_reason': free_reason, 'provenance': provenance,
         'tokens': tokens, 'n_syllables': len(syllables), 'n_notes': n_notes,
@@ -466,10 +577,67 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
         seen_line_nos.add(row['line'])
         parsed_lines.append(row)
 
+    # Structured motif-return provenance: generated from compiled facts so it cannot go stale.
+    raw_motif = plan.get('motif_returns')
+    if raw_motif is None:
+        motif_returns = []
+    elif isinstance(raw_motif, dict):
+        motif_returns = [raw_motif]
+    elif isinstance(raw_motif, list):
+        motif_returns = raw_motif
+    else:
+        raise PlanError('motif_returns يجب أن تكون قائمة كائنات فيها lines.')
+    rows_by_line = {row['line']: row for row in parsed_lines}
+    generated_provenance = []
+    motif_facts = []
+    for i, item in enumerate(motif_returns):
+        if not isinstance(item, dict):
+            raise PlanError(f'motif_returns[{i}] يجب أن يكون كائنًا.')
+        refs = item.get('lines')
+        if not isinstance(refs, list) or not refs:
+            raise PlanError(f'motif_returns[{i}].lines يجب أن تكون قائمة أرقام أسطر غير فارغة.')
+        norm = []
+        for x in refs:
+            ln = _int_value(x, f'motif_returns[{i}].lines', minimum=1)
+            if ln in norm:
+                raise PlanError(f'motif_returns[{i}].lines فيها تكرار: {ln}')
+            if ln not in rows_by_line:
+                raise PlanError(f'motif_returns[{i}]: السطر {ln} غير موجود في الخطة.')
+            norm.append(ln)
+        facts = []
+        parts = []
+        for ln in norm:
+            r = rows_by_line[ln]
+            cards = r['cards']
+            comps = r['components']
+            f = {
+                'line': ln, 'section': r['section'],
+                'start_midi': r['pitches'][0], 'end_midi': r['pitches'][-1],
+                'rhythm': cards['rhythm'] or f"explicit({comps['rhythm']})",
+                'contour': cards['contour'] or f"explicit({comps['contour']})",
+                'cadence': cards['cadence'] or 'none',
+                'components': comps,
+            }
+            facts.append(f)
+            parts.append(
+                f"line {ln} start={f['start_midi']} end={f['end_midi']} "
+                f"rhythm={f['rhythm']} contour={f['contour']} cadence={f['cadence']}")
+        if item.get('note'):
+            note = ' '.join(str(item['note']).split())
+        else:
+            note = ''
+        text = f"motif returns [{', '.join(str(x) for x in norm)}]: " + '; '.join(parts)
+        if note:
+            text += f" — {note}"
+        generated_provenance.append(text)
+        motif_facts.append({'lines': norm, 'facts': facts, 'note': note})
+
     out_lines = [
         'X:1', f'T:{title}', f'M:{meter}', 'L:1/32', f'Q:1/4={bpm}', f'K:{key}',
     ]
     for prov in score_provenance:
+        out_lines.append(f'% provenance: {prov}')
+    for prov in generated_provenance:
         out_lines.append(f'% provenance: {prov}')
     manifest_lines = []
     prev_section = None
@@ -486,6 +654,7 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
         block_text = '\n'.join(block_lines) + '\n'
         manifest_lines.append({
             'line': row['line'], 'section': row['section'], 'source': row['source'],
+            'components': row['components'],
             'cards': row['cards'], 'transforms': row['transforms'],
             'free_reason': row['free_reason'],
             'provenance': row['provenance'],
@@ -498,17 +667,27 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     text = '\n'.join(out_lines) + '\n'
     line_helper._validate_abc(text)
     n_lines = len(manifest_lines)
-    bank_lines = sum(1 for r in manifest_lines if r['source'] == 'bank')
+    full_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'full_bank')
+    partial_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'partial_bank')
     free_lines = sum(1 for r in manifest_lines if r['source'] == 'free')
     manifest = {
-        'format': 'lahn-plan-manifest-v1',
-        'plan': {'title': title, 'meter': meter, 'key': key, 'bpm': bpm,
-                 'min_midi': min_midi, 'max_midi': max_midi, 'n_lines': n_lines,
-                 'provenance': score_provenance},
+        'format': 'lahn-plan-manifest-v2',
+        'plan': {
+            'title': title, 'meter': meter, 'key': key, 'bpm': bpm,
+            'min_midi': min_midi, 'max_midi': max_midi, 'n_lines': n_lines,
+            'provenance': score_provenance,
+            'provenance_generated': generated_provenance,
+            'provenance_manual_unverified': bool(score_provenance),
+            'motif_returns': motif_facts,
+        },
         'lines': manifest_lines,
         'summary': {
-            'n_lines': n_lines, 'bank_lines': bank_lines, 'free_lines': free_lines,
-            'bank_line_share': bank_lines / n_lines if n_lines else 0.0,
+            'n_lines': n_lines,
+            'full_bank_lines': full_bank_lines,
+            'partial_bank_lines': partial_bank_lines,
+            'free_lines': free_lines,
+            'full_bank_line_share': full_bank_lines / n_lines if n_lines else 0.0,
+            'partial_bank_line_share': partial_bank_lines / n_lines if n_lines else 0.0,
             'free_line_share': free_lines / n_lines if n_lines else 0.0,
         },
     }
