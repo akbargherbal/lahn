@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "generator": "scripts/bank_c.py",
+ "tier": "C",
+ "source": "data/yt500/tracks.jsonl",
+ "tracks_loaded": 491,
+ "tracks_with_notes": 491,
+ "counts": {
+  "rhythm_templates_c.jsonl": 3521,
+  "motifs_c.jsonl": 43225,
+  "cadences_c.jsonl": 1712,
+  "cards_c.jsonl": 48458
+ },
+ "unit_counts": {
+  "rhythm_template": 3521,
+  "motif": 43225,
+  "cadence": 1712,
+  "cards": 48458
+ },
+ "motif_min_count": 2,
+ "schema_parity": {
+  "rhythm_template": {
+   "n_feature_keys_c": 11,
+   "missing_vs_a": [],
+   "extra_vs_a": [],
+   "ok": true
+  },
+  "motif": {
+   "n_feature_keys_c": 13,
+   "missing_vs_a": [],
+   "extra_vs_a": [],
+   "ok": true
+  },
+  "cadence": {
+   "n_feature_keys_c": 11,
+   "missing_vs_a": [],
+   "extra_vs_a": [],
+   "ok": true
+  }
+ },
+ "style": "pop",
+ "allowed_types": [
+  "rhythm_template",
+  "motif",
+  "cadence",
+  "melisma",
+  "phrase"
+ ]
+}
