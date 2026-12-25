@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.2.1 — 2026-12-25
+
+Makes the bank-based middle layer fast, deliberate, and locally repairable. No hard gate, warning threshold, phrase cap, copy guard, or repair limit was relaxed; no automatic melody choice was added.
+
+### Speed and planning options
+- `retrieve.py`: added `--needs-file` (JSON array/JSONL, one bank load per process) with `--independent` seen control, and opt-in `--pool-top 6–12` with `--brief`; default 3–5 policy unchanged.
+- New `scripts/plan_worksheet.py`: read-only line compatibility worksheet; loads the bank once and shows syllable/note counts, rhythm/contour fit effects and previews, legal `start_midi` ranges, near-previous starts, end-pitch ranges, cadence outcomes, and `already_used` flags. It chooses nothing and ranks by no warning/beauty score.
+- New `scripts/plan_scaffold.py`: builds `plan.json` skeleton from the poem (sections/roles/lyrics order and duplicates preserved, style prompt ignored) with empty choice fields.
+- `abclib.atomic_write_text`: atomic `--out` writes for scaffold, worksheet, compiler, verifier, and retrieval.
+
+### Compiler and provenance
+- `plan_compile.py`: explicit `rhythm.template`/`durs_16` and `contour.steps` may adapt a named bank card (`bank_adapted`) without forced cycling; strict length remains the default, and `fit: "cycle"` records its real effect (`source_len`, `target_len`, changed, added/removed). Manifest format v2.
+- Provenance states are now `full_bank`/`partial_bank`/`free` per line with per-component `bank`/`bank_adapted`/`explicit`/`none`; summary reports all three shares.
+- Optional header `motif_returns` generates motif-return provenance from compiled facts; manual score-level provenance is flagged `manual_provenance_unverified` by `verify_provenance.py`, which also reports granular counts and fit effects.
+
+### Checker and local repair
+- `check.py`: `--by-line` now includes per-line `leaps` (total, intra-line, boundary-out, line-start, internal, cadence) and maps `leap_gt4_high` to contributing lines; global warnings carry grouped `detail.by_line`/`affected_lines`/`top_lines`, with leap boundary/intra/start/internal/cadence totals computed before truncation.
+- Warnings carry `severity: "advisory"`, structural errors `severity: "blocking"`, and reports expose `outcome: {blocking_errors, advisory_warnings}`. Thresholds and exit codes are unchanged.
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`, `docs/الفاحص-والعتبات.md`, `docs/المكتبي-والاسترجاع.md`, and `README.md` document the fast path, local repair, truthful provenance, and common failure modes; `install.sh` now installs `plan_scaffold.py` and `plan_worksheet.py`.
+
+### Tests
+- `test_check.py`: PASS (including leap diagnostics/groups and pre-truncation grouping).
+- `test_retrieve.py`: 52/52 + 25/25 CLI PASS (`needs-file`, one bank load, output separation, seen accumulation, pool-top).
+- `test_phase4b.py`: 108/108 PASS.
+- `test_yue2.py`: 52/52 PASS.
+- `test_line_helper.py`: 7/7 PASS.
+- `test_plan_compile.py`: 9/9 PASS.
+- `test_verify_provenance.py`: 5/5 PASS.
+- `test_plan_worksheet.py`: 10/10 PASS.
+- `test_plan_scaffold.py`: 6/6 PASS.
+- `tests/test_install.py`: 9/9 PASS.
+- `tests/test_skill_docs.py`: 4/4 PASS.
+- Mechanical benchmark: 44-line one-load retrieval 5.34 s / 1 bank load vs 44 single CLI calls 30.51 s / 44 bank loads (see `docs/BENCHMARK-v0.2.1.md`).
+
 ## v0.2.0 — 2026-12-25
 
 Fixes and tools from the second agent feedback review. No hard gate was relaxed, no automatic melody choice was added, and the phrase cap/copy guard stay unchanged.

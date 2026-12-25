@@ -1,7 +1,7 @@
 # Implementation Plan — v0.2.1: make the middle layer fast, deliberate, and locally repairable
 
 **Date:** 2026-12-25
-**Status:** approved
+**Status:** released
 **Base:** `main` at `1834f61`; version 0.2.0
 **Source:** owner review of v0.2.0 and `local_workspace/v020_LLM_FEEDBACK.md`, checked against the code and the previous `v011_LLM_FEEDBACK.md`
 **One sentence:** Add a one-load planning worksheet and truthful adaptation, diagnostics, and provenance between the librarian and the compiler, so the bank-based path is fast and musical without changing any gate or letting a tool choose the melody.
@@ -164,14 +164,14 @@ W0 is always baseline and branch. The last one is always release.
 
 ## 8. Definition of done
 
-- [ ] W1: `retrieve.py --needs-file` runs multiple needs in one bank load with compact output; opt-in `--pool-top` is bounded; defaults unchanged.
-- [ ] W2: `plan_worksheet.py` returns read-only compatible options, real length effects, legal start ranges, and cadence outcomes for all lines in one load; no choice made.
-- [ ] W3: compiler supports explicit adaptation beside source cards (full_bank with bank_adapted), reports `full_bank`/`partial_bank`/`free` with per-component sources, records true fit effects, and generates truthful `motif_returns` provenance; verifier matches.
-- [ ] W4: checker reports per-line/boundary/intra-line diagnostics with blocking/advisory labels; no threshold or warning removed; local repair path documented.
-- [ ] W5: scaffold builds the 44-line skeleton from the poem; atomic writes prevent partial outputs; checkpoint guidance is documented.
-- [ ] W6: installed skill includes the new scripts; SKILL.md has the short fast path and concrete self-checks; changed docs reread.
-- [ ] W7: full suite green; `thresholds.json` diff empty; speed benchmark recorded; version/changelog/decisions/progress updated; plan archived; tag pushed.
-- [ ] Every step pushed; `PROGRESS.md` is current.
+- [x] W1: `retrieve.py --needs-file` runs multiple needs in one bank load with compact output; opt-in `--pool-top` is bounded; defaults unchanged.
+- [x] W2: `plan_worksheet.py` returns read-only compatible options, real length effects, legal start ranges, and cadence outcomes for all lines in one load; no choice made.
+- [x] W3: compiler supports explicit adaptation beside source cards (full_bank with bank_adapted), reports `full_bank`/`partial_bank`/`free` with per-component sources, records true fit effects, and generates truthful `motif_returns` provenance; verifier matches.
+- [x] W4: checker reports per-line/boundary/intra-line diagnostics with blocking/advisory labels; no threshold or warning removed; local repair path documented.
+- [x] W5: scaffold builds the 44-line skeleton from the poem; atomic writes prevent partial outputs; checkpoint guidance is documented.
+- [x] W6: installed skill includes the new scripts; SKILL.md has the short fast path and concrete self-checks; changed docs reread.
+- [x] W7: full suite green; `thresholds.json` diff empty; speed benchmark recorded; version/changelog/decisions/progress updated; plan archived; tag pushed.
+- [x] Every step pushed; `PROGRESS.md` is current.
 
 ## 9. Decision rows
 

@@ -15,3 +15,10 @@
 | 2026-12-25 | Add a mechanical plan compiler; the agent chooses all musical material and the compiler only formats, applies chosen cards, checks, and records provenance. | accepted by owner |
 | 2026-12-25 | Plan-compiled provenance is emitted from actual operations and verified against the plan; free lines are marked as free. | accepted by owner |
 | 2026-12-25 | Keep the phrase cap, copy guard, hard gates, warning thresholds, repair limit, and human listening gate unchanged; defer phrase expansion, new quality gates, and candidate loops. | accepted by owner |
+| 2026-12-25 | Add one-load `retrieve.py --needs-file` and opt-in bounded `--pool-top`; keep default 3–5 policy and never dump the bank. | accepted by owner |
+| 2026-12-25 | Add a read-only line compatibility worksheet; it presents options/trade-offs and chooses nothing, with no warning-derived score. | accepted by owner |
+| 2026-12-25 | Allow explicit adapted templates/steps beside source cards; keep strict default and record actual fit effects; stop treating bulk `cycle` as the default path. | accepted by owner |
+| 2026-12-25 | Report `full_bank`/`partial_bank`/`free` per line and `bank`/`bank_adapted`/`explicit`/`none` per component, with structured `motif_returns` provenance and unverified manual notes. | accepted by owner |
+| 2026-12-25 | Add per-line/boundary/intra-line checker diagnostics and blocking/advisory labels; keep thresholds, warnings, and local repair limits unchanged. | accepted by owner |
+| 2026-12-25 | Add plan scaffold and atomic writes; keep manual plan path and all existing tools working. | accepted by owner |
+| 2026-12-25 | Keep autonomous planner, threshold changes, warning hiding, phrase-cap changes, and new beauty metrics out of scope for v0.2.1. | accepted by owner |
