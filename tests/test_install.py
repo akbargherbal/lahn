@@ -95,7 +95,7 @@ class InstallTests(unittest.TestCase):
         listed = listed_files()
         for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
                     'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
-                    'scripts/yue2_export.py', 'scripts/YUE2_ABC_LICENSE.txt',
+                    'scripts/yue2_export.py', 'scripts/line_helper.py', 'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
@@ -238,6 +238,13 @@ class InstallTests(unittest.TestCase):
             self.assertTrue(native_out.is_file() and side_out.is_file())
             side = json.loads(side_out.read_text(encoding='utf-8'))
             self.assertEqual(len(side.get('lyrics') or []), 8)
+            # line helper runs from the installed copy too
+            hp = subprocess.run([sys.executable, str(dest / 'scripts' / 'line_helper.py'),
+                                 'syllabify', '--text', 'وَ مُحَلِّلُ', '--json'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=120, env=env)
+            self.assertEqual(hp.returncode, 0, hp.stderr)
+            self.assertTrue(json.loads(hp.stdout).get('lines'))
             yp = subprocess.run([sys.executable, str(dest / 'scripts' / 'yue2_check.py'),
                                  str(native_out), '--compact'],
                                 cwd=str(work), capture_output=True, text=True, encoding='utf-8',

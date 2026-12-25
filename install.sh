@@ -29,6 +29,7 @@ ALLOWLIST=(
   scripts/yue2_abc.py
   scripts/yue2_check.py
   scripts/yue2_export.py
+  scripts/line_helper.py
   scripts/YUE2_ABC_LICENSE.txt
   thresholds.json
   bank/README.md
