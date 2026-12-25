@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""plan_compile.py — ترجمة خطة سطور صريحة إلى work.abc ميكانيكيًا.
+
+الوكيل يختار:
+  - بطاقة إيقاع (rt:...) و/أو قالب مدد صريح،
+  - بطاقة كنتور (ct:...) أو خطوات صريحة + نغمة البداية،
+  - بطاقة قفلة (cd:...) اختياريًا وآخر نغمة،
+  - مواضع المليسما (رموز `_`) في السطر،
+  - أو سطورًا حرة بنغمات ومدد صريحة وسبب.
+الأداة لا تختار لحنًا ولا إيقاعًا ولا موضع `_`؛ فقط تقرأ البطاقات المختارة،
+تطبّق قوالبها حتميًا، تقسم المازورات وتضيف الأربطة، تبني `w:`، تفحص المدى،
+وتكتب تعليقات أصل من العمليات التي حدثت فعلًا + بيان provenance JSON.
+
+الاستعمال:
+  python3 scripts/plan_compile.py --plan plan.json --out work.abc --manifest manifest.json
+  python3 scripts/plan_compile.py --plan - --bank bank --out work.abc
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import abclib  # noqa: E402
+import line_helper  # noqa: E402
+
+
+class PlanError(ValueError):
+    """الخطة أو بطاقاتها غير صالحة."""
+
+
+def _read_json_arg(raw: str, label: str) -> dict:
+    if not raw:
+        raise PlanError(f'مرّر {label} (مسار ملف أو JSON أو - لـstdin).')
+    if raw == '-':
+        text = sys.stdin.read()
+    elif raw.lstrip().startswith('{'):
+        text = raw
+    else:
+        text = Path(raw).read_text(encoding='utf-8')
+    try:
+        doc = json.loads(text)
+    except Exception as exc:  # noqa: BLE001
+        raise PlanError(f'تعذّر قراءة {label}: {exc}') from exc
+    if not isinstance(doc, dict):
+        raise PlanError(f'{label} يجب أن يكون كائن JSON (dict).')
+    return doc
+
+
+def _int_value(v, label: str, *, minimum: int | None = None, maximum: int | None = None) -> int:
+    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+        raise PlanError(f'{label} يجب أن يكون عددًا صحيحًا.')
+    try:
+        n = int(v)
+    except (TypeError, ValueError) as exc:
+        raise PlanError(f'{label} يجب أن يكون عددًا صحيحًا.') from exc
+    if isinstance(v, float) and v != n:
+        raise PlanError(f'{label} يجب أن يكون عددًا صحيحًا.')
+    if minimum is not None and n < minimum:
+        raise PlanError(f'{label} يجب أن يكون >= {minimum}.')
+    if maximum is not None and n > maximum:
+        raise PlanError(f'{label} يجب أن يكون <= {maximum}.')
+    return n
+
+
+def _float_value(v, label: str) -> float:
+    if isinstance(v, bool):
+        raise PlanError(f'{label} يجب أن يكون رقمًا.')
+    try:
+        return float(v)
+    except (TypeError, ValueError) as exc:
+        raise PlanError(f'{label} يجب أن يكون رقمًا.') from exc
+
+
+def _load_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict]:
+    if not card_ids:
+        return {}
+    path = bank_dir / 'cards.jsonl'
+    try:
+        fh = path.open(encoding='utf-8')
+    except OSError as exc:
+        raise OSError(f'تعذّر فتح البنك: {exc}') from exc
+    cards: dict[str, dict] = {}
+    ids = sorted(card_ids)
+    with fh:
+        for line in fh:
+            if not line.strip() or not any(cid in line for cid in ids):
+                continue
+            try:
+                card = json.loads(line)
+            except Exception as exc:  # noqa: BLE001
+                raise PlanError(f'سطر بطاقة غير صالح في {path}: {exc}') from exc
+            cid = card.get('id')
+            if cid in card_ids and cid not in cards:
+                cards[cid] = card
+                if len(cards) == len(card_ids):
+                    break
+    missing = sorted(card_ids - set(cards))
+    if missing:
+        raise PlanError('بطاقات غير موجودة في البنك: ' + '، '.join(missing))
+    return cards
+
+
+def _card(cards: dict[str, dict], cid: str, expected_type: str, line_no: int) -> dict:
+    if not isinstance(cid, str) or not cid.strip():
+        raise PlanError(f'line {line_no}: معرّف بطاقة فارغ.')
+    cid = cid.strip()
+    card = cards.get(cid)
+    if card is None:
+        raise PlanError(f'line {line_no}: البطاقة غير موجودة: {cid}')
+    if card.get('unit_type') != expected_type:
+        raise PlanError(
+            f'line {line_no}: البطاقة {cid} نوعها {card.get("unit_type")!r} '
+            f'لا {expected_type!r}.')
+    return card
+
+
+def _fit_list(src: list, target_len: int, fit: str, label: str, line_no: int) -> list:
+    if not isinstance(src, list) or (target_len > 0 and not src):
+        raise PlanError(f'line {line_no}: {label} قائمة فارغة/غير صالحة.')
+    if target_len == 0:
+        return []
+    if len(src) == target_len:
+        return list(src)
+    if fit == 'cycle':
+        reps = (target_len + len(src) - 1) // len(src)
+        return (list(src) * reps)[:target_len]
+    raise PlanError(
+        f'line {line_no}: طول {label} ({len(src)}) لا يساوي المطلوب ({target_len}). '
+        f'عدّل مواضع المليسما/البطاقة أو اضبط fit="cycle" صراحةً.')
+
+
+def _choose_octave_shift(vals: list[int], min_midi: int, max_midi: int,
+                         target_mean, line_no: int) -> tuple[int, list[int]]:
+    best = None
+    for k in (-2, -1, 0, 1, 2):
+        cand = [v + 12 * k for v in vals]
+        if min(cand) < min_midi or max(cand) > max_midi:
+            continue
+        mean = sum(cand) / len(cand)
+        key = (abs(mean - target_mean), abs(k), k)
+        if best is None or key < best[0]:
+            best = (key, k, cand)
+    if best is None:
+        raise PlanError(
+            f'line {line_no}: لا يوجد إزاحة أوكتاف داخل {min_midi}–{max_midi} '
+            f'تحقق target_mean_midi={target_mean}.')
+    return best[1], best[2]
+
+
+def _tokens_for_line(syllables: list[str], melisma_cfg, line_no: int) -> tuple[list[str], list[int], int]:
+    if melisma_cfg is None:
+        melisma_cfg = {}
+    if not isinstance(melisma_cfg, dict):
+        raise PlanError(f'line {line_no}: melisma يجب أن يكون كائنًا فيه positions.')
+    raw_positions = melisma_cfg.get('positions') or []
+    if not isinstance(raw_positions, list):
+        raise PlanError(f'line {line_no}: melisma.positions يجب أن تكون قائمة.')
+    positions = []
+    for i, p in enumerate(raw_positions):
+        pos = _int_value(p, f'line {line_no}: melisma.positions[{i}]', minimum=1)
+        positions.append(pos)
+    if len(set(positions)) != len(positions):
+        raise PlanError(f'line {line_no}: melisma.positions فيها تكرار.')
+    n_notes = len(syllables) + len(positions)
+    bad = [p for p in positions if p > n_notes]
+    if bad:
+        raise PlanError(
+            f'line {line_no}: مواضع المليسما خارج نطاق النوتات 1..{n_notes}: {bad}')
+    pos_set = set(positions)
+    tokens: list[str] = []
+    it = iter(syllables)
+    for i in range(1, n_notes + 1):
+        if i in pos_set:
+            tokens.append('_')
+        else:
+            tokens.append(next(it))
+    if any(not t or any(ch.isspace() for ch in t) for t in tokens):
+        raise PlanError(f'line {line_no}: رمز مقطع غير صالح لـ w:.')
+    return tokens, sorted(positions), n_notes
+
+
+def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
+                min_midi: int, max_midi: int) -> dict:
+    if not isinstance(ldoc, dict):
+        raise PlanError(f'lines[{idx}] يجب أن يكون كائنًا.')
+    line_no = _int_value(ldoc.get('line', idx + 1), f'lines[{idx}].line', minimum=1)
+    section = str(ldoc.get('section') or 'verse').strip() or 'verse'
+    section = ' '.join(section.split())
+    lyrics = ldoc.get('lyrics', ldoc.get('text'))
+    if not isinstance(lyrics, str) or not lyrics.strip():
+        raise PlanError(f'line {line_no}: lyrics مطلوبة (نص عربي غير فارغ).')
+    syllables = abclib.syllabify_tokens(lyrics)
+    if not syllables:
+        raise PlanError(f'line {line_no}: لا مقاطع في lyrics.')
+
+    tokens, melisma_positions, n_notes = _tokens_for_line(syllables, ldoc.get('melisma'), line_no)
+
+    is_free = 'free' in ldoc and ldoc.get('free') is not None
+    bank_fields = [k for k in ('rhythm', 'contour', 'cadence') if ldoc.get(k) is not None]
+    if is_free and bank_fields:
+        raise PlanError(f'line {line_no}: لا تجمع free مع {bank_fields}; اختر مصدرًا واحدًا.')
+    if not is_free and not bank_fields:
+        raise PlanError(
+            f'line {line_no}: لا مصدر لحني. أعطِ rhythm/contour/cadence أو free مع notes وreason.')
+
+    cards_used: dict[str, str | None] = {'rhythm': None, 'contour': None, 'cadence': None}
+    transforms: dict = {
+        'entry_rest_16': 0,
+        'melisma_positions': melisma_positions,
+        'rhythm_fit': None,
+        'contour_fit': None,
+        'transpose_semitones': 0,
+        'octave_shift': 0,
+        'target_mean_midi': None,
+        'override_last_midi': None,
+    }
+
+    if is_free:
+        free = ldoc.get('free')
+        if not isinstance(free, dict):
+            raise PlanError(f'line {line_no}: free يجب أن يكون كائنًا فيه notes وreason.')
+        reason = ' '.join(str(free.get('reason') or '').split())
+        if not reason:
+            raise PlanError(f'line {line_no}: free.reason مطلوب لبيان سبب التأليف الحر.')
+        raw_notes = free.get('notes')
+        if not isinstance(raw_notes, list) or not raw_notes:
+            raise PlanError(f'line {line_no}: free.notes قائمة غير فارغة مطلوبة.')
+        if len(raw_notes) != n_notes:
+            raise PlanError(
+                f'line {line_no}: عدد free.notes ({len(raw_notes)}) لا يساوي '
+                f'عدد النوتات المتوقع من المقاطع والمليسما ({n_notes}).')
+        durs_16: list[int] = []
+        pitches: list[int] = []
+        for ni, note in enumerate(raw_notes):
+            if not isinstance(note, dict):
+                raise PlanError(f'line {line_no}: free.notes[{ni}] يجب أن يكون كائنًا.')
+            if 'midi' not in note or 'dur_16' not in note:
+                raise PlanError(f'line {line_no}: free.notes[{ni}] يحتاج midi وdur_16.')
+            pitches.append(_int_value(note['midi'], f'line {line_no}: free.notes[{ni}].midi'))
+            durs_16.append(_int_value(note['dur_16'], f'line {line_no}: free.notes[{ni}].dur_16', minimum=1))
+        source = 'free'
+        provenance = f'line {line_no}: free — reason: {reason}'
+        free_reason = reason
+        entry_rest_16 = 0
+    else:
+        free_reason = None
+        rhythm = ldoc.get('rhythm')
+        contour = ldoc.get('contour')
+        cadence = ldoc.get('cadence')
+        if not isinstance(rhythm, dict):
+            raise PlanError(f'line {line_no}: rhythm مطلوب (كائن فيه card أو template/ Durations).')
+        if not isinstance(contour, dict):
+            raise PlanError(f'line {line_no}: contour مطلوب (card أو steps + start_midi).')
+        entry_rest_16 = _int_value(
+            ldoc.get('entry_rest_16', ldoc.get('start_rest_16', 0)),
+            f'line {line_no}: entry_rest_16', minimum=0)
+        transforms['entry_rest_16'] = entry_rest_16
+
+        # Rhythm (durations in 1/16)
+        rhythm_fit = str(rhythm.get('fit') or 'strict')
+        transforms['rhythm_fit'] = rhythm_fit
+        rcard_id = rhythm.get('card')
+        if rcard_id is not None and str(rcard_id).strip():
+            rcard = _card(cards, str(rcard_id).strip(), 'rhythm_template', line_no)
+            cards_used['rhythm'] = rcard['id']
+            src_durs = (rcard.get('features') or {}).get('template')
+            if src_durs is None and 'durs_16' in rhythm:
+                src_durs = rhythm['durs_16']
+        else:
+            src_durs = rhythm.get('template', rhythm.get('durs_16'))
+        if not isinstance(src_durs, list) or not src_durs:
+            raise PlanError(f'line {line_no}: rhythm.card لا يحوي features.template، أو مرّر rhythm.template.')
+        durs_16 = _fit_list(src_durs, n_notes, rhythm_fit, 'rhythm.template', line_no)
+        durs_16 = [_int_value(d, f'line {line_no}: rhythm duration', minimum=1) for d in durs_16]
+
+        # Contour (steps in semitones)
+        if 'start_midi' not in contour or contour.get('start_midi') is None:
+            raise PlanError(f'line {line_no}: contour.start_midi مطلوب؛ الأداة لا تختر الطبقة.')
+        start_midi = _int_value(contour['start_midi'], f'line {line_no}: contour.start_midi')
+        contour_fit = str(contour.get('fit') or 'strict')
+        transforms['contour_fit'] = contour_fit
+        ccard_id = contour.get('card')
+        if ccard_id is not None and str(ccard_id).strip():
+            ccard = _card(cards, str(ccard_id).strip(), 'contour', line_no)
+            cards_used['contour'] = ccard['id']
+            src_steps = (ccard.get('features') or {}).get('steps')
+            if src_steps is None and 'steps' in contour:
+                src_steps = contour['steps']
+        else:
+            src_steps = contour.get('steps')
+        if src_steps is None:
+            src_steps = []
+        if not isinstance(src_steps, list):
+            raise PlanError(f'line {line_no}: contour.steps يجب أن تكون قائمة.')
+        steps = _fit_list(src_steps, n_notes - 1, contour_fit, 'contour.steps', line_no)
+        steps = [_int_value(s, f'line {line_no}: contour step') for s in steps]
+        pitches = [start_midi]
+        for st in steps:
+            pitches.append(pitches[-1] + st)
+
+        transpose = _int_value(contour.get('transpose_semitones',
+                                           contour.get('transpose', 0)),
+                               f'line {line_no}: contour.transpose_semitones')
+        transforms['transpose_semitones'] = transpose
+        if transpose:
+            pitches = [p + transpose for p in pitches]
+        octave_shift = _int_value(contour.get('octave_shift', 0),
+                                  f'line {line_no}: contour.octave_shift')
+        if octave_shift:
+            pitches = [p + 12 * octave_shift for p in pitches]
+        target_mean = contour.get('target_mean_midi')
+        if target_mean is not None:
+            target_mean = _float_value(target_mean, f'line {line_no}: contour.target_mean_midi')
+            transforms['target_mean_midi'] = target_mean
+            best_k, pitches = _choose_octave_shift(pitches, min_midi, max_midi, target_mean, line_no)
+            octave_shift += best_k
+        transforms['octave_shift'] = octave_shift
+
+        # Cadence (steps applied backward from chosen/current last pitch)
+        if cadence is not None:
+            if not isinstance(cadence, dict):
+                raise PlanError(f'line {line_no}: cadence يجب أن يكون كائنًا فيه card.')
+            cd_id = cadence.get('card')
+            if not cd_id:
+                raise PlanError(f'line {line_no}: cadence.card مطلوب.')
+            ccard = _card(cards, str(cd_id).strip(), 'cadence', line_no)
+            cards_used['cadence'] = ccard['id']
+            csteps = (ccard.get('features') or {}).get('steps')
+            if not isinstance(csteps, list):
+                raise PlanError(f'line {line_no}: بطاقة القفلة {ccard["id"]} بلا features.steps.')
+            k = len(csteps) + 1
+            if k > n_notes:
+                raise PlanError(
+                    f'line {line_no}: القفلة {ccard["id"]} تحتاج {k} نوتات والسطر {n_notes}.')
+            override = cadence.get('override_last_midi')
+            if override is not None:
+                override = _int_value(override, f'line {line_no}: cadence.override_last_midi')
+            last_p = override if override is not None else pitches[-1]
+            cpitches = [0] * k
+            cpitches[-1] = last_p
+            for i in range(k - 2, -1, -1):
+                cpitches[i] = cpitches[i + 1] - _int_value(
+                    csteps[i], f'line {line_no}: cadence step')
+            pitches = pitches[:-k] + cpitches
+            transforms['override_last_midi'] = override
+
+        source = 'bank' if any(cards_used.values()) else 'free'
+        parts = []
+        if cards_used['rhythm']:
+            parts.append(f"rhythm {cards_used['rhythm']}"
+                         + (f" (fit {rhythm_fit})" if rhythm_fit != 'strict' else ''))
+        else:
+            parts.append('rhythm explicit')
+        if cards_used['contour']:
+            cpart = f"contour {cards_used['contour']} (start {start_midi}"
+            if transforms['transpose_semitones']:
+                cpart += f", transpose {transforms['transpose_semitones']:+d}"
+            if transforms['octave_shift']:
+                cpart += f", octave {transforms['octave_shift']:+d}"
+            if transforms['target_mean_midi'] is not None:
+                cpart += f", target_mean {transforms['target_mean_midi']:g}"
+            cpart += ')'
+            parts.append(cpart)
+        else:
+            parts.append(f"contour explicit (start {start_midi})")
+        if cards_used['cadence']:
+            cpart = f"cadence {cards_used['cadence']}"
+            if transforms['override_last_midi'] is not None:
+                cpart += f" (last {transforms['override_last_midi']})"
+            parts.append(cpart)
+        style = 'bank-backed' if source == 'bank' else 'explicit'
+        provenance = f"line {line_no}: " + '; '.join(parts) + f' — {style}'
+
+    if len(pitches) != n_notes or len(durs_16) != n_notes:
+        raise PlanError(f'line {line_no}: عدم تطابق داخلي بين النغمات/المدد/الرموز.')
+    for i, p in enumerate(pitches):
+        if not (min_midi <= p <= max_midi):
+            raise PlanError(
+                f'line {line_no}: النغمة {i + 1} MIDI {p} خارج المدى {min_midi}–{max_midi}.')
+    for i, d in enumerate(durs_16):
+        if d <= 0:
+            raise PlanError(f'line {line_no}: المدة {i + 1} يجب أن تكون > 0.')
+
+    items: list[tuple] = []
+    if entry_rest_16:
+        items.append(('rest', entry_rest_16 * 2))
+    for p, d in zip(pitches, durs_16):
+        items.append(('note', int(p), int(d) * 2))
+    return {
+        'line': line_no, 'section': section, 'source': source,
+        'cards': cards_used, 'transforms': transforms,
+        'free_reason': free_reason, 'provenance': provenance,
+        'tokens': tokens, 'n_syllables': len(syllables), 'n_notes': n_notes,
+        'pitches': pitches, 'durs_16': durs_16, 'items': items,
+    }
+
+
+def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
+    if not isinstance(plan, dict):
+        raise PlanError('الخطة يجب أن تكون كائن JSON (dict).')
+    meter = str(plan.get('meter') or '4/4').replace(' ', '')
+    try:
+        if abclib.meter_ticks(meter) <= 0:
+            raise ValueError
+    except Exception as exc:  # noqa: BLE001
+        raise PlanError(f'وزن غير صالح: {meter!r}') from exc
+    key = str(plan.get('key') or 'C').strip()
+    if not key:
+        raise PlanError('key مطلوب.')
+    title = ' '.join(str(plan.get('title') or '').split())
+    bpm_raw = plan.get('bpm', 90)
+    bpm = _int_value(bpm_raw, 'bpm', minimum=1)
+    min_midi = _int_value(plan.get('min_midi', line_helper.VOCAL_MIN), 'min_midi')
+    max_midi = _int_value(plan.get('max_midi', line_helper.VOCAL_MAX), 'max_midi')
+    if min_midi > max_midi:
+        raise PlanError('min_midi يجب أن يكون <= max_midi.')
+    lines_in = plan.get('lines')
+    if not isinstance(lines_in, list) or not lines_in:
+        raise PlanError('lines يجب أن تكون قائمة غير فارغة.')
+
+    # Collect card IDs first so cards.jsonl is scanned once.
+    needed: set[str] = set()
+    for ldoc in lines_in:
+        if not isinstance(ldoc, dict) or ldoc.get('free') is not None:
+            continue
+        for field in ('rhythm', 'contour', 'cadence'):
+            obj = ldoc.get(field)
+            if isinstance(obj, dict) and obj.get('card'):
+                needed.add(str(obj['card']).strip())
+    bank_dir = Path(bank_dir)
+    cards = _load_cards(needed, bank_dir)
+
+    parsed_lines = []
+    seen_line_nos = set()
+    for idx, ldoc in enumerate(lines_in):
+        row = _parse_line(ldoc, idx, cards, min_midi=min_midi, max_midi=max_midi)
+        # Render with the real meter/key after parsing (parse is meter-independent).
+        bars = line_helper._render_items(row['items'], meter, key)
+        row['bars'] = bars
+        row['music'] = '|'.join(bars) + '|'
+        if row['line'] in seen_line_nos:
+            raise PlanError(f'رقم السطر مكرر: {row["line"]}')
+        seen_line_nos.add(row['line'])
+        parsed_lines.append(row)
+
+    out_lines = [
+        'X:1', f'T:{title}', f'M:{meter}', 'L:1/32', f'Q:1/4={bpm}', f'K:{key}',
+    ]
+    manifest_lines = []
+    prev_section = None
+    for row in parsed_lines:
+        block_lines = []
+        if row['section'] != prev_section:
+            out_lines.append(f"% section: {row['section']}")
+            prev_section = row['section']
+        prov_line = f"% provenance: {row['provenance']}"
+        music_line = row['music']
+        w_line = 'w: ' + ' '.join(row['tokens'])
+        block_lines.extend([prov_line, music_line, w_line])
+        out_lines.extend(block_lines)
+        block_text = '\n'.join(block_lines) + '\n'
+        manifest_lines.append({
+            'line': row['line'], 'section': row['section'], 'source': row['source'],
+            'cards': row['cards'], 'transforms': row['transforms'],
+            'free_reason': row['free_reason'],
+            'provenance': row['provenance'],
+            'n_syllables': row['n_syllables'], 'n_notes': row['n_notes'],
+            'tokens': row['tokens'], 'pitches': row['pitches'],
+            'durs_16': row['durs_16'],
+            'music_sha256': hashlib.sha256(music_line.encode('utf-8')).hexdigest(),
+            'block_sha256': hashlib.sha256(block_text.encode('utf-8')).hexdigest(),
+        })
+    text = '\n'.join(out_lines) + '\n'
+    line_helper._validate_abc(text)
+    n_lines = len(manifest_lines)
+    bank_lines = sum(1 for r in manifest_lines if r['source'] == 'bank')
+    free_lines = sum(1 for r in manifest_lines if r['source'] == 'free')
+    manifest = {
+        'format': 'lahn-plan-manifest-v1',
+        'plan': {'title': title, 'meter': meter, 'key': key, 'bpm': bpm,
+                 'min_midi': min_midi, 'max_midi': max_midi, 'n_lines': n_lines},
+        'lines': manifest_lines,
+        'summary': {
+            'n_lines': n_lines, 'bank_lines': bank_lines, 'free_lines': free_lines,
+            'bank_line_share': bank_lines / n_lines if n_lines else 0.0,
+            'free_line_share': free_lines / n_lines if n_lines else 0.0,
+        },
+    }
+    return text, manifest
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description='مترجم خطة سطور ميكانيكي إلى work.abc + بيان أصل (بلا اختيار لحني).')
+    ap.add_argument('--plan', required=True, help='مسار plan.json أو JSON مباشر أو - لـstdin')
+    ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
+    ap.add_argument('--out', default=None, help='اكتب work.abc هنا (افتراضي stdout)')
+    ap.add_argument('--manifest', default=None, help='اكتب بيان provenance JSON هنا')
+    args = ap.parse_args(argv)
+
+    try:
+        plan = _read_json_arg(args.plan, 'plan')
+        text, manifest = compile_plan(plan, args.bank)
+    except PlanError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print(f'error: {exc}', file=sys.stderr)
+        return 2
+
+    if args.out:
+        Path(args.out).write_text(text, encoding='utf-8')
+    else:
+        sys.stdout.write(text)
+    if args.manifest:
+        Path(args.manifest).write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
