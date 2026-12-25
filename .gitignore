@@ -5,3 +5,4 @@ __pycache__/
 *.wav
 *.tar
 *.tar.gz
+local_workspace
