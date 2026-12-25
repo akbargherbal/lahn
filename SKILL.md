@@ -148,7 +148,7 @@ python3 "$SKILL/scripts/check.py" work.abc --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/yue2_export.py" work.abc -o score.abc --sidecar score.sidecar.json
 # 3) فحص الصيغة الأصلية الصارم
 python3 "$SKILL/scripts/yue2_check.py" score.abc --compact
-# (اختياري) نفس فحص YuE2 عبر الفاحص العام: يتعرف تلقائيًا على الصيغة الأصلية
+# 4) نفس فحص YuE2 عبر الفاحص العام مع sidecar: تحذيرات الأسطر تطابق ملف العمل
 python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sidecar score.sidecar.json
 ```
 

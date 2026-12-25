@@ -1,7 +1,7 @@
 # Implementation Plan — v0.1.1: fix the skill gaps found in the first real review
 
 **Date:** 2026-12-25
-**Status:** draft
+**Status:** released
 **Base:** `main` at `c4506e2`; version 0.1.0
 **Source:** `local_workspace/llm_feedback.md` (agent review after a 44-line poem) and code checks below
 **One sentence:** Close the unclear rules and tool bugs that made the agent guess, waste calls, and chase warning numbers with bad musical shortcuts, without loosening any quality gate.
@@ -154,14 +154,14 @@ W0 is always baseline and branch. The last one is always release.
 
 ## 8. Definition of done
 
-- [ ] W1: `SKILL.md` states tags, repeats, `Ins` rests, `syllabify`, `_` policy, bar range, section comments, retrieval per need, and `--maqam`; doc check passes.
-- [ ] W2: exporter ignores provenance for labels; native and work checks agree with the sidecar; `--by-line` works; tests pass.
-- [ ] W3: librarian `seen`/`batch` variety and repair locations work; tests and docs match.
-- [ ] W4: `line_helper.py` formats lines, syllabifies, and adapts phrase cards; added to install allowlist; tests pass.
-- [ ] W5: new uniformity warnings generated from build data; skill says not to chase warnings with filler; tests pass.
-- [ ] Full suite is green and changed docs are reread.
-- [ ] Version and changelog updated, plan archived in `docs/archive/`, release tagged `v0.1.1`.
-- [ ] Every step pushed; `PROGRESS.md` is current; decisions recorded in `docs/DECISIONS.md`.
+- [x] W1: `SKILL.md` states tags, repeats, `Ins` rests, `syllabify`, `_` policy, bar range, section comments, retrieval per need, and `--maqam`; doc check passes.
+- [x] W2: exporter ignores provenance for labels; native and work checks agree with the sidecar; `--by-line` works; tests pass.
+- [x] W3: librarian `seen`/`batch` variety and repair locations work; tests and docs match.
+- [x] W4: `line_helper.py` formats lines, syllabifies, and adapts phrase cards; added to install allowlist; tests pass.
+- [x] W5: new uniformity warnings generated from build data; skill says not to chase warnings with filler; tests pass.
+- [x] Full suite is green and changed docs are reread.
+- [x] Version and changelog updated, plan archived in `docs/archive/`, release tagged `v0.1.1`.
+- [x] Every step pushed; `PROGRESS.md` is current; decisions recorded in `docs/DECISIONS.md`.
 
 ## 9. Decision rows
 
