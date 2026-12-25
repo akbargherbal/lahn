@@ -1,6 +1,6 @@
-# Progress — v0.2.0
+# Progress — v0.2.1
 
-- **Last item:** W6 release v0.2.0
-- **Next item:** none (released)
-- **Suite:** all green
+- **Last item:** W0 baseline and branch
+- **Next item:** W1 one-load retrieval batch and opt-in planner pool
+- **Suite:** all green (baseline)
 - **Open questions:** none
