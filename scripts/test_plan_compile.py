@@ -35,6 +35,7 @@ def run_cli(*args, stdin=None):
 def base_plan() -> dict:
     return {
         'title': 'test', 'meter': '4/4', 'key': 'Bb', 'bpm': 96,
+        'provenance': ['blueprint bp:ref_037 — adapted', 'motif mt:01007 returns'],
         'lines': [
             {
                 'line': 1, 'section': 'verse',
@@ -74,6 +75,8 @@ class PlanCompileTest(unittest.TestCase):
         text, man = P.compile_plan(base_plan(), BANK)
         parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
         self.assertTrue(parsed.get('ok'), parsed.get('errors'))
+        self.assertIn('% provenance: blueprint bp:ref_037', text)
+        self.assertEqual(man['plan']['provenance'][1], 'motif mt:01007 returns')
         self.assertEqual([r['line'] for r in man['lines']], [1, 2, 3])
         self.assertEqual(man['summary']['n_lines'], 3)
         self.assertEqual(man['summary']['bank_lines'], 2)

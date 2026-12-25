@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def _parse_blocks(text: str) -> list[dict]:
             section = s.split(':', 1)[1].strip()
             i += 1
             continue
-        if s.startswith('% provenance:'):
+        if s.startswith('% provenance:') and re.match(r'^% provenance: line \d+:', s):
             j = i + 1
             while j < len(lines) and not lines[j].strip():
                 j += 1

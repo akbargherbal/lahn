@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.2.0 — 2026-12-25
+
+Fixes and tools from the second agent feedback review. No hard gate was relaxed, no automatic melody choice was added, and the phrase cap/copy guard stay unchanged.
+
+### Correctness and tokenization
+- `check.py`: fixed native key tracking for the exported header order (`V: Vocal`, `V: Ins`, `K:...`) and per-voice mid-score key changes, so authoring-mode and native-mode maqam counts agree. Added a regression test that exports a Bb/Ajam work file and asserts zero outside-scale notes in both modes.
+- `abclib.py`: added `syllabify_tokens(text)` for a whole line (whitespace-safe `w:` tokens), keeping `syllabify` per-word; `line_helper.py syllabify` now uses it. Docs point to the right function.
+
+### Librarian
+- `retrieve.py`: added `--brief` for a compact row per candidate (`id`, `type`, `score`, one-line `why`, key handle, minimal type summary/preview). Full payload remains available without `--brief`; `--out` writes what is printed; batch nested responses are briefed too.
+
+### Plan compiler and provenance
+- New `scripts/plan_compile.py`: mechanical plan → `work.abc` compiler. The agent supplies chosen rhythm/contour/cadence cards (or explicit steps/templates), `start_midi`, melisma positions, and/or free notes with a reason. The compiler applies the chosen data deterministically, splits bars, adds ties, builds `w:`, validates counts/range 40–96, writes `% section:`/`% provenance:` from actual operations, optional score-level provenance for blueprint/motif notes, and a `--manifest` JSON with per-line source/cards/transforms/hashes. Infeasible plans fail with a clear error.
+- New `scripts/verify_provenance.py`: recompiles the plan deterministically and compares every work-file line block (section/provenance/music/`w:`) against the expected output; reports `verified_share`, `bank_line_share`, `free_line_share`, and issues; exit 0/1/2 for pass/mismatch/unreadable.
+- `install.sh`: installs `plan_compile.py` and `verify_provenance.py`; install tests run them from a temp project.
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`, `docs/المكتبي-والاسترجاع.md`, `README.md`: document the brief view, plan schema, and provenance verification; keep the mechanical-only rule.
+
+### Tests
+- `test_check.py`: PASS (including `native_key_header_order` 0/0 outside).
+- `test_retrieve.py`: 52/52 + 17/17 CLI PASS (`brief_line`, `brief_batch` added).
+- `test_yue2.py`: 52/52 PASS.
+- `test_phase4b.py`: 108/108 PASS.
+- `test_line_helper.py`: 7/7 PASS.
+- `test_plan_compile.py`: 5/5 PASS.
+- `test_verify_provenance.py`: 4/4 PASS.
+- `tests/test_install.py`: 9/9 PASS.
+- `tests/test_skill_docs.py`: 4/4 PASS.
+
 ## v0.1.1 — 2026-12-25
 
 Fixes from the first agent review of the skill. No hard gate was relaxed.

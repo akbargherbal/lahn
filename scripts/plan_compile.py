@@ -417,6 +417,20 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     if not key:
         raise PlanError('key مطلوب.')
     title = ' '.join(str(plan.get('title') or '').split())
+    raw_prov = plan.get('provenance')
+    if raw_prov is None:
+        raw_prov = []
+    elif isinstance(raw_prov, str):
+        raw_prov = [raw_prov]
+    if not isinstance(raw_prov, list):
+        raise PlanError('provenance يجب أن يكون نصًا أو قائمة نصوص (ملاحظات القوس/الموتيف).')
+    score_provenance = []
+    for item in raw_prov:
+        if not isinstance(item, str):
+            raise PlanError('كل عنصر في provenance يجب أن يكون نصًا.')
+        line = ' '.join(item.split())
+        if line:
+            score_provenance.append(line)
     bpm_raw = plan.get('bpm', 90)
     bpm = _int_value(bpm_raw, 'bpm', minimum=1)
     min_midi = _int_value(plan.get('min_midi', line_helper.VOCAL_MIN), 'min_midi')
@@ -455,6 +469,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     out_lines = [
         'X:1', f'T:{title}', f'M:{meter}', 'L:1/32', f'Q:1/4={bpm}', f'K:{key}',
     ]
+    for prov in score_provenance:
+        out_lines.append(f'% provenance: {prov}')
     manifest_lines = []
     prev_section = None
     for row in parsed_lines:
@@ -487,7 +503,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     manifest = {
         'format': 'lahn-plan-manifest-v1',
         'plan': {'title': title, 'meter': meter, 'key': key, 'bpm': bpm,
-                 'min_midi': min_midi, 'max_midi': max_midi, 'n_lines': n_lines},
+                 'min_midi': min_midi, 'max_midi': max_midi, 'n_lines': n_lines,
+                 'provenance': score_provenance},
         'lines': manifest_lines,
         'summary': {
             'n_lines': n_lines, 'bank_lines': bank_lines, 'free_lines': free_lines,

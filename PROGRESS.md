@@ -1,6 +1,6 @@
 # Progress — v0.2.0
 
-- **Last item:** W5 provenance verification and skill integration
-- **Next item:** W6 release v0.2.0
-- **Suite:** all green at baseline
+- **Last item:** W6 release v0.2.0
+- **Next item:** none (released)
+- **Suite:** all green
 - **Open questions:** none

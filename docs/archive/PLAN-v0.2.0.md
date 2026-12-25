@@ -1,7 +1,7 @@
 # Implementation Plan — v0.2.0: make the honest bank path cheap and verifiable
 
 **Date:** 2026-12-25
-**Status:** approved
+**Status:** released
 **Base:** `main` at `baf6d42`; version 0.1.1
 **Source:** `local_workspace/LLM_FEEDBACK.md` (agent review after a 44-line poem) and code checks below
 **One sentence:** Fix two real tool bugs, remove token friction, and add a mechanical plan compiler with a provenance manifest, without loosening any quality gate or letting a tool choose the melody.
@@ -149,13 +149,13 @@ W0 is always baseline and branch. The last one is always release.
 
 ## 8. Definition of done
 
-- [ ] W1: native key-signature bug fixed; work/native maqam counts agree; regression test passes.
-- [ ] W2: `abclib.syllabify_tokens` and `line_helper` produce whitespace-safe `w:` tokens; docs/tests match.
-- [ ] W3: `retrieve.py --brief` returns a compact choice-sufficient JSON; all existing retrieval tests stay green.
-- [ ] W4: `plan_compile.py` compiles explicit plans to valid work ABC + manifest; no automatic musical choices; tests pass.
-- [ ] W5: `verify_provenance.py` verifies compiled output against plan; installed skill includes both scripts; docs/tests pass.
-- [ ] W6: full suite green; changed docs reread; version and changelog updated; plan archived; release tagged and pushed; `PROGRESS.md` current.
-- [ ] Every step pushed; decision rows recorded in `docs/DECISIONS.md`.
+- [x] W1: native key-signature bug fixed; work/native maqam counts agree; regression test passes.
+- [x] W2: `abclib.syllabify_tokens` and `line_helper` produce whitespace-safe `w:` tokens; docs/tests match.
+- [x] W3: `retrieve.py --brief` returns a compact choice-sufficient JSON; all existing retrieval tests stay green.
+- [x] W4: `plan_compile.py` compiles explicit plans to valid work ABC + manifest; no automatic musical choices; tests pass.
+- [x] W5: `verify_provenance.py` verifies compiled output against plan (and score-level provenance in plan, keeping blueprint/motif notes); installed skill includes both scripts; docs/tests pass.
+- [x] W6: full suite green; changed docs reread; version and changelog updated; plan archived; release tagged and pushed; `PROGRESS.md` current.
+- [x] Every step pushed; decision rows recorded in `docs/DECISIONS.md`.
 
 ## 9. Decision rows
 
