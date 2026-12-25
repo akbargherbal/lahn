@@ -211,6 +211,44 @@ def main(argv=None) -> int:
                and any('14' in ' '.join(c['adjust']) for c in r_line['groups'][0]['candidates']))
     add('line_combined_rhythm_contour', line_ok, n=r_line.get('n_candidates'), groups=line_types)
 
+    # batch: 4 role requests together, varied rhythm templates and unique cards across the batch.
+    batch_needs = [
+        {'type': 'line', 'role': role, 'energy': 0.55, 'n_syllables': 11, 'entry': 'offbeat', 'shape': shape}
+        for role, shape in [('peak', 'arch'), ('verse', 'falling'), ('closing', 'falling'), ('opening', 'rising')]
+    ]
+    r_batch = lib.retrieve({'type': 'batch', 'needs': batch_needs, 'top': 4})
+    batch_ids = []
+    for item in r_batch.get('results') or []:
+        batch_ids.extend(_ids(item.get('response') or {}))
+    batch_tmpls = r_batch.get('distinct_rhythm_templates') or []
+    add('batch_four_roles_varied',
+        r_batch.get('status') == 'ok' and len(r_batch.get('results') or []) == 4
+        and r_batch.get('n_candidates') == 16
+        and r_batch.get('n_distinct_rhythm_templates', 0) >= 3
+        and len(set(batch_ids)) == len(batch_ids),
+        n_results=len(r_batch.get('results') or []),
+        n_candidates=r_batch.get('n_candidates'),
+        n_distinct_templates=r_batch.get('n_distinct_rhythm_templates'),
+        templates=batch_tmpls)
+
+    # seen: cards shown before and not chosen get lower weight.
+    q_seen = {'type': 'line', 'role': 'verse', 'energy': 0.55, 'n_syllables': 11,
+              'entry': 'offbeat', 'shape': 'falling', 'top': 4}
+    r_seen1 = lib.retrieve(q_seen)
+    seen_ids = _ids(r_seen1)
+    r_seen2 = lib.retrieve(dict(q_seen, seen=seen_ids))
+    seen_overlap = set(seen_ids) & set(_ids(r_seen2))
+    seen_info = bank.used_info([seen_ids[0]])
+    seen_card = bank.by_id.get(seen_ids[0])
+    pen_seen, flags_seen = lib._reuse_penalty(seen_card, 'rhythm_template',
+                                              {'_seen_info': seen_info}, bank.used_info([]))
+    add('seen_penalty_and_avoidance',
+        not seen_overlap and pen_seen >= 0.45
+        and ('card_seen' in flags_seen or 'template_seen' in flags_seen)
+        and (r_seen2.get('query') or {}).get('seen_count') == len(seen_ids),
+        overlap=sorted(seen_overlap), penalty=pen_seen, flags=flags_seen,
+        query=(r_seen2.get('query') or {}).get('seen_count'))
+
     r_line_inc = lib.retrieve({'type': 'line', 'role': 'peak', 'energy': 0.8, 'n_syllables': 14,
                                'include': ['phrase', 'motif'], 'top': 5})
     inc_types = [g['unit_type'] for g in r_line_inc['groups']]
@@ -393,6 +431,18 @@ def main(argv=None) -> int:
     add('repair_context_merged_and_used_penalized', ctx_ok,
         query=r_ctx.get('query'), ids=ctx_ids)
 
+    # مواضع الإصلاح تُقبل وتُعاد في الرد والمجموعات والاستعلام
+    locs = [{'line': 3, 'bar': 5}, {'line': 7, 'bar': 12}]
+    r_loc = lib.retrieve({'type': 'repair', 'warnings': ['no_interline_breath'],
+                          'context': {'role': 'verse'}, 'locations': locs, 'top': 3})
+    loc_ok = (r_loc.get('locations') == locs
+              and (r_loc.get('query') or {}).get('locations') == locs
+              and all(g.get('locations') == locs for g in r_loc.get('groups') or []))
+    add('repair_locations_echoed', loc_ok,
+        locations=r_loc.get('locations'),
+        group_locations=[g.get('locations') for g in r_loc.get('groups') or []],
+        query_locations=(r_loc.get('query') or {}).get('locations'))
+
     # كود مجهول وحده → NeedError؛ مع كود معروف → ملاحظة فقط
     try:
         lib.retrieve({'type': 'repair', 'warnings': ['bogus_code']})
@@ -449,6 +499,18 @@ def main(argv=None) -> int:
     rc, j, out, err = _run_cli(['--need-file', str(need_file), '--compact'])
     add_cli('need_file', rc == 0 and isinstance(j, dict) and j.get('status') == 'ok' and j.get('n_candidates') == 4,
             rc=rc, n=(j or {}).get('n_candidates'), stderr=err)
+
+    batch_cli_need = {'type': 'batch', 'top': 3, 'needs': [
+        {'type': 'line', 'role': 'peak', 'energy': 0.8, 'n_syllables': 12},
+        {'type': 'line', 'role': 'verse', 'energy': 0.5, 'n_syllables': 10},
+    ]}
+    rc, j, out, err = _run_cli(['--need', json.dumps(batch_cli_need), '--compact'])
+    add_cli('batch_cli',
+            rc == 0 and isinstance(j, dict) and j.get('status') == 'ok'
+            and len(j.get('results') or []) == 2
+            and j.get('n_distinct_rhythm_templates', 0) >= 2,
+            rc=rc, n=(j or {}).get('n_candidates'),
+            templates=(j or {}).get('n_distinct_rhythm_templates'), stderr=err)
 
     rc, j, out, err = _run_cli(['--need', '-', '--compact'],
                                stdin_text=json.dumps({'type': 'breath', 'category': 'pause'}))

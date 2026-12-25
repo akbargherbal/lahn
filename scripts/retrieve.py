@@ -22,19 +22,22 @@
 أو بنك/ملف مراجع غير متاح. التقرير JSON على stdout دائمًا.
 
 صيغة الحاجة (كل الحقول غير `type` اختيارية):
-  type: blueprint|line|phrase|rhythm_template|contour|motif|cadence|melisma|breath|repair
-        (وأسماء عربية: قوس/سطر/مقتطف/إيقاع/كنتور/موتيف/قفلة/مليسما/نفس/إصلاح)
+  type: blueprint|line|phrase|rhythm_template|contour|motif|cadence|melisma|breath|repair|batch
+        (وأسماء عربية: قوس/سطر/مقتطف/إيقاع/كنتور/موتيف/قفلة/مليسما/نفس/إصلاح/دفعة)
   role, end_role, energy(0..1), shape|direction(arch/rising/falling/valley/wave/flat),
   n_lines, n_sections, n_syllables, n_notes, bar_notes (قالب/مازورة), n_melisma,
   melisma_rate, n_melisma_end, entry(downbeat/offbeat), gap_before_16, gap_beats,
   meter, bpm, peak_position, calm_position, position(initial/internal/final),
   category(legato/short_breath/breath/pause/break), next_entry, end_move(same/up/down),
   final_long(bool), melisma_end(bool), steps([...]) للكنتور إن أردت، has_leap(bool),
-  repeated(bool), used([ids]), avoid_templates([[2,2,1],...]) لقوالب إيقاع مستعملة,
+  repeated(bool), used([ids]), seen([ids]) بطاقات عُرضت سابقًا بلا اختيار,
+  avoid_templates([[2,2,1],...]) لقوالب إيقاع مستعملة,
   include([phrase|motif|cadence|melisma|breath]) مع line,
-  top (يُحصر 3..5؛ مجموع بطاقات الرد ≤ top في line وrepair), split(all|build),
-  exclude_refs, exclude_groups,
-  warnings([{code,...}] أو ["code"]) مع repair، context({...}) سياق إضافي للإصلاح.
+  top (يُحصر 3..5؛ مجموع بطاقات الرد ≤ top في line وrepair),
+  needs([...]) مع batch: عدة حاجات سطر تُستجاب معًا بتنويع عبر الطلب,
+  split(all|build), exclude_refs, exclude_groups,
+  warnings([{code,...}] أو ["code"]) مع repair، locations([{line,bar},...]) مع repair
+  (تُعاد في الرد)، context({...}) سياق إضافي للإصلاح.
 
 ملاحظة: `maqam` يُتجاهل هنا عمدًا (ليس فهرسًا)؛ المقام ملاحظة ناعمة في check.py.
 """
@@ -92,6 +95,7 @@ TYPE_ALIASES = {
     'melisma': 'melisma', 'مليسما': 'melisma', 'زخرفة': 'melisma', 'مليسما_غنائية': 'melisma',
     'breath': 'breath', 'نفس': 'breath', 'نَفَس': 'breath', 'تنفس': 'breath', 'فجوة': 'breath',
     'repair': 'repair', 'إصلاح': 'repair', 'اصلاح': 'repair', 'fix': 'repair',
+    'batch': 'batch', 'دفعة': 'batch', 'batch_lines': 'batch',
 }
 
 ROLE_ALIASES = {
@@ -359,7 +363,7 @@ def _norm_need_type(v):
     s2 = s.replace('ال', '', 1) if s.startswith('ال') else s
     if s2 in TYPE_ALIASES:
         return TYPE_ALIASES[s2]
-    raise NeedError(f'نوع طلب غير معروف: {v!r}. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair')
+    raise NeedError(f'نوع طلب غير معروف: {v!r}. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair/batch')
 
 
 def _norm_used(need) -> list[str]:
@@ -702,6 +706,8 @@ def normalize_need(need: dict, top_override=None) -> dict:
     if n['split'] not in ('all', 'build'):
         raise NeedError("split يجب أن يكون all أو build.")
     n['used'] = _norm_used(n)
+    seen_raw = n.get('seen')
+    n['seen'] = _norm_used({'used': seen_raw}) if seen_raw is not None else []
     for k in ('exclude_refs', 'exclude_groups'):
         v = n.get(k) or []
         if isinstance(v, str):
@@ -750,6 +756,19 @@ def normalize_need(need: dict, top_override=None) -> dict:
                 wcodes.append(code)
         n['warnings'] = raw
         n['warning_codes'] = wcodes
+        locs = n.get('locations')
+        if locs is None:
+            locs = []
+        if not isinstance(locs, list):
+            raise NeedError('locations يجب أن تكون قائمة (أرقام أسطر أو كائنات {line, bar}).')
+        n['locations'] = locs
+    if n['type'] == 'batch':
+        needs = n.get('needs')
+        if not isinstance(needs, list) or not needs:
+            raise NeedError('طلب batch يحتاج needs (قائمة حاجات أسطر/وحدات).')
+        if any(not isinstance(x, dict) for x in needs):
+            raise NeedError('كل عنصر في batch.needs يجب أن يكون كائن حاجة (dict).')
+        n['needs'] = needs
     return n
 
 
@@ -1239,11 +1258,16 @@ class Librarian:
         cid = c.get('id')
         pen = 0.0
         flags = []
+        seen_info = need.get('_seen_info') or {}
+        seen_ids = {x.get('id') for x in seen_info.get('cards', [])}
         if cid in {x.get('id') for x in used_info['cards']}:
             pen += 0.60
             flags.append('card_used')
         else:
-            if ref and ref in used_info['refs']:
+            if cid in seen_ids:
+                pen += 0.45
+                flags.append('card_seen')
+            elif ref and ref in used_info['refs']:
                 pen += 0.12
                 flags.append('source_used')
             elif group and group in used_info['groups']:
@@ -1255,6 +1279,10 @@ class Librarian:
                 pen += 0.40
                 if 'template_used' not in flags:
                     flags.append('template_used')
+            if tmpl and tuple(tmpl) in (seen_info.get('templates') or set()):
+                pen += 0.40
+                if 'template_used' not in flags and 'template_seen' not in flags:
+                    flags.append('template_seen')
         # قوالب إضافية يمرّرها الوكيل صراحة
         extra = need.get('avoid_templates') or need.get('used_templates') or []
         if unit_type == 'rhythm_template' and isinstance(extra, list):
@@ -1331,8 +1359,12 @@ class Librarian:
                 # وضّح سبب خفض الوزن في الأسباب
                 if 'template_used' in flags:
                     why.append('قالب الإيقاع مستعمل سابقًا في السكور — خُفّض وزنه')
+                elif 'template_seen' in flags:
+                    why.append('قالب الإيقاع ظهر في طلب سابق — خُفّض وزنه')
                 elif 'card_used' in flags:
                     why.append('البطاقة مستعملة سابقًا — خُفّض وزنها')
+                elif 'card_seen' in flags:
+                    why.append('البطاقة عُرضت سابقًا — خُفّض وزنها')
                 elif 'source_used' in flags:
                     why.append('من نفس المرجع المستعمل — خُفّض وزنه قليلًا')
                 elif 'poem_group_used' in flags:
@@ -1414,6 +1446,7 @@ class Librarian:
             raise NeedError(f'البنك محمّل على split={self.bank.split} والطلب split={split}.')
         top = n['top']
         used_info = self.bank.used_info(n['used'])
+        n['_seen_info'] = self.bank.used_info(n.get('seen') or [])
         used_cnt = len(used_info['phrase_ids'])
         notes = []
         if n.get('maqam'):
@@ -1428,6 +1461,8 @@ class Librarian:
             notes.append(f"معرّفات مستعملة غير موجودة في البنك (تُجوهلت): {used_info['unknown'][:5]}.")
 
         req = n['type']
+        if req == 'batch':
+            return self._retrieve_batch(n, used_info, notes)
         result_groups = []
         if req == 'repair':
             return self._retrieve_repair(n, used_info, notes, top_override=top_override)
@@ -1479,6 +1514,55 @@ class Librarian:
                 pass  # budget داخل المجموعة
         n_cards = sum(len(g.get('candidates') or []) for g in result_groups)
         return self._response(n, result_groups, notes, 'ok', n_cards, used_info)
+
+    def _retrieve_batch(self, n: dict, used_info: dict, notes: list[str]) -> dict:
+        accum_seen: list[str] = list(n.get('seen') or [])
+        accum_used: list[str] = list(n.get('used') or [])
+        results = []
+        for idx, raw in enumerate(n.get('needs') or []):
+            item = dict(raw)
+            if item.get('type') is None:
+                item['type'] = 'line'
+            if str(item.get('type')).strip().lower() in ('batch', 'دفعة'):
+                raise NeedError(f'batch.needs[{idx}]: لا يُسمح بطلب batch متداخل.')
+            item['split'] = n['split']
+            merged_used = list(accum_used) + list(item.get('used') or [])
+            seen = set()
+            item['used'] = [x for x in merged_used if not (x in seen or seen.add(x))]
+            merged_seen = list(item.get('seen') or []) + accum_seen
+            seen2 = set()
+            item['seen'] = [x for x in merged_seen if not (x in seen2 or seen2.add(x))]
+            if 'top' not in item:
+                item['top'] = n['top']
+            try:
+                resp = self.retrieve(item)
+            except NeedError as exc:
+                raise NeedError(f'batch.needs[{idx}]: {exc}') from exc
+            results.append({'index': idx, 'need': item, 'response': resp})
+            for g in resp.get('groups') or []:
+                for c in g.get('candidates') or []:
+                    cid = c.get('id')
+                    if cid and cid not in accum_seen:
+                        accum_seen.append(cid)
+        rhythm_templates = []
+        for r in results:
+            for g in r['response'].get('groups') or []:
+                if g.get('unit_type') != 'rhythm_template':
+                    continue
+                for c in g.get('candidates') or []:
+                    t = (c.get('features') or {}).get('template')
+                    if t is not None and list(t) not in rhythm_templates:
+                        rhythm_templates.append(list(t))
+        n_cards = sum(r['response'].get('n_candidates') or 0 for r in results)
+        resp = self._response(n, [], notes, 'ok', n_cards, used_info)
+        resp['query'] = {
+            'type': 'batch', 'needs_count': len(results), 'top': n['top'], 'split': n['split'],
+            'used_count': len(n.get('used') or []), 'seen_count': len(n.get('seen') or []),
+        }
+        resp['results'] = results
+        resp['distinct_rhythm_templates'] = rhythm_templates
+        resp['n_distinct_rhythm_templates'] = len(rhythm_templates)
+        return resp
 
     def _retrieve_repair(self, n: dict, used_info: dict, notes: list[str], top_override=None) -> dict:
         codes = list(n.get('warning_codes') or [])
@@ -1532,12 +1616,14 @@ class Librarian:
             g['quota'] = quotas[ut]
             g['warning_codes'] = wcodes
             g['warning_labels'] = [REPAIR_AR.get(c, c) for c in wcodes]
+            g['locations'] = list(n.get('locations') or [])
             groups.append(g)
         n_cards = sum(len(g.get('candidates') or []) for g in groups)
         resp = self._response(n, groups, notes, 'ok', n_cards, used_info,
                               per_group_top=None, repair_quotas=quotas)
         resp['repair'] = True
         resp['warning_codes_all'] = codes
+        resp['locations'] = list(n.get('locations') or [])
         return resp
 
     def _response(self, n: dict, groups: list[dict], notes: list[str], status: str, n_cards: int,
@@ -1557,11 +1643,13 @@ class Librarian:
             'n_syllables': n.get('n_syllables'), 'n_notes': n.get('n_notes'), 'n_lines': n.get('n_lines'),
             'top': n['top'], 'split': n['split'],
             'used_count': len(n['used']), 'used_phrase_count': len(used_info['phrase_ids']),
+            'seen_count': len(n.get('seen') or []),
         }
         if req == 'line':
             q['include'] = n.get('include') or []
         if req == 'repair':
             q['warning_codes'] = n.get('warning_codes') or []
+            q['locations'] = n.get('locations') or []
             q['total_top'] = n['top']
             if repair_quotas is not None:
                 q['quotas_by_type'] = repair_quotas

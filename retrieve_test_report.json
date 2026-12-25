@@ -1,8 +1,8 @@
 {
  "version": 1,
  "generator": "scripts/test_retrieve.py",
- "bank": "/content/lahn/bank",
- "thresholds": "/content/lahn/thresholds.json",
+ "bank": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/bank",
+ "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
  "summary": {
   "n_cards": 38547,
   "unit_counts": {
@@ -18,7 +18,7 @@
   "n_refs": 177,
   "n_build_refs": 148,
   "n_cards_build": 32123,
-  "n_tests": 49
+  "n_tests": 52
  },
  "tests": [
   {
@@ -183,6 +183,130 @@
     "rhythm_template",
     "contour"
    ]
+  },
+  {
+   "name": "batch_four_roles_varied",
+   "pass": true,
+   "n_results": 4,
+   "n_candidates": 16,
+   "n_distinct_templates": 8,
+   "templates": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     3,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     3
+    ],
+    [
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     3,
+     1,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "seen_penalty_and_avoidance",
+   "pass": true,
+   "overlap": [],
+   "penalty": 0.8500000000000001,
+   "flags": [
+    "card_seen",
+    "template_seen"
+   ],
+   "query": 4
   },
   {
    "name": "line_include_phrase_motif",
@@ -447,9 +571,11 @@
     "split": "all",
     "used_count": 2,
     "used_phrase_count": 0,
+    "seen_count": 0,
     "warning_codes": [
      "no_barline_ties"
     ],
+    "locations": [],
     "total_top": 3,
     "quotas_by_type": {
      "rhythm_template": 3
@@ -459,6 +585,42 @@
     "rt:00992",
     "rt:01026",
     "rt:01027"
+   ]
+  },
+  {
+   "name": "repair_locations_echoed",
+   "pass": true,
+   "locations": [
+    {
+     "line": 3,
+     "bar": 5
+    },
+    {
+     "line": 7,
+     "bar": 12
+    }
+   ],
+   "group_locations": [
+    [
+     {
+      "line": 3,
+      "bar": 5
+     },
+     {
+      "line": 7,
+      "bar": 12
+     }
+    ]
+   ],
+   "query_locations": [
+    {
+     "line": 3,
+     "bar": 5
+    },
+    {
+     "line": 7,
+     "bar": 12
+    }
    ]
   },
   {
@@ -499,7 +661,7 @@
   {
    "name": "cli_all",
    "pass": true,
-   "n": 14
+   "n": 15
   }
  ],
  "cli": {
@@ -516,6 +678,14 @@
     "pass": true,
     "rc": 0,
     "n": 4,
+    "stderr": ""
+   },
+   {
+    "name": "batch_cli",
+    "pass": true,
+    "rc": 0,
+    "n": 6,
+    "templates": 4,
     "stderr": ""
    },
    {
@@ -541,7 +711,7 @@
     "rc": 2,
     "error": {
      "code": "invalid_need",
-     "message": "نوع طلب غير معروف: 'nope'. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair"
+     "message": "نوع طلب غير معروف: 'nope'. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair/batch"
     }
    },
    {
@@ -631,6 +801,7 @@
  },
  "acceptance": {
   "bank_all": true,
+  "batch_all": true,
   "build_all": true,
   "cli_all": true,
   "line_all": true,
@@ -640,6 +811,7 @@
   "phrase_all": true,
   "repair_all": true,
   "retrieve_all": true,
+  "seen_all": true,
   "split_all": true,
   "tier_all": true,
   "top_all": true,
