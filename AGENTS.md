@@ -21,6 +21,7 @@
 
 ## Before you push
 
+- Before any release, read `SKILL.md` top to bottom as a fresh reader. It must read as one clear instruction set, not a patch history or a log. Fix overlaps by rewriting, not by stacking another patch.
 - Reread every doc you changed in this session, top to bottom. A clean diff is not proof.
 - Fix **rot** (old text beside new), **contradiction** (two sentences that cannot both be true) and **confusion** (a sentence the owner would ask about).
 - Replace old text; never add a second version.

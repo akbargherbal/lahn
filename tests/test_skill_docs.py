@@ -8,18 +8,21 @@ class SkillDocsTest(unittest.TestCase):
     def test_input_contract_terms(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
         required = [
-            "الوسوم المربعة",
-            "الأسطر المكررة",
+            "الأبيات العربية هي النص الثابت",
+            "الوسوم المربعة بالإنجليزية إرشادية فقط",
+            "تعارضًا بين أنواع",
             "سكتات كاملة فقط",
             "abclib.syllabify",
             "1–4 مازورات لكل مجموعة صوت",
             "قبل أول سطر من كل قسم",
             "--maqam \"{MAQAM}\"",
-            "سيمفونيك ميتال",
             "التحذيرات ليست هدف صفر",
             "لمجرد تحريك رقم إحصائي",
             "--by-line",
             "line_helper.py",
+            "% section:",
+            "% provenance:",
+            "مساعد السطر",
         ]
         for phrase in required:
             with self.subTest(phrase=phrase):
@@ -28,7 +31,12 @@ class SkillDocsTest(unittest.TestCase):
     def test_check_command_passes_maqam(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('check.py" work.abc --compact --maqam "{MAQAM}"', text)
-        self.assertIn('check.py" score.abc --compact --maqam "{MAQAM}"', text)
+        self.assertIn('check.py" score.abc --compact --maqam "{MAQAM}" --sidecar score.sidecar.json', text)
+
+    def test_no_old_provenance_role_example(self):
+        text = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("% أصل السطر", text)
+        self.assertIn("لا تجعل تعليق الأصل قسمًا", text)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

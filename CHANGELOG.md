@@ -5,7 +5,7 @@
 Fixes from the first agent review of the skill. No hard gate was relaxed.
 
 ### Contract and skill wording
-- `SKILL.md` now states the input contract: bracketed style tags, repeated lyric lines, `Ins` as full-bar rests only, and instrumental style out of scope.
+- `SKILL.md` rewritten as one clear instruction set (no repeated patches). It now states the input contract: the Arabic lyric lines are fixed in wording, count, and order; English tags and the style prompt are advisory and may be changed or ignored; `Ins` is full-bar rests only; instrumental style is out of scope.
 - Documented `abclib.syllabify`, the `_` (melisma) placement rule, line bar length, section-comment rules, and exporter behaviors (final `Z|`, rest-only `Ins`).
 - `check.py` commands now pass `--maqam`.
 - Step 7–8 state that warnings are signals, not a zero target; no filler rests/`_`/notes to move a number. No approved-to-ignore list.
