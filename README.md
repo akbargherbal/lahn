@@ -23,6 +23,8 @@
 | `thresholds.json` | **عتبات الحيوية**: تقسيم 80/20 حسب `lyric_group_id` (بناء 90 قصيدة/148 مرجعًا، اختبار 22/29)، توزيعات البناء فقط، وقواعد التحذير — لا مقام ولا B/C |
 | `check_test_report.json` | نتيجة آخر `test_check.py`: قبول 29/29 مرجعًا محجوزًا بنيويًا، رفض 203/203 عيوبًا بنيوية، التقاط 10/10 بذور رتابة، PASS |
 | `retrieve_test_report.json` | نتيجة آخر `test_retrieve.py`: 49/49 اختبارًا + 14/14 اختبار CLI، PASS (البنك، التنويع، العقوبات، حد المقتطفات، الطبقات، الإصلاح، المقام/المزاج، CLI) |
+| `install.sh` | **تنصيب المهارة في مشروع OpenCode** (نفس طريقة مهارة `arabic-score-fixer`): `--project DIR` أو `--global` أو `--list` أو `--force`؛ ينسخ ملفات التشغيل فقط (المهارة + المكتبي + الفاحص + البنك المختصر + المراجع + العتبات) إلى `.opencode/skills/lahn/` أو `~/.config/opencode/skills/lahn/` |
+| `tests/test_install.py` | اختبار `install.sh`: قائمة الملفات، التثبيت المحلي/العام، رفض مستودع المصدر، `--force`، وتشغيل المكتبي والفاحص من النسخة المثبتة |
 | `scores/phase4b/` | **مخرجات المرحلة 4ب + طقم A/B:** 5 قصائد جديدة (`poems/`)، نسخ جديدة (`new/*.abc`، 0 تحذيرات) وقديمة (`old/*.abc`، 14 تحذيرًا)، سجلات المكتبي (`logs/`)، تقارير الفحص والأصل (`*.report.json`، `phase4b_report.json`/`.md`)، ومعاينات A/B العمياء (`ab/` — 10 mp3 + كلمات + نموذج إجابات + `blind_map.json`) |
 | `phase4b_test_report.json` | نتيجة آخر `test_phase4b.py`: **83/83 PASS** (أصالة القصائد، 0 أخطاء/تحذيرات للجديد، تفوقه على القديم، الأصل لكل سطر، المقتطف 1/3، سجلات الاسترجاع، CLI، وطقم A/B) |
 | `refs/` | **مراجع طبقة A:** 177 سكور ABC غنائي مع `w:` + json لكل مرجع + `excerpts.jsonl` (9,204) + `intake_report.json` + `README.md` (الاصطلاحات والمزايا) |
@@ -140,3 +142,22 @@ gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_
 
 - حساب GCS: `ghurbal.akbar@gmail.com` — استخدم `gcloud storage` (لا `gsutil`). الجهاز CPU فقط (لا GPU)؛ التدريب لاحقًا يحتاج GPU خارجه.
 - أرقام المحاذاة/الـpkl في `docs/data-inventory.md` مقيسة في جلسة 2026-12-24.
+
+---
+
+## ٨) تنصيب المهارة (`install.sh`)
+
+نفس طريقة المهارة السابقة (`qasida-fix-repo` / `arabic-score-fixer`): ملف `install.sh` واحد ينسخ **ملفات التشغيل فقط** إلى مجلد مهارة OpenCode.
+
+```bash
+bash install.sh --project path/to/a/project   # ينشئ المشروع إن لم يوجد، ثم يثبّت في .opencode/skills/lahn/
+bash install.sh --global                      # يثبّت في ~/.config/opencode/skills/lahn/
+bash install.sh --list                        # يعرض ملفات التشغيل ولا ينسخ شيئًا
+bash install.sh --project path/to/a/project --force   # يستبدل تثبيتًا سابقًا غير فارغ
+```
+
+- **ماذا ينسخ؟** `SKILL.md`، الوثيقتين المرجعيتين (`docs/المكتبي-والاسترجاع.md` و`docs/منهج-التكييف-والبنك.md`)، `scripts/abclib.py` و`retrieve.py` و`check.py`، `thresholds.json`، `bank/README.md` + `bank/cards.jsonl` + `bank/blueprints.jsonl`، و`refs/README.md` + `refs/ref_*.abc` + `refs/ref_*.json` (177 مرجعًا). لا تُنسخ الاختبارات ولا `scores/` ولا بقية ملفات البنك ولا أدوات التطوير.
+- **بعد التثبيت:** المهارة مستقلة وتعمل بلا إنترنت (البنك والمراجع والعتبات داخل مجلدها). في OpenCode اذكر `@lahn` أو أعطِ الوكيل مسار `.opencode/skills/lahn/SKILL.md`. سكورات العمل تُكتب في مشروعك، لا داخل مجلد المهارة.
+- **حماية:** `--project` على مستودع المصدر نفسه مرفوض، والوجهة غير الفارغة تحتاج `--force`، و`--project` و`--global` لا يجتمعان.
+- **الاختبار:** `python3 tests/test_install.py` (يتأكد من قائمة الملفات، التثبيت المحلي/العام، `--force`، ورفض مستودع المصدر، وتشغيل المكتبي والفاحص من النسخة المثبّتة).
+

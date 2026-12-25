@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Tests for install.sh (same simple install method as the previous skill repo).
+
+Covers: --list, --project (create/refuse/force), --global, exact allowlisted tree,
+no dev files in the deployed skill, and running the installed retrieve.py + check.py
+from a project folder outside the skill.
+
+Run:
+    python3 tests/test_install.py
+    python3 -m pytest -q tests/test_install.py
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+INSTALL = BASE / 'install.sh'
+SKILL_ID = 'lahn'
+EXAMPLE = BASE / 'scores' / 'phase4b' / 'new' / 'nur_al_atma.abc'
+
+FORBIDDEN = [
+    'install.sh', 'tests', 'scores', 'data', 'track', 'db', 'analysis',
+    'refs/intake_report.json', 'refs/excerpts.jsonl',
+    'bank/phrases.jsonl', 'bank/motifs.jsonl', 'bank/contours.jsonl',
+    'bank/rhythm_templates.jsonl', 'bank/cadences.jsonl', 'bank/bank_report.json',
+    'scripts/test_retrieve.py', 'scripts/test_check.py', 'scripts/phase4b_compose.py',
+    'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
+    'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
+    'docs/الفاحص-والعتبات.md', 'docs/data-tiers.md', 'docs/data-inventory.md',
+    '.git', '__pycache__',
+]
+
+
+def run_install(*args: str, env: dict | None = None):
+    cmd = [str(INSTALL), *args] if os.access(INSTALL, os.X_OK) else ['bash', str(INSTALL), *args]
+    return subprocess.run(cmd, cwd=str(BASE), capture_output=True, text=True,
+                          encoding='utf-8', env=env, timeout=300)
+
+
+def listed_files() -> list[str]:
+    p = run_install('--list')
+    assert p.returncode == 0, p.stderr
+    return [line.strip() for line in p.stdout.splitlines() if line.strip()]
+
+
+def expanded_allowlist(listed: list[str]) -> list[str]:
+    out = []
+    for rel in listed:
+        if '*' in rel:
+            hits = sorted(glob.glob(str(BASE / rel)))
+            assert hits, f'no matches for {rel}'
+            out.extend(str(Path(h).relative_to(BASE)).replace(os.sep, '/') for h in hits)
+        else:
+            out.append(rel)
+    return sorted(out)
+
+
+def deployed_tree(dest: Path) -> list[str]:
+    out = []
+    for root, dirs, files in os.walk(dest):
+        dirs[:] = [d for d in dirs if d != '__pycache__']
+        for name in files:
+            out.append(str(Path(root, name).relative_to(dest)).replace(os.sep, '/'))
+    return sorted(out)
+
+
+def assert_deployed(test: unittest.TestCase, dest: Path, listed: list[str]):
+    expanded = expanded_allowlist(listed)
+    test.assertEqual(deployed_tree(dest), expanded)
+    for rel in expanded:
+        test.assertTrue((dest / rel).is_file(), rel)
+        test.assertEqual((dest / rel).read_bytes(), (BASE / rel).read_bytes(), rel)
+    for rel in FORBIDDEN:
+        test.assertFalse((dest / rel).exists(), rel)
+    test.assertFalse(any('__pycache__' in p for p in deployed_tree(dest)))
+    test.assertEqual(len(list((dest / 'refs').glob('ref_*.abc'))), 177)
+    test.assertEqual(len(list((dest / 'refs').glob('ref_*.json'))), 177)
+    test.assertEqual(sorted(p.name for p in (dest / 'bank').iterdir() if p.is_file()),
+                     ['README.md', 'blueprints.jsonl', 'cards.jsonl'])
+    front = (dest / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
+    test.assertTrue(any(line.strip() == 'name: ' + SKILL_ID for line in front.splitlines()))
+
+
+class InstallTests(unittest.TestCase):
+    def test_list_names_allowlist_and_copies_nothing(self):
+        listed = listed_files()
+        for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
+                    'scripts/abclib.py', 'thresholds.json', 'bank/cards.jsonl',
+                    'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
+                    'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md'):
+            self.assertIn(rel, listed)
+        for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
+                    'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl'):
+            self.assertNotIn(rel, listed)
+        self.assertFalse((BASE / '.opencode' / 'skills' / SKILL_ID).exists())
+
+    def test_project_install_uses_lahn_id_and_exact_allowlist(self):
+        listed = listed_files()
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            p = run_install('--project', str(project))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            dest = project / '.opencode' / 'skills' / SKILL_ID
+            self.assertTrue(dest.is_dir())
+            assert_deployed(self, dest, listed)
+            self.assertIn('Installed lahn', p.stdout)
+            self.assertIn('destination: ' + str(dest), p.stdout)
+            self.assertIn('skill ID: lahn', p.stdout)
+            self.assertIn(f'files: {len(expanded_allowlist(listed))}', p.stdout)
+            # only the skill folder is created in the project (no AGENTS.md, no agents)
+            self.assertEqual(sorted(p.name for p in project.iterdir()), ['.opencode'])
+            self.assertEqual(sorted(p.name for p in (project / '.opencode').iterdir()), ['skills'])
+            self.assertEqual(sorted(p.name for p in (project / '.opencode' / 'skills').iterdir()), ['lahn'])
+
+    def test_missing_project_is_created_even_with_spaces_and_ampersand(self):
+        listed = listed_files()
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / 'nested' / 'song & style'
+            p = run_install('--project', str(project))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertTrue(project.is_dir())
+            self.assertIn('Created', p.stdout)
+            assert_deployed(self, project / '.opencode' / 'skills' / SKILL_ID, listed)
+
+    def test_project_path_that_is_a_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'file'
+            path.write_text('not a folder\n', encoding='utf-8')
+            p = run_install('--project', str(path))
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn('project is not a directory', p.stderr)
+
+    def test_source_checkout_is_refused_and_unchanged(self):
+        before = sorted(str(p.relative_to(BASE)) for p in BASE.iterdir())
+        dest = BASE / '.opencode' / 'skills' / SKILL_ID
+        existed = dest.exists()
+        p = run_install('--project', str(BASE))
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('source checkout', p.stderr)
+        self.assertEqual(dest.exists(), existed)
+        self.assertEqual(sorted(str(p.relative_to(BASE)) for p in BASE.iterdir()), before)
+
+    def test_existing_destination_needs_force_and_other_skills_survive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            other = project / '.opencode' / 'skills' / 'other'
+            other.mkdir(parents=True)
+            (other / 'SKILL.md').write_text('other skill\n', encoding='utf-8')
+            self.assertEqual(run_install('--project', str(project)).returncode, 0)
+            dest = project / '.opencode' / 'skills' / SKILL_ID
+            (dest / 'old-junk.txt').write_text('must disappear on force\n', encoding='utf-8')
+            second = run_install('--project', str(project))
+            self.assertNotEqual(second.returncode, 0)
+            self.assertIn('--force', second.stderr)
+            forced = run_install('--project', str(project), '--force')
+            self.assertEqual(forced.returncode, 0, forced.stderr)
+            self.assertFalse((dest / 'old-junk.txt').exists())
+            self.assertTrue((other / 'SKILL.md').is_file())
+
+    def test_global_uses_home_config_folder(self):
+        listed = listed_files()
+        with tempfile.TemporaryDirectory() as home:
+            env = dict(os.environ, HOME=home)
+            p = run_install('--global', env=env)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            dest = Path(home) / '.config' / 'opencode' / 'skills' / SKILL_ID
+            self.assertTrue(dest.is_dir())
+            assert_deployed(self, dest, listed)
+            self.assertFalse((Path(home) / '.opencode').exists())
+            self.assertFalse((Path(home) / 'AGENTS.md').exists())
+            self.assertIn('destination: ' + str(dest), p.stdout)
+
+    def test_argument_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(run_install().returncode, 2)
+            self.assertEqual(run_install('--project', tmp, '--global').returncode, 2)
+            self.assertEqual(run_install('--bogus').returncode, 2)
+            self.assertEqual(run_install('--project').returncode, 2)
+            p = run_install('--help')
+            self.assertEqual(p.returncode, 0)
+            self.assertIn('bash install.sh --project DIR [--force]', p.stdout)
+
+    def test_deployed_skill_runs_retrieve_and_check_from_another_project(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            p = run_install('--project', str(project))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            dest = project / '.opencode' / 'skills' / SKILL_ID
+            work = project / 'work'
+            work.mkdir()
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+            # retrieve from outside the skill folder
+            need = {'type': 'line', 'role': 'peak', 'energy': 0.85, 'n_syllables': 14,
+                    'bar_notes': 7, 'meter': '4/4', 'top': 4}
+            rp = subprocess.run([sys.executable, str(dest / 'scripts' / 'retrieve.py'),
+                                 '--need', json.dumps(need), '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(rp.returncode, 0, rp.stderr)
+            r = json.loads(rp.stdout)
+            self.assertEqual(r.get('status'), 'ok')
+            self.assertEqual(r.get('n_candidates'), 4)
+            self.assertEqual([g['unit_type'] for g in r['groups']], ['rhythm_template', 'contour'])
+            # check a known-good example with the installed bank/refs/thresholds
+            cp = subprocess.run([sys.executable, str(dest / 'scripts' / 'check.py'),
+                                 str(EXAMPLE), '--maqam', 'nahawand', '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            c = json.loads(cp.stdout)
+            self.assertEqual(c.get('status'), 'accepted')
+            self.assertEqual(c.get('n_warnings'), 0)
+            auth = c.get('authenticity') or {}
+            self.assertEqual(auth.get('checked'), True)
+            self.assertEqual(auth.get('n_corpus_refs'), 177)
+            self.assertEqual(auth.get('n_matches'), 0)
+            self.assertEqual((c.get('maqam_note') or {}).get('n_outside'), 0)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
