@@ -1,7 +1,7 @@
 # Implementation Plan — v0.3.0: fix hidden defects, then pilot four improvements
 
 **Date:** 2026-12-26
-**Status:** draft — waiting for owner approval
+**Status:** implemented and released in v0.3.0
 **Base:** `main` at `6f53370`; version 0.3.0 (from 0.2.3)
 **Source:** `docs/feasibility-study-improving-the-lahn-skill.md` and owner decisions on 2026-12-26
 **One sentence:** Fix the five measured defects from item 4 first, then run small, listenable pilots of items 3, 2, 5 and 1; adopt each pilot only if the owner hears or sees a real benefit.

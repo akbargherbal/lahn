@@ -36,3 +36,9 @@
 | 2026-12-26 | Add approximate syllable weights and advisory vocal-range/prosody info; no blocking gate. | accepted by owner |
 | 2026-12-26 | Add a small complete worked example and clarify melisma/cadence/breath/peak-first wording. | accepted by owner |
 | 2026-12-26 | Drop maqam conversion (item 6); keep direct target-maqam writing and soft scale check. | accepted by owner |
+| 2026-12-26 | Carry card rests/entry offsets automatically unless explicitly overridden; record the override. | accepted by owner |
+| 2026-12-26 | Replace yes/no change report with measurable change; don't label unrelated explicit lists `full_bank`. | accepted by owner |
+| 2026-12-26 | Exclude vowel-less/word-count tier C phrases from default results; keep them under explicit `--tiers C`. | accepted by owner |
+| 2026-12-26 | Standard rest convention: lowercase `z` inside bars, `Z` full-bar, `ZN` multi-bar, final bar `Z`. | accepted by owner |
+| 2026-12-26 | Own pilot features stay opt-in until owner listening at checkpoints; no randomness for variety. | accepted by owner |
+| 2026-12-26 | v0.3.0 ships item 4 fixes and opt-in pilots for items 3, 2, 5 and 1; default workflow unchanged, no pilot promoted yet. | accepted by owner |

@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.3.0 — 2026-12-26
+
+Fixes the five measured defects from item 4 of the feasibility study and adds four opt-in pilots (items 3, 2, 5, 1). Default workflow, warning thresholds, gates, phrase cap, and mechanical-only rule are unchanged. Item 6 (maqam conversion) is dropped: direct target-maqam writing already works.
+
+### Mechanical fixes (item 4)
+- `plan_compile.py` carries card rests and entry positions automatically: rhythm `first_rest_mode_16`, then contour `gap_before_16`/`entry_offset_16`; an explicit `entry_rest_16` still wins and is recorded as `override: true` in `transforms.entry_rest` and the provenance report.
+- `_fit_effect` now reports `changed_count`, `changed_share`, `l1_change_share`, `similarity`, and `light_adaptation`. An explicit list beside a card is `bank_adapted` only for a light edit (same length, ≤1/3 positions and ≤1/3 L1 change) and otherwise `explicit` with the replaced card recorded; such lines are no longer `full_bank`.
+- Tier C phrase cards with no Arabic vowel marks or where syllable count equals word count (over one word) are excluded from default phrase results; `--tiers C` still shows them for inspection.
+- Rest convention in work files: `z`/`zN` inside bars, `Z` for a full-bar rest, `ZN` for multi-bar silence, final bar `Z`.
+- `SKILL.md` trimmed from 236 lines / 3,107 words / 22,096 chars to 221 / 2,540 / 18,206 by pointing tool detail to docs while keeping operational rules and commands.
+
+### Opt-in pilots (defaults unchanged)
+- **Item 3:** `plan_scaffold.py` emits blank `plan` (mood, climax, calm, motif, join breaths) and `post_join_review` fields; `plan_compile.py` records them in manifest and provenance without changing music.
+- **Item 2:** `retrieve.py` accepts soft `pattern` (approximate L/S) for contour/phrase scoring and `diverse: true` (or `candidate_mode: "diverse"`) to return up to five distinct unranked candidates with reasons instead of numeric scores.
+- **Item 5:** new `scripts/usage_log.py` (opt-in local JSONL ledger outside the skill folder), `retrieve.py --ledger` penalty for previously used cards, and `scripts/copy_guard.py` with `check.py --copy-guard` to reject exact/near-exact reference copies.
+- **Item 1:** new `scripts/lines_pilot.py` extracts deduplicated whole sung lines without lyrics (4,992 lines, 4,969 unique) into a pilot shelf and searches it by soft syllable/pattern match; unadapted copies are flagged by `copy_guard.py`.
+- New runtime scripts installed: `copy_guard.py`, `usage_log.py`, `lines_pilot.py`.
+
+### Tests
+All suites green: existing 15 suites plus new `test_copy_guard.py`, `test_usage_log.py`, `test_lines_pilot.py`; pilot artifacts under `local_workspace/checkpoint_c1`–`c4` (not committed).
+
+
 ## v0.2.3 — 2026-12-26
 
 Adds advisory duration/BPM guidance from the 177 references, an opt-in `check.py --compare` report, a small complete worked example, and clarity fixes from the v0.2.2 agent review. No warning threshold, blocking gate, phrase cap, repair limit, or mechanical-only rule changed.
