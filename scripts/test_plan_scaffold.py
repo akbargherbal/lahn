@@ -68,6 +68,14 @@ class PlanScaffoldTest(unittest.TestCase):
         dumped = json.dumps(plan, ensure_ascii=False)
         self.assertNotIn('classical arabic', dumped)
         self.assertNotIn('[Intro', dumped)
+        # Advisory duration prior is attached, with a wide range and no gate.
+        dp = plan.get('duration_prior') or {}
+        self.assertEqual(dp.get('basis'), 'arabic_letters_with_harakat')
+        self.assertGreater(dp.get('char_count') or 0, 0)
+        self.assertGreater(dp.get('estimate_seconds') or 0, 0)
+        lo, hi = dp['usual_range_seconds']
+        self.assertLessEqual(lo, hi)
+        self.assertIn('توصية', dp.get('note', ''))
 
     def test_scaffold_44_line_sample_if_present(self):
         sample = ROOT / 'local_workspace' / 'ajam_f9cb7bf5.txt'

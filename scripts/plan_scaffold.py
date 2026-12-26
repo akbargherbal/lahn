@@ -24,6 +24,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import abclib  # noqa: E402
+import duration_prior  # noqa: E402
 
 VERSION = 1
 
@@ -76,7 +77,8 @@ def _section_from_tag(tag_line: str) -> tuple[str, str]:
 
 def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
                        bpm: int = 90, title: str = '',
-                       min_midi: int = 40, max_midi: int = 96) -> dict:
+                       min_midi: int = 40, max_midi: int = 96,
+                       refs_dir: str | None = None) -> dict:
     meter = str(meter or '4/4').replace(' ', '')
     try:
         if abclib.meter_ticks(meter) <= 0:
@@ -131,6 +133,10 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
     }
     if not plan['title']:
         plan.pop('title')
+    try:
+        plan['duration_prior'] = duration_prior.estimate_text(text, refs_dir=refs_dir)
+    except (OSError, ValueError):
+        pass
     return plan
 
 

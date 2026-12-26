@@ -683,11 +683,14 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'block_sha256': hashlib.sha256(block_text.encode('utf-8')).hexdigest(),
         })
     text = '\n'.join(out_lines) + '\n'
-    line_helper._validate_abc(text)
+    parsed_out = line_helper._validate_abc(text)
     n_lines = len(manifest_lines)
     full_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'full_bank')
     partial_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'partial_bank')
     free_lines = sum(1 for r in manifest_lines if r['source'] == 'free')
+    total_ticks = int(parsed_out.get('total_ticks') or 0)
+    out_bpm = parsed_out.get('bpm') or bpm
+    nominal_duration_s = round((total_ticks / 8.0) * 60.0 / float(out_bpm), 2) if out_bpm else None
     manifest = {
         'format': 'lahn-plan-manifest-v2',
         'plan': {
@@ -707,6 +710,10 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'full_bank_line_share': full_bank_lines / n_lines if n_lines else 0.0,
             'partial_bank_line_share': partial_bank_lines / n_lines if n_lines else 0.0,
             'free_line_share': free_lines / n_lines if n_lines else 0.0,
+            'bpm': out_bpm,
+            'total_ticks_32': total_ticks,
+            'beats_quarters': round(total_ticks / 8.0, 3),
+            'nominal_duration_s': nominal_duration_s,
         },
     }
     return text, manifest

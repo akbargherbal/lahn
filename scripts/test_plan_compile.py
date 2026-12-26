@@ -84,6 +84,11 @@ class PlanCompileTest(unittest.TestCase):
         self.assertEqual(man['summary']['free_lines'], 1)
         self.assertAlmostEqual(man['summary']['full_bank_line_share'], 2 / 3)
         self.assertAlmostEqual(man['summary']['free_line_share'], 1 / 3)
+        # Exact nominal duration from compiled work.abc ticks and BPM.
+        self.assertEqual(man['summary']['bpm'], 96)
+        self.assertGreater(man['summary']['total_ticks_32'], 0)
+        expected_s = round((man['summary']['total_ticks_32'] / 8.0) * 60.0 / 96.0, 2)
+        self.assertAlmostEqual(man['summary']['nominal_duration_s'], expected_s, places=2)
 
         l1, l2, l3 = man['lines']
         # line 1: exact card data, cadence applied backward from override 60
@@ -152,6 +157,10 @@ class PlanCompileTest(unittest.TestCase):
             self.assertEqual(cp.returncode, 0, cp.stderr)
             self.assertEqual(rep['status'], 'accepted')
             self.assertEqual(rep['n_structural_errors'], 0)
+            self.assertIn('duration_s', rep['metrics'])
+            self.assertGreater(rep['metrics']['duration_s'], 0)
+            self.assertEqual(rep['metrics']['pitch_span_semitones'],
+                             rep['metrics']['midi_max'] - rep['metrics']['midi_min'])
 
     def test_register_transposition_and_target_mean(self):
         plan = base_plan()

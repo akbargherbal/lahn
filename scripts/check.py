@@ -989,6 +989,12 @@ def check_score(text: str, thresholds_doc: dict,
 
         # ---- مقاييس الحيوية والتحذيرات ----
         metrics = abclib.liveliness_metrics(parsed)
+        midis = [int(e['midi']) for e in events]
+        metrics['pitch_span_semitones'] = (max(midis) - min(midis)) if midis else 0
+        bpm_val = parsed.get('bpm')
+        if bpm_val:
+            metrics['duration_s'] = round(
+                (float(parsed.get('total_ticks') or 0) / 8.0) * 60.0 / float(bpm_val), 2)
         warnings = evaluate_warnings(parsed, metrics, thresholds_doc)
         if warnings:
             _group_warning_details(parsed, warnings)
@@ -1050,7 +1056,11 @@ def _unreadable_report(filename: str | None, code: str, message: str, exit_code:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description='فاحص سكور «لحن» (ABC + w:)')
+    ap = argparse.ArgumentParser(
+        description='فاحص سكور «لحن» (ABC + w:)',
+        epilog=('مصطلحات المقاييس: range_semitones = p95−p05 لطبقات النوتات '
+                '(ليس المدى الكامل)؛ pitch_span_semitones = أعلى نغمة − أدنى نغمة؛ '
+                'duration_s = المدة الاسمية من التكات والسرعة.'))
     ap.add_argument('score', help='ملف ABC المراد فحصه')
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'), help='ملف العتبات')
     ap.add_argument('--maqam', default=None, help='اسم مقام لملاحظة ناعمة فقط (kurd/hijaz/ajam/nahawand)')
