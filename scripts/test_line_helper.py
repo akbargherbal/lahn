@@ -181,6 +181,39 @@ class LineHelperTest(unittest.TestCase):
             self.assertEqual(got['tier'], 'C')
             self.assertEqual(got['ref'], 'yt_v1')
 
+    def test_standard_rest_convention(self):
+        base = {
+            'meter': '4/4', 'key': 'C', 'section': 'verse',
+            'notes': [{'midi': 60, 'dur_16': 4}],
+            'tokens': ['لا'],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            # one full-bar leading rest -> Z (not lowercase z)
+            doc = dict(base, start_rest_16=16)
+            cp = run_cli('format-line', '--spec', str(_spec(doc, Path(tmp))))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            music = [ln for ln in cp.stdout.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+            self.assertTrue(music.startswith('Z|'), music)
+            self.assertTrue(abclib.read_abc(cp.stdout, strict=True, require_lyrics=True).get('ok'))
+
+            # two full-bar rests coalesce to Z2
+            doc = dict(base, start_rest_16=32)
+            cp = run_cli('format-line', '--spec', str(_spec(doc, Path(tmp))))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            music = [ln for ln in cp.stdout.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+            self.assertTrue(music.startswith('Z2|'), music)
+            parsed = abclib.read_abc(cp.stdout, strict=True, require_lyrics=True)
+            self.assertTrue(parsed.get('ok'))
+            self.assertEqual(parsed['events'][0]['start'], 64)
+
+            # partial rest inside a bar stays lowercase; trailing pad stays lowercase
+            doc = dict(base, start_rest_16=4)
+            cp = run_cli('format-line', '--spec', str(_spec(doc, Path(tmp))))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            music = [ln for ln in cp.stdout.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+            self.assertTrue(music.startswith('z8C'), music)
+            self.assertNotIn('Z', music)
+
     def test_adapt_phrase_rejects_bad_token_count(self):
         doc = {'semitones': 0, 'tokens': ['وَ']}
         with tempfile.TemporaryDirectory() as tmp:

@@ -113,6 +113,10 @@ def _render_items(items: list[tuple], meter: str, key: str) -> list[str]:
 
     def add_rest(dur: int):
         nonlocal cur_len
+        if cur_len == 0 and dur == bar_ticks:
+            # سكتة مازورة كاملة تُكتب Z (معيار ABC)؛ تُدمج المتتالية إلى ZN لاحقًا
+            bars.append('Z')
+            return
         tok = 'z' if dur == 1 else f'z{dur}'
         cur.append(tok)
         cur_len += dur
@@ -159,7 +163,20 @@ def _render_items(items: list[tuple], meter: str, key: str) -> list[str]:
         flush()
     if not bars:
         raise HelperError('لا توجد نغمات لكتابتها.')
-    return bars
+    # دمج سكتات المازورات الكاملة المتتالية: Z + Z -> Z2
+    merged: list[str] = []
+    zrun = 0
+    for b in bars:
+        if b == 'Z':
+            zrun += 1
+            continue
+        if zrun:
+            merged.append('Z' if zrun == 1 else f'Z{zrun}')
+            zrun = 0
+        merged.append(b)
+    if zrun:
+        merged.append('Z' if zrun == 1 else f'Z{zrun}')
+    return merged
 
 
 def _validate_abc(text: str) -> dict:
