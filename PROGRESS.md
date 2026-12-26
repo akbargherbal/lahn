@@ -1,6 +1,6 @@
-# Progress — v0.2.2
+# Progress — v0.2.3
 
-- **Last item:** W7 release v0.2.2
-- **Next item:** none (released)
+- **Last item:** W0 baseline, branch, push
+- **Next item:** W1 duration prior and exact duration
 - **Suite:** all green
 - **Open questions:** none
