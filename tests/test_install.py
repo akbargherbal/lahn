@@ -104,7 +104,7 @@ class InstallTests(unittest.TestCase):
                     'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
-                    'docs/خطة-تصدير-YuE2-والتحقق.md'):
+                    'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md'):
             self.assertIn(rel, listed)
         for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
                     'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl'):

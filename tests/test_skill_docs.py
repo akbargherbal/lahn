@@ -53,6 +53,19 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("لا تجعل تعليق الأصل قسمًا", text)
         self.assertNotIn("تحسّها منسوخة", text)
 
+    def test_worked_example_doc_complete(self):
+        p = BASE / "docs" / "مثال-كامل.md"
+        self.assertTrue(p.is_file())
+        text = p.read_text(encoding="utf-8")
+        for phrase in ["plan_scaffold.py", "plan_worksheet.py", "plan_compile.py",
+                       "verify_provenance.py", "yue2_export.py", "check.py",
+                       "--compare", "melisma.positions", "target_last_midi",
+                       "work.abc", "score.abc", "full_bank", "duration_prior"]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+        self.assertIn('"template": [2,1,2,2,2,2,1,4]', text)
+        self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
+
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
         for phrase in ["عقد المدخلات", "سكتات كاملة فقط", "تعليقات الأصل", "Z|"]:

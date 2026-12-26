@@ -23,6 +23,7 @@ ALLOWLIST=(
   docs/المكتبي-والاسترجاع.md
   docs/منهج-التكييف-والبنك.md
   docs/خطة-تصدير-YuE2-والتحقق.md
+  docs/مثال-كامل.md
   scripts/abclib.py
   scripts/retrieve.py
   scripts/check.py
