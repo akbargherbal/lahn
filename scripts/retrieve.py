@@ -638,6 +638,7 @@ class Bank:
         self.ref_group: dict[str, str] = {}
         self.blueprint_sections: dict[str, list[dict]] = {}
         self.tier_counts: Counter = Counter()
+        self._pattern_cache: dict[str, str] = {}
 
         allowed_refs = None
         if split == 'build':
@@ -690,6 +691,24 @@ class Bank:
                     self.tier_counts[tier] += 1
                     if c.get('ref') and c.get('lyric_group_id') and c['ref'] not in self.ref_group:
                         self.ref_group[c['ref']] = c['lyric_group_id']
+
+    def pattern_for(self, card: dict) -> str:
+        """نمط طويل/قصير تقريبي من نص البطاقة (كاش لكل بطاقة)."""
+        cid = card.get('id')
+        if cid in self._pattern_cache:
+            return self._pattern_cache[cid]
+        text = card.get('text') or ''
+        pat = ''
+        if isinstance(text, str) and text.strip():
+            for tok in abclib.syllabify_tokens(text):
+                w = abclib.syllable_weight(tok)
+                if w == 'long':
+                    pat += 'L'
+                elif w == 'short':
+                    pat += 'S'
+        if cid is not None:
+            self._pattern_cache[cid] = pat
+        return pat
 
     def used_info(self, used_ids: list[str]) -> dict:
         cards = [self.by_id[i] for i in used_ids if i in self.by_id]
@@ -756,6 +775,18 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
             if t not in tiers:
                 tiers.append(t)
         n['tiers'] = tiers or None
+    raw_pat = n.get('pattern') or n.get('syllable_pattern')
+    if isinstance(raw_pat, (list, tuple)):
+        raw_pat = ''.join(str(x) for x in raw_pat)
+    if raw_pat is not None:
+        pat = str(raw_pat).strip().upper()
+        pat = pat.replace('طويل', 'L').replace('قصير', 'S')
+        pat = ''.join(ch for ch in pat if ch in 'LS')
+        n['pattern'] = pat or None
+    else:
+        n['pattern'] = None
+    mode = str(n.get('candidate_mode') or '').strip().lower()
+    n['diverse'] = bool(n.get('diverse')) or mode in ('diverse', 'unranked', 'five')
     n['used'] = _norm_used(n)
     seen_raw = n.get('seen')
     n['seen'] = _norm_used({'used': seen_raw}) if seen_raw is not None else []
@@ -826,6 +857,15 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
 # ---------------------------------------------------------------------------
 # 5) درجات المطابقة حسب النوع (0..1) + أسباب + «وش تعدّل»
 # ---------------------------------------------------------------------------
+def _pattern_similarity(have: str, want: str) -> float:
+    if not have or not want:
+        return 0.0
+    m = min(len(have), len(want))
+    same = sum(1 for i in range(m) if have[i] == want[i])
+    len_pen = abs(len(have) - len(want)) / max(len(have), len(want))
+    return _clamp01((same / max(1, m)) * (1.0 - 0.5 * len_pen))
+
+
 class Scorer:
     def __init__(self, bank: Bank):
         self.bank = bank
@@ -975,6 +1015,13 @@ class Scorer:
             acc.add(0.08, sim, f"المليسما {a} قريبة من {t}", f"المليسما {a} والمطلوب {t}")
             if a != t:
                 adj.append(f"أدخل/أخرج مليسما ليصير عددها {t} (حاليًا {a}).")
+        if need.get('pattern'):
+            have_pat = self.bank.pattern_for(c)
+            sim = _pattern_similarity(have_pat, need['pattern'])
+            acc.add(0.15, sim, f"نمط الطويل/القصير التقريبي يوافق المطلوب ({sim * 100:.0f}%)",
+                    f"نمط الطويل/القصير التقريبي {have_pat[:16]}… لا يوافق المطلوب إلا {sim * 100:.0f}%")
+            if sim < 0.6:
+                adj.append("أعد توزيع المقاطع الطويلة/القصيرة على خطوات الكنتور بحسب النبر.")
         if need.get('entry'):
             want = need['entry']; sim = 1.0 if f.get('entry') == want else 0.2
             acc.add(0.10, sim, f"الدخول {ENTRY_AR.get(want, want)} مطابق", f"الدخول {ENTRY_AR.get(f.get('entry'), f.get('entry'))} والمطلوب {ENTRY_AR.get(want, want)}")
@@ -1090,6 +1137,13 @@ class Scorer:
             acc.add(0.07, sim, f"المليسما {a} قريبة من {t}", f"المليسما {a} والمطلوب {t}")
             if a != t:
                 adj.append(f"أدخل/أخرج مليسما ليصير عددها {t} (حاليًا {a}).")
+        if need.get('pattern'):
+            have_pat = self.bank.pattern_for(c)
+            sim = _pattern_similarity(have_pat, need['pattern'])
+            acc.add(0.15, sim, f"نمط الطويل/القصير التقريبي يوافق المطلوب ({sim * 100:.0f}%)",
+                    f"نمط الطويل/القصير التقريبي لا يوافق المطلوب إلا {sim * 100:.0f}%")
+            if sim < 0.6:
+                adj.append("أعد توزيع المقاطع الطويلة/القصيرة على لحمة المقتطف بحسب النبر.")
         live = self.live.phrase_live(f)
         acc.add(0.22, live, f"حيوية المقتطف: مدى {f.get('range_semitones')} نصف تون، قفزات >4 {float(f.get('leap_gt4_share', 0) or 0) * 100:.0f}%، أربطة مازورة {f.get('n_barline_ties')}",
                 f"حيوية المقتطف {live * 100:.0f}% (مدى {f.get('range_semitones')})")
@@ -1387,6 +1441,34 @@ class Librarian:
             selected.append(cand)
         return selected
 
+    def _select_diverse(self, pool, k: int) -> list[dict]:
+        """اختيار بلا ترتيب درجات: يفضّل الأقوى ثم يباعد بين المرشحين في النمط/الدخول/الشكل/المصدر."""
+        def attrs(p):
+            c = p['_card']
+            f = c.get('features') or {}
+            return (p.get('_pattern') or self.bank.pattern_for(c),
+                    str(f.get('entry') or ''), str(f.get('shape') or ''),
+                    str(c.get('ref') or ''))
+        def dist(a, b):
+            return sum(1 for x, y in zip(attrs(a), attrs(b)) if x != y)
+        selected = []
+        remaining = sorted(pool, key=lambda p: (-p['_adjusted'], p['_order']))
+        while remaining and len(selected) < k:
+            if not selected:
+                pick = remaining.pop(0)
+            else:
+                scored = []
+                for i, cand in enumerate(remaining):
+                    mind = min(dist(cand, s) for s in selected)
+                    scored.append((mind, cand['_adjusted'] - cand['_order'] * 1e-9, -i, i, cand))
+                best = max(scored, key=lambda x: (x[0] >= 2, x[0], x[1]))
+                if best[0] == 0:
+                    # لا يوجد مرشح مختلف فعلًا: لا نكرر الشكل نفسه
+                    break
+                pick = remaining.pop(best[3])
+            selected.append(pick)
+        return selected
+
     def group(self, unit_type: str, need: dict, top: int, used_info: dict, query_index: int = 0) -> dict:
         used_ids = {x.get('id') for x in used_info['cards']}
         group = {
@@ -1434,11 +1516,21 @@ class Librarian:
             group['note'] = 'لا توجد بطاقات مطابقة للشروط في البنك الحالي.'
             return group
         k = min(top, len(pool))
-        picked = self._select(pool, k, unit_type, None)
+        if need.get('diverse') and unit_type in ('contour', 'phrase'):
+            picked = self._select_diverse(pool, k)
+            group['mode'] = 'diverse_unranked'
+        else:
+            picked = self._select(pool, k, unit_type, None)
         out = []
         for p in picked:
             c = p['_card']
             cand = self._public_card(c, p, unit_type, need)
+            if need.get('diverse') and unit_type in ('contour', 'phrase'):
+                why_txt = '؛ '.join(cand.get('why') or [])[:220]
+                cand.pop('score', None)
+                cand.pop('fit_score', None)
+                cand['reason'] = why_txt or 'مرشح مختلف في النمط/الدخول/الشكل/المصدر.'
+                cand['pattern'] = self.bank.pattern_for(c)
             out.append(cand)
         group['candidates'] = out
         group['n_eligible'] = len(pool)

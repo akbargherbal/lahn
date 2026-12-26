@@ -30,6 +30,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 import retrieve as R  # noqa: E402
+import abclib  # noqa: E402
 
 VERSION = 1
 TMP_DEFAULT = Path('/tmp/opencode/retrieve_test')
@@ -464,6 +465,38 @@ def main(argv=None) -> int:
         build_tiers=dict(c_build.tier_counts))
 
     # ------------------------------------------------------------------
+    # 4b) بطاقة تجريبية: استرجاع واعٍ بالنمط + خمسة مرشحين متنوعين بلا درجات رقمية
+    sample_cts = bank.by_type['contour'][:20]
+    full5 = 0
+    distinct_ok = True
+    unranked_ok = True
+    reason_ok = True
+    for ct in sample_cts:
+        txt = ct.get('text') or ''
+        pat = ''.join('L' if abclib.syllable_weight(t) == 'long' else 'S'
+                      for t in abclib.syllabify_tokens(txt))
+        nsyl = len(abclib.syllabify_tokens(txt))
+        resp = lib.retrieve({'type': 'contour', 'n_syllables': nsyl, 'pattern': pat,
+                             'top': 5, 'diverse': True})
+        cs = resp['groups'][0]['candidates']
+        if len(cs) == 5:
+            full5 += 1
+        attrs = {(c.get('pattern'), c.get('features', {}).get('entry'),
+                  c.get('features', {}).get('shape'), c.get('ref')) for c in cs}
+        if len(attrs) != len(cs):
+            distinct_ok = False
+        if any('score' in c or 'fit_score' in c for c in cs):
+            unranked_ok = False
+        if any(not c.get('reason') for c in cs):
+            reason_ok = False
+    add('poetry_search_five_diverse_for_most_lines', full5 >= 16, full5=full5, n=20)
+    add('poetry_search_candidates_distinct', distinct_ok)
+    add('poetry_search_unranked_no_numeric_score', unranked_ok)
+    add('poetry_search_has_reason', reason_ok)
+    r_default_ct = lib.retrieve({'type': 'contour', 'n_syllables': 10, 'top': 4})
+    add('poetry_search_default_leaves_scores',
+        all('score' in c and 'fit_score' in c for c in r_default_ct['groups'][0]['candidates']))
+
     # 5) الإصلاح: خريطة 16 كودًا، حدود الرد، تعديلات السياق
     # ------------------------------------------------------------------
     all_codes = ['rhythm_top3_dominant', 'rhythm_top1_dominant', 'rhythm_template_run',
