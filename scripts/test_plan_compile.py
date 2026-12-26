@@ -362,6 +362,61 @@ class PlanCompileTest(unittest.TestCase):
             self.assertIn('[tier C; yt_v1]', text)
             self.assertEqual(row['source'], 'full_bank')
 
+    def test_entry_rest_carried_from_cards_and_override(self):
+        RT_REST = 'rt:00360'          # 8 notes, first_rest_mode_16 = 2
+        CT_GAP = 'ct:ref_039:L37'     # 8 notes, gap_before_16 = 13
+        plan = base_plan()
+        line = plan['lines'][0]
+        line['rhythm'] = {'card': RT_REST}
+        line['contour'] = {'card': CT_GAP, 'start_midi': 60}
+        line.pop('entry_rest_16', None)
+        text, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['transforms']['entry_rest_16'], 2)
+        self.assertEqual(row['transforms']['entry_rest'],
+                         {'value': 2, 'source': 'rhythm_card', 'override': False,
+                          'card': RT_REST})
+        music = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+        self.assertTrue(music.startswith('z4'), music[:12])
+
+        # rhythm first rest 0 -> carry contour gap
+        plan['lines'][0]['rhythm'] = {'card': RT}
+        _text, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['transforms']['entry_rest_16'], 13)
+        self.assertEqual(row['transforms']['entry_rest'],
+                         {'value': 13, 'source': 'contour_card', 'override': False,
+                          'card': CT_GAP})
+        music = [ln for ln in _text.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+        self.assertTrue(music.startswith('z'), music[:12])
+
+        # explicit value wins and is marked as override
+        plan['lines'][0]['entry_rest_16'] = 4
+        _text, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['transforms']['entry_rest_16'], 4)
+        self.assertEqual(row['transforms']['entry_rest'],
+                         {'value': 4, 'source': 'explicit', 'override': True,
+                          'card': None})
+
+        # explicit zero also wins over card carry
+        plan['lines'][0]['entry_rest_16'] = 0
+        _text, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['transforms']['entry_rest_16'], 0)
+        self.assertTrue(row['transforms']['entry_rest']['override'])
+        music = [ln for ln in _text.splitlines() if ln.strip() and not ln.startswith(('%', 'w:', 'X:', 'T:', 'M:', 'L:', 'Q:', 'K:', '#'))][0]
+        self.assertFalse(music.startswith('z'), music[:12])
+
+    def test_verify_provenance_reports_entry_rest(self):
+        import verify_provenance as VP  # noqa: WPS433
+        plan = base_plan()
+        text, _man = P.compile_plan(plan, BANK)
+        rep = VP.verify(text, plan, BANK)
+        row = rep['lines'][0]
+        self.assertEqual(row['entry_rest']['value'], 4)
+        self.assertTrue(row['entry_rest']['override'])
+
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)

@@ -287,10 +287,18 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             raise PlanError(f'line {line_no}: rhythm مطلوب (كائن فيه card أو template/ Durations).')
         if not isinstance(contour, dict):
             raise PlanError(f'line {line_no}: contour مطلوب (card أو steps + start_midi).')
+        entry_explicit = ('entry_rest_16' in ldoc) or ('start_rest_16' in ldoc)
+        entry_req = ldoc.get('entry_rest_16', ldoc.get('start_rest_16', 0))
         entry_rest_16 = _int_value(
-            ldoc.get('entry_rest_16', ldoc.get('start_rest_16', 0)),
-            f'line {line_no}: entry_rest_16', minimum=0)
+            entry_req, f'line {line_no}: entry_rest_16', minimum=0)
+        entry_detail = {
+            'value': entry_rest_16,
+            'source': 'explicit' if entry_explicit else 'none',
+            'override': bool(entry_explicit),
+            'card': None,
+        }
         transforms['entry_rest_16'] = entry_rest_16
+        transforms['entry_rest'] = entry_detail
 
         # Rhythm (durations in 1/16)
         rhythm_fit = str(rhythm.get('fit') or 'strict')
@@ -298,10 +306,12 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         rcard_id = rhythm.get('card')
         rcard_present = rcard_id is not None and str(rcard_id).strip() != ''
         card_durs = None
+        r_feat = None
         if rcard_present:
             rcard = _card(cards, str(rcard_id).strip(), 'rhythm_template', line_no)
             cards_used['rhythm'] = rcard['id']
-            card_durs = (rcard.get('features') or {}).get('template')
+            r_feat = rcard.get('features') or {}
+            card_durs = r_feat.get('template')
             if card_durs is not None and not isinstance(card_durs, list):
                 card_durs = None
         explicit_durs = rhythm.get('durs_16', rhythm.get('template'))
@@ -353,10 +363,12 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         ccard_id = contour.get('card')
         ccard_present = ccard_id is not None and str(ccard_id).strip() != ''
         card_steps = None
+        c_feat = None
         if ccard_present:
             ccard = _card(cards, str(ccard_id).strip(), 'contour', line_no)
             cards_used['contour'] = ccard['id']
-            card_steps = (ccard.get('features') or {}).get('steps')
+            c_feat = ccard.get('features') or {}
+            card_steps = c_feat.get('steps')
             if card_steps is not None and not isinstance(card_steps, list):
                 card_steps = None
         explicit_steps = contour.get('steps')
@@ -400,6 +412,27 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 components['contour'] = 'explicit'
                 contour_effect = _fit_effect(steps, steps, 'manual')
         transforms['contour_fit_effect'] = contour_effect
+        if not entry_explicit:
+            rf = r_feat if isinstance(r_feat, dict) else {}
+            cf = c_feat if isinstance(c_feat, dict) else {}
+            r_rest = _int_value(rf.get('first_rest_mode_16') or 0,
+                                f'line {line_no}: rhythm first_rest_mode_16', minimum=0)
+            c_gap = _int_value(cf.get('gap_before_16') or 0,
+                               f'line {line_no}: contour gap_before_16', minimum=0)
+            c_off = _int_value(cf.get('entry_offset_16') or 0,
+                               f'line {line_no}: contour entry_offset_16', minimum=0)
+            if r_rest > 0:
+                entry_rest_16 = r_rest
+                entry_detail.update({'value': entry_rest_16, 'source': 'rhythm_card',
+                                     'card': cards_used.get('rhythm')})
+            elif c_gap > 0 or c_off > 0:
+                entry_rest_16 = c_gap if c_gap > 0 else c_off
+                entry_detail.update({'value': entry_rest_16, 'source': 'contour_card',
+                                     'card': cards_used.get('contour')})
+            else:
+                entry_rest_16 = 0
+                entry_detail.update({'value': 0, 'source': 'none'})
+        transforms['entry_rest_16'] = entry_rest_16
         pitches = [start_midi]
         for st in steps:
             pitches.append(pitches[-1] + st)

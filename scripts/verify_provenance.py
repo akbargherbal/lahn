@@ -99,6 +99,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
                 'rhythm': transforms.get('rhythm_fit_effect'),
                 'contour': transforms.get('contour_fit_effect'),
             },
+            'entry_rest': transforms.get('entry_rest'),
             'verified': ok,
             'provenance': mline.get('provenance'),
         })
