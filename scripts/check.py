@@ -664,7 +664,7 @@ def _groups_from_sidecar(sidecar: dict | None, events: list[dict]) -> list[dict]
         if a < 0 or b <= a or b > len(events):
             return None
         groups.append({'idx': i, 'tokens': list(g.get('tokens') or []),
-                       'event_start': a, 'event_end': b})
+                       'event_start': a, 'event_end': b, 'line': g.get('line')})
     return groups
 
 
@@ -871,6 +871,308 @@ def _by_line_report(parsed: dict, warnings: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------------------
 # 4) الفحص الكامل
 # ---------------------------------------------------------------------------
+def _authoring_line_sections(text: str) -> dict[int, str]:
+    """Map `w:` line numbers to the current `% section:` label (authoring mode)."""
+    sections: dict[int, str] = {}
+    current = 'unknown'
+    for i, raw in enumerate(text.splitlines(), 1):
+        s = raw.strip()
+        if not s:
+            continue
+        if s.startswith('%'):
+            m = re.match(r'^%\s*section\s*:\s*(.+)$', s, re.I)
+            if m:
+                current = ' '.join(m.group(1).split()) or 'unknown'
+            continue
+        if s.startswith('w:'):
+            sections[i] = current
+    return sections
+
+
+def _native_event_sections(text: str, parsed: dict, labels: list | None) -> list[str | None]:
+    """Map events to native section labels using the Vocal block spans."""
+    events = parsed.get('events', [])
+    bars = parsed.get('bars', [])
+    out: list[str | None] = [None] * len(events)
+    if not labels:
+        return out
+    for idx, (start_bar, n_bars) in enumerate(_native_group_spans(text)):
+        if idx >= len(labels):
+            break
+        label = str(labels[idx])
+        if start_bar < 0 or start_bar >= len(bars) or n_bars <= 0:
+            continue
+        end_bar = min(len(bars), start_bar + n_bars)
+        t0 = int(bars[start_bar]['start'])
+        t1 = int(bars[end_bar - 1]['start']) + int(bars[end_bar - 1]['len'])
+        for i, e in enumerate(events):
+            if t0 <= int(e['start']) < t1:
+                out[i] = label
+    return out
+
+
+def _mean(vals: list[float]) -> float | None:
+    return round(sum(vals) / len(vals), 2) if vals else None
+
+
+def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
+                       native_summary: dict | None = None) -> dict:
+    """Named, explicit comparisons for the final delivery check (advisory only)."""
+    events = parsed.get('events', [])
+    groups = parsed.get('lyric_groups', [])
+    line_map = _event_line_map(parsed)
+    line_sections_map = {} if is_native else _authoring_line_sections(text)
+    native_sec_labels = (native_summary or {}).get('section_labels') if is_native else None
+    event_sec = (_native_event_sections(text, parsed, native_sec_labels)
+                 if is_native else None)
+    group_rows = []
+    for gi, g in enumerate(groups):
+        a, b = int(g.get('event_start', 0)), int(g.get('event_end', 0))
+        es = events[max(0, a):min(b, len(events))]
+        if not es:
+            continue
+        if is_native:
+            label = next((event_sec[i] for i in range(max(0, a), min(b, len(events)))
+                          if event_sec and event_sec[i]), 'unknown')
+        else:
+            label = line_sections_map.get(g.get('line'), 'unknown')
+        line_no = g.get('line')
+        pitches = [int(e['midi']) for e in es]
+        group_rows.append({
+            'group': gi + 1, 'line': line_no, 'section': label,
+            'event_start': max(0, a), 'event_end': min(b, len(events)),
+            'n_notes': len(es), 'mean_midi': _mean(pitches),
+            'min_midi': min(pitches), 'max_midi': max(pitches),
+            'events': es, 'tokens': list(g.get('tokens') or []),
+        })
+
+    # Section blocks: merge consecutive line groups with the same label.
+    blocks = []
+    for row in group_rows:
+        if blocks and blocks[-1]['section'] == row['section']:
+            blk = blocks[-1]
+            blk['group_end'] = row['group']
+            blk['n_lines'] += 1
+            blk['n_notes'] += row['n_notes']
+            blk['_pitch_vals'].extend(int(e['midi']) for e in row['events'])
+        else:
+            blocks.append({
+                'section': row['section'], 'group_start': row['group'],
+                'group_end': row['group'], 'n_lines': 1,
+                'n_notes': row['n_notes'],
+                '_pitch_vals': [int(e['midi']) for e in row['events']],
+            })
+    section_blocks = []
+    for idx, blk in enumerate(blocks, 1):
+        vals = blk.pop('_pitch_vals')
+        section_blocks.append({
+            'index': idx, 'section': blk['section'],
+            'group_start': blk['group_start'], 'group_end': blk['group_end'],
+            'n_lines': blk['n_lines'], 'n_notes': len(vals),
+            'mean_midi': _mean(vals), 'min_midi': min(vals), 'max_midi': max(vals),
+        })
+
+    # Section means by unique label (note-weighted).
+    by_label: dict[str, list[int]] = {}
+    for row in group_rows:
+        by_label.setdefault(row['section'], []).extend(int(e['midi']) for e in row['events'])
+    section_means = [
+        {'section': label, 'n_notes': len(vals), 'mean_midi': _mean(vals),
+         'min_midi': min(vals), 'max_midi': max(vals)}
+        for label, vals in sorted(by_label.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    ]
+
+    # Peak vs rest: chorus/hook/peak labels vs everything else; plus highest block.
+    def is_peak_label(label: str) -> bool:
+        lab = str(label or '').strip().lower()
+        return lab in {'chorus', 'hook', 'peak'} or lab.startswith('chorus')
+    peak_vals = [int(e['midi']) for row in group_rows if is_peak_label(row['section'])
+                 for e in row['events']]
+    rest_vals = [int(e['midi']) for row in group_rows if not is_peak_label(row['section'])
+                 for e in row['events']]
+    peak_comp = None
+    if peak_vals and rest_vals:
+        pm, rm = _mean(peak_vals), _mean(rest_vals)
+        peak_comp = {
+            'peak_sections': sorted({r['section'] for r in group_rows if is_peak_label(r['section'])}),
+            'peak_n_notes': len(peak_vals), 'peak_mean_midi': pm,
+            'rest_n_notes': len(rest_vals), 'rest_mean_midi': rm,
+            'difference_semitones': round(pm - rm, 2),
+            'peak_is_higher': pm > rm,
+        }
+    highest_block = None
+    if section_blocks:
+        hb = max(section_blocks, key=lambda b: (b['mean_midi'], b['n_notes']))
+        h_vals = [int(e['midi']) for row in group_rows
+                  if row['group'] >= hb['group_start'] and row['group'] <= hb['group_end']
+                  for e in row['events']]
+        other_vals = [int(e['midi']) for row in group_rows
+                      if not (row['group'] >= hb['group_start'] and row['group'] <= hb['group_end'])
+                      for e in row['events']]
+        highest_block = {
+            'index': hb['index'], 'section': hb['section'],
+            'mean_midi': hb['mean_midi'], 'n_notes': len(h_vals),
+            'others_n_notes': len(other_vals),
+            'others_mean_midi': _mean(other_vals),
+            'difference_semitones': (round(hb['mean_midi'] - _mean(other_vals), 2)
+                                     if other_vals else None),
+        }
+
+    # Adjacent openings: first up to 4 pitches -> interval signature.
+    open_sigs = []
+    for row in group_rows:
+        es = row['events']
+        if len(es) < 2:
+            open_sigs.append(None)
+            continue
+        seg = [int(e['midi']) for e in es[:4]]
+        sig = tuple(seg[i + 1] - seg[i] for i in range(len(seg) - 1))
+        open_sigs.append((row['group'], row.get('line'), sig))
+    adj_pairs = []
+    adj_evaluated = 0
+    for a, b in zip(open_sigs, open_sigs[1:]):
+        if a is None or b is None:
+            continue
+        adj_evaluated += 1
+        if a[2] == b[2]:
+            adj_pairs.append({
+                'group_a': a[0], 'line_a': a[1], 'group_b': b[0], 'line_b': b[1],
+                'interval_signature': list(a[2]),
+            })
+    adjacent_openings = {
+        'definition': ('first up to 4 sounding notes of each line: tuple of consecutive '
+                       'MIDI interval differences (no durations); pairs with fewer than '
+                       '2 notes are skipped'),
+        'evaluated_pairs': adj_evaluated,
+        'similar_count': len(adj_pairs),
+        'similar_share': abclib._r(len(adj_pairs) / adj_evaluated) if adj_evaluated else 0.0,
+        'pairs': adj_pairs,
+    }
+
+    # Repeated length-4 motif signatures (pitch, 1/16 duration) with line numbers.
+    sig_map: dict[tuple, list] = collections.defaultdict(list)
+    for row in group_rows:
+        es = row['events']
+        sigs = [(int(e['midi']), abclib._q16(e['dur'])) for e in es]
+        for i in range(max(0, len(sigs) - 3)):
+            sig = tuple(sigs[i:i + 4])
+            sig_map[sig].append({'group': row['group'], 'line': row.get('line'),
+                                 'event': row['event_start'] + i})
+    repeated = []
+    for sig, locs in sig_map.items():
+        if len(locs) < 2:
+            continue
+        repeated.append({
+            'signature': [[p, d] for p, d in sig],
+            'count': len(locs), 'locations': locs[:12],
+        })
+    repeated.sort(key=lambda r: (-r['count'], r['signature']))
+    motif_repeats = {
+        'definition': ('exact 4-note windows (MIDI pitch + 1/16 duration) inside each '
+                       'line; repeated signatures listed with locations'),
+        'exact3_max_repeat': None, 'exact4_max_repeat': None, 'exact5_max_repeat': None,
+        'repeated_windows': repeated[:10],
+    }
+
+    # Cadence distribution (final sounding pitch class per line).
+    cad = collections.Counter()
+    for row in group_rows:
+        cad[int(row['events'][-1]['midi']) % 12] += 1
+    n_lines = len(group_rows)
+    cadence_distribution = {
+        'definition': 'final sounding pitch class per lyric line',
+        'n_lines': n_lines,
+        'by_pitch_class': [
+            {'pc': pc, 'count': cnt, 'share': abclib._r(cnt / n_lines)}
+            for pc, cnt in sorted(cad.items(), key=lambda kv: (-kv[1], kv[0]))
+        ] if n_lines else [],
+    }
+
+    # Duration and range.
+    all_midis = [int(e['midi']) for e in events]
+    bpm = parsed.get('bpm')
+    total_ticks = float(parsed.get('total_ticks') or 0)
+    duration = {
+        'bpm': bpm,
+        'total_ticks_32': int(total_ticks),
+        'beats_quarters': round(total_ticks / 8.0, 3),
+        'nominal_duration_s': (round((total_ticks / 8.0) * 60.0 / float(bpm), 2)
+                               if bpm else None),
+        'definition': 'sum of bars/rests/notes in the parsed score divided by BPM',
+    }
+    span = (max(all_midis) - min(all_midis)) if all_midis else 0
+    p95p05 = (round(abclib.percentile(all_midis, 95) - abclib.percentile(all_midis, 5), 2)
+              if all_midis else None)
+    vocal_range = {
+        'min_midi': min(all_midis) if all_midis else None,
+        'max_midi': max(all_midis) if all_midis else None,
+        'span_semitones': span,
+        'p95_p05_semitones': p95p05,
+        'practical_guidance': ('لمغنٍ واحد يُستحسن غالبًا مدى قريب من 18–24 نصف تون '
+                               '(استرشاد فقط؛ الحد الصارم بقي 40–96).'),
+        'wide_for_one_singer': span > 24,
+    }
+
+    # Prosody heuristic: approximate long syllable on a below-line-median duration.
+    long_count = 0
+    pro_issues = []
+    for row in group_rows:
+        es = row['events']
+        durs = [int(e['dur']) for e in es]
+        if not durs:
+            continue
+        med = sorted(durs)[len(durs) // 2]
+        toks = row.get('tokens') or []
+        for idx, e in enumerate(es):
+            tok = toks[idx] if idx < len(toks) else e.get('lyric')
+            if abclib.syllable_weight(tok) != 'long':
+                continue
+            long_count += 1
+            if int(e['dur']) < med:
+                pro_issues.append({
+                    'line': row.get('line'), 'group': row['group'],
+                    'bar': _bar_of_event(parsed, row['event_start'] + idx),
+                    'syllable': tok, 'dur_16': abclib._q16(e['dur']),
+                    'line_median_16': abclib._q16(med),
+                })
+    prosody = {
+        'definition': ('approximate long syllable (contains a long-vowel letter, sukun '
+                       'or shadda) placed on a note shorter than the line median duration'),
+        'long_syllable_count': long_count,
+        'long_on_short_note_count': len(pro_issues),
+        'share_of_long': (abclib._r(len(pro_issues) / long_count)
+                          if long_count else 0.0),
+        'positions': pro_issues[:30],
+        'positions_truncated': max(0, len(pro_issues) - 30),
+        'note': 'تقدير تقريبي للعروض، استرشادي فقط وليس تحذيرًا أو بوابة.',
+    }
+
+    return {
+        'definition_notes': {
+            'section_mean': 'note-weighted mean MIDI; blocks merge consecutive lines with the same label',
+            'peak_vs_rest': 'peak = sections labelled chorus/hook/peak; difference = peak mean − rest mean',
+            'highest_block': 'block with the highest note-weighted mean, compared with all notes outside it',
+            'adjacent_openings': adjacent_openings['definition'],
+            'motif_repeats': motif_repeats['definition'],
+            'cadence_distribution': cadence_distribution['definition'],
+            'duration': duration['definition'],
+            'vocal_range': 'span = max MIDI − min MIDI; p95_p05 is the older range_semitones metric',
+            'prosody': prosody['definition'],
+        },
+        'section_blocks': section_blocks,
+        'section_means': section_means,
+        'peak_vs_rest': peak_comp,
+        'highest_block': highest_block,
+        'adjacent_openings': adjacent_openings,
+        'motif_repeats': motif_repeats,
+        'cadence_distribution': cadence_distribution,
+        'duration': duration,
+        'vocal_range': vocal_range,
+        'prosody': prosody,
+        'advisory_only': True,
+    }
+
+
 def _fingerprint(metrics: dict, thresholds_doc: dict) -> dict:
     d = thresholds_doc['distributions_build_only']
 
@@ -904,7 +1206,8 @@ def _headline(status: str, n_errors: int, n_warnings: int) -> str:
 def check_score(text: str, thresholds_doc: dict,
                 maqam: str | None = None,
                 filename: str | None = None, native: bool | None = None,
-                sidecar: dict | None = None, include_by_line: bool = False) -> dict:
+                sidecar: dict | None = None, include_by_line: bool = False,
+                include_compare: bool = False) -> dict:
     """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية.
 
     native=None auto-detects the exact native two-voice header; native=True forces
@@ -1037,6 +1340,13 @@ def check_score(text: str, thresholds_doc: dict,
     if include_by_line:
         report['by_line'] = _by_line_report(parsed, warnings) if (
             parsed is not None and parsed.get('ok') and parsed.get('events')) else []
+    if include_compare and parsed is not None and parsed.get('ok') and parsed.get('events'):
+        comp = _comparison_report(
+            parsed, text, is_native=is_native,
+            native_summary=(native_validation or {}).get('summary'))
+        for k in ('exact3_max_repeat', 'exact4_max_repeat', 'exact5_max_repeat'):
+            comp['motif_repeats'][k] = (metrics or {}).get(k)
+        report['comparison'] = comp
     return report
 
 
@@ -1067,6 +1377,8 @@ def main(argv=None) -> int:
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
     ap.add_argument('--sidecar', default=None, help='ملف sidecar لربط الأسطر في فحص YuE2 الأصلي')
     ap.add_argument('--by-line', action='store_true', help='أضف جدول تشخيص لكل سطر (عدد، طبقة، قفلة، قوالب، سكتات، تكرار)')
+    ap.add_argument('--compare', action='store_true',
+                    help='أضف تقرير مقارنات بتعريفات صريحة (أقسام، ذروة، افتتاحيات، موتيف، قفلات، مدة، مدى، نبر)')
     ap.add_argument('--native', action='store_true', help='فرض فحص صيغة YuE2 الأصلية ثنائية الصوت')
     ap.add_argument('--compact', action='store_true', help='اطبع JSON بلا تنسيق')
     args = ap.parse_args(argv)
@@ -1099,7 +1411,8 @@ def main(argv=None) -> int:
 
     rep = check_score(text, tdoc, maqam=args.maqam,
                       filename=str(score_path), native=True if args.native else None,
-                      sidecar=sidecar, include_by_line=args.by_line)
+                      sidecar=sidecar, include_by_line=args.by_line,
+                      include_compare=args.compare)
     _emit(rep, args)
     return int(rep['exit_code'])
 

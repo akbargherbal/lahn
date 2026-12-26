@@ -97,6 +97,36 @@ def syllabify_tokens(text: str) -> list[str]:
     return tokens
 
 
+_LONG_VOWEL_LETTERS = set('اوىآي')
+
+
+def syllable_weight(token: str | None) -> str | None:
+    """تقدير تقريبي لثقل المقطع: long أو short (أو None لرمز المليسما `_`).
+
+    heuristic فقط للتقرير الاسترشادي: المقطع طويل إن احتوى حرف مدّ ساكنًا
+    (ا/و/ي/ى/آ بلا حركة) أو سكونًا/شدة. ليس تحليل عروض دقيقًا ولا بوابة.
+    """
+    if token is None:
+        return None
+    s = str(token).strip()
+    if not s or s == '_':
+        return None
+    units: list[str] = []
+    i = 0
+    while i < len(s):
+        j = i + 1
+        while j < len(s) and s[j] in MARKS:
+            j += 1
+        units.append(s[i:j])
+        i = j
+    for u in units:
+        if len(u) == 1 and u in _LONG_VOWEL_LETTERS:
+            return 'long'
+    if any('\u0652' in u or '\u0651' in u for u in units):
+        return 'long'
+    return 'short'
+
+
 def count_syllables(word: str) -> int:
     """عدد المقاطع = الحركات (فتحة/ضمة/كسرة/تنوين) + حروف المدّ (آ)."""
     return sum(1 for ch in word if ch in VOWELS) + word.count(MADDA)

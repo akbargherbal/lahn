@@ -161,6 +161,27 @@ class PlanCompileTest(unittest.TestCase):
             self.assertGreater(rep['metrics']['duration_s'], 0)
             self.assertEqual(rep['metrics']['pitch_span_semitones'],
                              rep['metrics']['midi_max'] - rep['metrics']['midi_min'])
+            self.assertNotIn('comparison', rep)
+            cp2 = subprocess.run(
+                [sys.executable, str(HERE / 'check.py'), str(work),
+                 '--compact', '--compare'],
+                capture_output=True, text=True, encoding='utf-8', timeout=120)
+            rep2 = json.loads(cp2.stdout)
+            self.assertEqual(cp2.returncode, 0, cp2.stderr)
+            comp = rep2['comparison']
+            self.assertTrue(comp['advisory_only'])
+            self.assertEqual(len(comp['section_blocks']), 2)  # verse, chorus
+            self.assertEqual(comp['section_blocks'][0]['section'], 'verse')
+            self.assertIn('adjacent_openings', comp)
+            self.assertEqual(comp['adjacent_openings']['definition'],
+                             comp['definition_notes']['adjacent_openings'])
+            self.assertIn('peak_vs_rest', comp)
+            self.assertEqual(comp['duration']['nominal_duration_s'],
+                             rep2['metrics']['duration_s'])
+            self.assertEqual(comp['vocal_range']['span_semitones'],
+                             rep2['metrics']['pitch_span_semitones'])
+            self.assertIn('prosody', comp)
+            self.assertNotIn('comparison_warning', rep2)
 
     def test_register_transposition_and_target_mean(self):
         plan = base_plan()
