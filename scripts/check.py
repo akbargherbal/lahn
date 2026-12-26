@@ -936,10 +936,11 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
                           if event_sec and event_sec[i]), 'unknown')
         else:
             label = line_sections_map.get(g.get('line'), 'unknown')
-        line_no = g.get('line')
+        line_no = gi + 1
+        source_line = g.get('line')
         pitches = [int(e['midi']) for e in es]
         group_rows.append({
-            'group': gi + 1, 'line': line_no, 'section': label,
+            'group': gi + 1, 'line': line_no, 'source_line': source_line, 'section': label,
             'event_start': max(0, a), 'event_end': min(b, len(events)),
             'n_notes': len(es), 'mean_midi': _mean(pitches),
             'min_midi': min(pitches), 'max_midi': max(pitches),
@@ -1027,7 +1028,7 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
             continue
         seg = [int(e['midi']) for e in es[:4]]
         sig = tuple(seg[i + 1] - seg[i] for i in range(len(seg) - 1))
-        open_sigs.append((row['group'], row.get('line'), sig))
+        open_sigs.append((row['group'], row.get('line'), sig, row.get('source_line')))
     adj_pairs = []
     adj_evaluated = 0
     for a, b in zip(open_sigs, open_sigs[1:]):
@@ -1036,7 +1037,8 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
         adj_evaluated += 1
         if a[2] == b[2]:
             adj_pairs.append({
-                'group_a': a[0], 'line_a': a[1], 'group_b': b[0], 'line_b': b[1],
+                'group_a': a[0], 'line_a': a[1], 'source_line_a': a[3],
+                'group_b': b[0], 'line_b': b[1], 'source_line_b': b[3],
                 'interval_signature': list(a[2]),
             })
     adjacent_openings = {
@@ -1057,6 +1059,7 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
         for i in range(max(0, len(sigs) - 3)):
             sig = tuple(sigs[i:i + 4])
             sig_map[sig].append({'group': row['group'], 'line': row.get('line'),
+                                 'source_line': row.get('source_line'),
                                  'event': row['event_start'] + i})
     repeated = []
     for sig, locs in sig_map.items():
@@ -1130,7 +1133,8 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
             long_count += 1
             if int(e['dur']) < med:
                 pro_issues.append({
-                    'line': row.get('line'), 'group': row['group'],
+                    'line': row.get('line'), 'source_line': row.get('source_line'),
+                    'group': row['group'],
                     'bar': _bar_of_event(parsed, row['event_start'] + idx),
                     'syllable': tok, 'dur_16': abclib._q16(e['dur']),
                     'line_median_16': abclib._q16(med),

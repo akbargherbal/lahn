@@ -187,6 +187,44 @@ class PlanCompileTest(unittest.TestCase):
             self.assertIn('prosody', comp)
             self.assertNotIn('comparison_warning', rep2)
 
+    def test_native_compare_locations_use_lyric_line_numbers(self):
+        plan = base_plan()
+        # long syllable on a short first note so prosody reports at line 1
+        plan['lines'][0]['rhythm']['durs_16'] = [1, 2, 2, 2, 2, 2, 2, 2]
+        text, _ = P.compile_plan(plan, BANK)
+        with tempfile.TemporaryDirectory(prefix='compare_lines_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            work = td / 'work.abc'
+            work.write_text(text, encoding='utf-8')
+            score = td / 'score.abc'
+            side = td / 'score.sidecar.json'
+            cp_exp = subprocess.run(
+                [sys.executable, str(HERE / 'yue2_export.py'), str(work),
+                 '-o', str(score), '--sidecar', str(side)],
+                capture_output=True, text=True, encoding='utf-8', timeout=120)
+            self.assertEqual(cp_exp.returncode, 0, cp_exp.stderr)
+            cp = subprocess.run(
+                [sys.executable, str(HERE / 'check.py'), str(score),
+                 '--sidecar', str(side), '--compare', '--compact'],
+                capture_output=True, text=True, encoding='utf-8', timeout=120)
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            comp = json.loads(cp.stdout)['comparison']
+            n_lines = 3
+            pros = comp['prosody']['positions']
+            self.assertTrue(pros)
+            for pos in pros:
+                self.assertGreaterEqual(pos['line'], 1)
+                self.assertLessEqual(pos['line'], n_lines)
+                self.assertIn('source_line', pos)
+            for pair in comp['adjacent_openings']['pairs']:
+                self.assertTrue(1 <= pair['line_a'] <= n_lines)
+                self.assertTrue(1 <= pair['line_b'] <= n_lines)
+                self.assertIn('source_line_a', pair)
+            for win in comp['motif_repeats']['repeated_windows']:
+                for loc in win['locations']:
+                    self.assertTrue(1 <= loc['line'] <= n_lines)
+                    self.assertIn('source_line', loc)
+
     def test_register_transposition_and_target_mean(self):
         plan = base_plan()
         plan['lines'] = [plan['lines'][0]]
