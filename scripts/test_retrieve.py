@@ -236,6 +236,28 @@ def main(argv=None) -> int:
         and any('أعد توزيع 12' in a for a in near_top['adjust']),
         top=near_top['id'], fit=near_top['fit_score'], adjust=near_top['adjust'][:2])
 
+    # exact_len: rhythm_template يطابق line_notes و contour يطابق n_notes، ويرفض الناقص.
+    r_rex = lib.retrieve({'type': 'rhythm_template', 'n_syllables': 8,
+                          'line_notes': 8, 'exact_len': True, 'top': 5})
+    rex_g = r_rex['groups'][0]
+    rex_ok = bool(rex_g['candidates']) and all(
+        (c['features'].get('n_notes') or len(c['features'].get('template') or [])) == 8
+        for c in rex_g['candidates'])
+    add('exact_len_rhythm_only_matches', rex_ok,
+        n=len(rex_g['candidates']), lengths=[c['features'].get('n_notes') for c in rex_g['candidates']])
+    r_cex = lib.retrieve({'type': 'contour', 'n_notes': 8, 'exact_len': True, 'top': 4})
+    cex_cs = r_cex['groups'][0]['candidates']
+    cex_ok = bool(cex_cs) and all((c['features'].get('n_notes') or (len(c['features'].get('steps') or []) + 1)) == 8
+                                  for c in cex_cs)
+    add('exact_len_contour_only_matches', cex_ok,
+        n=len(cex_cs), lengths=[c['features'].get('n_notes') for c in cex_cs])
+    bad_exact = False
+    try:
+        lib.retrieve({'type': 'rhythm_template', 'n_syllables': 8, 'exact_len': True})
+    except R.NeedError:
+        bad_exact = True
+    add('exact_len_needs_line_notes', bad_exact)
+
     # خط (سطر): حصص rhythm + contour معًا = top، وكلاهما يذكر المقاطع
     r_line = lib.retrieve({'type': 'line', 'role': 'peak', 'energy': 0.8, 'n_syllables': 14})
     line_types = [g['unit_type'] for g in r_line['groups']]

@@ -37,6 +37,7 @@
   top (يُحصر 3..5؛ مجموع بطاقات الرد ≤ top في line وrepair),
   needs([...]) مع batch: عدة حاجات سطر تُستجاب معًا بتنويع عبر الطلب,
   split(all|build), exclude_refs, exclude_groups,
+  exact_len(bool) مع rhythm_template(line_notes) أو contour(n_notes) لإرجاع المطابق طوله فقط,
   warnings([{code,...}] أو ["code"]) مع repair، locations([{line,bar},...]) مع repair
   (تُعاد في الرد)، context({...}) سياق إضافي للإصلاح.
 
@@ -817,16 +818,23 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
         v = _num(n.get(k))
         if v is not None:
             n[k] = v
-    for k in ('n_lines', 'n_sections', 'n_syllables', 'n_notes', 'bar_notes', 'n_melisma', 'n_melisma_end'):
+    for k in ('n_lines', 'n_sections', 'n_syllables', 'n_notes', 'bar_notes', 'line_notes',
+              'n_melisma', 'n_melisma_end'):
         v = _int(n.get(k))
         if v is not None:
             n[k] = v
-    for k in ('final_long', 'melisma_end', 'has_leap', 'repeated', 'avoid_same_end', 'positive_gap_only'):
+    for k in ('final_long', 'melisma_end', 'has_leap', 'repeated', 'avoid_same_end', 'positive_gap_only',
+              'exact_len'):
         if k in n and n[k] is not None:
             n[k] = bool(n[k]) if not isinstance(n[k], str) else n[k].strip().lower() in ('1', 'true', 'yes', 'نعم', 'صح')
     # n_notes لطلب الإيقاع المنفرد يعني عدد نوتات المازورة
     if n['type'] == 'rhythm_template' and 'bar_notes' not in n and 'n_notes' in n:
         n['bar_notes'] = n['n_notes']
+    if n.get('exact_len'):
+        if n['type'] == 'rhythm_template' and n.get('line_notes') is None:
+            raise NeedError('exact_len مع rhythm_template يحتاج line_notes (عدد نوتات الشطر).')
+        if n['type'] == 'contour' and n.get('n_notes') is None:
+            raise NeedError('exact_len مع contour يحتاج n_notes.')
     # warnings للإصلاح
     if n['type'] == 'repair':
         raw = n.get('warnings')
@@ -1355,6 +1363,19 @@ class Librarian:
             return False
         if allowed_tiers and str(c.get('tier', 'A')).upper() not in allowed_tiers:
             return False
+        if need.get('exact_len'):
+            if unit_type == 'rhythm_template' and need.get('line_notes') is not None:
+                actual = _int(f.get('n_notes'))
+                if actual is None:
+                    actual = len(f.get('template') or [])
+                if actual != need['line_notes']:
+                    return False
+            elif unit_type == 'contour' and need.get('n_notes') is not None:
+                actual = _int(f.get('n_notes'))
+                if actual is None:
+                    actual = len(f.get('steps') or []) + 1
+                if actual != need['n_notes']:
+                    return False
         if unit_type == 'cadence' and need.get('avoid_same_end') and _norm_end_dir(f.get('end_move')) == 'same':
             return False
         if unit_type == 'breath' and need.get('positive_gap_only') and _norm_category(f.get('category')) == 'legato':
@@ -1816,6 +1837,7 @@ class Librarian:
             'role': n.get('role'), 'end_role': n.get('end_role'), 'energy': n.get('energy'),
             'shape': n.get('shape'), 'entry': n.get('entry'),
             'n_syllables': n.get('n_syllables'), 'n_notes': n.get('n_notes'), 'n_lines': n.get('n_lines'),
+            'line_notes': n.get('line_notes'), 'exact_len': bool(n.get('exact_len')),
             'top': n['top'], 'split': n['split'],
             'used_count': len(n['used']), 'used_phrase_count': len(used_info['phrase_ids']),
             'seen_count': len(n.get('seen') or []),

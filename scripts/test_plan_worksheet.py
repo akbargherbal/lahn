@@ -106,6 +106,36 @@ class PlanWorksheetTest(unittest.TestCase):
                         self.assertEqual(r['source_len' if key == 'rhythm' else 'steps_len'],
                                          r[req_key])
 
+    def test_exact_preference_default_and_off(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        self.assertTrue(rep['header']['exact_len'])
+        for line in rep['lines']:
+            self.assertEqual(line['exact_preference']['rhythm'], 'exact')
+            self.assertEqual(line['exact_preference']['contour'], 'exact')
+            self.assertTrue(all(r['fit']['mode'] == 'exact' for r in line['rhythm']))
+            self.assertTrue(all(r['fit']['mode'] == 'exact' for r in line['contour']))
+        rep_off = W.run_worksheet(dict(base_doc(), exact_len=False), self.bank)
+        self.assertFalse(rep_off['header']['exact_len'])
+        self.assertEqual({l['exact_preference']['rhythm'] for l in rep_off['lines']}, {'off'})
+        self.assertTrue(any(r['fit']['mode'] != 'exact'
+                            for l in rep_off['lines'] for r in l['rhythm']))
+
+    def test_exact_preference_falls_back_when_no_exact_card(self):
+        real = R.Librarian.retrieve
+
+        def fake_retrieve(self, need, top_override=None, top_max=R.TOP_MAX):
+            if need.get('exact_len'):
+                return {'status': 'ok', 'groups': [{'unit_type': need.get('type'), 'candidates': []}],
+                        'notes': []}
+            return real(self, need, top_override=top_override, top_max=top_max)
+
+        with mock.patch.object(R.Librarian, 'retrieve', fake_retrieve):
+            rep = W.run_worksheet(base_doc(), self.bank)
+        for line in rep['lines']:
+            self.assertEqual(line['exact_preference']['rhythm'], 'fallback')
+            self.assertEqual(line['exact_preference']['contour'], 'fallback')
+            self.assertTrue(line['rhythm'] and line['contour'])
+
     def test_legal_start_ranges_stay_in_bounds(self):
         rep = W.run_worksheet(base_doc(), self.bank)
         checked = 0

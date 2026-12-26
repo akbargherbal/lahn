@@ -5,6 +5,8 @@
 تعطي لكل سطر مقاطعَه وعدد نواته المطلوب (مع المليسما)، ثم:
   - مرشحي قوالب إيقاع من المكتبي مع طول القالب/المطلوب وأثر الملاءمة (exact/trim/tile) ومعاينة المدد،
   - مرشحي كنتور مع طول الخطوات/المطلوب وأثر الملاءمة، ونطاق بدء الطبقة القانوني داخل المدى،
+  - يفضّل افتراضيًا البطاقات المطابقة لطول الشطر (إيقاعًا وكنتورًا)، فإن لم توجد عاد للمرشحين الأقرب
+    وسجّل ذلك في exact_preference؛ لا يختار الأداة بطاقة.
     وأقرب بداية لنهاية السطر السابق إن أعطيت، ومدى نغمة النهاية،
   - مرشحي قفلة مع النغمة الأخيرة/المقطع الناتج من نغمة نهاية مرجعية أو target_last_midi.
 لا تختار الأداة بطاقة ولا نغمة ولا موضع مليسما، ولا ترتّب حسب التحذيرات أو جمال مفترض،
@@ -284,6 +286,11 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     max_midi = _int_value(doc.get('max_midi', PC.line_helper.VOCAL_MAX), 'max_midi')
     if min_midi > max_midi:
         raise WorksheetError('min_midi يجب أن يكون <= max_midi.')
+    exact_pref_raw = doc.get('exact_len', True)
+    if isinstance(exact_pref_raw, str):
+        exact_preference = exact_pref_raw.strip().lower() not in ('0', 'false', 'no', 'off', 'لا')
+    else:
+        exact_preference = bool(exact_pref_raw)
     raw_used = doc.get('used') or []
     if not isinstance(raw_used, list):
         raise WorksheetError('used يجب أن تكون قائمة.')
@@ -295,6 +302,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     header = {
         'meter': meter, 'key': key, 'bpm': bpm,
         'min_midi': min_midi, 'max_midi': max_midi,
+        'exact_len': exact_preference,
         'default_section': doc.get('default_section'),
     }
     header_tiers = doc.get('tiers')
@@ -331,15 +339,24 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             base['role'] = p['role']
 
         rhythm_need = dict(base, type='rhythm_template', meter=meter,
-                           n_syllables=len(p['syllables']))
+                           n_syllables=len(p['syllables']), line_notes=p['n_notes'])
         contour_need = dict(base, type='contour', n_notes=p['n_notes'])
         cadence_need = dict(base, type='cadence')
         for k in ('end_move', 'final_long', 'melisma_end'):
             if p[k] is not None:
                 cadence_need[k] = p[k]
 
-        r_resp = lib.retrieve(rhythm_need)
-        c_resp = lib.retrieve(contour_need)
+        def _retrieve_pref(need: dict) -> tuple[dict, str]:
+            if not exact_preference:
+                return lib.retrieve(need), 'off'
+            resp = lib.retrieve(dict(need, exact_len=True))
+            has = any((g.get('candidates') or []) for g in (resp.get('groups') or []))
+            if has:
+                return resp, 'exact'
+            return lib.retrieve(need), 'fallback'
+
+        r_resp, r_pref = _retrieve_pref(rhythm_need)
+        c_resp, c_pref = _retrieve_pref(contour_need)
         d_resp = lib.retrieve(cadence_need)
         rhythm_rows = [
             _rhythm_row(c, p['n_notes'], used_set)
@@ -390,6 +407,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'cadence': cadence_rows,
             'cadence_preview_basis': basis,
             'preview_reference_last_pitch': reference_last,
+            'exact_preference': {'rhythm': r_pref, 'contour': c_pref},
             'notes': [
                 'rhythm/contour previews are display-only tilings/trims; write an explicit '
                 'template/steps override in the plan to accept an adaptation.',
@@ -409,6 +427,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'header': {
             'meter': meter, 'key': key, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
+            'exact_len': exact_preference,
         },
         'n_lines': len(out_lines),
         'lines': out_lines,
@@ -440,6 +459,8 @@ def main(argv=None) -> int:
     ap.add_argument('--tiers', default=None, help='فلتر طبقات البطاقات: A/B/C أو قائمة بفواصل')
     ap.add_argument('--independent', action='store_true',
                     help='لا تورّث seen بين الأسطر')
+    ap.add_argument('--no-exact-preference', action='store_true',
+                    help='لا تفضّل البطاقات المطابقة لطول الشطر (السلوك القديم)')
     ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--brief', action='store_true',
@@ -464,6 +485,9 @@ def main(argv=None) -> int:
         if args.tiers is not None:
             doc = dict(doc)
             doc['tiers'] = args.tiers
+        if args.no_exact_preference:
+            doc = dict(doc)
+            doc['exact_len'] = False
         top_override = None
         if args.top is not None:
             top_override = _int_value(args.top, '--top', minimum=1)
