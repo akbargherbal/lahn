@@ -1,7 +1,7 @@
 # Implementation Plan — v0.3.1: faster, honest, exact-length plans
 
 **Date:** 2026-12-26
-**Status:** approved and in progress
+**Status:** implemented and released in v0.3.1
 **Base:** `main` at `19cfbc9`; version 0.3.1 (from 0.3.0)
 **Source:** owner review of `local_workspace/v030_output.zip` and `llm_feedback.md` (one 44-line Ajam trial)
 **One sentence:** Make the worksheet prefer cards that already match the line length, remove a proven slowness bug, and report bank use honestly; no new gate and no automatic melody choice.
@@ -179,8 +179,8 @@ Add these to `docs/DECISIONS.md` at release.
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|
-| 2026-12-26 | Worksheet asks for exact-length rhythm/contour cards first with automatic per-type fallback; opt-out available; no automatic choice. | approved |
-| 2026-12-26 | Cache used/seen/exclude lookups in retrieve without changing scores or results. | approved |
-| 2026-12-26 | Report note-based bank shares; length-changed cycle is `bank_adapted`; keep old source labels for compatibility. | approved |
-| 2026-12-26 | `--compare` locations use 1-based lyric line numbers; keep `source_line`. | approved |
-| 2026-12-26 | Do not add auto selector, metric-chasing helpers, motif inserter or fixed style tables in v0.3.1. | approved |
+| 2026-12-26 | Worksheet asks for exact-length rhythm/contour cards first with automatic per-type fallback; opt-out available; no automatic choice. | accepted by owner |
+| 2026-12-26 | Cache used/seen/exclude lookups in retrieve without changing scores or results. | accepted by owner |
+| 2026-12-26 | Report note-based bank shares; length-changed cycle is `bank_adapted`; keep old source labels for compatibility. | accepted by owner |
+| 2026-12-26 | `--compare` locations use 1-based lyric line numbers; keep `source_line`. | accepted by owner |
+| 2026-12-26 | Do not add auto selector, metric-chasing helpers, motif inserter or fixed style tables in v0.3.1. | accepted by owner |

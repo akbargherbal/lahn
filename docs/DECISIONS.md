@@ -42,3 +42,8 @@
 | 2026-12-26 | Standard rest convention: lowercase `z` inside bars, `Z` full-bar, `ZN` multi-bar, final bar `Z`. | accepted by owner |
 | 2026-12-26 | Own pilot features stay opt-in until owner listening at checkpoints; no randomness for variety. | accepted by owner |
 | 2026-12-26 | v0.3.0 ships item 4 fixes and opt-in pilots for items 3, 2, 5 and 1; default workflow unchanged, no pilot promoted yet. | accepted by owner |
+| 2026-12-26 | Worksheet asks for exact-length rhythm/contour cards first with automatic per-type fallback; opt-out available; no automatic choice. | accepted by owner |
+| 2026-12-26 | Cache used/seen/exclude lookups in retrieve without changing scores or results. | accepted by owner |
+| 2026-12-26 | Report note-based bank shares; length-changed cycle is `bank_adapted`; keep old source labels for compatibility. | accepted by owner |
+| 2026-12-26 | `--compare` locations use 1-based lyric line numbers; keep `source_line`. | accepted by owner |
+| 2026-12-26 | Do not add auto selector, metric-chasing helpers, motif inserter or fixed style tables in v0.3.1. | accepted by owner |

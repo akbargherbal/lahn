@@ -1,6 +1,6 @@
 # فهرس الوثائق
 
-**الإصدار الحالي:** v0.3.0 (2026-12-26) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.3.0.md`.
+**الإصدار الحالي:** v0.3.1 (2026-12-26) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.3.1.md`.
 **البداية السريعة للوكيل:** `SKILL.md` (المصدر التشغيلي الوحيد).
 
 ## الوثائق الأساسية السارية
@@ -26,7 +26,7 @@
 خطط المشروع والإصدارات المنفذة في `docs/archive/`:
 
 - الخطة الأصلية للمشروع: `docs/archive/PLAN-master.md` (مؤرشفة؛ تحتوي قرارات قديمة).
-- خطط الإصدارات: `PLAN-v0.1.1.md`، `PLAN-v0.2.0.md`، `PLAN-v0.2.1.md`، `PLAN-v0.2.2.md`، `PLAN-v0.2.3.md`، `PLAN-v0.3.0.md`.
+- خطط الإصدارات: `PLAN-v0.1.1.md`، `PLAN-v0.2.0.md`، `PLAN-v0.2.1.md`، `PLAN-v0.2.2.md`، `PLAN-v0.2.3.md`، `PLAN-v0.3.0.md`، `PLAN-v0.3.1.md`.
 - موجز دراسة الجدوى الأصلي: `feasibility-study-brief-improving-the-lahn-skill.md`.
 
 ## تقارير الاختبار

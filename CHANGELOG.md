@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.3.1 — 2026-12-26
+
+Fixes the three main friction points from the owner review of the v0.3.0 trial: mismatched card lengths, slow worksheet runs with long `used` lists, and misleading provenance labels. No warning threshold, blocking gate, phrase cap, or mechanical-only rule changed; no automatic melody selector was added.
+
+### Exact-length cards first
+- `retrieve.py`: new optional `exact_len` (with `line_notes` for `rhythm_template`, `n_notes` for `contour`) returns only cards whose note count matches exactly; query echoes the fields.
+- `plan_worksheet.py`: asks for exact-length rhythm and contour cards first using each line's required note count, retries that type alone on no match, and records `exact_preference: {rhythm, contour} = exact|fallback|off`. Opt out with `exact_len: false` or `--no-exact-preference`. Still read-only and chooses nothing.
+
+### Speed
+- `retrieve.py`: `used`/`seen` card-id sets and explicit `avoid_templates`/`used_templates` set are built once per request instead of per candidate; exclude sets are normalized once. Results and scores are unchanged. A local worksheet run with 1,200 `used` ids now takes ~0.1 s.
+
+### Honest bank shares
+- `plan_compile.py`: `fit: "cycle"` that changes length is recorded as `bank_adapted` (not `bank`). Each line now reports `bank_rhythm_share`, `bank_pitch_share`, and `bank_note_share` (notes whose duration and pitch both come from bank-derived components); the summary reports note-weighted shares and `mean_line_bank_note_share`.
+- `verify_provenance.py`: mirrors the new per-line and summary shares; old source labels remain for compatibility.
+- Docs define the shares and state that `partial_bank` alone can come from a 3-note cadence card; `manual_provenance_unverified` means only header prose is unchecked.
+
+### Comparison line numbers
+- `check.py --compare`: `line`, `line_a`/`line_b`, and motif locations now use 1-based lyric line numbers 1..N; the original ABC/sidecar line is kept as `source_line` where available. No metric definition changed.
+
+### Docs and example
+- `SKILL.md`: exact-length preference and one-pass worksheet rule, strict card-length contract, 16 units = one 4/4 bar, `fit: "cycle"` labeling, 0–3 phrases, provenance recorded in `plan.provenance`, global re-selection is not local repair, `--compare` is reviewed not treated as a gate, and share/flag meanings.
+- `docs/مثال-كامل.md`: updated to the new worksheet exact rows and honest provenance output (the example's explicit lists are `free`/`partial_bank` with shares 0, not `full_bank`); music unchanged.
+
+### Tests
+All 18 suites green: `test_retrieve.py` 71/71 + 25 CLI, `test_plan_worksheet.py` 14/14, `test_plan_compile.py` 16/16, `test_verify_provenance.py` 5/5, `test_check.py`, `test_phase4b.py`, `test_yue2.py` 52/52, `test_line_helper.py`, `test_plan_scaffold.py`, `test_duration_prior.py`, `test_intake_c.py`, `test_bank_c.py`, `test_yt500_lyrics.py`, `test_copy_guard.py`, `test_usage_log.py`, `test_lines_pilot.py`, `tests/test_install.py` 9/9, `tests/test_skill_docs.py` 7/7.
+
+
 ## v0.3.0 — 2026-12-26
 
 Fixes the five measured defects from item 4 of the feasibility study and adds four opt-in pilots (items 3, 2, 5, 1). Default workflow, warning thresholds, gates, phrase cap, and mechanical-only rule are unchanged. Item 6 (maqam conversion) is dropped: direct target-maqam writing already works.
