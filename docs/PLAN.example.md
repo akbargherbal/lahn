@@ -34,7 +34,7 @@ Measured on <date>: test command `<command>`, result <passed / skipped / failed,
 
 ## 4. Workstreams
 
-W0 is always baseline and branch. The last one is always release.
+W0 is always baseline and branch. The last one is always release and merges the release branch into `main`.
 
 ### W<n> — <name> (P<priority>)
 
@@ -45,12 +45,13 @@ W0 is always baseline and branch. The last one is always release.
 
 ## 5. Housekeeping: checkpoints, pushes, resume
 
-- **Names:** branch `release/<version>`, baseline tag `pre-<version>`, release tag `v<version>`.
+- **Names:** branch `release/<version>`, target branch `main`, baseline tag `pre-<version>`, release tag `v<version>`.
 - **Start:** check push access; never print or save tokens. Commit a dirty tree as `baseline`, branch, tag, push.
 - **Commits:** one per workstream item, as `W<n>: <item> [suite: <result>]`. Push after every commit; unpushed means not done.
 - **Tests:** a red intermediate commit must name the expected failures and why. Each workstream ends green.
 - **Progress:** update `PROGRESS.md` in the same commit: last item, next item, suite result, open questions.
 - **Resume:** `git fetch`, read `git log --oneline -20` and `PROGRESS.md`, run the suite, continue at `Next`.
+- **Final merge:** when the last workstream is green and tagged, merge `release/<version>` into `main` (fast-forward when possible), push `main` and the tag, and verify both point at the release commit. The owner always trials from `main`; an unmerged release is not done.
 - **History:** no force-push, squash or rebase of a shared branch. Fix mistakes with a new commit.
 - **Push fails:** say so, keep committing, and after each step save a `git bundle create <path> --all`.
 - **Generated output:** do not commit it, except: <list or none>.
@@ -77,6 +78,7 @@ W0 is always baseline and branch. The last one is always release.
 - [ ] <one checkable result per workstream>
 - [ ] Full suite is green and changed docs are reread.
 - [ ] Version and changelog updated, plan archived in `docs/archive/`, release tagged.
+- [ ] `release/<version>` merged into `main` and pushed; `main` and the release tag point at the release commit.
 - [ ] Every step pushed; `PROGRESS.md` is current.
 
 ## 9. Decision rows
