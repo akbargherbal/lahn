@@ -88,6 +88,22 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn('"template": [2,1,2,2,2,2,1,4]', text)
         self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
 
+    def test_v031_clarity_terms(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ["exact_preference", "bank_note_share", "16 وحدة = مازورة 4/4",
+                       "0–3 مقتطفات", "plan.json", "ليست إصلاحًا محليًا"]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["bank_rhythm_share", "bank_pitch_share", "bank_note_share",
+                       "exact_preference", "bank_adapted"]:
+            with self.subTest(doc_phrase=phrase):
+                self.assertIn(phrase, method)
+        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        for phrase in ["exact_preference", "bank_note_share", "partial_bank_lines"]:
+            with self.subTest(example_phrase=phrase):
+                self.assertIn(phrase, example)
+
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
         for phrase in ["عقد المدخلات", "سكتات كاملة فقط", "تعليقات الأصل", "Z|"]:
