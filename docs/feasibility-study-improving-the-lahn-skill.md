@@ -226,7 +226,7 @@ If the owner wants reuse of reference lines in other maqams, convert one short s
 
 ### Recommendation
 
-**Drop automatic conversion for now.** Keep the current soft-scale check and direct target-maqam writing. Run the small listening experiment only if the owner specifically wants to reuse reference lines in the other maqams; do not integrate a converter before listening evidence.
+**Dropped by owner decision (2026-12-26).** The agent already writes directly in Kurd, Ajam and Hijaz through the normal bank and checker (three of the five phase4b scores did this with 0 out-of-scale notes). Conversion was only ever about reusing reference melodies across maqams, not about the agent being able to deliver a non-Nahawand score. Keep the soft-scale check and direct writing; revisit only if listening shows direct writing sounds wrong.
 
 ---
 
@@ -239,7 +239,7 @@ If the owner wants reuse of reference lines in other maqams, convert one short s
 | 3. Short plan + post-join review | Better climax/breathing/joins with little extra token cost | Small–medium | Agent may skip it; benefit is musical and unproven | Medium–high on feasibility, low on quality proof | Experiment first |
 | 4. Remove hidden/damaging behaviour | Fixes confirmed defects; trustworthy provenance, cleaner results, simpler skill | Small–medium | Test/fixture churn; rest-convention and trimming mistakes | High (defects measured) | Build |
 | 5. Dataset-wide checks | Stops repeats and exact copies; measurable usage; controls cost | Medium | Cross-session storage, permissions, caps starving bank, concurrency | Medium | Experiment first with local ledger/guard |
-| 6. Maqam conversion | Could unlock references for Kurd/Hijaz/Ajam | Medium–high if built | Changes 19–37% of notes and many endings; quality unknown; scale check is not proof | Low on quality; high on cost of churn | Drop automatic conversion; direct target writing stays |
+| 6. Maqam conversion | Not needed: direct writing already works in all four maqams | Medium–high if built | Changes 19–37% of notes and many endings; quality unknown; scale check is not proof | High that direct writing passes the checker; quality untested | Dropped by owner decision |
 
 ## 9. Proposed order of work and owner checkpoints
 
@@ -253,7 +253,7 @@ This is an order for later work, not a plan to change the skill now.
    - **Checkpoint C2 (owner reviews and listens):** look at which cards differ across sessions and listen to one pair; approve cap values/log location or drop the idea.
 4. **Item 1 pilot.** Only after the copy-guard decision, extract a small whole-line shelf and run the blind listening comparison.
    - **Checkpoint C3 (owner listens and decides):** shelf version versus current; approve building a permanent shelf or drop it.
-5. **Item 6 only if requested.** If the owner still wants reference melodies in Kurd/Hijaz/Ajam, run the one-score-per-target listening test before any integration.
+5. **Item 6 is dropped.** The agent writes directly in the target maqam. Listening to the existing Kurd/Ajam/Hijaz phase4b scores stays a quality check, not a conversion project.
    - **Checkpoint C4 (owner listens and decides):** accept or drop conversion. Otherwise continue direct target-maqam writing.
 
 At every checkpoint: a passing checker is not a quality result. The owner's listening answer decides whether to build, change or drop.

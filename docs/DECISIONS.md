@@ -35,3 +35,4 @@
 | 2026-12-26 | Keep warnings as signals, keep tools mechanical-only, add no auto plan builder or scale snapping. | accepted by owner |
 | 2026-12-26 | Add approximate syllable weights and advisory vocal-range/prosody info; no blocking gate. | accepted by owner |
 | 2026-12-26 | Add a small complete worked example and clarify melisma/cadence/breath/peak-first wording. | accepted by owner |
+| 2026-12-26 | Drop maqam conversion (item 6); keep direct target-maqam writing and soft scale check. | accepted by owner |
