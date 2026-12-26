@@ -142,6 +142,16 @@ def _fit_list(src: list, target_len: int, fit: str, label: str, line_no: int) ->
         f'عدّل مواضع المليسما/البطاقة أو اضبط fit="cycle" صراحةً.')
 
 
+LIGHT_ADAPT_MAX_SHARE = 1.0 / 3.0
+
+
+def _is_light_adaptation(effect: dict | None) -> bool:
+    return bool(effect and effect.get('changed')
+                and effect.get('source_len') == effect.get('target_len')
+                and (effect.get('changed_share') or 0.0) <= LIGHT_ADAPT_MAX_SHARE
+                and (effect.get('l1_change_share') or 0.0) <= LIGHT_ADAPT_MAX_SHARE)
+
+
 def _fit_effect(source_list, target_list, mode: str) -> dict:
     src = list(source_list) if isinstance(source_list, list) else None
     tgt = list(target_list) if isinstance(target_list, list) else None
@@ -150,6 +160,33 @@ def _fit_effect(source_list, target_list, mode: str) -> dict:
     changed = bool(src is not None and tgt is not None and src != tgt)
     added = max(0, tgt_len - (src_len or 0))
     removed = max(0, (src_len or 0) - tgt_len)
+    aligned = min(src_len or 0, tgt_len)
+    changed_positions = sum(1 for i in range(aligned) if src[i] != tgt[i])
+    changed_count = changed_positions + added + removed
+    changed_share = (changed_count / max(src_len or 0, tgt_len, 1)) if changed else 0.0
+    l1 = 0.0
+    denom = 0.0
+    for i in range(aligned):
+        try:
+            l1 += abs(float(tgt[i]) - float(src[i]))
+            denom += abs(float(src[i]))
+        except (TypeError, ValueError):
+            if src[i] != tgt[i]:
+                l1 += 1.0
+                denom += 1.0
+    for v in (src or [])[aligned:]:
+        try:
+            l1 += abs(float(v))
+            denom += abs(float(v))
+        except (TypeError, ValueError):
+            l1 += 1.0
+            denom += 1.0
+    for v in (tgt or [])[aligned:]:
+        try:
+            l1 += abs(float(v))
+        except (TypeError, ValueError):
+            l1 += 1.0
+    l1_change_share = min(1.0, l1 / denom) if (changed and denom > 0) else (1.0 if changed else 0.0)
     return {
         'mode': mode,
         'source_len': src_len,
@@ -157,6 +194,13 @@ def _fit_effect(source_list, target_list, mode: str) -> dict:
         'changed': changed,
         'added': added,
         'removed': removed,
+        'changed_count': changed_count,
+        'changed_share': round(changed_share, 4),
+        'l1_change_share': round(l1_change_share, 4),
+        'similarity': round(1.0 - l1_change_share, 4),
+        'light_adaptation': _is_light_adaptation({
+            'changed': changed, 'source_len': src_len, 'target_len': tgt_len,
+            'changed_share': changed_share, 'l1_change_share': l1_change_share}),
     }
 
 
@@ -329,8 +373,13 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                     components['rhythm'] = 'bank'
                     rhythm_effect = _fit_effect(card_durs, durs_16, 'exact')
                 else:
-                    components['rhythm'] = 'bank_adapted'
                     rhythm_effect = _fit_effect(card_durs, durs_16, 'manual')
+                    if _is_light_adaptation(rhythm_effect):
+                        components['rhythm'] = 'bank_adapted'
+                    else:
+                        components['rhythm'] = 'explicit'
+                        transforms['rhythm_replaced_card'] = cards_used['rhythm']
+                        cards_used['rhythm'] = None
             else:
                 components['rhythm'] = 'explicit'
                 rhythm_effect = _fit_effect(durs_16, durs_16, 'manual')
@@ -386,8 +435,13 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                     components['contour'] = 'bank'
                     contour_effect = _fit_effect(card_steps, steps, 'exact')
                 else:
-                    components['contour'] = 'bank_adapted'
                     contour_effect = _fit_effect(card_steps, steps, 'manual')
+                    if _is_light_adaptation(contour_effect):
+                        components['contour'] = 'bank_adapted'
+                    else:
+                        components['contour'] = 'explicit'
+                        transforms['contour_replaced_card'] = cards_used['contour']
+                        cards_used['contour'] = None
             else:
                 components['contour'] = 'explicit'
                 contour_effect = _fit_effect(steps, steps, 'manual')
@@ -503,7 +557,10 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 rpart += f" (cycle {reff.get('source_len')}→{reff.get('target_len')})"
             parts.append(rpart)
         else:
-            parts.append(f"rhythm explicit ({len(durs_16)} notes)")
+            rpart = f"rhythm explicit ({len(durs_16)} notes)"
+            if transforms.get('rhythm_replaced_card'):
+                rpart += f", replaced card {transforms['rhythm_replaced_card']}"
+            parts.append(rpart)
         if cards_used['contour']:
             cpart = f"contour {cards_used['contour']} (start {start_midi}"
             if transforms['transpose_semitones']:
@@ -520,7 +577,10 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 cpart += f" (cycle {ceff.get('source_len')}→{ceff.get('target_len')})"
             parts.append(cpart)
         else:
-            parts.append(f"contour explicit (start {start_midi})")
+            cpart = f"contour explicit (start {start_midi})"
+            if transforms.get('contour_replaced_card'):
+                cpart += f", replaced card {transforms['contour_replaced_card']}"
+            parts.append(cpart)
         if cards_used['cadence']:
             cpart = f"cadence {cards_used['cadence']}"
             if transforms['override_last_midi'] is not None:

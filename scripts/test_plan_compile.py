@@ -229,7 +229,7 @@ class PlanCompileTest(unittest.TestCase):
                 with self.assertRaises(P.PlanError):
                     P.compile_plan(plan, BANK)
 
-    def test_explicit_adaptation_beside_card_is_truthful(self):
+    def test_explicit_unrelated_replacement_is_not_full_bank(self):
         plan = base_plan()
         plan['lines'] = [plan['lines'][0]]
         line = plan['lines'][0]
@@ -238,20 +238,43 @@ class PlanCompileTest(unittest.TestCase):
         line['cadence'] = {'card': CD, 'override_last_midi': 60}
         _, man = P.compile_plan(plan, BANK)
         row = man['lines'][0]
-        self.assertEqual(row['source'], 'full_bank')
-        self.assertEqual(row['components'], {'rhythm': 'bank_adapted', 'contour': 'bank_adapted',
+        self.assertEqual(row['source'], 'partial_bank')
+        self.assertEqual(row['components'], {'rhythm': 'explicit', 'contour': 'explicit',
                                              'cadence': 'bank'})
-        self.assertEqual(row['cards']['rhythm'], RT)
-        self.assertEqual(row['cards']['contour'], CT)
+        self.assertIsNone(row['cards']['rhythm'])
+        self.assertIsNone(row['cards']['contour'])
+        self.assertEqual(row['transforms']['rhythm_replaced_card'], RT)
+        self.assertEqual(row['transforms']['contour_replaced_card'], CT)
         reff = row['transforms']['rhythm_fit_effect']
         ceff = row['transforms']['contour_fit_effect']
         self.assertEqual(reff['mode'], 'manual')
         self.assertTrue(reff['changed'])
         self.assertEqual((reff['source_len'], reff['target_len']), (8, 8))
+        self.assertEqual(reff['changed_count'], 8)
+        self.assertEqual(reff['changed_share'], 1.0)
+        self.assertEqual(reff['l1_change_share'], 0.5)
+        self.assertFalse(reff['light_adaptation'])
         self.assertEqual(ceff['mode'], 'manual')
         self.assertTrue(ceff['changed'])
-        self.assertIn('manual', row['provenance'])
-        self.assertIn('full_bank', row['provenance'])
+        self.assertIn('replaced card', row['provenance'])
+        self.assertIn('partial_bank', row['provenance'])
+        self.assertNotIn('full_bank', row['provenance'])
+
+    def test_light_adaptation_stays_bank_adapted(self):
+        plan = base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        line = plan['lines'][0]
+        line['rhythm']['durs_16'] = [4] + [2] * 7
+        _, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['components']['rhythm'], 'bank_adapted')
+        self.assertEqual(row['source'], 'full_bank')
+        reff = row['transforms']['rhythm_fit_effect']
+        self.assertEqual(reff['changed_count'], 1)
+        self.assertEqual(reff['changed_share'], 0.125)
+        self.assertEqual(reff['l1_change_share'], 0.125)
+        self.assertEqual(reff['similarity'], 0.875)
+        self.assertTrue(reff['light_adaptation'])
 
     def test_partial_bank_and_explicit_only_lines(self):
         plan = base_plan()
