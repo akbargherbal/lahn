@@ -59,6 +59,11 @@ class PlanScaffoldTest(unittest.TestCase):
         self.assertEqual([l['role'] for l in plan['lines']],
                          ['opening', 'opening', 'verse', 'hook', 'hook', 'closing', 'closing'])
         self.assertEqual(plan['lines'][0]['lyrics'], plan['lines'][2]['lyrics'])
+        self.assertEqual(plan['plan'], {
+            'mood': '', 'climax_line': None, 'calm_line': None,
+            'motif_card': None, 'motif_return_lines': [], 'join_breaths': [],
+        })
+        self.assertEqual(plan['post_join_review'], [])
         self.assertIn('لَيْسَ الْجَمَالُ', plan['lines'][3]['lyrics'])
         for l in plan['lines']:
             self.assertEqual(l['rhythm'], {'card': None})

@@ -742,6 +742,34 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
         generated_provenance.append(text)
         motif_facts.append({'lines': norm, 'facts': facts, 'note': note})
 
+    # كتلة الخطة القصيرة (اختيارية) ومراجعة الوصلات بعد الترجمة: تُسجَّل ولا تغيّر الموسيقى.
+    design_block = plan.get('plan')
+    if design_block is None:
+        design_block = {}
+    if not isinstance(design_block, dict):
+        raise PlanError('plan يجب أن يكون كائنًا (mood/climax_line/calm_line/motif_card/motif_return_lines/join_breaths).')
+    review_raw = plan.get('post_join_review')
+    if review_raw is None:
+        review_raw = []
+    if not isinstance(review_raw, list):
+        raise PlanError('post_join_review يجب أن تكون قائمة كائنات.')
+    review_facts = []
+    for i, item in enumerate(review_raw):
+        if not isinstance(item, dict):
+            raise PlanError(f'post_join_review[{i}] يجب أن يكون كائنًا.')
+        ln = item.get('line')
+        if ln is not None:
+            ln = _int_value(ln, f'post_join_review[{i}].line', minimum=1)
+            if ln not in rows_by_line:
+                raise PlanError(f'post_join_review[{i}]: السطر {ln} غير موجود في الخطة.')
+        adj_txt = ' '.join(str(item.get('adjustment') or '').split())
+        rsn = ' '.join(str(item.get('reason') or '').split())
+        if not adj_txt:
+            raise PlanError(f'post_join_review[{i}].adjustment مطلوب.')
+        review_facts.append({'line': ln, 'adjustment': adj_txt, 'reason': rsn})
+        prov = f"post-join review: line {ln or '?'} {adj_txt}" + (f' — {rsn}' if rsn else '')
+        generated_provenance.append(prov)
+
     out_lines = [
         'X:1', f'T:{title}', f'M:{meter}', 'L:1/32', f'Q:1/4={bpm}', f'K:{key}',
     ]
@@ -793,6 +821,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'provenance_generated': generated_provenance,
             'provenance_manual_unverified': bool(score_provenance),
             'motif_returns': motif_facts,
+            'design': design_block,
+            'post_join_review': review_facts,
         },
         'lines': manifest_lines,
         'summary': {

@@ -1,6 +1,6 @@
 # Progress — v0.3.0
 
-- **Last item:** W5 trim SKILL.md (done)
-- **Next item:** owner checkpoint C1 (listen before/after carried rests) then W6
-- **Suite:** full item-4 related suites green; full suite rerun at C1
-- **Open questions:** C1 owner listening answer
+- **Last item:** W6 item 3 pilot: short plan block + post-join review (done)
+- **Next item:** W7 item 2 pilot: poetry-aware search + diverse unranked candidates
+- **Suite:** plan_scaffold/plan_compile/verify_provenance/skill_docs green
+- **Open questions:** C2 owner listening after W6/W7 pilots

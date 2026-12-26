@@ -129,6 +129,16 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
         'min_midi': min_midi,
         'max_midi': max_midi,
         'provenance': [],
+        # كتلة تصميم قصيرة يملؤها الوكيل (لا تختار الأداة موسيقى ولا مزاجًا)
+        'plan': {
+            'mood': '',
+            'climax_line': None,
+            'calm_line': None,
+            'motif_card': None,
+            'motif_return_lines': [],
+            'join_breaths': [],
+        },
+        'post_join_review': [],
         'lines': lines,
     }
     if not plan['title']:

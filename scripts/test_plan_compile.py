@@ -440,6 +440,34 @@ class PlanCompileTest(unittest.TestCase):
         self.assertEqual(row['entry_rest']['value'], 4)
         self.assertTrue(row['entry_rest']['override'])
 
+    def test_plan_block_and_post_join_review_recorded_without_music_change(self):
+        base_text, _ = P.compile_plan(base_plan(), BANK)
+        plan = base_plan()
+        plan['plan'] = {
+            'mood': 'حنين هادئ ثم ذروة',
+            'climax_line': 3, 'calm_line': 1,
+            'motif_card': 'mt:01007', 'motif_return_lines': [1, 3],
+            'join_breaths': [{'after_line': 1, 'rest_16': 4}],
+        }
+        plan['post_join_review'] = [
+            {'line': 2, 'adjustment': 'entry_rest_16 0→4', 'reason': 'نَفَس عند انتقال القسم'},
+        ]
+        text, man = P.compile_plan(plan, BANK)
+        self.assertEqual([ln for ln in text.splitlines() if not ln.startswith('%')],
+                         [ln for ln in base_text.splitlines() if not ln.startswith('%')])
+        self.assertNotIn('post-join review', base_text)
+        self.assertIn('post-join review: line 2 entry_rest_16 0→4 — نَفَس عند انتقال القسم', text)
+        self.assertEqual(man['plan']['design']['climax_line'], 3)
+        self.assertEqual(man['plan']['post_join_review'][0]['line'], 2)
+        bad = base_plan()
+        bad['post_join_review'] = [{'line': 99, 'adjustment': 'x'}]
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(bad, BANK)
+        bad2 = base_plan()
+        bad2['post_join_review'] = [{'line': 1, 'reason': 'بلا تعديل'}]
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(bad2, BANK)
+
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)
