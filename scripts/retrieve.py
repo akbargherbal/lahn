@@ -717,7 +717,9 @@ class Bank:
         groups = {self.ref_group.get(c.get('ref')) for c in cards if self.ref_group.get(c.get('ref'))}
         templates = set()
         phrase_ids = []
+        card_ids = set()
         for c in cards:
+            card_ids.add(c.get('id'))
             if c['unit_type'] == 'rhythm_template':
                 t = (c.get('features') or {}).get('template')
                 if t:
@@ -725,8 +727,9 @@ class Bank:
             if c['unit_type'] == 'phrase':
                 phrase_ids.append(c['id'])
         return {
-            'cards': cards, 'refs': refs, 'groups': groups, 'templates': templates,
-            'phrase_ids': phrase_ids, 'unknown': [i for i in used_ids if i not in self.by_id],
+            'cards': cards, 'card_ids': card_ids, 'refs': refs, 'groups': groups,
+            'templates': templates, 'phrase_ids': phrase_ids,
+            'unknown': [i for i in used_ids if i not in self.by_id],
         }
 
 
@@ -802,6 +805,7 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
         if isinstance(v, str):
             v = [v]
         n[k] = [str(x) for x in v]
+        n['_' + k] = set(n[k])
     # include لأنواع الطلب المركّب line
     inc = n.get('include') or []
     if isinstance(inc, str):
@@ -827,6 +831,10 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
               'exact_len'):
         if k in n and n[k] is not None:
             n[k] = bool(n[k]) if not isinstance(n[k], str) else n[k].strip().lower() in ('1', 'true', 'yes', 'نعم', 'صح')
+    extra_tmpl = n.get('avoid_templates') or n.get('used_templates') or []
+    n['_avoid_template_set'] = (
+        {tuple(x) for x in extra_tmpl if isinstance(x, (list, tuple))}
+        if isinstance(extra_tmpl, list) else set())
     # n_notes لطلب الإيقاع المنفرد يعني عدد نوتات المازورة
     if n['type'] == 'rhythm_template' and 'bar_notes' not in n and 'n_notes' in n:
         n['bar_notes'] = n['n_notes']
@@ -1349,9 +1357,11 @@ class Librarian:
     def _excluded(self, c, need, used_info) -> bool:
         ref = c.get('ref')
         group = self.bank.ref_group.get(ref)
-        if ref in set(need.get('exclude_refs') or []):
+        if ref in (need.get('_exclude_refs') if need.get('_exclude_refs') is not None
+                   else set(need.get('exclude_refs') or [])):
             return True
-        if group and group in set(need.get('exclude_groups') or []):
+        if group and group in (need.get('_exclude_groups') if need.get('_exclude_groups') is not None
+                               else set(need.get('exclude_groups') or [])):
             return True
         return False
 
@@ -1395,8 +1405,13 @@ class Librarian:
         pen = 0.0
         flags = []
         seen_info = need.get('_seen_info') or {}
-        seen_ids = {x.get('id') for x in seen_info.get('cards', [])}
-        if cid in {x.get('id') for x in used_info['cards']}:
+        seen_ids = seen_info.get('card_ids')
+        if seen_ids is None:
+            seen_ids = {x.get('id') for x in seen_info.get('cards', [])}
+        used_ids = used_info.get('card_ids')
+        if used_ids is None:
+            used_ids = {x.get('id') for x in used_info['cards']}
+        if cid in used_ids:
             pen += 0.60
             flags.append('card_used')
         else:
@@ -1423,11 +1438,11 @@ class Librarian:
                 pen += 0.40
                 if 'template_used' not in flags and 'template_seen' not in flags:
                     flags.append('template_seen')
-        # قوالب إضافية يمرّرها الوكيل صراحة
-        extra = need.get('avoid_templates') or need.get('used_templates') or []
-        if unit_type == 'rhythm_template' and isinstance(extra, list):
+        # قوالب إضافية يمرّرها الوكيل صراحة (تُحضّر مرة واحدة في التطبيع)
+        if unit_type == 'rhythm_template':
+            extra_set = need.get('_avoid_template_set') or set()
             tt = tuple(f.get('template') or [])
-            if any(tuple(x) == tt for x in extra if isinstance(x, (list, tuple))):
+            if tt in extra_set:
                 pen += 0.40
                 if 'template_used' not in flags:
                     flags.append('template_used')
@@ -1501,7 +1516,7 @@ class Librarian:
         return selected
 
     def group(self, unit_type: str, need: dict, top: int, used_info: dict, query_index: int = 0) -> dict:
-        used_ids = {x.get('id') for x in used_info['cards']}
+        used_ids = used_info.get('card_ids') or {x.get('id') for x in used_info['cards']}
         group = {
             'unit_type': unit_type,
             'target_count': top,

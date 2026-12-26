@@ -1,6 +1,6 @@
 # Progress — v0.3.1
 
-- **Last item:** W1 exact-length card preference
-- **Next item:** W2 cache used/seen/exclude lookups
-- **Suite:** retrieve 69/69, worksheet 14/14, skill docs 6/6 green
+- **Last item:** W2 cache used/seen/exclude lookups
+- **Next item:** W3 honest bank shares and cycle label
+- **Suite:** retrieve 71/71, worksheet 14/14 green
 - **Open questions:** none blocking

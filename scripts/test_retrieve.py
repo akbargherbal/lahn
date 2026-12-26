@@ -22,6 +22,7 @@ import copy
 import json
 import subprocess
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -335,6 +336,23 @@ def main(argv=None) -> int:
     rt_used_ids = _ids(rt_used)
     add('penalty_used_cards', rt_used['n_candidates'] == 5 and not (set(rt_ids) & set(rt_used_ids)),
         used=rt_ids, new=rt_used_ids)
+
+    # قائمة used كبيرة: النتيجة صحيحة وسريعة (المجموعات تُبنى مرة واحدة لا لكل مرشح).
+    big_used = [c['id'] for c in list(bank.by_id.values())[:1200]]
+    _t0 = time.monotonic()
+    r_big = lib.retrieve(dict(q_rt, used=big_used), top_override=5)
+    big_elapsed = round(time.monotonic() - _t0, 3)
+    u_big = bank.used_info(big_used)
+    add('used_list_large_result_and_cache',
+        r_big['n_candidates'] == 5 and isinstance(u_big.get('card_ids'), set)
+        and len(u_big['card_ids']) == len(u_big['cards']) and big_elapsed < 5.0,
+        elapsed_s=big_elapsed, used=len(big_used))
+    if rt_ids:
+        pen_known = lib._reuse_penalty(bank.by_id[rt_ids[0]], 'rhythm_template', q_rt,
+                                       bank.used_info([rt_ids[0]]))
+        add('used_list_large_flags_card_used',
+            'card_used' in pen_known[1] and pen_known[0] >= 0.6,
+            card=rt_ids[0], penalty=pen_known[0], flags=pen_known[1])
 
     rt_avoid = lib.retrieve(dict(q_rt, used_templates=[list(rt_tmpls[0])]), top_override=5)
     rt_avoid_tmpls = [tuple(c['features'].get('template') or []) for g in rt_avoid['groups'] for c in g['candidates']]
