@@ -13,9 +13,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ID="lahn"
 
-# Runtime files only: SKILL.md, the two docs it points to, the three runtime
+# Runtime files only: SKILL.md, the reference docs it points to, the runtime
 # scripts, thresholds, the compact bank (cards + blueprints) and the tier-A
-# reference corpus used by check.py (ABC + metadata).  The ref_* patterns
+# reference corpus used by check.py and duration_prior.py (ABC + metadata).
+# The ref_* patterns
 # expand at install time (177 .abc + 177 .json).  Everything else in the
 # checkout (tests, scores, reports, build tools, the rest of the bank) stays out.
 ALLOWLIST=(

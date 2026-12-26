@@ -42,6 +42,28 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 
+    def test_v023_clarity_and_advisory_terms(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ["duration_prior", "--compare", "مثال-كامل.md",
+                       "syllable_weights", "pitch_span_semitones", "range_semitones",
+                       "18–24", "ترتيب تصميم", "لا يوجد حقل منفصل لبطاقة النَّفَس",
+                       "قائمة النوتات النهائية"]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["--compare", "duration_s", "pitch_span_semitones",
+                       "vocal_range", "prosody", "24 نصف تون"]:
+            with self.subTest(doc_phrase=phrase):
+                self.assertIn(phrase, checker)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["duration_prior", "--compare", "syllable_weights",
+                       "مثال-كامل.md", "target_last_midi"]:
+            with self.subTest(method_phrase=phrase):
+                self.assertIn(phrase, method)
+        export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
+        self.assertIn("--compare", export)
+        self.assertIn("metrics.duration_s", export)
+
     def test_check_command_passes_maqam(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('check.py" work.abc --compact --maqam "{MAQAM}"', text)
