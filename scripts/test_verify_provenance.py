@@ -53,6 +53,10 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['lines'][0]['fit_effects']['rhythm']['mode'], 'exact')
         self.assertEqual(rep['lines'][1]['fit_effects']['rhythm']['mode'], 'cycle')
         self.assertTrue(rep['lines'][1]['fit_effects']['contour']['changed'])
+        self.assertEqual(rep['lines'][1]['components']['rhythm'], 'bank_adapted')
+        self.assertEqual(rep['lines'][0]['bank_note_share'], 1.0)
+        self.assertEqual(rep['lines'][2]['bank_note_share'], 0.0)
+        self.assertIn('bank_note_share', rep['summary'])
         self.assertTrue(rep['manual_provenance_unverified'])
         self.assertEqual(rep['score_provenance']['manual_count'], 2)
 

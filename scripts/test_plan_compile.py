@@ -111,8 +111,12 @@ class PlanCompileTest(unittest.TestCase):
 
         # line 2: explicit cycle fit and melisma positions chosen by caller
         self.assertEqual(l2['cards'], {'rhythm': RT, 'contour': CT, 'cadence': None})
-        self.assertEqual(l2['components'], {'rhythm': 'bank', 'contour': 'bank', 'cadence': 'none'})
+        self.assertEqual(l2['components'], {'rhythm': 'bank_adapted', 'contour': 'bank_adapted',
+                                            'cadence': 'none'})
         self.assertEqual(l2['source'], 'full_bank')
+        self.assertEqual(l2['bank_rhythm_share'], 1.0)
+        self.assertEqual(l2['bank_pitch_share'], 1.0)
+        self.assertEqual(l2['bank_note_share'], 1.0)
         reff = l2['transforms']['rhythm_fit_effect']
         self.assertEqual(reff['mode'], 'cycle')
         self.assertEqual((reff['source_len'], reff['target_len']), (8, 12))
@@ -241,6 +245,9 @@ class PlanCompileTest(unittest.TestCase):
         self.assertEqual(row['source'], 'partial_bank')
         self.assertEqual(row['components'], {'rhythm': 'explicit', 'contour': 'explicit',
                                              'cadence': 'bank'})
+        self.assertEqual(row['bank_rhythm_share'], 0.0)
+        self.assertEqual(row['bank_pitch_share'], round(3 / 8, 4))
+        self.assertEqual(row['bank_note_share'], 0.0)
         self.assertIsNone(row['cards']['rhythm'])
         self.assertIsNone(row['cards']['contour'])
         self.assertEqual(row['transforms']['rhythm_replaced_card'], RT)
@@ -259,6 +266,20 @@ class PlanCompileTest(unittest.TestCase):
         self.assertIn('replaced card', row['provenance'])
         self.assertIn('partial_bank', row['provenance'])
         self.assertNotIn('full_bank', row['provenance'])
+
+    def test_bank_shares_separate_rhythm_pitch_and_both(self):
+        plan = base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        line = plan['lines'][0]
+        line['contour'] = {'steps': [0] * 7, 'start_midi': 60}
+        _, man = P.compile_plan(plan, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['components'], {'rhythm': 'bank', 'contour': 'explicit',
+                                             'cadence': 'bank'})
+        self.assertEqual(row['bank_rhythm_share'], 1.0)
+        self.assertEqual(row['bank_pitch_share'], round(3 / 8, 4))
+        self.assertEqual(row['bank_note_share'], round(3 / 8, 4))
+        self.assertLess(man['summary']['bank_note_share'], 1.0)
 
     def test_light_adaptation_stays_bank_adapted(self):
         plan = base_plan()

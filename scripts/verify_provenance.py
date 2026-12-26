@@ -100,6 +100,9 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
                 'contour': transforms.get('contour_fit_effect'),
             },
             'entry_rest': transforms.get('entry_rest'),
+            'bank_rhythm_share': mline.get('bank_rhythm_share'),
+            'bank_pitch_share': mline.get('bank_pitch_share'),
+            'bank_note_share': mline.get('bank_note_share'),
             'verified': ok,
             'provenance': mline.get('provenance'),
         })
@@ -120,6 +123,10 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'full_bank_line_share': msum.get('full_bank_line_share', 0.0),
         'partial_bank_line_share': msum.get('partial_bank_line_share', 0.0),
         'free_line_share': msum.get('free_line_share', 0.0),
+        'bank_rhythm_share': msum.get('bank_rhythm_share', 0.0),
+        'bank_pitch_share': msum.get('bank_pitch_share', 0.0),
+        'bank_note_share': msum.get('bank_note_share', 0.0),
+        'mean_line_bank_note_share': msum.get('mean_line_bank_note_share', 0.0),
     }
     plan_meta = manifest.get('plan') or {}
     manual_prov = plan_meta.get('provenance') or []

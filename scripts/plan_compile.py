@@ -280,6 +280,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
 
     cards_used: dict[str, str | None] = {'rhythm': None, 'contour': None, 'cadence': None}
     components: dict[str, str] = {'rhythm': 'none', 'contour': 'none', 'cadence': 'none'}
+    cadence_covers = 0
     transforms: dict = {
         'entry_rest_16': 0,
         'melisma_positions': melisma_positions,
@@ -394,7 +395,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                     components['rhythm'] = 'bank'
                     rhythm_effect = _fit_effect(src_durs, durs_16, 'exact')
                 elif rhythm_fit == 'cycle':
-                    components['rhythm'] = 'bank'
+                    components['rhythm'] = 'bank_adapted'
                     rhythm_effect = _fit_effect(src_durs, durs_16, 'cycle')
                 else:
                     components['rhythm'] = 'bank'
@@ -454,7 +455,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                     components['contour'] = 'bank'
                     contour_effect = _fit_effect(src_steps, steps, 'exact')
                 elif contour_fit == 'cycle':
-                    components['contour'] = 'bank'
+                    components['contour'] = 'bank_adapted'
                     contour_effect = _fit_effect(src_steps, steps, 'cycle')
                 else:
                     components['contour'] = 'bank'
@@ -523,6 +524,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if not isinstance(csteps, list):
                 raise PlanError(f'line {line_no}: بطاقة القفلة {ccard["id"]} بلا features.steps.')
             k = len(csteps) + 1
+            cadence_covers = k
             if k > n_notes:
                 raise PlanError(
                     f'line {line_no}: القفلة {ccard["id"]} تحتاج {k} نوتات والسطر {n_notes}.')
@@ -609,6 +611,21 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         if d <= 0:
             raise PlanError(f'line {line_no}: المدة {i + 1} يجب أن تكون > 0.')
 
+    def _bank_derived(comp: str | None) -> bool:
+        return comp in ('bank', 'bank_adapted')
+
+    bank_rhythm_share = 1.0 if _bank_derived(components.get('rhythm')) else 0.0
+    if is_free:
+        pitch_bank_notes = 0.0
+    else:
+        pitch_bank_notes = 0.0
+        if _bank_derived(components.get('contour')):
+            pitch_bank_notes += max(0, n_notes - cadence_covers)
+        if _bank_derived(components.get('cadence')):
+            pitch_bank_notes += cadence_covers
+    bank_pitch_share = round(pitch_bank_notes / n_notes, 4) if n_notes else 0.0
+    bank_note_share = round(bank_rhythm_share * bank_pitch_share, 4)
+
     items: list[tuple] = []
     if entry_rest_16:
         items.append(('rest', entry_rest_16 * 2))
@@ -620,6 +637,9 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'cards': cards_used, 'transforms': transforms,
         'free_reason': free_reason, 'provenance': provenance,
         'card_meta': card_meta,
+        'bank_rhythm_share': round(bank_rhythm_share, 4),
+        'bank_pitch_share': bank_pitch_share,
+        'bank_note_share': bank_note_share,
         'tokens': tokens, 'n_syllables': len(syllables), 'n_notes': n_notes,
         'pitches': pitches, 'durs_16': durs_16, 'items': items,
     }
@@ -797,6 +817,9 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'card_meta': row.get('card_meta') or {},
             'free_reason': row['free_reason'],
             'provenance': row['provenance'],
+            'bank_rhythm_share': row['bank_rhythm_share'],
+            'bank_pitch_share': row['bank_pitch_share'],
+            'bank_note_share': row['bank_note_share'],
             'n_syllables': row['n_syllables'], 'n_notes': row['n_notes'],
             'tokens': row['tokens'], 'pitches': row['pitches'],
             'durs_16': row['durs_16'],
@@ -812,6 +835,15 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     total_ticks = int(parsed_out.get('total_ticks') or 0)
     out_bpm = parsed_out.get('bpm') or bpm
     nominal_duration_s = round((total_ticks / 8.0) * 60.0 / float(out_bpm), 2) if out_bpm else None
+    total_notes = sum(r['n_notes'] for r in manifest_lines)
+    weighted_rhythm = sum(r['bank_rhythm_share'] * r['n_notes'] for r in manifest_lines)
+    weighted_pitch = sum(r['bank_pitch_share'] * r['n_notes'] for r in manifest_lines)
+    weighted_note = sum(r['bank_note_share'] * r['n_notes'] for r in manifest_lines)
+    bank_rhythm_share = round(weighted_rhythm / total_notes, 4) if total_notes else 0.0
+    bank_pitch_share = round(weighted_pitch / total_notes, 4) if total_notes else 0.0
+    bank_note_share = round(weighted_note / total_notes, 4) if total_notes else 0.0
+    mean_line_bank_note_share = (
+        round(sum(r['bank_note_share'] for r in manifest_lines) / n_lines, 4) if n_lines else 0.0)
     manifest = {
         'format': 'lahn-plan-manifest-v2',
         'plan': {
@@ -833,6 +865,10 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'full_bank_line_share': full_bank_lines / n_lines if n_lines else 0.0,
             'partial_bank_line_share': partial_bank_lines / n_lines if n_lines else 0.0,
             'free_line_share': free_lines / n_lines if n_lines else 0.0,
+            'bank_rhythm_share': bank_rhythm_share,
+            'bank_pitch_share': bank_pitch_share,
+            'bank_note_share': bank_note_share,
+            'mean_line_bank_note_share': mean_line_bank_note_share,
             'bpm': out_bpm,
             'total_ticks_32': total_ticks,
             'beats_quarters': round(total_ticks / 8.0, 3),
