@@ -1,6 +1,6 @@
 # Progress — v0.2.3
 
-- **Last item:** W6 end-to-end smoke and v0.2.3 release
-- **Next item:** none (released)
+- **Last item:** repository cleanup (docs index, archived master plan, reports/)
+- **Next item:** owner trial feedback on v0.2.3
 - **Suite:** all green
 - **Open questions:** none

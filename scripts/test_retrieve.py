@@ -13,7 +13,7 @@
 
 الاستعمال:
   python3 scripts/test_retrieve.py
-  python3 scripts/test_retrieve.py --out retrieve_test_report.json
+  python3 scripts/test_retrieve.py --out reports/retrieve_test_report.json
 """
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='اختبار المكتبي retrieve.py')
     ap.add_argument('--bank', default=str(ROOT / 'bank'))
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'))
-    ap.add_argument('--out', default=str(ROOT / 'retrieve_test_report.json'))
+    ap.add_argument('--out', default=str(ROOT / 'reports' / 'retrieve_test_report.json'))
     ap.add_argument('--tmp-dir', default=str(TMP_DEFAULT))
     args = ap.parse_args(argv)
 

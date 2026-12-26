@@ -52,7 +52,7 @@ def _run_check_cli(abc: Path, maqam: str) -> tuple[int, dict | None, str]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--phase-dir', default=str(ROOT / 'scores' / 'phase4b'))
-    ap.add_argument('--out', default=str(ROOT / 'phase4b_test_report.json'))
+    ap.add_argument('--out', default=str(ROOT / 'reports' / 'phase4b_test_report.json'))
     args = ap.parse_args(argv)
     phase_dir = Path(args.phase_dir)
     T = check.load_thresholds(ROOT / 'thresholds.json')

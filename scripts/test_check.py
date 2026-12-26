@@ -10,7 +10,7 @@
 
 الاستعمال:
   python3 scripts/test_check.py
-  python3 scripts/test_check.py --out check_test_report.json
+  python3 scripts/test_check.py --out reports/check_test_report.json
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def main(argv=None) -> int:
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'))
     ap.add_argument('--bank', default=str(ROOT / 'bank'))
     ap.add_argument('--corrupt-dir', default=str(TMP_DEFAULT))
-    ap.add_argument('--out', default=str(ROOT / 'check_test_report.json'))
+    ap.add_argument('--out', default=str(ROOT / 'reports' / 'check_test_report.json'))
     args = ap.parse_args(argv)
 
     refs_dir = Path(args.refs)
