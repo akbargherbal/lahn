@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.3 — 2026-12-26
+
+Adds advisory duration/BPM guidance from the 177 references, an opt-in `check.py --compare` report, a small complete worked example, and clarity fixes from the v0.2.2 agent review. No warning threshold, blocking gate, phrase cap, repair limit, or mechanical-only rule changed.
+
+### Duration and BPM guidance (advisory only)
+- New `scripts/duration_prior.py` (installed with the skill): counts **Arabic letters + harakat only** (no spaces, punctuation, tags, style prompt, or syllables), reads the 177 references, and returns a median duration estimate, usual and broad ranges, and the reference BPM distribution. On the 44-line v0.2.2 sample it gives 4:50 (usual 4:35–5:07, broad 4:23–5:29).
+- `plan_scaffold.py` attaches `duration_prior` to the plan header as advice; it never blocks or forces a number. BPM stays a musical choice inside the user's range.
+- `plan_compile.py` manifest summary adds exact `bpm`, `beats_quarters`, `total_ticks_32`, and `nominal_duration_s` from the compiled work file.
+- `check.py` metrics add `duration_s` and `pitch_span_semitones`; `range_semitones` is unchanged (p95−p05) and `--help` explains the names.
+
+### Fair comparison report
+- New opt-in `check.py --compare` adds a `comparison` object with explicit definitions: `section_blocks`/`section_means`, `peak_vs_rest` (chorus/hook/peak vs rest and highest block vs others), `adjacent_openings` (first up to 4 pitches: MIDI interval signature), `motif_repeats` (3/4/5 maxima and repeated 4-note windows), `cadence_distribution`, exact `duration`, `vocal_range` (full span plus advisory 18–24 semitone practical guidance), and a heuristic `prosody` report (long syllable on below-line-median note). No new warnings or gates.
+
+### Clarity and worksheet
+- `abclib.syllable_weight` (approximate long/short) and worksheet rows now include full `tokens` and `syllable_weights`; cadence preview basis is documented and `target_last_midi` is the way to preview against a chosen ending.
+- `SKILL.md` clarifies: `melisma.positions` index the final note list (6 syllables + `[3,8]` = 8 notes); `cadence.card` replaces the last `len(steps)+1` notes backward from `override_last_midi` or the contour end; breath cards map to `entry_rest_16`/rests with no separate field; peak-first is a design order (batch compilation after it is allowed); practical single-singer range guidance; metric names.
+- New `docs/مثال-كامل.md`: a real 3-line example from poem/scaffold/duration prior through worksheet, complete `plan.json`, `work.abc`, verify provenance, `check.py --compare`, export, and native check. Installed with the skill.
+
+### Tests
+All suites green: `test_check.py`, `test_retrieve.py`, `test_phase4b.py`, `test_yue2.py`, `test_line_helper.py`, `test_plan_compile.py`, `test_verify_provenance.py`, `test_plan_worksheet.py`, `test_plan_scaffold.py`, new `test_duration_prior.py`, `test_intake_c.py`, `test_bank_c.py`, `test_yt500_lyrics.py`, `tests/test_install.py` (9/9), `tests/test_skill_docs.py` (6/6).
+
 ## v0.2.2 — 2026-12-26
 
 Brings human pop material from YT500 into the bank as tier C and removes the long-copy originality feature entirely. No threshold, phrase cap, hard gate, or automatic-selection rule changed; tier-A `refs/`, `bank/cards.jsonl`, and `thresholds.json` are unchanged.

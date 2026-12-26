@@ -29,3 +29,9 @@
 | 2026-12-26 | Tier-C phrase cards come only from confidently synced lyrics; no ASR this release. | accepted by owner |
 | 2026-12-26 | Provenance records card tier and source id for C-backed lines. | accepted by owner |
 | 2026-12-26 | Tier-C cards carry `lyric_group_id` and full A-equivalent schema/feature parity; all card loaders read `cards_c.jsonl` when present. | accepted by owner |
+| 2026-12-26 | Estimate duration from raw Arabic letters + harakat (not syllables), with an advisory range from the 177 refs and no gate. | accepted by owner |
+| 2026-12-26 | Keep BPM a musical choice; show reference distribution and exact post-plan BPM/beat trade-off only as advice. | accepted by owner |
+| 2026-12-26 | Add opt-in `check.py --compare` with fixed definitions for section/peak/adjacent/motif/cadence/duration/range/prosody; no new warnings. | accepted by owner |
+| 2026-12-26 | Keep warnings as signals, keep tools mechanical-only, add no auto plan builder or scale snapping. | accepted by owner |
+| 2026-12-26 | Add approximate syllable weights and advisory vocal-range/prosody info; no blocking gate. | accepted by owner |
+| 2026-12-26 | Add a small complete worked example and clarify melisma/cadence/breath/peak-first wording. | accepted by owner |

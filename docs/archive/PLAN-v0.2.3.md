@@ -1,7 +1,7 @@
 # Implementation Plan — v0.2.3: duration/BPM guidance, comparison report, and clarity from v0.2.2 review
 
 **Date:** 2026-12-26
-**Status:** approved
+**Status:** released
 **Base:** `main` at `9b87100`; version 0.2.2
 **Source:** owner review of agent feedback from the v0.2.2 run (2026-12-26), plus owner decisions on duration/BPM guidance
 **One sentence:** Add an advisory duration and BPM estimate from the 177 references (raw Arabic letters with harakat, not syllables), a built-in comparison report in `check.py`, a small complete worked example, and clear text for the ambiguous skill steps, while keeping every hard gate, warning threshold, and the mechanical-only rule unchanged.
