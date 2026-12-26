@@ -1,6 +1,6 @@
 # Progress — v0.3.0
 
-- **Last item:** W7 item 2 pilot: poetry-aware search + diverse unranked candidates (done)
-- **Next item:** C2 pilot artifacts and owner listening, then W8
-- **Suite:** retrieve 66/66 green
-- **Open questions:** C2 owner listening answer
+- **Last item:** W8 item 5 pilot: local ledger, exact-copy guard, variety hints (done)
+- **Next item:** W9 item 1 pilot: small whole-line shelf
+- **Suite:** copy_guard/usage_log/retrieve/check/skill_docs/install green
+- **Open questions:** C3/C4 owner listening optional; pilots stay opt-in

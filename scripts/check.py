@@ -1379,6 +1379,8 @@ def main(argv=None) -> int:
     ap.add_argument('--by-line', action='store_true', help='أضف جدول تشخيص لكل سطر (عدد، طبقة، قفلة، قوالب، سكتات، تكرار)')
     ap.add_argument('--compare', action='store_true',
                     help='أضف تقرير مقارنات بتعريفات صريحة (أقسام، ذروة، افتتاحيات، موتيف، قفلات، مدة، مدى، نبر)')
+    ap.add_argument('--copy-guard', action='store_true',
+                    help='فحص اختياري: رفض الأسطر المطابقة لمراجع refs/ حرفيًا أو شبه حرفيًا')
     ap.add_argument('--native', action='store_true', help='فرض فحص صيغة YuE2 الأصلية ثنائية الصوت')
     ap.add_argument('--compact', action='store_true', help='اطبع JSON بلا تنسيق')
     args = ap.parse_args(argv)
@@ -1413,6 +1415,16 @@ def main(argv=None) -> int:
                       filename=str(score_path), native=True if args.native else None,
                       sidecar=sidecar, include_by_line=args.by_line,
                       include_compare=args.compare)
+    if args.copy_guard:
+        try:
+            import copy_guard  # noqa: E402
+            cg = copy_guard.guard_text(text)
+        except Exception as exc:  # noqa: BLE001
+            cg = {'version': 1, 'ok': False, 'error': str(exc), 'matches': []}
+        rep['copy_guard'] = cg
+        if not cg.get('ok') and int(rep.get('exit_code', 0)) == 0:
+            rep['exit_code'] = 1
+            rep.setdefault('outcome', {})
     _emit(rep, args)
     return int(rep['exit_code'])
 

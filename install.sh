@@ -37,6 +37,8 @@ ALLOWLIST=(
   scripts/plan_worksheet.py
   scripts/plan_compile.py
   scripts/verify_provenance.py
+  scripts/copy_guard.py
+  scripts/usage_log.py
   scripts/YUE2_ABC_LICENSE.txt
   thresholds.json
   bank/README.md

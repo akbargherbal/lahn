@@ -787,6 +787,12 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
         n['pattern'] = None
     mode = str(n.get('candidate_mode') or '').strip().lower()
     n['diverse'] = bool(n.get('diverse')) or mode in ('diverse', 'unranked', 'five')
+    led = n.get('ledger')
+    if led is None:
+        led = n.get('usage_ledger')
+    if led is not None:
+        led = str(led).strip()
+    n['ledger'] = led or None
     n['used'] = _norm_used(n)
     seen_raw = n.get('seen')
     n['seen'] = _norm_used({'used': seen_raw}) if seen_raw is not None else []
@@ -1382,6 +1388,10 @@ class Librarian:
             elif group and group in used_info['groups']:
                 pen += 0.07
                 flags.append('poem_group_used')
+        if cid in (need.get('_ledger_ids') or set()) and 'card_used' not in flags:
+            pen += 0.35
+            if 'ledger_used' not in flags:
+                flags.append('ledger_used')
         if unit_type == 'rhythm_template':
             tmpl = f.get('template')
             if tmpl and tuple(tmpl) in used_info['templates']:
@@ -1506,6 +1516,8 @@ class Librarian:
                     why.append('من نفس المرجع المستعمل — خُفّض وزنه قليلًا')
                 elif 'poem_group_used' in flags:
                     why.append('من نفس القصيدة المستعملة — خُفّض وزنه قليلًا')
+                if 'ledger_used' in flags:
+                    why.append('البطاقة مستعملة في جلسة سابقة (السجل المحلي) — خُفّض وزنها')
             pool.append({
                 '_card': c, '_base': base, '_adjusted': adjusted, '_penalty': pen, '_flags': flags,
                 '_ref': c.get('ref'), '_group': self.bank.ref_group.get(c.get('ref')),
@@ -1596,6 +1608,17 @@ class Librarian:
         n['_seen_info'] = self.bank.used_info(n.get('seen') or [])
         used_cnt = len(used_info['phrase_ids'])
         notes = []
+        n['_ledger_ids'] = set()
+        if n.get('ledger'):
+            try:
+                import usage_log  # noqa: E402
+                entries = usage_log.load_ledger(n['ledger'])
+                n['_ledger_ids'] = usage_log.recent_card_ids(
+                    entries, exclude_score=n.get('score_id'))
+                notes.append(f"السجل المحلي {n['ledger']}: {len(entries)} سجل؛ "
+                             f"{len(n['_ledger_ids'])} بطاقة مستعملة سابقًا خُفّض وزنها.")
+            except OSError as exc:
+                notes.append(f'تعذّر قراءة السجل المحلي: {exc}')
         if n.get('maqam'):
             notes.append('المقام غير مفهرس في البنك (الفهرس بالمزايا فقط)؛ استخدم check.py --maqam للملاحظة الناعمة.')
         if n.get('mood') is not None:
@@ -2038,6 +2061,7 @@ def main(argv=None) -> int:
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'), help='ملف thresholds.json (للترتيب/الحيوية وsplit=build)')
     ap.add_argument('--split', default=None, help='all: كل المراجع المتاحة؛ build: مجموعة البناء فقط')
     ap.add_argument('--tiers', default=None, help='فلتر طبقات البطاقات: A أو B أو C أو قائمة بفواصل (A,B,C)')
+    ap.add_argument('--ledger', default=None, help='مسار سجل استخدام محلي اختياري (JSONL) لخفض البطاقات المستعملة سابقًا')
     ap.add_argument('--top', default=None, help='عدد البطاقات (3–5؛ يُحصر خارج ذلك)')
     ap.add_argument('--out', default=None, help='اكتب الاستجابة JSON هنا أيضًا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
@@ -2078,6 +2102,8 @@ def main(argv=None) -> int:
                 needs = [dict(x, split=args.split) for x in needs]
             if args.tiers is not None:
                 needs = [dict(x, tiers=args.tiers) for x in needs]
+            if args.ledger is not None:
+                needs = [dict(x, ledger=args.ledger) for x in needs]
             splits = {str(x.get('split') or 'all').strip().lower() for x in needs}
             if len(splits) > 1:
                 raise NeedError('كل حاجات الملف يجب أن تستعمل نفس split.')
@@ -2106,6 +2132,9 @@ def main(argv=None) -> int:
         if args.tiers is not None:
             need = dict(need)
             need['tiers'] = args.tiers
+        if args.ledger is not None:
+            need = dict(need)
+            need['ledger'] = args.ledger
         split = str(need.get('split') or 'all').strip().lower()
         if split not in ('all', 'build'):
             raise NeedError('split يجب أن يكون all أو build.')
