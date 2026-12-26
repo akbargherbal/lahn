@@ -99,6 +99,9 @@ def _write_mini_bank(bank: R.Bank, tmp_dir: Path) -> Path:
     ph_a = cp_card('phrase', 'ph:testA', 'A')
     ph_c_unt = cp_card('phrase', 'ph:testC_unt', 'C', ref='ref_778')
     ph_c_tru = cp_card('phrase', 'ph:testC_tru', 'C', ref='ref_779', lyrics_trusted=True)
+    ph_c_tru['text'] = 'يَا أَيُّهَا النَّاسُ'
+    ph_c_tru['n_words'] = 3
+    ph_c_tru['n_syllables'] = 6
     ct_a = cp_card('contour', 'ct:testA', 'A')
     ct_c = cp_card('contour', 'ct:testC', 'C', ref='ref_780')
     mt_a = cp_card('motif', 'mt:testA', 'A')
@@ -207,6 +210,21 @@ def main(argv=None) -> int:
     ph_budget = r_phrase['groups'][0].get('phrase_budget') or {}
     add('retrieve_phrase_budget_field', ph_budget == {'limit': 3, 'used': 0, 'remaining': 3},
         budget=ph_budget)
+    # المقتطفات C المعطوبة (بلا حركات أو عدّ المقاطع=الكلمات) لا تُرجع افتراضيًا وتظهر بـtiers=C
+    def _broken_c(c):
+        if str(c.get('tier')).upper() != 'C':
+            return False
+        txt = c.get('text') or ''
+        has_marks = any('\u064b' <= ch <= '\u0652' or ch == '\u0670' for ch in txt)
+        nw, ns = c.get('n_words'), c.get('n_syllables')
+        return (not has_marks) or (isinstance(nw, int) and isinstance(ns, int) and nw > 1 and nw == ns)
+    add('phrase_default_excludes_broken_C',
+        not any(_broken_c(c) for c in ph_cs), ids=[c['id'] for c in ph_cs])
+    r_c_inspect = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'tiers': 'C'})
+    c_inspect = r_c_inspect['groups'][0]['candidates']
+    add('phrase_explicit_C_includes_all',
+        bool(c_inspect) and all(str(c['tier']).upper() == 'C' for c in c_inspect),
+        ids=[c['id'] for c in c_inspect])
 
     # مطابقة أقرب لا تامة: مقتطف بسطرين ومطلوب 12 مقطعًا إجماليًا (المقتطف فيه ~22–26)
     r_near = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'n_lines': 2, 'tiers': 'A'})
@@ -351,8 +369,13 @@ def main(argv=None) -> int:
     tier_cases = [
         ('blueprint', 'A', {}, True), ('blueprint', 'B', {}, False), ('blueprint', 'C', {}, False),
         ('phrase', 'A', {}, True), ('phrase', 'B', {}, True),
-        ('phrase', 'C', {}, False), ('phrase', 'C', {'lyrics_trusted': True}, True),
-        ('phrase', 'C', {'synced_lyrics': True}, True),
+        ('phrase', 'C', {}, False),
+        ('phrase', 'C', {'lyrics_trusted': True,
+                         'text': 'مُحَمَّدٌ', 'n_words': 1, 'n_syllables': 3}, True),
+        ('phrase', 'C', {'synced_lyrics': True,
+                         'text': 'كِتَابٌ جَدِيدٌ', 'n_words': 2, 'n_syllables': 5}, True),
+        ('phrase', 'C', {'lyrics_trusted': True,
+                         'text': 'كتاب جديد', 'n_words': 2, 'n_syllables': 2}, False),
         ('contour', 'A', {}, True), ('contour', 'B', {}, True), ('contour', 'C', {}, False),
         ('rhythm_template', 'C', {}, True), ('motif', 'C', {}, True),
         ('cadence', 'C', {}, True), ('melisma', 'C', {}, True),

@@ -405,7 +405,14 @@ def _clamp_top(v, default=TOP_DEFAULT, top_max=TOP_MAX):
     return c, (c != n)
 
 
-def tier_allowed(unit_type: str, tier, features: dict | None = None) -> bool:
+def _has_arabic_vowel_marks(text) -> bool:
+    if not isinstance(text, str):
+        return False
+    return any('\u064b' <= ch <= '\u0652' or ch == '\u0670' for ch in text)
+
+
+def tier_allowed(unit_type: str, tier, features: dict | None = None,
+                 card: dict | None = None, strict_c: bool = True) -> bool:
     """سياسة الطبقات: A أساس، B توسيع، C لمفردات/خلايا فقط وشروط المقتطف."""
     t = str(tier or 'A').strip().upper()
     if t not in ALLOWED_TIERS.get(unit_type, {'A'}):
@@ -413,7 +420,20 @@ def tier_allowed(unit_type: str, tier, features: dict | None = None) -> bool:
     f = features or {}
     if unit_type == 'phrase' and t == 'C':
         # مقتطف C لا يُقبل إلا إذا كانت كلماته موثوقة/متزامنة (عقد البناء)
-        return bool(f.get('lyrics_trusted') or f.get('synced_lyrics'))
+        if not bool(f.get('lyrics_trusted') or f.get('synced_lyrics')):
+            return False
+        if strict_c:
+            # استبعاد المقتطفات المعطوبة: بلا حركات (الكلمة=مقطع) أو عدّ المقاطع=عدّ الكلمات
+            c = card or {}
+            text = c.get('text', f.get('text'))
+            n_words = c.get('n_words', f.get('n_words'))
+            n_syllables = c.get('n_syllables', f.get('n_syllables'))
+            if not _has_arabic_vowel_marks(text):
+                return False
+            if isinstance(n_words, int) and isinstance(n_syllables, int) \
+                    and n_words > 1 and n_syllables == n_words:
+                return False
+        return True
     return True
 
 
@@ -1269,9 +1289,10 @@ class Librarian:
 
     def _hard_filter(self, c, unit_type, need) -> bool:
         f = c.get('features') or {}
-        if not tier_allowed(unit_type, c.get('tier'), f):
-            return False
         allowed_tiers = need.get('tiers')
+        strict_c = not (allowed_tiers and 'C' in allowed_tiers)
+        if not tier_allowed(unit_type, c.get('tier'), f, card=c, strict_c=strict_c):
+            return False
         if allowed_tiers and str(c.get('tier', 'A')).upper() not in allowed_tiers:
             return False
         if unit_type == 'cadence' and need.get('avoid_same_end') and _norm_end_dir(f.get('end_move')) == 'same':

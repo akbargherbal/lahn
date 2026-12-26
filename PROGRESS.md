@@ -1,6 +1,6 @@
 # Progress — v0.3.0
 
-- **Last item:** W2 real change measure and honest source label (done)
-- **Next item:** W3 exclude unreliable tier C phrases by default
-- **Suite:** plan_compile/verify_provenance/phase4b green; full suite green at baseline
+- **Last item:** W3 exclude unreliable tier C phrases by default (done)
+- **Next item:** W4 standard rest writing
+- **Suite:** test_retrieve green (61/61); full suite green at baseline
 - **Open questions:** none
