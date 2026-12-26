@@ -1,6 +1,6 @@
 # Progress — v0.3.0
 
-- **Last item:** W4 standard rest writing (done)
-- **Next item:** W5 trim SKILL.md
-- **Suite:** line_helper/plan_compile/phase4b/yue2 green; full suite green at baseline
-- **Open questions:** none
+- **Last item:** W5 trim SKILL.md (done)
+- **Next item:** owner checkpoint C1 (listen before/after carried rests) then W6
+- **Suite:** full item-4 related suites green; full suite rerun at C1
+- **Open questions:** C1 owner listening answer
