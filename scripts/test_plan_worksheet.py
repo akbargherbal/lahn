@@ -77,6 +77,18 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertEqual(l2['melisma_positions'], positions)
         self.assertGreater(l2['n_notes'], l2['syllable_count'])
 
+    def test_tokens_and_syllable_weights_are_advisory(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        l2 = rep['lines'][1]
+        self.assertEqual(len(l2['tokens']), l2['n_notes'])
+        self.assertEqual(len(l2['syllable_weights']), len(l2['tokens']))
+        self.assertIsNone(l2['syllable_weights'][l2['tokens'].index('_')])
+        self.assertTrue(all(w in ('long', 'short', None) for w in l2['syllable_weights']))
+        self.assertEqual(abclib.syllable_weight('يَا'), 'long')
+        self.assertEqual(abclib.syllable_weight('أَ'), 'short')
+        self.assertIsNone(abclib.syllable_weight('_'))
+        self.assertTrue(any('target_last_midi' in n for n in l2['notes']))
+
     def test_exact_length_rows_first_and_previews_match_requirements(self):
         rep = W.run_worksheet(base_doc(), self.bank)
         for line in rep['lines']:

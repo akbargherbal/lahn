@@ -380,6 +380,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'section': p['section'],
             'role': p['role'],
             'syllable_count': len(p['syllables']),
+            'tokens': p['tokens'],
+            'syllable_weights': [abclib.syllable_weight(t) for t in p['tokens']],
             'tokens_preview': p['tokens'][:6],
             'melisma_positions': p['melisma_positions'],
             'n_notes': p['n_notes'],
@@ -391,6 +393,11 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'notes': [
                 'rhythm/contour previews are display-only tilings/trims; write an explicit '
                 'template/steps override in the plan to accept an adaptation.',
+                'cadence previews are computed backward from preview_reference_last_pitch '
+                '(target_last_midi when provided); pass target_last_midi to preview a '
+                'cadence against your chosen contour ending.',
+                'syllable_weights is an approximate long/short heuristic for prosody '
+                'guidance only, not a gate.',
                 'the worksheet chooses nothing; pick cards and pitches yourself.',
             ],
         })
