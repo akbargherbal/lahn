@@ -1,6 +1,6 @@
 # Progress — v0.3.0
 
-- **Last item:** W8 item 5 pilot: local ledger, exact-copy guard, variety hints (done)
-- **Next item:** W9 item 1 pilot: small whole-line shelf
-- **Suite:** copy_guard/usage_log/retrieve/check/skill_docs/install green
-- **Open questions:** C3/C4 owner listening optional; pilots stay opt-in
+- **Last item:** W9 item 1 pilot: whole-line shelf extraction/search (done)
+- **Next item:** W10 release: changelog, decisions, archive plan, tag, merge into main
+- **Suite:** lines_pilot/copy_guard green; full suite check before release
+- **Open questions:** C3/C4 optional owner listening; all pilots remain opt-in

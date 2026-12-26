@@ -39,6 +39,7 @@ ALLOWLIST=(
   scripts/verify_provenance.py
   scripts/copy_guard.py
   scripts/usage_log.py
+  scripts/lines_pilot.py
   scripts/YUE2_ABC_LICENSE.txt
   thresholds.json
   bank/README.md
