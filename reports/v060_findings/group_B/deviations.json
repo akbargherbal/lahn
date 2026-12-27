@@ -1,0 +1,79 @@
+[
+  {
+    "id": "D1",
+    "stage": "S3",
+    "expected": "ملخص ورقة خيارات واحد مختصر يدخل السياق دون طباعة ضخمة (≤~30KB)",
+    "actual": "seq 8: plan_worksheet --summary --compact أنتج worksheet_summary.txt بحجم 52,072 بايت وخرج 50,631 حرفًا؛ seq 9: «The summary output is huge, truncated»",
+    "msg_seqs": [8, 9],
+    "cost": "50,631 حرفًا (21.2% من 239,047) + 75.5ث لاستدعاء seq 8 (53.1% من زمن الأدوات؛ يشمل توليد الورقة نفسه)",
+    "cause": "tool",
+    "proposed_edit": "في scripts/plan_worksheet.py: اجعل --summary/--compact ملخصًا مهيكلًا بسقف حجم وأسطر قصيرة (جدول مرشحين لكل سطر/نافذة) مع إبقاء worksheet.json الكامل على القرص، وتوجيه في SKILL.md بعدم طباعة ملف ملخص بسطر JSON واحد.",
+    "confidence": "high"
+  },
+  {
+    "id": "D2",
+    "stage": "S3/S4",
+    "expected": "لا سكربت اختيار شامل؛ اختيار يدوي من ورقة مختصرة دون مسح ضخم",
+    "actual": "seq 11 exit 1 (NameError)، seq 13 exit 1 (KeyError: 45)، seq 15 exit 0 بخرج 51,243 حرفًا؛ ثم قراءة بنك seq 19–20",
+    "msg_seqs": [10, 11, 13, 15, 16, 19, 20],
+    "cost": "51,243 حرفًا (21.4% من مخرجات الأدوات) + 3.6ث (1.559+0.998+1.059) + 3 استدعاءات مسح إضافية",
+    "cause": "agent",
+    "proposed_edit": "أضف في ملخص plan_worksheet.py جدول ملاءمة جاهزًا لكل سطر/مدى (كما يحسبه الوكيل) وحدًّا للخرج، ووضّح في SKILL.md أن الفحص الميكانيكي مسموح لكن بخرج محدود دون إعادة توليد الاختيار.",
+    "confidence": "high"
+  },
+  {
+    "id": "D3",
+    "stage": "S0",
+    "expected": "قراءات قليلة؛ مستند واحد عند الحاجة؛ لا طباعة وثائق طويلة كاملة",
+    "actual": "seq 2 قرأ مثال-كامل.md (9,446 حرفًا) ومنهج-التكييف-والبنك.md (22,918 حرفًا) و3 مساعدات (3,653)؛ seq 6 قرأ المكتبي-والاسترجاع.md (16,062 حرفًا)",
+    "msg_seqs": [2, 6],
+    "cost": "48,426 حرفًا (20.3% من مخرجات الأدوات) + 1.51ث للقراءات الثلاث",
+    "cause": "agent",
+    "proposed_edit": "في SKILL.md/docs: صفحة مرجع سريعة قصيرة للأوامر والقرارات، وتوجيه لقراءة الجزء اللازم فقط بدل الوثيقة كاملة؛ إبقاء الوثائق الكاملة للرجوع.",
+    "confidence": "medium"
+  },
+  {
+    "id": "D4",
+    "stage": "S4",
+    "expected": "plan_assemble.py ينجح من أول محاولة بخطة صالحة (1–3 استدعاءات)",
+    "actual": "seq 24 exit:1: «line 10: طول contour.steps (15) لا يساوي المطلوب (6)»؛ seq 25 edit choices.json (794ms)؛ seq 26 نجاح 4,918ms",
+    "msg_seqs": [24, 25, 26],
+    "cost": "4.94ث تكلفة الانحراف (فشل 4.15ث + تعديل 0.79ث)؛ إعادة النجاح 4.92ث ضمن المسار",
+    "cause": "tool",
+    "proposed_edit": "في scripts/plan_assemble.py وSKILL.md: وحّد/وضّح دعم fit=\"trim\" بين assemble وcompile (أو ارفضه برسالة إرشادية قبل الكتابة) حتى لا يفشل assemble بعد نجاح compile في التوثيق.",
+    "confidence": "medium"
+  },
+  {
+    "id": "D5",
+    "stage": "S5",
+    "expected": "plan_compile يعطي ملخصًا قصيرًا/--compact أو يوجّه لقراءة مختصرة دون سكربت",
+    "actual": "seq 27 stdout 7 أحرف فقط (exit:0) مع كتابة work.abc وmanifest.json؛ seq 28 سكربت Python قرأ ملخص manifest.json وطبع 7,961 حرفًا (البيان 110,103 بايت لم يُطبع كاملًا)",
+    "msg_seqs": [27, 28],
+    "cost": "7,961 حرفًا (3.3% من مخرجات الأدوات) + 0.48ث + استدعاء إضافي",
+    "cause": "tool",
+    "proposed_edit": "في scripts/plan_compile.py: اطبع ملخصًا نصيًا قصيرًا (n_lines, phrase/partial/free, nominal_duration_s, trailing_padding_share, تنبيه قصير إن خرجت المدة عن النطاق الاسترشادي) عند الكتابة إلى --out/--manifest، دون تغيير ملفات المخرجات أو إضافة حلقة تحذيرات.",
+    "confidence": "high"
+  },
+  {
+    "id": "D6",
+    "stage": "S1",
+    "expected": "plan_scaffold.py مرة واحدة على المدخل الصحيح ذي الوسوم",
+    "actual": "seq 4 scaffold على poem.txt بلا وسوم ثم seq 5 إعادة scaffold على poem_sections.txt كتبت فوق plan.json؛ seq 4 خرج 12,316 حرفًا وseq 5 خرج 2,163",
+    "msg_seqs": [3, 4, 5],
+    "cost": "1.55ث إضافية (المجموع 2.6ث) + خطر استبدال plan.json + 2,163 حرفًا",
+    "cause": "agent",
+    "proposed_edit": "في SKILL.md (وربما plan_scaffold.py): توجيه باستدعاء scaffold على المصدر الأصلي مع الوسوم مرة واحدة، أو تحذير واضح إن لم تظهر أقسام/وسوم.",
+    "confidence": "high"
+  },
+  {
+    "id": "D7",
+    "stage": "عام (S0–S7)",
+    "expected": "12–22 استدعاء أداة وفق موازنة v0.6.0",
+    "actual": "34 استدعاء (32 shell + write + edit) منها 14 Python مضمّنًا؛ +12 فوق الحد الأعلى؛ 74,892 حرف تفكير (82% منه في seq 9–22)",
+    "msg_seqs": [2, 4, 5, 8, 9, 10, 11, 13, 15, 16, 17, 19, 20, 21, 22, 23, 25, 28],
+    "cost": "مؤشر تراكمي: +12 استدعاءً؛ غير مضاف إلى D1–D6 (يتراكب معها ولا يُحتسب مرتين)",
+    "cause": "agent",
+    "proposed_edit": "بعد تقليل ملخص الورقة/الوثائق (D1–D3) وإضافة ملخص compile (D5)، راجع SKILL.md لقاعدة صريحة: فحص ميكانيكي قصير بخرج محدود، لا طباعة تشخيصية واسعة، وقراءة الملخصات فقط.",
+    "confidence": "medium"
+  }
+]

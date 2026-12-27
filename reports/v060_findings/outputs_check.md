@@ -1,6 +1,6 @@
 # فحص مخرجات جلستي v0.6.0 (بلا قراءة جلسة)
 
-**المصدر:** `local_workspace/v060.zip` → `dsl_01` (الجلسة A) و`dsl_02` (الجلسة B). فحص حتمي لملفات الخطة والبيان و`work.abc`/`score.abc` و`sidecar`، ثم `verify_provenance.py` و`check.py --gate` و`review.py` من v0.6.0/الحالي (البنك والعتّبات لم تتغير منذ v0.6.0). **لم يُقرأ نص الجلسة ولا التفكير**؛ هذه وقائع المخرجات فقط.
+**المصدر:** حزمتا الرصد `reports/v060_handoff_A.zip` (A = `dsl_01`) و`reports/v060_handoff_B.zip` (B = `dsl_02`)؛ نسختهما لكل مجموعة في `group_A/outputs_check.md` و`group_B/outputs_check.md`. فحص حتمي لملفات الخطة والبيان و`work.abc`/`score.abc` و`sidecar`، ثم `verify_provenance.py` و`check.py --gate` و`review.py` من v0.6.0/الحالي (البنك والعتّبات لم تتغير منذ v0.6.0). **لم يُقرأ نص الجلسة ولا التفكير**؛ هذه وقائع المخرجات فقط، ثم تحققت تقارير SA3 من نتائج البوابات الظاهرة في الجلسة.
 
 **المدخل المشترك:** `ajam_f9cb7bf5.txt` (44 سطرًا)، النموذج في الجلستين `opencode/deepseek-v4.1-flash-free (low)`، المفتاح D، المتر 4/4، `scale_map: diatonic`، 44 سطرًا ثابتة بلا أسطر حرة في الاثنتين.
 
@@ -19,9 +19,9 @@
 | `scale_map` | 520 نوتة محوّلة، **4** snapped | 465 نوتة محوّلة، **5** snapped |
 | المليسما في الخطة / `_` في العمل | 104 مواضع / 262 شرطة | 76 موضعًا / 223 شرطة |
 | `entry_rest_16` صريح | 44 سطرًا، مجموعه 224 | 44 سطرًا، مجموعه 88 |
-| `verify_provenance --brief` | ناجح 44/44، `verified_share=1.0`، `manual_provenance_unverified=true` | (لم يُخزَّن ملف النتيجة؛ نُفِّذ الفحص محليًا عبر `review.py`) |
+| `verify_provenance --brief` | ناجح 44/44، `verified_share=1.0`، `manual_provenance_unverified=true` | ناجح 44/44، `verified_share=1.0`، `manual_provenance_unverified=true` (ظهرت النتيجة في الجلسة دون حفظ ملف JSON) |
 | بوابة `check.py --gate` | work: مقبول 0، 90 مازورة؛ score: مقبول 0، 91 مازورة | work: مقبول 0، 92 مازورة؛ score: مقبول 0 (لا ملف نتيجة محفوظ) |
-| `yue2_check` | `ok: true`، 0 أخطاء/تحذيرات؛ Vocal 520 نوتة، 91 مازورة | لم يُخزَّن ملف؛ الفحص المحلي مقبول (score.abc) |
+| `yue2_check` | `ok: true`، 0 أخطاء/تحذيرات؛ Vocal 520 نوتة، 91 مازورة | `ok: true`، 0 أخطاء/تحذيرات؛ Vocal 492 نوتة، 93 مازورة (ظهر في الجلسة دون حفظ ملف JSON) |
 | تحذيرات المراجعة (`review.py`) | 1: `melisma_end_dominant` (68.2% من الأسطر تنتهي بمليسما) | 3: `line_starts_downbeat_share` (56.8%)، `line_starts_downbeat_run` (5)، `trailing_padding_high` (26.8%)؛ وتنبيه `duration_far_from_prior` في مراجعة الخطة |
 | حارس النسخ (`copy_guard` على `work.abc`) | **14 سطرًا** تشبه مراجع (ref_038/037/005/041…) | **3 أسطر** (ref_039 سطران، ref_041 سطر) |
 | المدى الغنائي (p95−p05 / كامل) | 14.0 / 23 نصف تون | 20.0 / 28 نصف تون (`wide_for_one_singer=true`) |

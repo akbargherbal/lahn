@@ -1,0 +1,146 @@
+[
+  {
+    "id": "DEV-1",
+    "stage": "S0",
+    "expected": "قراءات قليلة للمدخل/SKILL بلا طباعة وثائق طويلة كاملة",
+    "actual": "seq2 طبع وثيقة منهج التكييف والبنك كاملة (220 سطرًا، 23,175 حرفًا) مع قائمة السكربتات",
+    "msg_seqs": [2],
+    "cost": {
+      "calls": 1,
+      "out_chars": 23175,
+      "tool_s": 0.54,
+      "note": "يدخل السياق من seq2 ويبقى في كل الجولات اللاحقة"
+    },
+    "cause": "agent",
+    "proposed_edit": "في SKILL.md: نص صريح بعدم طباعة وثائق docs كاملة واستعمال grep/مقتطف موضوعي، مع موجز قواعد قصير إن لزم",
+    "confidence": "high"
+  },
+  {
+    "id": "DEV-2",
+    "stage": "S3-S4",
+    "expected": "ورقة --summary/--brief تكفي للاختيار بلا فحص بنك/ورقة/شيفرة بسكربتات مضافة",
+    "actual": "25 استدعاء فحص/قراءة: 17 استدعاء Python مضاف لفحص الورقة/البنك/المعطيات + 8 قراءات شيفرة/وثائق؛ منها seq15 «Summary has only candidates top 3, full worksheet has details» وseq22 «Brief gives summary but not segments... inspect full cards»",
+    "msg_seqs": [7, 8, 10, 11, 12, 13, 15, 16, 17, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 43],
+    "cost": {
+      "calls": 25,
+      "out_chars": 112692,
+      "tool_s": 40.96,
+      "note": "يشمل seq13=11,375 وseq16=12,775؛ seq49 (manifest) مستبعد لصالح DEV-6"
+    },
+    "cause": "tool",
+    "proposed_edit": "توسيع --brief في scripts/plan_worksheet.py ليشمل عدد المقاطع/النوتات ومدى start_midi والمليسما/الطبقة، مع توجيه في SKILL.md بعدم قراءة شيفرة الأدوات والاكتفاء بالموجز",
+    "confidence": "high"
+  },
+  {
+    "id": "DEV-3",
+    "stage": "S4",
+    "expected": "موجزات أو جداول مختصرة بدل طباعة بطاقات كاملة",
+    "actual": "seq20 طبع 20,995 حرفًا وseq28 طبع 12,837 حرفًا (بطاقات ABC/خرائط نغمات) رغم توفر --brief",
+    "msg_seqs": [20, 28],
+    "cost": {
+      "calls": 2,
+      "out_chars": 33832,
+      "tool_s": 5.95,
+      "note": "بديل موجز بنمط seq43 (4,757 حرفًا)"
+    },
+    "cause": "agent",
+    "proposed_edit": "في SKILL.md: اعرض للبطاقات جدولًا مختصرًا فقط ولا تطبع ABC/الخرائط الكاملة إلا عند الحاجة الموضعية",
+    "confidence": "high"
+  },
+  {
+    "id": "DEV-4",
+    "stage": "S4",
+    "expected": "استرجاع 0-2 للقوس/الموتيف في S2 فقط؛ لا استرجاع لكل زوج أسطر",
+    "actual": "4 استدعاءات retrieve إضافية (seq18,22,34,42) لـ19 حاجة/زوج بعد الورقة؛ seq22 وحده 20.0ث؛ الهدف أصبح تغطية 44/44 phrase: seq25 «we want all phrases»",
+    "msg_seqs": [18, 22, 34, 42],
+    "cost": {
+      "calls": 4,
+      "out_chars": 2633,
+      "tool_s": 39.98,
+      "note": "19 need في 4 نداءات؛ seq42 نتيجة رفض تكرار البطاقة في DEV-5"
+    },
+    "cause": "agent",
+    "proposed_edit": "في SKILL.md: اجمع حاجات الأزواج في نداء --needs-file واحد بعد الورقة عند نقص المرشحين فقط، وذكّر أن full_bank وسم أصل لا هدف",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEV-5",
+    "stage": "S4",
+    "expected": "plan_assemble ينجح من المحاولة الأولى بقواعد موثقة",
+    "actual": "فشلت محاولتان: seq39 (line 44 start_midi=45 أنتج MIDI 38 خارج المدى 40-96) وseq41 (بطاقة ref_038:e02 تحتاج كل مقاطعها/منع إعادة استخدام البطاقة) ثم نجح seq44",
+    "msg_seqs": [39, 41],
+    "cost": {
+      "calls": 2,
+      "out_chars": 380,
+      "tool_s": 9.75,
+      "note": "المحاولتان الزائدتان فقط؛ seq44 (10.1ث) كلفة متوقعة؛ التعافي seq40/43 في DEV-2 وseq42 في DEV-4"
+    },
+    "cause": "skill",
+    "proposed_edit": "توضيح قواعد start_midi (محاذاة أول نغمة بالسلّم) ومنع إعادة بطاقة phrase في SKILL.md، وتحسين رسالة خطأ plan_assemble.py بإظهار المدى المتاح والمقاطع المطلوبة",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEV-6",
+    "stage": "S5",
+    "expected": "plan_compile مرة واحدة مع ملخص مختصر مقروء",
+    "actual": "seq45 رفض --compact (EXIT:2)؛ seq46 compile نجح (EXIT:0) لكنه لم يطبع ملخصًا فقرأ الغلاف JSON فارغًا؛ seq48 وجد compile_summary.json بحجم 0؛ seq49 قرأ 587 حرفًا من manifest",
+    "msg_seqs": [45, 46, 48, 49],
+    "cost": {
+      "calls": 3,
+      "out_chars": 1851,
+      "tool_s": 1.98,
+      "note": "seq46 ترجمة لازمة مستبعدة من الكلفة الزائدة"
+    },
+    "cause": "tool",
+    "proposed_edit": "دعم --compact في scripts/plan_compile.py وطبع ملخص مختصر إلى stdout أو خيار --summary-out، وتوحيد الأعلام في SKILL.md",
+    "confidence": "high"
+  },
+  {
+    "id": "DEV-7",
+    "stage": "S4",
+    "expected": "لا سكربت خاص يعيد اختيار/بناء كل الأسطر أو choices",
+    "actual": "سكربتات مضافة بنت lines.json (seq14) وchoices.json كاملًا 44 صفًا (seq39/41/44) من جدول يدوي مع استيراد داخلي plan_compile/abclib؛ seq33 «skill says no script that automatically selects/builds all lines... as long as decisions are ours»",
+    "msg_seqs": [14, 39, 41, 44],
+    "cost": {
+      "calls": 0,
+      "out_chars": 0,
+      "tool_s": 0,
+      "note": "لا كلفة منفصلة؛ نداءاتها الأساسية محسوبة في DEV-2/DEV-5 (seq14 ورقة متوقعة)"
+    },
+    "cause": "skill",
+    "proposed_edit": "توضيح الحد في SKILL.md (الأسطر 25/35/81): هل تسلسل جدول يدوي إلى choices مسموح أم يجب line_helper.py؟ وإضافة أمر مساعد ميكانيكي إن كان مسموحًا",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEV-8",
+    "stage": "S4-S7",
+    "expected": "فصل فحص النسخ/التشابه بعد الكتابة كما في v0.6",
+    "actual": "44/44 phrase بلا ذكر نسخ/تشابه في التفكير seq1-56؛ seq25 «All phrase, no free composition, great»؛ الحارس البعدي رفع 14/44 سطرًا تشبه مراجع",
+    "msg_seqs": [25, 56],
+    "cost": {
+      "calls": 0,
+      "out_chars": 0,
+      "tool_s": 0,
+      "note": "لا كلفة أداة في الحلقة؛ أثر جودة/مراجعة بعدية غير مقيس"
+    },
+    "cause": "skill",
+    "proposed_edit": "لا تغيير على محطة v0.6: الفصل مقصود؛ إن أراد المالك تقليل التشابه يُطرح إرشاد اختيار اختياري أو تقرير post-write قبل التسليم كقرار مالك",
+    "confidence": "low"
+  },
+  {
+    "id": "DEV-9",
+    "stage": "S8",
+    "expected": "ملاحظة تسليم قصيرة مطابقة للأدلة بلا أخطاء تفسير",
+    "actual": "seq56 فسّر manual_provenance_unverified بأنه بسبب الاختيار اليدوي (والنص يعني نص الأصل اليدوي)، وحذف محاولتي فشل seq45/46 من جدول الرموز؛ كما أجرى seq55 نداء أداة صغيرًا",
+    "msg_seqs": [55, 56],
+    "cost": {
+      "calls": 1,
+      "out_chars": 825,
+      "tool_s": 0.6,
+      "note": "نداء seq55 فقط؛ نص seq56=1,708 حرفًا"
+    },
+    "cause": "agent",
+    "proposed_edit": "قالب تسليم قصير في SKILL.md يشرح manual_provenance_unverified ويطلب ذكر المحاولات الفاشلة أو الاكتفاء بجدول الجولة النهائية بوضوح",
+    "confidence": "medium"
+  }
+]

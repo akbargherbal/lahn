@@ -1,0 +1,208 @@
+[
+  {
+    "id": "MD-1",
+    "stage": "S3-S4",
+    "expected": "ورقة --summary/--brief تكفي للاختيار بلا فحص بنك/ورقة/شيفرة واسع ولا طباعة ضخمة",
+    "actual": "في A: 25 استدعاء فحص/قراءة شيفرة (112,692 حرفًا، 40.96ث) بسبب نقص تفاصيل --brief ثم طباعة بطاقات كاملة (seq20=20,995؛ seq28=12,837). في B: seq8 --summary --compact خرج 50,631 حرفًا (سطر JSON واحد) ثم seq9 «huge, truncated» وseq15 مسح 51,243 حرفًا.",
+    "msg_seqs": {"A": [15, 16, 20, 22, 28], "B": [8, 9, 15, 16, 19, 20]},
+    "cost": {
+      "A": {"calls": 27, "out_chars": 146524, "tool_s": 46.91},
+      "B": {"out_chars": 101874, "worksheet_s": 75.5, "scan_s": 3.6, "note": "seq8+seq15 = 42.6% من مخرجات B؛ زمن الورقة يشمل التوليد"},
+      "note": "A: DEV-2+DEV-3؛ B: D1+D2؛ لا احتساب مزدوج"
+    },
+    "cause": "tool",
+    "proposed_edit": "اجعل --summary/--brief في plan_worksheet.py ملخصًا مهيكلًا محدود الحجم يعطي حقول الاختيار (عدد المقاطع/النوتات، مدى start_midi، المليسما/المدى، جدول ملاءمة) مع إبقاء الورقة الكاملة على القرص؛ ووجّه SKILL.md لعدم طباعة مسوحات/بطاقات كاملة أو قراءة شيفرة الأدوات.",
+    "confidence": "high",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-2", "DEV-3"], "B": ["D1", "D2"]}
+  },
+  {
+    "id": "MD-2",
+    "stage": "S0",
+    "expected": "قراءات قليلة؛ مستند واحد عند الحاجة؛ لا طباعة وثائق طويلة كاملة",
+    "actual": "A: seq2 طبع منهج التكييف والبنك كاملًا (23,175 حرفًا). B: seq2 قرأ مثال-كامل (9,446) ومنهج (22,918)؛ seq6 قرأ المكتبي-والاسترجاع (16,062)؛ المجموع 48,426 حرفًا.",
+    "msg_seqs": {"A": [2], "B": [2, 6]},
+    "cost": {
+      "A": {"calls": 1, "out_chars": 23175, "tool_s": 0.54},
+      "B": {"out_chars": 48426, "tool_s": 1.51},
+      "note": "يدخل السياق ويُحمَّل في كل جولة لاحقة"
+    },
+    "cause": "agent",
+    "proposed_edit": "أضف في SKILL.md قاعدة: لا تطبع ملفات docs كاملة؛ grep واقتطف 30–50 سطرًا، مع مرجع سريع قصير للأوامر والقرارات الأساسية.",
+    "confidence": "high",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-1"], "B": ["D3"]}
+  },
+  {
+    "id": "MD-3",
+    "stage": "S0-S4",
+    "expected": "سكربتات ميكانيكية واضحة الحد بلا استيراد داخلي أو قراءة بنك/شيفرة واسعة",
+    "actual": "A: 34 Python مضمّنًا؛ سكربتات بنت lines/choices من جدول يدوي واستوردت plan_compile/abclib؛ seq33 «skill says no script that automatically selects/builds all lines... as long as decisions are ours». B: 14 Python مضمّنًا؛ fشل سكربتان (seq11/13) ثم مسح 51,243 حرفًا؛ seq23 «could be considered auto generation? Better use write tool»؛ قراءات بنك/شيفرة seq19–22.",
+    "msg_seqs": {"A": [14, 33, 39, 41, 44], "B": [10, 11, 13, 15, 19, 22, 23]},
+    "cost": {
+      "A": {"calls": 0, "note": "معظم الكلفة محسوبة في MD-1/MD-5؛ الأثر تشويش وتفكير إضافي"},
+      "B": {"failure_s": 3.6, "out_chars_note": "المسح الناجح محسوب في MD-1؛ الفشلان seq11/13 = 3.6ث"},
+      "note": "لا احتساب مزدوج"
+    },
+    "cause": "skill",
+    "proposed_edit": "حدّد في SKILL.md بوضوح: ما المسموح من السكربتات الميكانيكية (تحضير/فحص بخرج محدود)، وما الممنوع (أداة تختار/تبني choices أو الخطة)، وفّر مسارًا موثقًا بلا استيراد داخلي إن كان التسلسل مسموحًا.",
+    "confidence": "medium",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-7"], "B": ["D2", "D7"]}
+  },
+  {
+    "id": "MD-4",
+    "stage": "S5",
+    "expected": "plan_compile مرة واحدة مع ملخص قصير مقروء",
+    "actual": "A: seq45 رفض --compact (EXIT:2)؛ seq46 نجح لكن stdout فارغ فقُرئ كـJSON (خطأ)؛ seq48 ملف 0 بايت؛ seq49 قرأ manifest 587 حرفًا. B: seq27 stdout 7 أحرف فقط؛ seq28 «No stdout? Check files and manifest summary.» ثم سكربت قرأ 7,961 حرفًا.",
+    "msg_seqs": {"A": [45, 46, 48, 49], "B": [27, 28]},
+    "cost": {
+      "A": {"calls": 3, "out_chars": 1851, "tool_s": 1.98},
+      "B": {"calls": 1, "out_chars": 7961, "tool_s": 0.48},
+      "note": "يشمل A فشلين قبل النجاح؛ الترجمة اللازمة مستبعدة"
+    },
+    "cause": "tool",
+    "proposed_edit": "في scripts/plan_compile.py: دعم --compact وطبع ملخص نصي قصير عند الكتابة إلى ملفات (عدد الأسطر/المصادر، المدة، الحشو، تنبيه محايد إن خرجت المدة عن النطاق) بلا تغيير ملفات work.abc/manifest ولا إضافة حلقة تحذيرات؛ ووحّد الأعلام في SKILL.md.",
+    "confidence": "high",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-6"], "B": ["D5"]}
+  },
+  {
+    "id": "MD-5",
+    "stage": "S4",
+    "expected": "plan_assemble ينجح من المحاولة الأولى بقواعد ورسائل واضحة",
+    "actual": "A: فشلان seq39 (start_midi=45 يخرج MIDI 38 خارج المدى 40–96) وseq41 (بطاقة ref_038:e02 تحتاج كل مقاطعها/منع إعادة البطاقة)، نجاح seq44. B: فشل seq24 «طول contour.steps (15) لا يساوي المطلوب (6)» مع fit:\"trim\"، edit seq25، نجاح seq26.",
+    "msg_seqs": {"A": [39, 40, 41, 42, 44], "B": [22, 24, 25, 26]},
+    "cost": {
+      "A": {"failed_calls": 2, "failed_s": 9.75, "out_chars": 380},
+      "B": {"failed_s": 4.15, "edit_s": 0.79, "out_note": "إعادة النجاح 4.92ث ضمن المسار"},
+      "note": "تداخل التعافي مع MD-1/MD-3 لا يُحتسب مرتين"
+    },
+    "cause": "tool",
+    "proposed_edit": "وحّد/وضّح قواعد plan_assemble: دعم أو رفض fit:\"trim\" بوضوح كما في compile، وأظهر في رسالة الخطأ المدى الصالح والمقاطع المطلوبة/سبب منع الإعادة؛ ووثّق start_midi وقاعدة إعادة بطاقة phrase في SKILL.md دون تغيير القواعد الفعلية بلا قرار مالك.",
+    "confidence": "medium",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-5"], "B": ["D4"]}
+  },
+  {
+    "id": "MD-6",
+    "stage": "S2-S3",
+    "expected": "زمن الأدوات معقول ولا يتركّز في إعادة تحميل البنك/الورقة",
+    "actual": "A: plan_worksheet seq14 = 80.6ث (36% من 226ث)؛ retrieve 6 نداءات = 66.5ث منها 4 إضافية = 39.98ث. B: plan_worksheet seq8 = 75.5ث (53.1% من 142.1ث)؛ retrieve seq7 = 8.1+11.3 = 19.45ث؛ معًا ≈66.8%.",
+    "msg_seqs": {"A": [5, 14, 18, 22, 34, 42], "B": [7, 8]},
+    "cost": {
+      "A": {"worksheet_s": 80.6, "retrieve_s": 66.5, "tool_s": 226.0},
+      "B": {"worksheet_s": 75.5, "retrieve_s": 19.45, "tool_s": 142.1},
+      "note": "كلفة زمن أداة؛ الأثر التوكنزي منفصل في MD-1/MD-4"
+    },
+    "cause": "tool",
+    "proposed_edit": "خفّض/خبّئ تحميل فهرس البنك داخل plan_worksheet.py وretrieve.py دون تغيير المرشحين أو الترتيب، وادمج استدعاءات الاسترجاع المختصرة حيث لا يغير ذلك النتائج.",
+    "confidence": "high",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["C2", "C3", "HP8"], "B": ["C2", "HP8"]}
+  },
+  {
+    "id": "MD-7",
+    "stage": "S4",
+    "expected": "استرجاع القوس/الموتيف 0–2 مرة في S2؛ لا استرجاع إضافي لكل أزواج الأسطر",
+    "actual": "A فقط: 4 استدعاءات retrieve إضافية (seq18/22/34/42) لـ19 حاجة/زوج بعد الورقة، هدف 44/44 phrase (seq25 «we want all phrases»)، seq22 وحده 20.0ث. B لم يجرِ استرجاع phrase إضافيًا واختار 34 phrase + 10 قطع غيار.",
+    "msg_seqs": {"A": [18, 22, 25, 34, 42], "B": [7, 11]},
+    "cost": {
+      "A": {"calls": 4, "out_chars": 2633, "tool_s": 39.98},
+      "B": {"calls": 0},
+      "note": "نمط جلسة واحدة؛ B اختلف سلوكه لا لأنه أفضل بالضرورة"
+    },
+    "cause": "agent",
+    "proposed_edit": "وجّه في SKILL.md إلى تجميع حاجات الأزواج في --needs-file --brief واحد بعد الورقة عند نقص المرشحين فقط، وتذكير أن full_bank وسم أصل لا هدف؛ لا تلزم استرجاعًا لكل سطر.",
+    "confidence": "medium",
+    "groups": ["A"],
+    "pattern": "single",
+    "group_ids": {"A": ["DEV-4"], "B": []}
+  },
+  {
+    "id": "MD-8",
+    "stage": "S4-S7",
+    "expected": "فحص النسخ/التشابه بعد الكتابة كما في v0.6؛ لا يُشترط داخل حلقة الوكيل",
+    "actual": "A: لا ذكر للنسخ/التشابه في التفكير؛ 44/44 phrase؛ الحارس البعدي رفع 14/44 سطرًا. B: ذكر seq16 «Copy guard might view as copying... Better use different cards»؛ 12 بطاقة فريدة؛ الحارس رفع 3/44. في الاثنتين لم يُشغَّل copy_guard/review.py داخل الحلقة.",
+    "msg_seqs": {"A": [25, 56], "B": [16, 30]},
+    "cost": {"A": {"calls": 0}, "B": {"calls": 0}, "note": "لا كلفة أداة؛ أثر جودة/مراجعة بعدية غير مقيس"},
+    "cause": "skill",
+    "proposed_edit": "لا تغيير على محطة v0.6: فصل الفحص بعد الكتابة مقصود. إن أراد المالك تقليل التشابه يُطرح إرشاد اختياري أو تقرير بعدي كقرار مالك.",
+    "confidence": "low",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["DEV-8"], "B": ["HP3"]},
+    "note": "الفصل بعد الكتابة مشترك (both)؛ الفرق في الوعي والنتيجة بين الجلستين single"
+  },
+  {
+    "id": "MD-9",
+    "stage": "S1",
+    "expected": "plan_scaffold مرة واحدة على مدخل بوسوم الأقسام",
+    "actual": "A: مرة واحدة (seq4). B فقط: seq4 على poem.txt بلا وسوم ثم seq5 إعادة على poem_sections.txt كتبت فوق plan.json؛ seq5 «Scaffold didn't recognize section tags because our poem.txt stripped tags».",
+    "msg_seqs": {"A": [4], "B": [3, 4, 5]},
+    "cost": {
+      "A": {"calls": 1},
+      "B": {"extra_calls": 1, "extra_s": 1.55, "extra_chars": 2163},
+      "note": "نمط جلسة واحدة"
+    },
+    "cause": "agent",
+    "proposed_edit": "أضف تحذيرًا غير مانع في plan_scaffold.py عند غياب وسوم الأقسام، وتوجيهًا في SKILL.md لتمرير المصدر ذي الوسوم مرة واحدة.",
+    "confidence": "high",
+    "groups": ["B"],
+    "pattern": "single",
+    "group_ids": {"A": [], "B": ["D6"]}
+  },
+  {
+    "id": "MD-10",
+    "stage": "S1-S4",
+    "expected": "اختيار BPM/المدة قرار موسيقي حر بلا مطاردة تحذيرات؛ البوابات لا تشترط تحذيرات",
+    "actual": "A: BPM 96→80؛ المدة 270ث داخل النطاق 262.8–328.8؛ سبب موسيقي معلن seq29/38/44. B: BPM 92 ثابت؛ المدة 240ث أقل من النطاق؛ قرأ ملخص seq28 ولم يغيّر؛ لم يشغّل --review. في الاثنتين لا مطاردة تحذيرات ولا --review.",
+    "msg_seqs": {"A": [29, 38, 44, 45], "B": [3, 4, 28, 30]},
+    "cost": {"A": {"calls": 0}, "B": {"calls": 0}, "note": "ليس انحراف بوابة في أي مجموعة"},
+    "cause": "skill",
+    "proposed_edit": "لا تغيير سلوك في v0.8.0 بلا قرار مالك؛ يمكن إظهار المدة/الحشو في ملخص compile القصير (MD-4) بلا إلزام بحلقة تصحيح.",
+    "confidence": "low",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["HP5"], "B": ["HP5"]},
+    "note": "الالتزام بعدم مطاردة التحذيرات both؛ قرار BPM والمدة النهائي single لكل جلسة"
+  },
+  {
+    "id": "MD-11",
+    "stage": "S8",
+    "expected": "رسالة تسليم قصيرة مطابقة للأدلة وبلا أخطاء تفسير",
+    "actual": "A فقط: seq56 فسّر manual_provenance_unverified بأنه بسبب الاختيار اليدوي (والنص يعني نص الأصل اليدوي)، وحذف محاولتي الفشل seq45/46 من جدول الرموز. B: seq31 مطابق للأدلة بلا ادعاءات زائدة.",
+    "msg_seqs": {"A": [55, 56], "B": [31]},
+    "cost": {"A": {"calls": 1, "out_chars": 825, "tool_s": 0.6}, "B": {"calls": 0}, "note": "أثر صياغة لا كلفة"},
+    "cause": "agent",
+    "proposed_edit": "قالب تسليم قصير في SKILL.md يشرح معنى manual_provenance_unverified ويطلب تسمية جدول الرموز «الجولة النهائية» أو ذكر المحاولات الفاشلة.",
+    "confidence": "medium",
+    "groups": ["A"],
+    "pattern": "single",
+    "group_ids": {"A": ["DEV-9"], "B": []}
+  },
+  {
+    "id": "MD-12",
+    "stage": "عام (S0-S7)",
+    "expected": "12–22 استدعاء أداة، مجموع نص جديد 30–90KB، أكبر مخرج ≤~30KB",
+    "actual": "A: 55 استدعاء و229,722 حرفًا (ذروة 169,935 وضغط seq47). B: 34 استدعاء و239,047 حرفًا وأكبر مخرج 51,243 (ذروة 156,846 بلا ضغط).",
+    "msg_seqs": {"A": [2, 14, 20, 28, 46], "B": [2, 8, 15, 31]},
+    "cost": {
+      "A": {"calls": 55, "out_chars": 229722, "peak": 169935},
+      "B": {"calls": 34, "out_chars": 239047, "peak": 156846},
+      "note": "مؤشر تراكمي يتراكب مع MD-1..MD-6 ولا يُجمع معها"
+    },
+    "cause": "agent",
+    "proposed_edit": "بعد معالجة MD-1..MD-6 (الملخص، الطباعة، compile، الورقة/البنك)، أعد قياس الاستدعاءات والمخرجات؛ وأضف في SKILL.md قاعدة فحص ميكانيكي قصير بخرج محدود.",
+    "confidence": "high",
+    "groups": ["A", "B"],
+    "pattern": "both",
+    "group_ids": {"A": ["SA4"], "B": ["D7"]}
+  }
+]
