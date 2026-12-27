@@ -5,7 +5,8 @@ __pycache__/
 *.wav
 *.tar
 *.tar.gz
-local_workspace
+local_workspace/*
+!local_workspace/v031_handoff.zip
 # local raw data (tier C source)
 data/yt_abc/
 data/lyrics.db

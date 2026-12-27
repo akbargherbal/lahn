@@ -45,6 +45,7 @@
 | `track/` | ملفات تراكنا `kurd_antara_mullaq_21072026_007_982e3dca` كاملة: `audio/`، `lyrics/`، `*.lab`، `score.abc`، `*.mid`، `events.*`، `tokens.*`، `notation/` |
 | `db/` | قاعدتنا ومحاذاتنا للتراك: `ingest.py`، `lyrics_align.py`، `schema.sql`، `queries.sql`، `report.py`، `README.md`، `music.db`، `out/` (json/lrc/srt/tsv) |
 | `analysis/` | سكربتات الاستكشاف: `proto_align.py`، `syll_proto.py`، `chroma_check.py` + `chroma_check.json` (فحص الصوت)، `asr_small*.json`، `vocal_only.abc` |
+| `local_workspace/v031_handoff.zip` | **تحقيق شامل لجلسة lahn v0.3.1 (2026-12-27)**: الجلسة الخام والتحليل الأولي وتقارير الوكلاء الأربعة (`SA1`–`SA4`) والتقرير النهائي (`final_report.md`، `deviations.json`، `open_questions.md`) وتوزيع النماذج حسب الجهد. كلف التحقيق كثيرًا (62 استدعاءً، ~560s، ~307KB مخرجات أدوات، ذروة سياق 170k) ويُحفظ مرجعًا لأي تحسين لاحق للمهارة |
 
 ---
 

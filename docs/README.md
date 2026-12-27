@@ -36,3 +36,7 @@
 - `reports/check_test_report.json`
 - `reports/retrieve_test_report.json`
 - `reports/phase4b_test_report.json`
+
+## تقارير التحقيق
+
+- `local_workspace/v031_handoff.zip` — **تحقيق شامل لجلسة lahn v0.3.1 (2026-12-27)**: حزمة موثقة (الجلسة الخام، التحليل الرخيص، تقارير `SA1`–`SA4`، `final_report.md`، `deviations.json`، `open_questions.md`، وتوزيع النماذج حسب الجهد). كلفت كثيرًا (62 استدعاءً، ~560s، ~307KB مخرجات أدوات، ذروة سياق 170k) وتُحفظ مرجعًا لأي تحسين لاحق للمهارة.
