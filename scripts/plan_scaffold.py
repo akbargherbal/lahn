@@ -78,7 +78,9 @@ def _section_from_tag(tag_line: str) -> tuple[str, str]:
 def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
                        bpm: int = 90, title: str = '',
                        min_midi: int = 40, max_midi: int = 96,
-                       refs_dir: str | None = None) -> dict:
+                       refs_dir: str | None = None,
+                       climax_line: int | None = None,
+                       calm_line: int | None = None) -> dict:
     meter = str(meter or '4/4').replace(' ', '')
     try:
         if abclib.meter_ticks(meter) <= 0:
@@ -121,6 +123,18 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
         })
     if not lines:
         raise ScaffoldError('لا توجد أسطر عربية في الملف.')
+    n_lines = len(lines)
+    climax_line = _int_value(climax_line, 'climax_line', minimum=1) if climax_line is not None else None
+    calm_line = _int_value(calm_line, 'calm_line', minimum=1) if calm_line is not None else None
+    if climax_line is not None and climax_line > n_lines:
+        raise ScaffoldError(f'climax_line خارج الأسطر 1..{n_lines}.')
+    if calm_line is not None and calm_line > n_lines:
+        raise ScaffoldError(f'calm_line خارج الأسطر 1..{n_lines}.')
+    order = []
+    for anchor in (climax_line, calm_line):
+        if anchor is not None and anchor not in order:
+            order.append(anchor)
+    order.extend(i for i in range(1, n_lines + 1) if i not in order)
     plan = {
         'title': ' '.join(str(title or '').split()),
         'meter': meter,
@@ -129,12 +143,13 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
         'bpm': bpm,
         'min_midi': min_midi,
         'max_midi': max_midi,
+        'design_order': order,
         'provenance': [],
         # كتلة تصميم قصيرة يملؤها الوكيل (لا تختار الأداة موسيقى ولا مزاجًا)
         'plan': {
             'mood': '',
-            'climax_line': None,
-            'calm_line': None,
+            'climax_line': climax_line,
+            'calm_line': calm_line,
             'motif_card': None,
             'motif_return_lines': [],
             'join_breaths': [],
@@ -155,11 +170,11 @@ SCHEMA = {
     'tool': 'scripts/plan_scaffold.py', 'version': VERSION,
     'description': 'Build an empty plan skeleton from poem text; chooses no music.',
     'cli_flags': ['--source', '--meter', '--key', '--bpm', '--title', '--min-midi',
-                  '--max-midi', '--out', '--compact', '--schema'],
+                  '--max-midi', '--climax-line', '--calm-line', '--out', '--compact', '--schema'],
     'input': {'kind': 'poem text file', 'fields': ['title', 'meter', 'key', 'scale_map', 'bpm',
               'min_midi', 'max_midi', 'plan', 'post_join_review', 'lines', 'duration_prior']},
     'output_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
-                        'plan', 'post_join_review', 'lines', 'duration_prior'],
+                        'design_order', 'plan', 'post_join_review', 'lines', 'duration_prior'],
     'exit_codes': {'0': 'ok', '1': 'invalid input', '2': 'unavailable'},
 }
 
@@ -174,6 +189,8 @@ def main(argv=None) -> int:
     ap.add_argument('--title', default='', help='عنوان السكور (اختياري)')
     ap.add_argument('--min-midi', default='40', help='أدنى MIDI (افتراضي 40)')
     ap.add_argument('--max-midi', default='96', help='أعلى MIDI (افتراضي 96)')
+    ap.add_argument('--climax-line', default=None, help='رقم سطر الذروة (يبدأ به ترتيب التصميم)')
+    ap.add_argument('--calm-line', default=None, help='رقم أهدأ سطر (يأتي ثانيًا في ترتيب التصميم)')
     ap.add_argument('--out', default=None, help='اكتب plan.json هنا (ذرّيًا)')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
@@ -198,7 +215,8 @@ def main(argv=None) -> int:
             raise OSError(f'تعذّر قراءة ملف القصيدة: {exc}') from exc
         plan = scaffold_from_text(
             text, meter=args.meter, key=args.key, bpm=args.bpm,
-            title=args.title, min_midi=args.min_midi, max_midi=args.max_midi)
+            title=args.title, min_midi=args.min_midi, max_midi=args.max_midi,
+            climax_line=args.climax_line, calm_line=args.calm_line)
         out_text = _dump(plan)
         if args.out:
             abclib.atomic_write_text(args.out, out_text + '\n')

@@ -295,23 +295,26 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertIn('briefs', schema['input_header_keys'])
             self.assertIn('--lines', schema['cli_flags'])
 
-    def test_cli_requires_briefs_with_marked_legacy_escape(self):
+    def test_briefs_are_optional_and_recorded_when_passed(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_briefs_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)
             inp = td / 'input.json'
             inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            # No briefs: worksheet runs normally (v0.6.0 optional briefs).
             missing = _run_cli('--input', str(inp), '--compact')
-            self.assertEqual(missing.returncode, 1)
-            self.assertEqual((json.loads(missing.stdout).get('error') or {}).get('code'),
-                             'briefs_missing')
+            self.assertEqual(missing.returncode, 0, missing.stderr or missing.stdout)
+            mj = json.loads(missing.stdout)
+            self.assertEqual(mj['status'], 'ok')
+            self.assertNotIn('briefs', mj['header'])
             bad = td / 'bad_brief.json'
             bad.write_text(json.dumps({'status': 'error', 'groups': []}), encoding='utf-8')
             bp = write_brief(td, 'blueprint')
             invalid = _run_cli('--input', str(inp), '--compact',
                                '--blueprint-brief', str(bad), '--motif-brief', str(bp))
-            self.assertEqual(invalid.returncode, 1)
-            self.assertEqual((json.loads(invalid.stdout).get('error') or {}).get('code'),
-                             'briefs_invalid')
+            self.assertEqual(invalid.returncode, 0, invalid.stderr or invalid.stdout)
+            ij = json.loads(invalid.stdout)
+            self.assertIn('blueprint', ij['header']['briefs_invalid'])
+            self.assertEqual(ij['header']['briefs']['blueprint']['status'], 'invalid')
             # Header paths work without CLI flags.
             doc = base_doc()
             doc['briefs'] = {'blueprint': str(bp), 'motif': str(write_brief(td, 'motif'))}
@@ -320,11 +323,6 @@ class PlanWorksheetTest(unittest.TestCase):
             ok = _run_cli('--input', str(inp_header), '--compact')
             self.assertEqual(ok.returncode, 0, ok.stderr or ok.stdout)
             self.assertFalse(json.loads(ok.stdout)['header']['briefs_missing'])
-            esc = _run_cli('--input', str(inp), '--compact', '--allow-missing-briefs')
-            self.assertEqual(esc.returncode, 0, esc.stderr or esc.stdout)
-            ej = json.loads(esc.stdout)
-            self.assertTrue(ej['header']['briefs_missing'])
-            self.assertEqual(ej['header']['briefs']['blueprint']['status'], 'missing')
 
     def test_cli_lines_summary_and_real_brief(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_w2_', dir='/tmp/opencode') as tmp:
@@ -379,10 +377,11 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual(brief_cp.returncode, 0, brief_cp.stderr or brief_cp.stdout)
             bj = json.loads(brief_cp.stdout)
             self.assertTrue(bj.get('brief'))
-            self.assertNotIn('preview_durs_16', bj['lines'][0]['rhythm'][0])
-            self.assertNotIn('template', bj['lines'][0]['rhythm'][0])
-            self.assertNotIn('preview_steps', bj['lines'][0]['contour'][0])
+            self.assertIn('preview_durs_16', bj['lines'][0]['rhythm'][0])
+            self.assertIn('template', bj['lines'][0]['rhythm'][0])
+            self.assertIn('preview_steps', bj['lines'][0]['contour'][0])
             self.assertIn('legal_start_range', bj['lines'][0]['contour'][0])
+            self.assertNotIn('near_prev_starts', bj['lines'][0]['contour'][0])
             self.assertLess(len(brief_cp.stdout), len(json.dumps(full, ensure_ascii=False)))
 
     def test_cli_loads_bank_once(self):
@@ -451,6 +450,14 @@ class PlanWorksheetTest(unittest.TestCase):
         # brief still includes phrase rows
         brep = W._brief_report(rep)
         self.assertIn('phrase', brep['lines'][0])
+
+    def test_design_order_echoed_in_header_and_summary(self):
+        doc = base_doc()
+        doc['design_order'] = [2, 1]
+        rep = W.run_worksheet(doc, self.bank)
+        self.assertEqual(rep['header'].get('design_order'), [2, 1])
+        srep = W._summary_report(rep)
+        self.assertEqual(srep.get('design_order'), [2, 1])
 
 
 if __name__ == '__main__':

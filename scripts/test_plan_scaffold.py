@@ -65,6 +65,13 @@ class PlanScaffoldTest(unittest.TestCase):
             'motif_card': None, 'motif_return_lines': [], 'join_breaths': [],
         })
         self.assertEqual(plan['post_join_review'], [])
+        self.assertEqual(plan['design_order'], [1, 2, 3, 4, 5, 6, 7])
+        anchored = S.scaffold_from_text(POEM, meter='4/4', key='D', bpm='80',
+                                        climax_line=5, calm_line=2)
+        self.assertEqual(anchored['design_order'][:2], [5, 2])
+        self.assertEqual(anchored['design_order'][2:], [1, 3, 4, 6, 7])
+        self.assertEqual(anchored['plan']['climax_line'], 5)
+        self.assertEqual(anchored['plan']['calm_line'], 2)
         self.assertIn('لَيْسَ الْجَمَالُ', plan['lines'][3]['lyrics'])
         for l in plan['lines']:
             self.assertEqual(l['rhythm'], {'card': None})

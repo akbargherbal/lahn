@@ -110,21 +110,26 @@ def _load_brief(path, kind: str) -> dict:
 
 
 def _resolve_briefs(doc: dict, bp_path, motif_path, allow_missing: bool) -> dict:
+    """Briefs are optional since v0.6.0; store them when passed, never gate on them."""
     header = doc.get('briefs') if isinstance(doc.get('briefs'), dict) else {}
     bp = bp_path if bp_path is not None else header.get('blueprint')
     motif = motif_path if motif_path is not None else header.get('motif')
     info = {}
-    missing = False
+    missing = []
+    invalid = []
     for kind, path in (('blueprint', bp), ('motif', motif)):
         if path is None or (isinstance(path, str) and not path.strip()):
-            if not allow_missing:
-                raise BriefError('briefs_missing',
-                                 f'موجز {kind} مفقود قبل ورقة الخيارات: شغّل retrieve.py واحفظ {kind}_brief.json ثم مرّر --{kind}-brief.')
-            info[kind] = {'path': None, 'status': 'missing', 'n_candidates': 0, 'first_id': None}
-            missing = True
-        else:
+            continue
+        try:
             info[kind] = _load_brief(str(path), kind)
-    return {'briefs': info, 'missing': missing}
+        except BriefError as exc:
+            info[kind] = {'status': 'missing' if exc.code == 'briefs_missing' else 'invalid',
+                          'error': str(exc), 'code': exc.code}
+            if exc.code == 'briefs_missing':
+                missing.append(kind)
+            else:
+                invalid.append(kind)
+    return {'briefs': info, 'missing': missing, 'invalid': invalid}
 
 
 def _int_value(v, label: str, *, minimum: int | None = None, maximum: int | None = None) -> int:
@@ -447,16 +452,21 @@ def _line_params(ldoc: dict, idx: int, header: dict) -> dict:
     }
 
 
+def _bound_list(v, limit: int = 24):
+    if isinstance(v, list) and len(v) > limit:
+        return list(v[:limit]) + [f'... {len(v) - limit} more']
+    return v
+
+
 def _brief_row(row: dict) -> dict:
     out = {k: v for k, v in row.items() if k != 'fallback_alternative'}
     if row.get('fallback_alternative'):
         out['fallback_alternative'] = True
-    out.pop('template', None)
-    out.pop('preview_durs_16', None)
-    out.pop('preview_steps', None)
     out.pop('near_prev_starts', None)
-    out.pop('steps', None)
-    out.pop('resulting_segment', None)
+    for k in ('template', 'preview_durs_16', 'preview_steps', 'mapped_preview_steps',
+              'steps', 'resulting_segment'):
+        if k in out:
+            out[k] = _bound_list(out[k])
     return out
 
 
@@ -520,11 +530,15 @@ def _summary_report(rep: dict) -> dict:
             'cadence': _type_summary(line.get('cadence') or []),
             'phrase': _type_summary(line.get('phrase') or []),
         })
-    return {
+    out = {
         'version': rep.get('version'), 'tool': rep.get('tool'),
         'status': rep.get('status'), 'summary': True,
         'header': rep.get('header'), 'n_lines': len(lines), 'lines': lines,
     }
+    header = rep.get('header') or {}
+    if 'design_order' in header:
+        out['design_order'] = header.get('design_order')
+    return out
 
 
 def _parse_lines_spec(spec: str) -> list[int]:
@@ -607,6 +621,12 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'exact_len': exact_preference,
         'default_section': doc.get('default_section'),
     }
+    design_order = doc.get('design_order')
+    if design_order is None:
+        plan_block = doc.get('plan') if isinstance(doc.get('plan'), dict) else {}
+        design_order = plan_block.get('design_order')
+    if design_order is not None:
+        header['design_order'] = design_order
     header_tiers = doc.get('tiers')
     lib = R.Librarian(bank)
     accum_seen: list[str] = []
@@ -758,9 +778,11 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'meter': meter, 'key': key, 'scale_map': scale_mode, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
-        }, **({'briefs': brief_info['briefs'],
-               'briefs_missing': bool(brief_info.get('missing'))}
-              if brief_info else {}),
+        }, **({'design_order': header['design_order']} if 'design_order' in header else {}),
+            **({'briefs': brief_info['briefs'],
+                'briefs_missing': bool(brief_info.get('missing')),
+                'briefs_invalid': list(brief_info.get('invalid') or [])}
+               if brief_info else {}),
             **({'lines_filter': lines_filter} if lines_filter is not None else {})),
         'n_lines': len(out_lines),
         'lines': out_lines,
@@ -794,6 +816,7 @@ SCHEMA = {
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
     'briefs_keys': ['blueprint', 'motif'],
     'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary'],
+    'briefs_optional': True,
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence'],
     'candidate_fit_modes': ['exact', 'trim', 'tile'],
@@ -879,8 +902,11 @@ def main(argv=None) -> int:
             if missing_lines:
                 raise WorksheetError(f'--lines يطلب أسطرًا غير موجودة: {missing_lines}')
             doc = dict(doc, lines=[by_line[n] for n in lines_filter if n in by_line])
-        brief_info = _resolve_briefs(doc, args.blueprint_brief, args.motif_brief,
-                                     args.allow_missing_briefs)
+        header_briefs = doc.get('briefs') if isinstance(doc.get('briefs'), dict) else {}
+        has_briefs = bool(args.blueprint_brief or args.motif_brief or header_briefs)
+        brief_info = (_resolve_briefs(doc, args.blueprint_brief, args.motif_brief,
+                                      args.allow_missing_briefs)
+                      if has_briefs else None)
         tdoc = R.load_thresholds(args.thresholds)
         if tdoc is None:
             raise OSError(f'thresholds غير متاح: {args.thresholds}')
