@@ -535,7 +535,8 @@ class PlanCompileTest(unittest.TestCase):
         self.assertEqual(man['summary']['fit_cycle_counts']['rhythm'], 1)
         self.assertEqual(man['summary']['fit_cycle_counts']['contour'], 1)
         self.assertEqual(man['summary']['fit_cycle_counts']['any'], 1)
-        self.assertEqual(man['warnings'], [])
+        self.assertFalse(any(w.get('code') == 'bulk_cycle_fit' for w in man['warnings']))
+        self.assertTrue(any(w.get('code') == 'trailing_padding_high' for w in man['warnings']))
 
         bulk = base_plan()
         line = bulk['lines'][1]
@@ -564,6 +565,46 @@ class PlanCompileTest(unittest.TestCase):
             bad = run_cli('--plan', str(plan_path), '--out', str(work_path),
                           '--bpm-table', '0', '--bank', str(BANK))
             self.assertEqual(bad.returncode, 1)
+
+    def test_trailing_padding_metric_and_warning(self):
+        text, man = P.compile_plan(base_plan(), BANK)
+        self.assertEqual(man['summary']['trailing_padding_ticks_32'], 56)
+        self.assertAlmostEqual(man['summary']['trailing_padding_share'], round(56 / 192, 4))
+        w = next(w for w in man['warnings'] if w.get('code') == 'trailing_padding_high')
+        self.assertEqual(w['severity'], 'advisory')
+        self.assertEqual(w['threshold'], 0.15)
+        parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
+        lm = abclib.liveliness_metrics(parsed)
+        self.assertEqual(lm['trailing_padding_ticks_32'], 56)
+        self.assertAlmostEqual(lm['trailing_padding_share'], round(56 / 192, 4))
+
+        # No-padding plan: one free line that fills exactly one 4/4 bar (16 units).
+        clean = base_plan()
+        line = json.loads(json.dumps(clean['lines'][2]))
+        line['free']['notes'] = [
+            {'midi': m, 'dur_16': d}
+            for m, d in zip([65, 67, 65, 63, 62, 60, 62, 65, 60], [2, 2, 2, 2, 2, 2, 2, 1, 1])
+        ]
+        clean['lines'] = [line]
+        _t, clean_man = P.compile_plan(clean, BANK)
+        self.assertEqual(clean_man['summary']['trailing_padding_ticks_32'], 0)
+        self.assertEqual(clean_man['summary']['trailing_padding_share'], 0.0)
+        self.assertFalse(any(w.get('code') == 'trailing_padding_high'
+                             for w in clean_man['warnings']))
+
+        with tempfile.TemporaryDirectory(prefix='plan_pad_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            work = td / 'work.abc'
+            work.write_text(text, encoding='utf-8')
+            cp = subprocess.run(
+                [sys.executable, str(HERE / 'check.py'), str(work), '--compact',
+                 '--thresholds', str(ROOT / 'thresholds.json')],
+                capture_output=True, text=True, encoding='utf-8', timeout=120)
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            rep = json.loads(cp.stdout)
+            self.assertAlmostEqual(rep['metrics']['trailing_padding_share'], round(56 / 192, 4))
+            self.assertTrue(any(w.get('code') == 'trailing_padding_high'
+                                for w in rep['warnings']))
 
     def test_duration_far_from_prior_advisory(self):
         plan = base_plan()

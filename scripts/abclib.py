@@ -1129,6 +1129,24 @@ def liveliness_metrics(parsed: dict) -> dict:
     if span > 0:
         note_time = sum(int(e['dur']) for e in events)
         out['rest_share'] = _r(max(0.0, min(1.0, 1.0 - note_time / span)))
+    # ---- حشو آخر المازورة: سكتة نهاية السطر حتى ختام مازورته ----
+    total_ticks = int(parsed.get('total_ticks') or 0)
+    if total_ticks > 0:
+        pad_ticks = 0
+        for g in groups:
+            es = _line_events(events, g)
+            if not es:
+                continue
+            last = es[-1]
+            b_idxs = last.get('bars') or []
+            if not b_idxs:
+                continue
+            bi = max(0, min(int(b_idxs[-1]), len(bars) - 1))
+            b = bars[bi]
+            bar_end = int(b['start']) + int(b['len'])
+            pad_ticks += max(0, bar_end - int(last['end']))
+        out['trailing_padding_ticks_32'] = pad_ticks
+        out['trailing_padding_share'] = _r(pad_ticks / total_ticks)
 
     # ---- الأربطة العابرة لخطوط المازورات ----
     n_ties = sum(1 for e in events if e.get('crosses_bar'))

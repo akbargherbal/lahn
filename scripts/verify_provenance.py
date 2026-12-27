@@ -139,6 +139,8 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'bank_note_share': msum.get('bank_note_share', 0.0),
         'mean_line_bank_note_share': msum.get('mean_line_bank_note_share', 0.0),
         'rest_share_estimate': msum.get('rest_share_estimate'),
+        'trailing_padding_ticks_32': msum.get('trailing_padding_ticks_32'),
+        'trailing_padding_share': msum.get('trailing_padding_share'),
         'nominal_duration_s': msum.get('nominal_duration_s'),
         'fit_cycle_counts': fit_cycle_counts,
     }
@@ -178,6 +180,7 @@ SCHEMA = {
     'summary_keys': ['n_lines', 'verified_lines', 'verified_share', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'bank_rhythm_share',
                      'bank_pitch_share', 'bank_note_share', 'rest_share_estimate',
+                     'trailing_padding_ticks_32', 'trailing_padding_share',
                      'nominal_duration_s', 'fit_cycle_counts'],
     'exit_codes': {'0': 'verified', '1': 'mismatch or invalid plan', '2': 'unreadable work/plan/bank'},
 }

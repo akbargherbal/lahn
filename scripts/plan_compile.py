@@ -836,7 +836,10 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     out_bpm = parsed_out.get('bpm') or bpm
     nominal_duration_s = round((total_ticks / 8.0) * 60.0 / float(out_bpm), 2) if out_bpm else None
     total_notes = sum(r['n_notes'] for r in manifest_lines)
-    rest_share_estimate = abclib.liveliness_metrics(parsed_out).get('rest_share')
+    live_metrics = abclib.liveliness_metrics(parsed_out)
+    rest_share_estimate = live_metrics.get('rest_share')
+    trailing_padding_ticks_32 = live_metrics.get('trailing_padding_ticks_32')
+    trailing_padding_share = live_metrics.get('trailing_padding_share')
     def _is_cycle(row: dict, kind: str) -> bool:
         tr = row.get('transforms') or {}
         eff = tr.get(f'{kind}_fit_effect') or {}
@@ -893,6 +896,23 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
                 'suggested_bpm_range': suggested_bpm,
             },
         })
+    try:
+        _th_doc = json.loads((ROOT / 'thresholds.json').read_text(encoding='utf-8'))
+        _tp_high = (_th_doc.get('thresholds', {})
+                    .get('trailing_padding_share', {}).get('warn_high'))
+    except Exception:  # noqa: BLE001
+        _tp_high = None
+    if (trailing_padding_share is not None and isinstance(_tp_high, (int, float))
+            and trailing_padding_share > _tp_high):
+        warnings.append({
+            'code': 'trailing_padding_high', 'severity': 'advisory',
+            'message': (
+                f"حشو آخر المازورات {trailing_padding_share * 100:.1f}% من إجمالي التكات "
+                f"أعلى من {_tp_high * 100:.0f}% (فراغ بعد نهاية آخر نوتة في السطر حتى ختام مازورته)."
+            ),
+            'value': trailing_padding_share, 'threshold': _tp_high,
+            'detail': {'trailing_padding_ticks_32': trailing_padding_ticks_32},
+        })
     weighted_rhythm = sum(r['bank_rhythm_share'] * r['n_notes'] for r in manifest_lines)
     weighted_pitch = sum(r['bank_pitch_share'] * r['n_notes'] for r in manifest_lines)
     weighted_note = sum(r['bank_note_share'] * r['n_notes'] for r in manifest_lines)
@@ -931,6 +951,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'beats_quarters': round(total_ticks / 8.0, 3),
             'nominal_duration_s': nominal_duration_s,
             'rest_share_estimate': rest_share_estimate,
+            'trailing_padding_ticks_32': trailing_padding_ticks_32,
+            'trailing_padding_share': trailing_padding_share,
             'fit_cycle_counts': fit_cycle_counts,
         },
         'warnings': warnings,
@@ -973,8 +995,9 @@ SCHEMA = {
     'manifest_summary_keys': ['n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
-                              'rest_share_estimate', 'fit_cycle_counts', 'duration_by_bpm'],
-    'warnings': ['bulk_cycle_fit', 'duration_far_from_prior'],
+                              'rest_share_estimate', 'trailing_padding_ticks_32',
+                              'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm'],
+    'warnings': ['bulk_cycle_fit', 'duration_far_from_prior', 'trailing_padding_high'],
     'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
 }
 

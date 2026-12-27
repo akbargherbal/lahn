@@ -354,6 +354,16 @@ def evaluate_warnings(parsed: dict, metrics: dict, thresholds_doc: dict) -> list
             f"نسبة السكتات {metrics['rest_share'] * 100:.1f}% أعلى من {rs['warn_high'] * 100:.0f}%.",
             value=metrics['rest_share'], threshold=rs['warn_high'],
         ))
+    tp = th.get('trailing_padding_share', {})
+    if ('trailing_padding_share' in metrics and tp.get('warn_high') is not None
+            and metrics['trailing_padding_share'] > tp['warn_high']):
+        warnings.append(_warning(
+            'trailing_padding_high',
+            f"حشو آخر المازورات {metrics['trailing_padding_share'] * 100:.1f}% من إجمالي التكات "
+            f"أعلى من {tp['warn_high'] * 100:.0f}% (فراغ بعد نهاية آخر نوتة في السطر حتى ختام مازورته).",
+            value=metrics['trailing_padding_share'], threshold=tp['warn_high'],
+            detail={'trailing_padding_ticks_32': metrics.get('trailing_padding_ticks_32')},
+        ))
 
     # ---- الأربطة عبر المازورات ----
     bt = th.get('barline_ties', {})

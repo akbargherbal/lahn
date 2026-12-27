@@ -59,7 +59,9 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertIn('bank_note_share', rep['summary'])
         self.assertIn('rest_share_estimate', rep['summary'])
         self.assertEqual(rep['summary']['fit_cycle_counts']['rhythm'], 1)
-        self.assertEqual(rep['warnings'], [])
+        self.assertFalse(any(w.get('code') == 'bulk_cycle_fit' for w in rep['warnings']))
+        self.assertTrue(any(w.get('code') == 'trailing_padding_high' for w in rep['warnings']))
+        self.assertAlmostEqual(rep['summary']['trailing_padding_share'], round(56 / 192, 4))
         self.assertTrue(rep['manual_provenance_unverified'])
         self.assertEqual(rep['score_provenance']['manual_count'], 2)
 
