@@ -98,7 +98,7 @@ class InstallTests(unittest.TestCase):
                     'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
                     'scripts/yue2_export.py', 'scripts/line_helper.py',
                     'scripts/plan_scaffold.py', 'scripts/duration_prior.py',
-                    'scripts/plan_worksheet.py',
+                    'scripts/plan_worksheet.py', 'scripts/plan_assemble.py',
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
                     'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',

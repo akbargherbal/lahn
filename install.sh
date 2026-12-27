@@ -35,6 +35,7 @@ ALLOWLIST=(
   scripts/plan_scaffold.py
   scripts/duration_prior.py
   scripts/plan_worksheet.py
+  scripts/plan_assemble.py
   scripts/plan_compile.py
   scripts/verify_provenance.py
   scripts/copy_guard.py

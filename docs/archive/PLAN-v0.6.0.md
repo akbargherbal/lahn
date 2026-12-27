@@ -124,7 +124,7 @@ W0 is baseline and branch. The last one is release and merges the release branch
 - Document phrase fields, scale_map default/opt-out, gate vs review, `review.py` ownership, `plan_assemble.py`, optional briefs, and worksheet brief fields. Fix the false "no automated originality check since v0.2.2" sentence in `docs/منهج-التكييف-والبنك.md` to name the post-write copy guard.
 - Update `docs/مثال-كامل.md` if commands/fields change (keep example music unchanged). Update `docs/README.md` links and test doc strings.
 - `tests/test_skill_docs.py`: remove assertions for deleted rules (`0–3 مقتطفات`, mandatory briefs, duration-fix loop) and add assertions for phrase-first path, scale_map, `--gate`/`review.py`, `plan_assemble.py`, no in-song variety rule.
-- Replay in `/tmp/opencode` from `local_workspace/v050/v050_session_pack.zip` outputs: old plan without scale_map compiles to identical `work.abc`, gate passes exit 0; `review.py` reports 3 advisories/metrics and the 2 copy matches (lines 38/42); new scaffold+phrase path smoke test on a tiny poem. Do not commit scratch.
+- Replay in `/tmp/opencode` from `local_workspace/v050/v050_session_pack.zip` outputs: old plan without scale_map compiles to identical `work.abc`, gate passes exit 0; `review.py` reports metrics and the 2 copy matches (lines 38/42; final work has no remaining advisories since the earlier v0.5 checks), and new scaffold+phrase path smoke test on a tiny poem. Do not commit scratch.
 **Tests:** docs tests green; replay commands exit 0 with expected reports and unchanged old work ABC; fresh read of SKILL/docs finds no rot/contradiction/confusion.
 **Done when:** SKILL reads as one instruction set matching the philosophy; docs consistent; replay recorded in CHANGELOG.
 

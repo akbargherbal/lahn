@@ -28,8 +28,6 @@ class SkillDocsTest(unittest.TestCase):
             "1–4 مازورات لكل مجموعة صوت",
             "قبل أول سطر من كل قسم",
             "--maqam \"{MAQAM}\"",
-            "التحذيرات ليست هدف صفر",
-            "لمجرد تحريك رقم إحصائي",
             "--by-line",
             "line_helper.py",
             "plan_compile.py",
@@ -57,7 +55,7 @@ class SkillDocsTest(unittest.TestCase):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         for phrase in ["duration_prior", "--compare", "مثال-كامل.md",
                        "syllable_weights", "pitch_span_semitones", "range_semitones",
-                       "18–24", "ترتيب تصميم", "لا يوجد حقل منفصل لبطاقة النَّفَس",
+                       "18–24", "ترتيب التصميم", "لا يوجد حقل منفصل لبطاقة النَّفَس",
                        "قائمة النوتات النهائية"]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
@@ -77,8 +75,8 @@ class SkillDocsTest(unittest.TestCase):
 
     def test_check_command_passes_maqam(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn('check.py" work.abc --compact --maqam "{MAQAM}"', text)
-        self.assertIn('check.py" score.abc --compact --maqam "{MAQAM}" --sidecar score.sidecar.json', text)
+        self.assertIn('check.py" work.abc --gate --compact', text)
+        self.assertIn('check.py" score.abc --gate --compact --sidecar score.sidecar.json --maqam "{MAQAM}"', text)
 
     def test_no_old_provenance_role_example(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
@@ -102,7 +100,7 @@ class SkillDocsTest(unittest.TestCase):
     def test_v031_clarity_terms(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         for phrase in ["exact_preference", "bank_note_share", "16 وحدة = مازورة 4/4",
-                       "0–3 مقتطفات", "plan.json", "ليست إصلاحًا محليًا"]:
+                       "plan.json", "ليست إصلاحًا موسيقيًا"]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, skill)
         method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
@@ -117,21 +115,8 @@ class SkillDocsTest(unittest.TestCase):
 
     def test_v040_brief_order_and_worksheet_terms(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
-        for phrase in ["blueprint_brief.json", "motif_brief.json", "--blueprint-brief",
-                       "--motif-brief", "--allow-missing-briefs", "briefs_missing"]:
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase, skill)
-        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
         for phrase in ["blueprint_brief.json", "motif_brief.json",
-                       "--blueprint-brief", "--motif-brief"]:
-            with self.subTest(example_phrase=phrase):
-                self.assertIn(phrase, example)
-        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
-        for phrase in ["blueprint_brief.json", "motif_brief.json", "briefs_missing",
-                       "--lines", "--summary", "fallback_alternative"]:
-            with self.subTest(method_phrase=phrase):
-                self.assertIn(phrase, method)
-        for phrase in ["--lines", "--summary", "fallback_alternative", "rest_share_estimate",
+                       "--lines", "--summary", "fallback_alternative", "rest_share_estimate",
                        "--bpm-table", "bulk_cycle_fit", "fit_cycle_counts", "0.176",
                        "total_ticks_32", "سكربتًا يعيد اختيار/بناء كل الأسطر",
                        "duration_far_from_prior", "trailing_padding_share",
@@ -139,24 +124,56 @@ class SkillDocsTest(unittest.TestCase):
                        "`full_bank` وسم أصل"]:
             with self.subTest(skill_phrase=phrase):
                 self.assertIn(phrase, skill)
-        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
-        for phrase in ["rest_share = 1 - note_time / span", "0.176", "duration_s"]:
-            with self.subTest(checker_phrase=phrase):
-                self.assertIn(phrase, checker)
-        for phrase in ["rest_share_estimate", "bulk_cycle_fit", "--bpm-table",
+        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        for phrase in ["blueprint_brief.json", "motif_brief.json"]:
+            with self.subTest(example_phrase=phrase):
+                self.assertIn(phrase, example)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["blueprint_brief.json", "motif_brief.json", "briefs_missing",
+                       "--lines", "--summary", "fallback_alternative",
+                       "rest_share_estimate", "bulk_cycle_fit", "--bpm-table",
                        "fit_cycle_counts", "--brief", "--schema", "post_join_review",
                        "قبل التصدير الأول", "manual_provenance_unverified"]:
-            with self.subTest(method_w3_phrase=phrase):
+            with self.subTest(method_phrase=phrase):
                 self.assertIn(phrase, method)
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["rest_share = 1 - note_time / span", "0.176", "duration_s",
+                       "--gate", "review.py"]:
+            with self.subTest(checker_phrase=phrase):
+                self.assertIn(phrase, checker)
         for phrase in ["--brief", "--schema", "post_join_review", "قبل التصدير الأول",
                        "manual_provenance_unverified"]:
             with self.subTest(skill_w4_phrase=phrase):
                 self.assertIn(phrase, skill)
         export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
         for phrase in ["--brief", "post_join_review", "قبل التصدير الأول",
-                       "manual_provenance_unverified"]:
+                       "manual_provenance_unverified", "--gate", "review.py"]:
             with self.subTest(export_w4_phrase=phrase):
                 self.assertIn(phrase, export)
+
+    def test_v060_philosophy_terms(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ["phrase", "segments", "scale_map", "diatonic", "plan_assemble.py",
+                       "check.py", "--gate", "review.py", "الموجزات", "اختياري",
+                       "التكرار داخل السكور مطلوب", "التنوع بين السكورات"]:
+            with self.subTest(skill_phrase=phrase):
+                self.assertIn(phrase, skill)
+        for stale in ["0–3 مقتطفات", "التحذيرات ليست هدف صفر",
+                      "الورقة ترفض افتراضيًا بلا موجزي"]:
+            with self.subTest(stale_phrase=stale):
+                self.assertNotIn(stale, skill)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["phrase", "scale_map", "plan_assemble.py", "review.py",
+                       "الوحدة الأساسية", "بعد الكتابة"]:
+            with self.subTest(method_phrase=phrase):
+                self.assertIn(phrase, method)
+        self.assertNotIn("لا يوجد فحص أصالة/نسخ آلي", method)
+        self.assertNotIn("0–3 مقتطفات/سكور", method)
+        retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
+        for phrase in ["بلا حد", "used_phrase_count", "review.py"]:
+            with self.subTest(retrieval_phrase=phrase):
+                self.assertIn(phrase, retrieval)
+        self.assertNotIn("phrase_budget = {limit: 3", retrieval)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

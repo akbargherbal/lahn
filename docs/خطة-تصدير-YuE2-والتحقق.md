@@ -132,3 +132,10 @@ python3 /content/arabmaqamrock/plumbing/yue2_instrumental/abc_tools.py inspect \
 ```
 
 القبول: نجاح الاختبارات كلها، مرور كل ملفات `scores/phase4b/yue2/**` عبر `yue2_check` والمحلل الرسمي، وعدم تغيير أي من `refs/` أو `bank/`.
+
+
+## بوابة الوكيل ومراجعة خط الإنتاج (v0.6.0)
+
+- الوكيل يتحقق من الصحة البنيوية بـ`check.py work.abc --gate` ثم `check.py score.abc --gate --sidecar score.sidecar.json --maqam "{MAQAM}"` (رمز 0/1/2 فقط بلا تحذيرات أو مقارنات).
+- الفحص الكامل `check.py --by-line --compare` والتحذيرات والمقارنات وحارس النسخ تُجرى بعد الكتابة في خط الإنتاج عبر `review.py --work work.abc --score score.abc --sidecar score.sidecar.json --plan plan.json`؛ النتائج تقارير للإنسان لا أهداف تصفير للوكيل.
+- `post_join_review` يبقى يُسجَّل قبل التصدير الأول إن عدّلت وصلات لسبب موسيقي، و`manual_provenance_unverified: true` تُذكر في التسليم عند وجود نص أصل يدوي غير مفحوص.
