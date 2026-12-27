@@ -133,7 +133,10 @@ class SkillDocsTest(unittest.TestCase):
                 self.assertIn(phrase, method)
         for phrase in ["--lines", "--summary", "fallback_alternative", "rest_share_estimate",
                        "--bpm-table", "bulk_cycle_fit", "fit_cycle_counts", "0.176",
-                       "total_ticks_32", "سكربتًا يعيد اختيار/بناء كل الأسطر"]:
+                       "total_ticks_32", "سكربتًا يعيد اختيار/بناء كل الأسطر",
+                       "duration_far_from_prior", "trailing_padding_share",
+                       "trailing_padding_high", "candidate_total_note_units_16",
+                       "`full_bank` وسم أصل"]:
             with self.subTest(skill_phrase=phrase):
                 self.assertIn(phrase, skill)
         checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
