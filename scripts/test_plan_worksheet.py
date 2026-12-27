@@ -459,6 +459,57 @@ class PlanWorksheetTest(unittest.TestCase):
         srep = W._summary_report(rep)
         self.assertEqual(srep.get('design_order'), [2, 1])
 
+    def test_choice_summary_bounded_and_keeps_candidate_ids(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        with tempfile.TemporaryDirectory(prefix='worksheet_choice_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            out = td / 'full.json'
+            cp = _run_cli('--input', str(inp), '--summary', '--brief', '--compact', '--out', str(out),
+                          '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            self.assertTrue(cp.stdout.startswith('# choice summary'))
+            self.assertIn('P', cp.stdout)
+            self.assertIn('R', cp.stdout)
+            self.assertIn('C', cp.stdout)
+            self.assertIn('D', cp.stdout)
+            self.assertIn('pv=', cp.stdout)
+            self.assertNotIn('why', cp.stdout)
+            self.assertLessEqual(len(cp.stdout), W.CHOICE_SUMMARY_MAX_CHARS)
+            full = json.loads(out.read_text(encoding='utf-8'))
+            self.assertNotIn('brief', full)
+            self.assertNotIn('summary', full)
+            self.assertEqual([l['line'] for l in full['lines']], [1, 2])
+            for line, base_line in zip(full['lines'], rep['lines']):
+                for kind in ('phrase', 'rhythm', 'contour', 'cadence'):
+                    self.assertIn(line[kind][0]['id'], cp.stdout)
+                    for row in line[kind]:
+                        self.assertIn(row['id'], cp.stdout)
+                self.assertEqual([r['id'] for r in line['phrase']],
+                                 [r['id'] for r in base_line['phrase']])
+
+    def test_choice_summary_cap_trims_previews_not_fields(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        lines = []
+        for i in range(22):
+            for src in rep['lines']:
+                line = json.loads(json.dumps(src, ensure_ascii=False))
+                line['line'] = len(lines) + 1
+                lines.append(line)
+        big = dict(rep, lines=lines, n_lines=len(lines))
+        text = W._choice_summary_report(big, self.bank)
+        self.assertLessEqual(len(text), W.CHOICE_SUMMARY_MAX_CHARS)
+        self.assertIn('pv=', text)
+        huge = W._choice_summary_report(big, self.bank, max_chars=1)
+        self.assertNotIn('pv=', huge)
+        for field in ('r=', 'e=', 'k=', 'f=', 's=', 'fit=', 'len=', 'units=',
+                      'st=', 'rg=', 'nr=', 'ed=', 'o=', 'cv=', 'v=', 'ir='):
+            self.assertIn(field, huge)
+        for line in rep['lines']:
+            for kind in ('phrase', 'rhythm', 'contour', 'cadence'):
+                self.assertIn(line[kind][0]['id'], huge)
+
 
 if __name__ == '__main__':
     unittest.main()

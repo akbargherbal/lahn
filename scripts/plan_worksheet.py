@@ -542,6 +542,164 @@ def _summary_report(rep: dict) -> dict:
     return out
 
 
+CHOICE_SUMMARY_MAX_CHARS = 24000
+CHOICE_SUMMARY_SHORTLIST = {
+    'phrase': 1, 'rhythm': 1, 'contour': 1, 'cadence': 1,
+}
+_CHOICE_PREVIEW_LIMITS = (6, 4, 2, 0)
+
+
+def _limit_preview(values, limit: int):
+    if limit <= 0 or not isinstance(values, list):
+        return None
+    return list(values[:limit])
+
+
+def _phrase_preview(row: dict, bank, limit: int):
+    if limit <= 0 or bank is None:
+        return None
+    card = (getattr(bank, 'by_id', {}) or {}).get(row.get('id'))
+    if not isinstance(card, dict):
+        return None
+    try:
+        segs = PC._phrase_segments(card)
+    except Exception:  # noqa: BLE001
+        return None
+    previews = []
+    for seg in segs:
+        pitches = seg.get('pitches') or []
+        durs = seg.get('durs_16') or []
+        previews.append([
+            [int(pitches[i]), int(durs[i])]
+            for i in range(min(limit, len(pitches), len(durs)))
+        ])
+    return previews or None
+
+
+def _fmt_value(v) -> str:
+    if v is None:
+        return '-'
+    if isinstance(v, bool):
+        return '1' if v else '0'
+    if isinstance(v, float):
+        return f'{v:g}'
+    if isinstance(v, (list, tuple)):
+        return '[' + ','.join(_fmt_value(x) for x in v) + ']'
+    return str(v)
+
+
+def _fmt_range(v) -> str:
+    if isinstance(v, (list, tuple)) and len(v) == 2:
+        return f'{_fmt_value(v[0])}-{_fmt_value(v[1])}'
+    return _fmt_value(v)
+
+
+def _choice_candidate_line(kind: str, row: dict, bank, preview_limit: int) -> str:
+    base = [str(row.get('id')), _fmt_value(row.get('tier'))]
+    if row.get('already_used'):
+        base.append('u=1')
+    if kind == 'phrase':
+        segs = ','.join(
+            f"{s.get('segment')}:{s.get('n_notes')}/{s.get('n_syllables')}"
+            f"{'+' if s.get('feasible_for_current_line') else '-'}"
+            for s in (row.get('segments') or [])
+        )
+        base.extend([
+            f'r={_fmt_value(row.get("role"))}',
+            f'e={_fmt_value(row.get("energy"))}',
+            f'k={_fmt_value(row.get("source_key"))}',
+            f'f={",".join(str(x) for x in (row.get("feasible_for_line_segments") or []))}',
+            f's={segs}',
+        ])
+        preview = _phrase_preview(row, bank, preview_limit)
+        if preview:
+            pv = ','.join(
+                f'{p}:{d}' for seg in preview[:1] for p, d in seg
+            )
+            if pv:
+                base.append(f'pv=[{pv}]')
+    elif kind == 'rhythm':
+        fit = row.get('fit') if isinstance(row.get('fit'), dict) else {}
+        base.extend([
+            f'fit={_fmt_value(fit.get("mode"))}',
+            f'len={_fmt_value(row.get("source_len"))}/{_fmt_value(row.get("required_len"))}',
+            f'units={_fmt_value(row.get("total_note_units_16"))}',
+        ])
+        preview = _limit_preview(row.get('preview_durs_16') or row.get('template'), preview_limit)
+        if preview:
+            base.append(f'pv={_fmt_value(preview)}')
+    elif kind == 'contour':
+        fit = row.get('fit') if isinstance(row.get('fit'), dict) else {}
+        base.extend([
+            f'fit={_fmt_value(fit.get("mode"))}',
+            f'st={_fmt_value(row.get("steps_len"))}/{_fmt_value(row.get("required_steps"))}',
+            f'rg={_fmt_range(row.get("legal_start_range"))}',
+            f'nr={_fmt_value(row.get("nearest_to_prev"))}',
+            f'ed={_fmt_range(row.get("end_pitch_range"))}',
+            f'o={_fmt_value(row.get("outside_target_scale_estimate"))}',
+        ])
+        preview = _limit_preview(
+            row.get('mapped_preview_steps') if row.get('mapped_preview_steps') is not None
+            else row.get('preview_steps'), preview_limit)
+        if preview:
+            base.append(f'pv={_fmt_value(preview)}')
+    else:  # cadence
+        base.extend([
+            f'cv={_fmt_value(row.get("covers_notes"))}',
+            f'v={_fmt_value(row.get("valid_for_line"))}',
+            f'f={_fmt_value(row.get("final_pitch"))}',
+            f'ir={_fmt_value(row.get("segment_in_range"))}',
+        ])
+        preview = _limit_preview(row.get('resulting_segment'), preview_limit)
+        if preview:
+            base.append(f'seg={_fmt_value(preview)}')
+    return '    - ' + ' '.join(base)
+
+
+def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMMARY_MAX_CHARS) -> str:
+    """Bounded text choice summary: full fields for a shortlist, IDs for the rest."""
+    def build(preview_limit: int) -> str:
+        header = rep.get('header') or {}
+        out = [
+            f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
+            '# P/R/C/D=phrase/rhythm/contour/cadence; 2nd token=tier; u=1 used; '
+            'fit trim/tile=preview only (plan strict/cycle/explicit)',
+            '# fields: P r=role e=energy k=key f=feasible s=seg(n/syl+/-) pv(first-seg midi:dur); '
+            'R len=src/req units pv; C st=src/req rg=near ed=out pv; D cv v f ir seg',
+            '# header: '
+            f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
+            f"scale_map={_fmt_value(header.get('scale_map'))} bpm={_fmt_value(header.get('bpm'))} "
+            f"design_order={_fmt_value(header.get('design_order'))}",
+            f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}",
+        ]
+        for line in rep.get('lines') or []:
+            exact = line.get('exact_preference') or {}
+            mel = line.get('melisma_positions') or []
+            out.append(
+                f"L{_fmt_value(line.get('line'))} {_fmt_value(line.get('section'))}/{_fmt_value(line.get('role'))} "
+                f"syl={_fmt_value(line.get('syllable_count'))} n={_fmt_value(line.get('n_notes'))} "
+                f"mel={_fmt_value(mel) if mel else '-'} "
+                f"ex={_fmt_value(exact.get('rhythm'))},{_fmt_value(exact.get('contour'))}"
+            )
+            for kind, label in (('phrase', 'P'), ('rhythm', 'R'), ('contour', 'C'), ('cadence', 'D')):
+                rows = line.get(kind) or []
+                limit = CHOICE_SUMMARY_SHORTLIST.get(kind, 1)
+                shown = rows[:limit]
+                rest = rows[limit:]
+                out.append(f'  {label}{len(rows)}')
+                for row in shown:
+                    out.append(_choice_candidate_line(kind, row, bank, preview_limit))
+                if rest:
+                    out.append('   + ' + ','.join(str(r.get('id')) for r in rest))
+        return '\n'.join(out) + '\n'
+
+    for limit in _CHOICE_PREVIEW_LIMITS:
+        text = build(limit)
+        if len(text) <= max_chars:
+            return text
+    return build(0)
+
+
 def _parse_lines_spec(spec: str) -> list[int]:
     if spec is None or not str(spec).strip():
         raise WorksheetError('--lines يتطلب أرقام أسطر مثل 5,9 أو 5-9.')
@@ -819,10 +977,19 @@ SCHEMA = {
     'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary'],
     'briefs_optional': True,
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
-                  'exact_preference', 'rhythm', 'contour', 'cadence'],
+                  'exact_preference', 'rhythm', 'contour', 'cadence', 'phrase'],
     'candidate_fit_modes': ['exact', 'trim', 'tile'],
     'summary_type_keys': ['n', 'top_id', 'top_mode', 'top_score', 'candidate_ids',
                           'candidate_total_note_units_16', 'fallback_alternative_id'],
+    'choice_summary': {
+        'flag_pair': '--summary --brief',
+        'max_chars': CHOICE_SUMMARY_MAX_CHARS,
+        'shortlist': CHOICE_SUMMARY_SHORTLIST,
+        'preview_limits': list(_CHOICE_PREVIEW_LIMITS),
+        'per_type_keys': ['n', 'shown', 'more_ids'],
+        'full_worksheet_with_out': True,
+        'chooses_nothing': True,
+    },
     'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
 }
 
@@ -849,9 +1016,11 @@ def main(argv=None) -> int:
     ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--brief', action='store_true',
-                    help='صفوف مرشحين مختصرة فعليًا (بلا قوائم المعاينات الطويلة)')
+                    help='صفوف مرشحين مختصرة فعليًا (بلا قوائم المعاينات الطويلة)؛ '
+                         'مع --summary يطبع ملخص اختيار مهيكلًا ومحدود الحجم')
     ap.add_argument('--summary', action='store_true',
-                    help='اطبع ملخصًا مختصرًا لكل سطر إلى stdout؛ --out يكتب التقرير الكامل')
+                    help='اطبع ملخصًا مختصرًا لكل سطر إلى stdout؛ مع --brief ملخص اختيار '
+                         'يحمل حقول الاختيار، و--out يكتب الورقة الكاملة')
     ap.add_argument('--lines', default=None,
                     help='فلتر أرقام الأسطر المطلوبة مثل 5,9 أو 5-9 لإعادة جزئية')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
@@ -915,7 +1084,8 @@ def main(argv=None) -> int:
         rep = run_worksheet(doc, bank, top_override=top_override,
                             independent=args.independent, brief_info=brief_info,
                             lines_filter=lines_filter)
-        if args.brief:
+        full_rep = rep
+        if args.brief and not args.summary:
             rep = _brief_report(rep)
     except BriefError as exc:
         err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
@@ -937,9 +1107,14 @@ def main(argv=None) -> int:
         return 2
     full_txt = _dump(rep)
     if args.out:
-        abclib.atomic_write_text(args.out, full_txt + '\n')
+        # Combined --summary --brief always keeps the full worksheet on disk.
+        out_rep = full_rep if (args.summary and args.brief) else rep
+        abclib.atomic_write_text(args.out, _dump(out_rep) + '\n')
     if args.summary:
-        print(_dump(_summary_report(rep)))
+        if args.brief:
+            sys.stdout.write(_choice_summary_report(rep, bank))
+        else:
+            print(_dump(_summary_report(rep)))
     else:
         print(full_txt)
     return 0
