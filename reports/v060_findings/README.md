@@ -18,6 +18,7 @@
 | `final_report.md` | تقرير الدمج: حكم كل مجموعة، خط الأساس بالأرقام، جدول الأنماط `both`/`single`، أحكام HP1–HP8، معنى الأرقام لـv0.8.0، الحدود |
 | `deviations.json` | الانحرافات المدموجة مع `groups` و`pattern` و`msg_seqs` لكل مجموعة والسبب الجذري والإصلاح المقترح |
 | `v080_candidates.md` | مرشحات v0.8.0 مرتبة بالأثر، أولوية للوسم `both`، مع الدليل والملفات والمخاطر والقياس وما يجب أن يبقى من محطة v0.6.0 |
+| `philosophy_checklist_review.md` | تعبئة `docs/قائمة-فحص-الفلسفة.md` للجلستين: هل وصلت مادة كاملة أم صواميل؟ هل اختار وكيّف أم كرر؟ وترتيب إصلاحات v0.8.0 بميزان الفلسفة (C1 أولًا ثم C2/C4/C5 ثم C3/C6، وتأجيل C7–C9) |
 | `open_questions.md` | ما لا تجيب عنه الجلستان ويحتاج تجربة/قرار مالك |
 | `group_A/` و`group_B/` | تقارير كل مجموعة المستقلة كما أنتجتها: `SA1_current_vs_expected.md`، `SA2_plan_workshop.md`، `SA3_gates_and_decisions.md`، `SA4_cost_context_time.md`، `final_report.md`، `deviations.json`، `open_questions.md`، `v080_candidates.md`، `outputs_check.md` |
 

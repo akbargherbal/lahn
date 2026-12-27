@@ -3,6 +3,7 @@
 ## Top goal and required reading
 
 - Read `docs/skill-philosophy.md` at the start of every session. It is the unofficial benchmark for the skill: the analogies and goals that explain why we build this way.
+- Use `docs/قائمة-فحص-الفلسفة.md` to review a session against that philosophy and rank fixes.
 - Any suggestion, plan or change must agree with the goals in `docs/skill-philosophy.md`. If it contradicts them, give a clear reason backed by evidence (session data, tests or owner listening); do not quietly drift from them.
 - v0.6.0 is the project quality checkpoint (owner trial 7.5–8/10). Keep its winning behavior. Do not weaken or remove phrase-first material, scale-aware mapping, the structural gate, or the separation of post-write review without evidence and owner approval.
 
