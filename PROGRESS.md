@@ -1,6 +1,6 @@
 # Progress — v0.7.0
 
-- **Last item:** W3b: v0.6.0 two-session handoff package `reports/v060_handoff.zip` (both sessions, outputs, v0.6.0 snapshot, deterministic cheap report, subagent plan with VM model split)
-- **Next item:** run investigation on other VM; receive `analysis/findings/` and merge into `reports/v060_findings/`; then W6 release
-- **Suite:** docs 12; install 9; tool_trace 4; session_strip 2; checkpoint 6; full scripts 106 + tests 29 earlier green (before W3a/W3b docs/zip only)
-- **Open questions:** VM returns SA1–SA4, final_report, deviations, open_questions, v080_candidates; no product code changes in v070 beyond trace/observability
+- **Last item:** W3g: split VM handoff into two fully isolated per-session packages (`v060_handoff_A.zip`, `v060_handoff_B.zip`) inside orchestrator `v060_handoff.zip`; fixed session_strip script-invocation counting
+- **Next item:** export this session and run two independent investigations on VM; return merged findings; then archive into `reports/v060_findings/` and release W6
+- **Suite:** session_strip 3, docs 12 green; package self-tests pass for A and B
+- **Open questions:** each group sees one session only; no comparison until both independent reports are complete

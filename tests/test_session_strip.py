@@ -73,6 +73,16 @@ class SessionStripTest(unittest.TestCase):
             self.assertIn('Non-zero exits', strip)
             self.assertEqual(src.read_text(encoding='utf-8'), payload)
 
+    def test_script_detection_ignores_mentions_and_counts_adhoc_python(self):
+        sys.path.insert(0, str(BASE / 'tools'))
+        import session_strip as SS
+        self.assertEqual(
+            SS.extract_scripts('python3 scripts/plan_scaffold.py --out p && grep plan_compile.py x && sed -n 1p plan_worksheet.py'),
+            ['plan_scaffold.py'])
+        self.assertEqual(SS.extract_scripts("python3 - <<'PY'\nprint(1)\nPY"), [])
+        self.assertTrue(SS.has_adhoc_python("python3 - <<'PY'\nprint(1)\nPY"))
+        self.assertFalse(SS.has_adhoc_python('python3 scripts/check.py work.abc --gate'))
+
     def test_missing_input_returns_error(self):
         with tempfile.TemporaryDirectory(prefix='sstrip_err_', dir='/tmp/opencode') as tmp:
             cp = subprocess.run([sys.executable, str(SCRIPT), str(Path(tmp) / 'nope.json'),

@@ -109,17 +109,23 @@ def _cmd_of(inp):
         return str(inp)
 
 
-_SCRIPT_RE = re.compile(
-    r"(?:(?<=/)|(?<=^)|(?<= ))([A-Za-z0-9_][A-Za-z0-9_.-]*\.py)(?=$|[ '\"\n])")
+_PY_INVOKE_RE = re.compile(
+    r"\bpython(?:3(?:\.\d+)?)?\s+(?:-[A-Za-z]+\s+)*['\"]?"
+    r"([^\s'\"|;&]+\.py)(?=$|[ '\"\n])")
+_ADHOC_PY_RE = re.compile(r"\bpython(?:3(?:\.\d+)?)?\s+-\s*(?:<<|$|[A-Za-z])")
 
 
 def extract_scripts(cmd: str):
+    """أسماء ملفات .py المُنفَّذة فعلًا عبر python، وليس مجرد ذكرها في grep/sed."""
     names = []
-    for match in _SCRIPT_RE.finditer(cmd or ''):
-        name = match.group(1)
-        if name not in names:
-            names.append(name)
+    for match in _PY_INVOKE_RE.finditer(cmd or ''):
+        name = Path(match.group(1)).name
+        names.append(name)
     return names
+
+
+def has_adhoc_python(cmd: str) -> bool:
+    return bool(_ADHOC_PY_RE.search(cmd or ''))
 
 
 def build(session_path: Path):
@@ -192,6 +198,7 @@ def build(session_path: Path):
                 'cmd': cmd,
                 'cmd_chars': len(cmd),
                 'scripts': extract_scripts(cmd),
+                'adhoc_python': has_adhoc_python(cmd),
                 't_rel_s': round((created_t - t0) / 1000.0, 2) if created_t else rows[-1]['t_rel_s'],
                 'dur_ms': (done_t - created_t) if (created_t and done_t) else None,
                 'status': status,
@@ -244,6 +251,7 @@ def build(session_path: Path):
         'exit_counts': dict(exits),
         'scripts': {s: {'calls': n, 'failures': script_failures.get(s, 0)}
                     for s, n in used_scripts.most_common()},
+        'adhoc_python_calls': sum(1 for c in tool_calls if c.get('adhoc_python')),
         'top_tool_outputs': sorted(
             [{k: c[k] for k in ('msg_seq', 'name', 'cmd', 'out_chars', 'dur_ms', 'exit')}
              for c in tool_calls], key=lambda c: -c['out_chars'])[:15],
@@ -292,10 +300,12 @@ def render_strip(summary, tool_calls, max_cmd=140):
     for name, n in sorted(summary['tool_counts'].items(), key=lambda kv: (-kv[1], kv[0])):
         lines.append(f"- `{name}`: {n}")
     if summary['scripts']:
-        lines.extend(['', '## Scripts seen in commands', ''])
+        lines.extend(['', '## Scripts executed (python invocation)', ''])
         for s, rec in summary['scripts'].items():
             fail = f", {rec['failures']} fail" if rec['failures'] else ''
             lines.append(f"- `{s}`: {rec['calls']}{fail}")
+    if summary.get('adhoc_python_calls'):
+        lines.append(f"- inline Python heredoc calls: {summary['adhoc_python_calls']}")
     lines.extend(['', '## Calls', '',
                   '| # | msg | t_s | tool | exit | time | cmd |',
                   '|---:|---:|---:|---|---:|---:|---|'])
