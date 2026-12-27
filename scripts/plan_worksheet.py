@@ -666,10 +666,30 @@ def _read_input(path: str) -> dict:
     return doc
 
 
+SCHEMA = {
+    'tool': 'scripts/plan_worksheet.py', 'version': VERSION,
+    'description': 'Read-only line options worksheet; chooses no card, pitch, or melisma.',
+    'cli_flags': ['--input', '--blueprint-brief', '--motif-brief', '--allow-missing-briefs',
+                  '--lines', '--summary', '--brief', '--out', '--compact', '--top', '--tiers',
+                  '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema'],
+    'input_header_keys': ['meter', 'key', 'bpm', 'min_midi', 'max_midi', 'exact_len',
+                          'used', 'tiers', 'default_section', 'briefs'],
+    'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
+                        'target_last_midi', 'melisma', 'melisma_count', 'used', 'top',
+                        'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
+    'briefs_keys': ['blueprint', 'motif'],
+    'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary'],
+    'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
+                  'exact_preference', 'rhythm', 'contour', 'cadence'],
+    'candidate_fit_modes': ['exact', 'trim', 'tile'],
+    'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
+}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description='ورقة خيارات توافق للقراءة فقط: بطاقات متوافقة + أثر الطول ونطاق الطبقة والقفلة (بلا اختيار).')
-    ap.add_argument('--input', required=True, help='ملف JSON لاحتياجات السطور (أو - لـstdin)')
+    ap.add_argument('--input', default=None, help='ملف JSON لاحتياجات السطور (أو - لـstdin)')
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl + blueprints.jsonl)')
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'),
                     help='ملف thresholds.json للترتيب/الحيوية')
@@ -693,12 +713,19 @@ def main(argv=None) -> int:
                     help='اطبع ملخصًا مختصرًا لكل سطر إلى stdout؛ --out يكتب التقرير الكامل')
     ap.add_argument('--lines', default=None,
                     help='فلتر أرقام الأسطر المطلوبة مثل 5,9 أو 5-9 لإعادة جزئية')
+    ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
 
     def _dump(rep: dict) -> str:
         return json.dumps(rep, ensure_ascii=False,
                           separators=(',', ':') if args.compact else None,
                           indent=None if args.compact else 1)
+
+    if args.schema:
+        print(_dump(SCHEMA))
+        return 0
+    if not args.input:
+        ap.error('the following arguments are required: --input')
 
     try:
         if args.input == '-':

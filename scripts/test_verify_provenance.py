@@ -144,6 +144,33 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['score_provenance']['manual_count'], 0)
         self.assertEqual(rep['score_provenance']['generated_count'], 1)
 
+    def test_brief_and_schema_cli(self):
+        with tempfile.TemporaryDirectory(prefix='verify_brief_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            work_path = td / 'work.abc'
+            plan_path.write_text(json.dumps(self.plan, ensure_ascii=False), encoding='utf-8')
+            work_path.write_text(self.text, encoding='utf-8')
+            out_path = td / 'brief.json'
+            cp = run_cli('--work', str(work_path), '--plan', str(plan_path),
+                         '--bank', str(BANK), '--brief', '--compact', '--out', str(out_path))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            brief = json.loads(cp.stdout)
+            self.assertTrue(brief.get('brief'))
+            for key in ('status', 'pass', 'verified_lines', 'n_lines', 'verified_share',
+                        'issues', 'issues_count', 'manual_provenance_unverified',
+                        'fit_cycle_counts', 'warnings'):
+                self.assertIn(key, brief)
+            self.assertTrue(brief['pass'])
+            self.assertEqual(brief['issues_count'], 0)
+            self.assertTrue(brief['manual_provenance_unverified'])
+            self.assertEqual(out_path.read_text(encoding='utf-8').strip(), cp.stdout.strip())
+            sc = run_cli('--schema', '--compact')
+            self.assertEqual(sc.returncode, 0, sc.stderr)
+            schema = json.loads(sc.stdout)
+            self.assertIn('--brief', schema['cli_flags'])
+            self.assertIn('verified_lines', schema['brief_keys'])
+
     def test_cli_exit_codes_and_out(self):
         with tempfile.TemporaryDirectory(prefix='verify_prov_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)

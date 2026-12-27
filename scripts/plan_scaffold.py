@@ -150,10 +150,23 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
     return plan
 
 
+SCHEMA = {
+    'tool': 'scripts/plan_scaffold.py', 'version': VERSION,
+    'description': 'Build an empty plan skeleton from poem text; chooses no music.',
+    'cli_flags': ['--source', '--meter', '--key', '--bpm', '--title', '--min-midi',
+                  '--max-midi', '--out', '--compact', '--schema'],
+    'input': {'kind': 'poem text file', 'fields': ['title', 'meter', 'key', 'bpm',
+              'min_midi', 'max_midi', 'plan', 'post_join_review', 'lines', 'duration_prior']},
+    'output_top_keys': ['title', 'meter', 'key', 'bpm', 'min_midi', 'max_midi',
+                        'plan', 'post_join_review', 'lines', 'duration_prior'],
+    'exit_codes': {'0': 'ok', '1': 'invalid input', '2': 'unavailable'},
+}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description='بناء هيكل plan.json من نص القصيدة (بلا اختيار بطاقة/نغمة/مليسما).')
-    ap.add_argument('--source', required=True, help='ملف القصيدة/البرومبت')
+    ap.add_argument('--source', default=None, help='ملف القصيدة/البرومبت')
     ap.add_argument('--meter', default='4/4', help='الوزن (افتراضي 4/4)')
     ap.add_argument('--key', default='C', help='المفتاح (افتراضي C)')
     ap.add_argument('--bpm', default='90', help='السرعة (افتراضي 90)')
@@ -162,7 +175,15 @@ def main(argv=None) -> int:
     ap.add_argument('--max-midi', default='96', help='أعلى MIDI (افتراضي 96)')
     ap.add_argument('--out', default=None, help='اكتب plan.json هنا (ذرّيًا)')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
+    ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
+    if args.schema:
+        print(json.dumps(SCHEMA, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1))
+        return 0
+    if not args.source:
+        ap.error('the following arguments are required: --source')
 
     def _dump(doc: dict) -> str:
         return json.dumps(doc, ensure_ascii=False,

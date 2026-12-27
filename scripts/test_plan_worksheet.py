@@ -288,6 +288,13 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),
                              'unavailable')
 
+            cp_schema = _run_cli('--schema', '--compact')
+            self.assertEqual(cp_schema.returncode, 0, cp_schema.stderr)
+            schema = json.loads(cp_schema.stdout)
+            self.assertIn('--schema', schema['cli_flags'])
+            self.assertIn('briefs', schema['input_header_keys'])
+            self.assertIn('--lines', schema['cli_flags'])
+
     def test_cli_requires_briefs_with_marked_legacy_escape(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_briefs_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)

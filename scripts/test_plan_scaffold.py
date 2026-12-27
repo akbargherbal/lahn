@@ -149,6 +149,11 @@ class PlanScaffoldTest(unittest.TestCase):
             self.assertEqual(cp_missing.returncode, 2)
             self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),
                              'unavailable')
+            cp_schema = _run_cli('--schema', '--compact')
+            self.assertEqual(cp_schema.returncode, 0, cp_schema.stderr)
+            schema = json.loads(cp_schema.stdout)
+            self.assertIn('--schema', schema['cli_flags'])
+            self.assertIn('lines', schema['output_top_keys'])
 
 
 if __name__ == '__main__':

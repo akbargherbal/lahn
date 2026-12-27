@@ -595,6 +595,11 @@ class PlanCompileTest(unittest.TestCase):
             cp_bank = run_cli('--plan', str(plan_path), '--out', str(td / 'no2.abc'),
                               '--bank', str(td / 'no_bank'))
             self.assertEqual(cp_bank.returncode, 2)
+            cp_schema = run_cli('--schema')
+            self.assertEqual(cp_schema.returncode, 0, cp_schema.stderr)
+            schema = json.loads(cp_schema.stdout)
+            self.assertIn('--bpm-table', schema['cli_flags'])
+            self.assertIn('rest_share_estimate', schema['manifest_summary_keys'])
 
 
 if __name__ == '__main__':

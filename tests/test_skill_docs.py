@@ -130,9 +130,19 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(checker_phrase=phrase):
                 self.assertIn(phrase, checker)
         for phrase in ["rest_share_estimate", "bulk_cycle_fit", "--bpm-table",
-                       "fit_cycle_counts"]:
+                       "fit_cycle_counts", "--brief", "--schema", "post_join_review",
+                       "قبل التصدير الأول", "manual_provenance_unverified"]:
             with self.subTest(method_w3_phrase=phrase):
                 self.assertIn(phrase, method)
+        for phrase in ["--brief", "--schema", "post_join_review", "قبل التصدير الأول",
+                       "manual_provenance_unverified"]:
+            with self.subTest(skill_w4_phrase=phrase):
+                self.assertIn(phrase, skill)
+        export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
+        for phrase in ["--brief", "post_join_review", "قبل التصدير الأول",
+                       "manual_provenance_unverified"]:
+            with self.subTest(export_w4_phrase=phrase):
+                self.assertIn(phrase, export)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

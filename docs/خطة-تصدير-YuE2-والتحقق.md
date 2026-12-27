@@ -103,6 +103,12 @@
 - تحديث اختبارات التثبيت لتشمل الأدوات الجديدة واختبار تشغيلها من مشروع خارجي.
 - تحديث `scripts/test_phase4b.py` ليفحص `yue2/` والـsidecars.
 
+## قائمة ما قبل التصدير (v0.4.0)
+
+- شغّل `check.py work.abc --by-line --compare` واقرأه؛ إن عدّلت وصلات بسبب `--compare` فسجّل `post_join_review` في `plan.json` وأعد `plan_compile.py` **قبل التصدير الأول**؛ لا تصدّر مرة ثانية لمجرد إضافة توثيق.
+- شغّل `verify_provenance.py --work work.abc --plan plan.json --brief --compact` وتأكد أن `pass` صحيح ورمز الخروج 0؛ `--brief` يطبع المفاتيح `status`/`pass`/`verified_lines`/`n_lines`/`verified_share`/`issues`/`issues_count`/`manual_provenance_unverified`/`fit_cycle_counts`/`warnings`.
+- بعد التصدير شغّل `yue2_check.py` و`check.py score.abc --sidecar ... --compare`، واذكر في التسليم `manual_provenance_unverified: true` إن ظهر.
+
 ## الثمن / ما نخسره
 
 - **البنك والمراجع:** لا خسارة؛ لا يُحذف أو يُعاد كتابة أي مورد.

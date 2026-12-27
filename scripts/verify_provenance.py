@@ -170,23 +170,77 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
     }
 
 
+SCHEMA = {
+    'tool': 'scripts/verify_provenance.py', 'version': 1,
+    'description': 'Recompile plan and verify work.abc against it; reports provenance and bank shares.',
+    'cli_flags': ['--work', '--plan', '--bank', '--brief', '--compact', '--out', '--schema'],
+    'full_report_keys': ['version', 'checker', 'status', 'pass', 'summary',
+                         'manual_provenance_unverified', 'score_provenance', 'issues',
+                         'warnings', 'lines'],
+    'brief_keys': ['brief', 'version', 'checker', 'status', 'pass', 'verified_lines',
+                   'n_lines', 'verified_share', 'issues', 'issues_count',
+                   'manual_provenance_unverified', 'fit_cycle_counts', 'warnings'],
+    'summary_keys': ['n_lines', 'verified_lines', 'verified_share', 'full_bank_lines',
+                     'partial_bank_lines', 'free_lines', 'bank_rhythm_share',
+                     'bank_pitch_share', 'bank_note_share', 'rest_share_estimate',
+                     'fit_cycle_counts'],
+    'exit_codes': {'0': 'verified', '1': 'mismatch or invalid plan', '2': 'unreadable work/plan/bank'},
+}
+
+
+def _brief_report(rep: dict) -> dict:
+    s = rep.get('summary') or {}
+    issues = rep.get('issues') or []
+    out = {
+        'brief': True,
+        'version': rep.get('version'),
+        'checker': rep.get('checker'),
+        'status': rep.get('status'),
+        'pass': rep.get('pass'),
+        'verified_lines': s.get('verified_lines'),
+        'n_lines': s.get('n_lines'),
+        'verified_share': s.get('verified_share'),
+        'issues': issues,
+        'issues_count': len(issues),
+        'manual_provenance_unverified': rep.get('manual_provenance_unverified'),
+        'fit_cycle_counts': s.get('fit_cycle_counts'),
+        'warnings': rep.get('warnings') or [],
+    }
+    if 'error' in rep:
+        out['error'] = rep.get('error')
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description='تحقق من provenance ملف عمل مقابل خطة plan_compile (إعادة ترجمة حتمية).')
-    ap.add_argument('--work', required=True, help='ملف work.abc')
-    ap.add_argument('--plan', required=True, help='مسار plan.json أو JSON مباشر أو - لـstdin')
+    ap.add_argument('--work', default=None, help='ملف work.abc')
+    ap.add_argument('--plan', default=None, help='مسار plan.json أو JSON مباشر أو - لـstdin')
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
+    ap.add_argument('--brief', action='store_true',
+                    help='اطبع كائن ملخص مسطحًا (القرار والعدّ والتحذيرات) بدل التقرير الكامل')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
+    ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
 
     def _emit(rep: dict, code: int) -> int:
-        txt = json.dumps(rep, ensure_ascii=False, separators=(',', ':') if args.compact else None,
+        out_rep = _brief_report(rep) if args.brief else rep
+        txt = json.dumps(out_rep, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
                          indent=None if args.compact else 1)
         if args.out:
             abclib.atomic_write_text(args.out, txt + '\n')
         print(txt)
         return code
+
+    if args.schema:
+        print(json.dumps(SCHEMA, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1))
+        return 0
+    if not args.work or not args.plan:
+        ap.error('the following arguments are required: --work and --plan')
 
     try:
         work_text = Path(args.work).read_text(encoding='utf-8')

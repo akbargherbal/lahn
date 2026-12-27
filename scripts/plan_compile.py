@@ -919,16 +919,43 @@ def _parse_bpm_table(spec: str) -> list[float]:
     return out
 
 
+SCHEMA = {
+    'tool': 'scripts/plan_compile.py', 'version': 1,
+    'description': 'Mechanical compiler: plan JSON -> work.abc + manifest; chooses nothing.',
+    'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--schema'],
+    'input_top_keys': ['title', 'meter', 'key', 'bpm', 'min_midi', 'max_midi',
+                       'provenance', 'motif_returns', 'plan', 'post_join_review', 'lines'],
+    'line_keys': ['line', 'section', 'lyrics', 'role', 'rhythm', 'contour', 'cadence',
+                  'melisma', 'entry_rest_16', 'free'],
+    'rhythm_keys': ['card', 'template', 'durs_16', 'fit'],
+    'contour_keys': ['card', 'steps', 'start_midi', 'transpose_semitones',
+                     'target_mean_midi', 'fit'],
+    'cadence_keys': ['card', 'override_last_midi'],
+    'manifest_summary_keys': ['n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+                              'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
+                              'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
+                              'rest_share_estimate', 'fit_cycle_counts', 'duration_by_bpm'],
+    'warnings': ['bulk_cycle_fit'],
+    'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
+}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description='مترجم خطة سطور ميكانيكي إلى work.abc + بيان أصل (بلا اختيار لحني).')
-    ap.add_argument('--plan', required=True, help='مسار plan.json أو JSON مباشر أو - لـstdin')
+    ap.add_argument('--plan', default=None, help='مسار plan.json أو JSON مباشر أو - لـstdin')
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
     ap.add_argument('--out', default=None, help='اكتب work.abc هنا (افتراضي stdout)')
     ap.add_argument('--manifest', default=None, help='اكتب بيان provenance JSON هنا')
     ap.add_argument('--bpm-table', default=None,
                     help='قائمة BPM مفصولة بفواصل (1–240) لحساب duration_by_bpm دون إعادة ترجمة')
+    ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
+    if args.schema:
+        print(json.dumps(SCHEMA, ensure_ascii=False, indent=1))
+        return 0
+    if not args.plan:
+        ap.error('the following arguments are required: --plan')
 
     try:
         bpm_values = _parse_bpm_table(args.bpm_table) if args.bpm_table else None
