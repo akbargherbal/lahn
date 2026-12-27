@@ -877,7 +877,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
     }
 
 
-def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
+def compile_plan(plan: dict, bank_dir: Path | str, *,
+                 include_review: bool = False) -> tuple[str, dict]:
     if not isinstance(plan, dict):
         raise PlanError('الخطة يجب أن تكون كائن JSON (dict).')
     meter = str(plan.get('meter') or '4/4').replace(' ', '')
@@ -1223,7 +1224,7 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'trailing_padding_share': trailing_padding_share,
             'fit_cycle_counts': fit_cycle_counts,
         },
-        'warnings': warnings,
+        'warnings': warnings if include_review else [],
     }
     return text, manifest
 
@@ -1250,7 +1251,7 @@ def _parse_bpm_table(spec: str) -> list[float]:
 SCHEMA = {
     'tool': 'scripts/plan_compile.py', 'version': 1,
     'description': 'Mechanical compiler: plan JSON -> work.abc + manifest; chooses nothing.',
-    'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--schema'],
+    'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--review', '--schema'],
     'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
                        'duration_prior', 'lines'],
@@ -1268,6 +1269,7 @@ SCHEMA = {
                               'rest_share_estimate', 'trailing_padding_ticks_32',
                               'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm'],
     'warnings': ['bulk_cycle_fit', 'duration_far_from_prior', 'trailing_padding_high'],
+    'review_flag': '--review restores advisory warnings; default output has warnings=[]',
     'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
 }
 
@@ -1281,6 +1283,8 @@ def main(argv=None) -> int:
     ap.add_argument('--manifest', default=None, help='اكتب بيان provenance JSON هنا')
     ap.add_argument('--bpm-table', default=None,
                     help='قائمة BPM مفصولة بفواصل (1–240) لحساب duration_by_bpm دون إعادة ترجمة')
+    ap.add_argument('--review', action='store_true',
+                    help='أضف التحذيرات الاستشارية (للمراجعة بعد الكتابة)؛ الافتراضي بلا تحذيرات')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
     if args.schema:
@@ -1292,7 +1296,7 @@ def main(argv=None) -> int:
     try:
         bpm_values = _parse_bpm_table(args.bpm_table) if args.bpm_table else None
         plan = _read_json_arg(args.plan, 'plan')
-        text, manifest = compile_plan(plan, args.bank)
+        text, manifest = compile_plan(plan, args.bank, include_review=args.review)
     except PlanError as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 1

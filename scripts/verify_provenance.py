@@ -63,8 +63,9 @@ def _parse_blocks(text: str) -> list[dict]:
     return blocks
 
 
-def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
-    exp_text, manifest = PC.compile_plan(plan, bank_dir)
+def verify(work_text: str, plan: dict, bank_dir: Path | str, *,
+           include_review: bool = False) -> dict:
+    exp_text, manifest = PC.compile_plan(plan, bank_dir, include_review=include_review)
     exp_blocks = _parse_blocks(exp_text)
     act_blocks = _parse_blocks(work_text)
     issues: list[dict] = []
@@ -173,7 +174,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
 SCHEMA = {
     'tool': 'scripts/verify_provenance.py', 'version': 1,
     'description': 'Recompile plan and verify work.abc against it; reports provenance and bank shares.',
-    'cli_flags': ['--work', '--plan', '--bank', '--brief', '--compact', '--out', '--schema'],
+    'cli_flags': ['--work', '--plan', '--bank', '--brief', '--review', '--compact', '--out', '--schema'],
     'full_report_keys': ['version', 'checker', 'status', 'pass', 'summary',
                          'manual_provenance_unverified', 'score_provenance', 'issues',
                          'warnings', 'lines'],
@@ -220,7 +221,9 @@ def main(argv=None) -> int:
     ap.add_argument('--plan', default=None, help='مسار plan.json أو JSON مباشر أو - لـstdin')
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
     ap.add_argument('--brief', action='store_true',
-                    help='اطبع كائن ملخص مسطحًا (القرار والعدّ والتحذيرات) بدل التقرير الكامل')
+                    help='اطبع كائن ملخص مسطحًا (القرار والعدّ) بدل التقرير الكامل')
+    ap.add_argument('--review', action='store_true',
+                    help='أضف التحذيرات الاستشارية (للمراجعة بعد الكتابة)؛ الافتراضي بلا تحذيرات')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--out', default=None, help='اكتب تقرير JSON هنا أيضًا')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
@@ -261,7 +264,7 @@ def main(argv=None) -> int:
                       'status': 'error', 'pass': False,
                       'error': {'code': 'plan_unreadable', 'message': str(exc)}}, 2)
     try:
-        rep = verify(work_text, plan, args.bank)
+        rep = verify(work_text, plan, args.bank, include_review=args.review)
     except PC.PlanError as exc:
         return _emit({'version': 1, 'checker': 'scripts/verify_provenance.py',
                       'status': 'error', 'pass': False,

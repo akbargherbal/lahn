@@ -529,7 +529,9 @@ class PlanCompileTest(unittest.TestCase):
             P.compile_plan(bad2, BANK)
 
     def test_bpm_table_rest_estimate_and_bulk_cycle_warning(self):
-        text, man = P.compile_plan(base_plan(), BANK)
+        _default_text, default_man = P.compile_plan(base_plan(), BANK)
+        self.assertEqual(default_man['warnings'], [])
+        text, man = P.compile_plan(base_plan(), BANK, include_review=True)
         self.assertIn('rest_share_estimate', man['summary'])
         self.assertIsInstance(man['summary']['rest_share_estimate'], float)
         self.assertEqual(man['summary']['fit_cycle_counts']['rhythm'], 1)
@@ -544,7 +546,7 @@ class PlanCompileTest(unittest.TestCase):
         l2 = json.loads(json.dumps(line))
         l1['line'], l2['line'] = 1, 2
         bulk['lines'] = [l1, l2]
-        _bulk_text, bulk_man = P.compile_plan(bulk, BANK)
+        _bulk_text, bulk_man = P.compile_plan(bulk, BANK, include_review=True)
         self.assertEqual(bulk_man['summary']['fit_cycle_counts']['rhythm'], 2)
         self.assertTrue(any(w.get('code') == 'bulk_cycle_fit' for w in bulk_man['warnings']))
 
@@ -567,7 +569,7 @@ class PlanCompileTest(unittest.TestCase):
             self.assertEqual(bad.returncode, 1)
 
     def test_trailing_padding_metric_and_warning(self):
-        text, man = P.compile_plan(base_plan(), BANK)
+        text, man = P.compile_plan(base_plan(), BANK, include_review=True)
         self.assertEqual(man['summary']['trailing_padding_ticks_32'], 56)
         self.assertAlmostEqual(man['summary']['trailing_padding_share'], round(56 / 192, 4))
         w = next(w for w in man['warnings'] if w.get('code') == 'trailing_padding_high')
@@ -586,7 +588,7 @@ class PlanCompileTest(unittest.TestCase):
             for m, d in zip([65, 67, 65, 63, 62, 60, 62, 65, 60], [2, 2, 2, 2, 2, 2, 2, 1, 1])
         ]
         clean['lines'] = [line]
-        _t, clean_man = P.compile_plan(clean, BANK)
+        _t, clean_man = P.compile_plan(clean, BANK, include_review=True)
         self.assertEqual(clean_man['summary']['trailing_padding_ticks_32'], 0)
         self.assertEqual(clean_man['summary']['trailing_padding_share'], 0.0)
         self.assertFalse(any(w.get('code') == 'trailing_padding_high'
@@ -613,7 +615,7 @@ class PlanCompileTest(unittest.TestCase):
             'estimate_seconds': nominal,
             'broad_range_seconds': [max(0.1, nominal - 2), nominal + 2],
         }
-        _text, man = P.compile_plan(plan, BANK)
+        _text, man = P.compile_plan(plan, BANK, include_review=True)
         self.assertFalse(any(w.get('code') == 'duration_far_from_prior'
                              for w in man['warnings']))
 
@@ -622,7 +624,7 @@ class PlanCompileTest(unittest.TestCase):
             'estimate_seconds': 150.0,
             'broad_range_seconds': [100.0, 200.0],
         }
-        text, man_far = P.compile_plan(far, BANK)
+        text, man_far = P.compile_plan(far, BANK, include_review=True)
         self.assertTrue(text.startswith('X:1'))
         w = next(w for w in man_far['warnings']
                  if w.get('code') == 'duration_far_from_prior')
@@ -637,7 +639,7 @@ class PlanCompileTest(unittest.TestCase):
                     {'broad_range_seconds': ['a', 2]}, {'broad_range_seconds': [5, 1]}):
             p2 = base_plan()
             p2['duration_prior'] = bad
-            _t, m2 = P.compile_plan(p2, BANK)
+            _t, m2 = P.compile_plan(p2, BANK, include_review=True)
             self.assertFalse(any(x.get('code') == 'duration_far_from_prior'
                                  for x in m2['warnings']))
         with tempfile.TemporaryDirectory(prefix='plan_dur_', dir='/tmp/opencode') as tmp:
@@ -648,8 +650,14 @@ class PlanCompileTest(unittest.TestCase):
                          '--manifest', str(td / 'm.json'), '--bank', str(BANK))
             self.assertEqual(cp.returncode, 0, cp.stderr)
             mj = json.loads((td / 'm.json').read_text(encoding='utf-8'))
+            self.assertEqual(mj['warnings'], [])
+            cp_rev = run_cli('--plan', str(plan_path), '--out', str(td / 'w.abc'),
+                             '--manifest', str(td / 'm_review.json'), '--bank', str(BANK),
+                             '--review')
+            self.assertEqual(cp_rev.returncode, 0, cp_rev.stderr)
+            mjr = json.loads((td / 'm_review.json').read_text(encoding='utf-8'))
             self.assertTrue(any(x.get('code') == 'duration_far_from_prior'
-                                for x in mj['warnings']))
+                                for x in mjr['warnings']))
 
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:

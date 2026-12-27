@@ -1221,7 +1221,7 @@ def check_score(text: str, thresholds_doc: dict,
                 maqam: str | None = None,
                 filename: str | None = None, native: bool | None = None,
                 sidecar: dict | None = None, include_by_line: bool = False,
-                include_compare: bool = False) -> dict:
+                include_compare: bool = False, gate: bool = False) -> dict:
     """يفحص نص ABC ويرجع تقريرًا كاملًا (dict). لا يطبع ولا يخرج من العملية.
 
     native=None auto-detects the exact native two-voice header; native=True forces
@@ -1312,17 +1312,37 @@ def check_score(text: str, thresholds_doc: dict,
         if bpm_val:
             metrics['duration_s'] = round(
                 (float(parsed.get('total_ticks') or 0) / 8.0) * 60.0 / float(bpm_val), 2)
-        warnings = evaluate_warnings(parsed, metrics, thresholds_doc)
-        if warnings:
-            _group_warning_details(parsed, warnings)
+        if not gate:
+            warnings = evaluate_warnings(parsed, metrics, thresholds_doc)
+            if warnings:
+                _group_warning_details(parsed, warnings)
 
     # ---- ملاحظة المقام الناعمة ----
-    maqam_note_obj = maqam_note(parsed, maqam) if (parsed is not None and parsed.get('ok') and maqam) else None
+    maqam_note_obj = maqam_note(parsed, maqam) if (
+        not gate and parsed is not None and parsed.get('ok') and maqam) else None
 
     status = 'rejected' if errors else 'accepted'
     exit_code = 1 if errors else 0
     for e in errors:
         e.setdefault('severity', 'blocking')
+    if gate:
+        n_bars = (len(parsed.get('bars') or []) if parsed is not None
+                  else (metrics or {}).get('n_bars'))
+        return {
+            'version': VERSION,
+            'checker': 'scripts/check.py',
+            'filename': filename,
+            'gate': True,
+            'status': status,
+            'exit_code': exit_code,
+            'dialect': 'yue2-native' if is_native else 'authoring',
+            'blocking_errors': len(errors),
+            'structural_errors': errors,
+            'n_bars': n_bars,
+            'duration_s': (metrics or {}).get('duration_s'),
+            'line_warnings_skipped': line_warnings_skipped,
+            'parser_warnings': parser_warnings[:20],
+        }
     report = {
         'version': VERSION,
         'checker': 'scripts/check.py',
@@ -1364,8 +1384,18 @@ def check_score(text: str, thresholds_doc: dict,
     return report
 
 
-def _unreadable_report(filename: str | None, code: str, message: str, exit_code: int = 2) -> dict:
+def _unreadable_report(filename: str | None, code: str, message: str, exit_code: int = 2,
+                       gate: bool = False) -> dict:
     status = 'unreadable'
+    if gate:
+        return {
+            'version': VERSION, 'checker': 'scripts/check.py', 'filename': filename,
+            'gate': True, 'status': status, 'exit_code': exit_code,
+            'blocking_errors': 1,
+            'structural_errors': [{'code': code, 'message': message, 'severity': 'blocking'}],
+            'n_bars': None, 'duration_s': None,
+            'line_warnings_skipped': False, 'parser_warnings': [],
+        }
     return {
         'version': VERSION, 'checker': 'scripts/check.py', 'filename': filename,
         'status': status, 'exit_code': exit_code, 'dialect': None,
@@ -1396,6 +1426,8 @@ def main(argv=None) -> int:
     ap.add_argument('--copy-guard', action='store_true',
                     help='فحص اختياري: رفض الأسطر المطابقة لمراجع refs/ حرفيًا أو شبه حرفيًا')
     ap.add_argument('--native', action='store_true', help='فرض فحص صيغة YuE2 الأصلية ثنائية الصوت')
+    ap.add_argument('--gate', action='store_true',
+                    help='بوابة بنيوية فقط للوكيل: أخطاء مانعة ورمز خروج ومدة/مازورات بلا تحذيرات أو مقارنات')
     ap.add_argument('--compact', action='store_true', help='اطبع JSON بلا تنسيق')
     args = ap.parse_args(argv)
 
@@ -1404,14 +1436,14 @@ def main(argv=None) -> int:
         # Preserve raw line endings/BOM so the strict native gate can reject them.
         text = score_path.read_bytes().decode('utf-8')
     except (OSError, UnicodeDecodeError) as exc:
-        rep = _unreadable_report(str(score_path), 'file_unreadable', f'تعذّر قراءة الملف: {exc}', 2)
+        rep = _unreadable_report(str(score_path), 'file_unreadable', f'تعذّر قراءة الملف: {exc}', 2, gate=args.gate)
         _emit(rep, args)
         return 2
 
     try:
         tdoc = load_thresholds(args.thresholds)
     except Exception as exc:  # noqa: BLE001
-        rep = _unreadable_report(str(score_path), 'thresholds_unavailable', f'تعذّر تحميل العتبات: {exc}', 2)
+        rep = _unreadable_report(str(score_path), 'thresholds_unavailable', f'تعذّر تحميل العتبات: {exc}', 2, gate=args.gate)
         _emit(rep, args)
         return 2
 
@@ -1421,14 +1453,14 @@ def main(argv=None) -> int:
             sidecar = json.loads(Path(args.sidecar).read_text(encoding='utf-8'))
         except Exception as exc:  # noqa: BLE001
             rep = _unreadable_report(str(score_path), 'sidecar_unreadable',
-                                     f'تعذّر قراءة الـsidecar: {exc}', 2)
+                                     f'تعذّر قراءة الـsidecar: {exc}', 2, gate=args.gate)
             _emit(rep, args)
             return 2
 
     rep = check_score(text, tdoc, maqam=args.maqam,
                       filename=str(score_path), native=True if args.native else None,
                       sidecar=sidecar, include_by_line=args.by_line,
-                      include_compare=args.compare)
+                      include_compare=args.compare, gate=args.gate)
     if args.copy_guard:
         try:
             import copy_guard  # noqa: E402

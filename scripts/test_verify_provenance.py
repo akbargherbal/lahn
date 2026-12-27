@@ -35,7 +35,9 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.text, self.manifest = PC.compile_plan(self.plan, BANK)
 
     def test_compiled_plan_passes_and_reports_shares(self):
-        rep = V.verify(self.text, self.plan, BANK)
+        default_rep = V.verify(self.text, self.plan, BANK)
+        self.assertEqual(default_rep['warnings'], [])
+        rep = V.verify(self.text, self.plan, BANK, include_review=True)
         self.assertTrue(rep['pass'], rep['issues'])
         self.assertEqual(rep['status'], 'ok')
         self.assertEqual(rep['summary']['n_lines'], 3)
@@ -73,7 +75,7 @@ class VerifyProvenanceTest(unittest.TestCase):
         l1['line'], l2['line'] = 1, 2
         bulk['lines'] = [l1, l2]
         text, _ = PC.compile_plan(bulk, BANK)
-        rep = V.verify(text, bulk, BANK)
+        rep = V.verify(text, bulk, BANK, include_review=True)
         self.assertTrue(rep['pass'])
         self.assertEqual(rep['summary']['fit_cycle_counts']['rhythm'], 2)
         self.assertTrue(any(w.get('code') == 'bulk_cycle_fit' for w in rep['warnings']))
@@ -95,7 +97,9 @@ class VerifyProvenanceTest(unittest.TestCase):
             'broad_range_seconds': [100.0, 200.0],
         }
         text, _man = PC.compile_plan(plan, BANK)
-        rep = V.verify(text, plan, BANK)
+        default_rep = V.verify(text, plan, BANK)
+        self.assertEqual(default_rep['warnings'], [])
+        rep = V.verify(text, plan, BANK, include_review=True)
         self.assertTrue(rep['pass'], rep['issues'])
         codes = [w.get('code') for w in rep['warnings']]
         self.assertIn('duration_far_from_prior', codes)

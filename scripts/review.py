@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""review.py — تقرير مراجعة ما بعد الكتابة (خط الإنتاج/الإنسان، خارج حلقة الوكيل).
+
+يجمع في تقرير JSON واحد:
+  - فحص work.abc الكامل (تحذيرات الرتابة/الحيوية والمقاييس والمقارنات والملاحظة الناعمة)،
+  - فحص score.abc الاختياري مع sidecar،
+  - حارس النسخ على work.abc بأرقام أسطر غنائية 1-based،
+  - تحذيرات الخطة الاستشارية إن مُرّرت الخطة (بإعادة ترجمة قراءة فقط عبر plan_compile --review)،
+  - اختياريًا تسجيل استخدام البطاقات في سجل JSONL محلي لخط الإنتاج.
+
+لا يغيّر أي ملف موسيقي ولا يختار شيئًا. الافتراضي رمز خروج 0؛
+مع --fail-on-copy يصبح 1 عند وجود تطابق نسخ؛ و2 عند تعذّر قراءة مدخل.
+
+الاستعمال:
+  python3 scripts/review.py --work work.abc --score score.abc --sidecar score.sidecar.json \
+      --plan plan.json --out review.json --compact
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import check as C  # noqa: E402
+import copy_guard as G  # noqa: E402
+import plan_compile as PC  # noqa: E402
+
+VERSION = 1
+
+
+def _compact_report(rep: dict) -> dict:
+    return {
+        'status': rep.get('status'),
+        'exit_code': rep.get('exit_code'),
+        'dialect': rep.get('dialect'),
+        'headline': rep.get('headline'),
+        'outcome': rep.get('outcome'),
+        'warnings': rep.get('warnings') or [],
+        'n_warnings': rep.get('n_warnings'),
+        'structural_errors': rep.get('structural_errors') or [],
+        'n_structural_errors': rep.get('n_structural_errors'),
+        'metrics': rep.get('metrics'),
+        'maqam_note': rep.get('maqam_note'),
+        'line_group_source': rep.get('line_group_source'),
+        'line_warnings_skipped': rep.get('line_warnings_skipped'),
+        'by_line': rep.get('by_line') or [],
+        'comparison': rep.get('comparison'),
+    }
+
+
+def review(work_path: str | Path, *, score_path: str | Path | None = None,
+           sidecar_path: str | Path | None = None,
+           plan_path: str | Path | None = None,
+           bank_dir: str | Path | None = None,
+           refs_dir: str | Path | None = None,
+           ledger_path: str | Path | None = None,
+           maqam: str | None = None,
+           thresholds_path: str | Path | None = None) -> dict:
+    work_path = Path(work_path)
+    try:
+        work_text = work_path.read_text(encoding='utf-8')
+    except (OSError, UnicodeDecodeError) as exc:
+        raise OSError(f'تعذّر قراءة work: {exc}') from exc
+    try:
+        tdoc = C.load_thresholds(thresholds_path or (ROOT / 'thresholds.json'))
+    except Exception as exc:  # noqa: BLE001
+        raise OSError(f'تعذّر تحميل العتبات: {exc}') from exc
+    work_rep = C.check_score(
+        work_text, tdoc, maqam=maqam, filename=str(work_path), native=False,
+        include_by_line=True, include_compare=True)
+    copy_rep = G.guard_text(work_text, refs_dir=refs_dir or (ROOT / 'refs'))
+
+    score_rep = None
+    if score_path:
+        score_path = Path(score_path)
+        try:
+            score_text = score_path.read_text(encoding='utf-8')
+        except (OSError, UnicodeDecodeError) as exc:
+            raise OSError(f'تعذّر قراءة score: {exc}') from exc
+        sidecar = None
+        if sidecar_path:
+            try:
+                sidecar = json.loads(Path(sidecar_path).read_text(encoding='utf-8'))
+            except (OSError, ValueError) as exc:
+                raise OSError(f'تعذّر قراءة sidecar: {exc}') from exc
+        srep = C.check_score(
+            score_text, tdoc, maqam=maqam, filename=str(score_path), native=None,
+            sidecar=sidecar, include_by_line=True, include_compare=True)
+        score_rep = _compact_report(srep)
+
+    plan_review = None
+    if plan_path:
+        try:
+            plan = PC._read_json_arg(str(plan_path), 'plan')
+            bdir = Path(bank_dir) if bank_dir else (ROOT / 'bank')
+            _text, manifest = PC.compile_plan(plan, bdir, include_review=True)
+            msum = manifest.get('summary') or {}
+            plan_review = {
+                'warnings': manifest.get('warnings') or [],
+                'summary': {k: msum.get(k) for k in (
+                    'n_lines', 'bpm', 'nominal_duration_s', 'rest_share_estimate',
+                    'trailing_padding_share', 'fit_cycle_counts', 'phrase_lines',
+                    'phrase_line_share', 'bank_note_share') if k in msum},
+            }
+        except (PC.PlanError, OSError) as exc:
+            plan_review = {'error': str(exc), 'warnings': []}
+
+    ledger_entry = None
+    if ledger_path:
+        entry = {}
+        if plan_path:
+            try:
+                plan = PC._read_json_arg(str(plan_path), 'plan')
+                cards, refs = [], []
+                for ln in plan.get('lines') or []:
+                    if not isinstance(ln, dict):
+                        continue
+                    for field in ('phrase', 'rhythm', 'contour', 'cadence'):
+                        obj = ln.get(field)
+                        if isinstance(obj, dict) and obj.get('card'):
+                            cid = str(obj['card'])
+                            if cid not in cards:
+                                cards.append(cid)
+                            m = re.search(r'(?:ref_\d+|yt_[A-Za-z0-9_-]+)', cid)
+                            if m and m.group(0) not in refs:
+                                refs.append(m.group(0))
+                entry = {
+                    'score_id': Path(score_path).name if score_path else work_path.name,
+                    'cards': cards,
+                    'refs': refs,
+                    'bpm': plan.get('bpm'),
+                    'meter': plan.get('meter'),
+                    'key': plan.get('key'),
+                }
+            except (PC.PlanError, OSError):
+                entry = {'score_id': Path(score_path).name if score_path else work_path.name}
+        else:
+            entry = {'score_id': Path(score_path).name if score_path else work_path.name}
+        import usage_log  # noqa: E402
+        rec = usage_log.append_entry(ledger_path, entry)
+        ledger_entry = {'path': str(ledger_path), 'entry': rec}
+
+    out = {
+        'version': VERSION,
+        'tool': 'scripts/review.py',
+        'work': str(work_path),
+        'score': str(score_path) if score_path else None,
+        'work_report': _compact_report(work_rep),
+        'score_report': score_rep,
+        'copy_guard': copy_rep,
+        'plan_review': plan_review,
+        'ledger': ledger_entry,
+        'advisory_codes': [w.get('code') for w in (work_rep.get('warnings') or [])],
+    }
+    return out
+
+
+SCHEMA = {
+    'tool': 'scripts/review.py', 'version': VERSION,
+    'description': 'Production-line post-write report: full check + copy guard on work.abc + plan advisories; changes nothing.',
+    'cli_flags': ['--work', '--score', '--sidecar', '--plan', '--bank', '--refs',
+                  '--ledger', '--thresholds', '--maqam', '--out', '--compact',
+                  '--fail-on-copy', '--schema'],
+    'output_top_keys': ['version', 'tool', 'work', 'score', 'work_report',
+                        'score_report', 'copy_guard', 'plan_review', 'ledger',
+                        'advisory_codes'],
+    'exit_codes': {'0': 'report produced', '1': '--fail-on-copy and copy match',
+                   '2': 'unreadable input'},
+}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description='مراجعة ما بعد الكتابة (خط الإنتاج): فحص كامل + حارس نسخ')
+    ap.add_argument('--work', required=True, help='ملف work.abc')
+    ap.add_argument('--score', default=None, help='ملف score.abc (اختياري)')
+    ap.add_argument('--sidecar', default=None, help='sidecar.score.json (اختياري مع --score)')
+    ap.add_argument('--plan', default=None, help='plan.json (لتحذيرات الخطة الاستشارية)')
+    ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك')
+    ap.add_argument('--refs', default=str(ROOT / 'refs'), help='مجلد المراجع')
+    ap.add_argument('--ledger', default=None, help='سجل JSONL محلي لخط الإنتاج (اختياري)')
+    ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'))
+    ap.add_argument('--maqam', default=None)
+    ap.add_argument('--out', default=None, help='اكتب التقرير JSON هنا')
+    ap.add_argument('--compact', action='store_true')
+    ap.add_argument('--fail-on-copy', action='store_true',
+                    help='أعطِ رمز 1 عند وجود تطابق نسخ')
+    ap.add_argument('--schema', action='store_true')
+    args = ap.parse_args(argv)
+    if args.schema:
+        print(json.dumps(SCHEMA, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1))
+        return 0
+    try:
+        rep = review(
+            args.work, score_path=args.score, sidecar_path=args.sidecar,
+            plan_path=args.plan, bank_dir=args.bank, refs_dir=args.refs,
+            ledger_path=args.ledger, maqam=args.maqam,
+            thresholds_path=args.thresholds)
+    except OSError as exc:
+        err = {'version': VERSION, 'tool': 'scripts/review.py', 'status': 'error',
+               'error': str(exc)}
+        print(json.dumps(err, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None))
+        return 2
+    txt = json.dumps(rep, ensure_ascii=False,
+                     separators=(',', ':') if args.compact else None,
+                     indent=None if args.compact else 1)
+    if args.out:
+        Path(args.out).write_text(txt + '\n', encoding='utf-8')
+    print(txt)
+    if args.fail_on_copy and not (rep.get('copy_guard') or {}).get('ok'):
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

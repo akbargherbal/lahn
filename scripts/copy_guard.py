@@ -73,14 +73,15 @@ def guard_text(text: str, refs_dir: Path | str = ROOT / 'refs',
             if c['n_notes'] < MIN_EXACT_NOTES:
                 continue
             if c['pitches'] == r['pitches'] and c['durs'] == r['durs']:
-                matches.append({'line_index': ci, 'ref': r['ref'], 'type': 'exact',
-                                'n_notes': c['n_notes']})
+                matches.append({'line': ci + 1, 'line_index': ci, 'ref': r['ref'],
+                                'type': 'exact', 'n_notes': c['n_notes']})
                 break
             if c['n_notes'] >= MIN_NEAR_NOTES and r['n_notes'] == c['n_notes'] and c['grams']:
                 shared = len(c['grams'] & r['grams']) / len(c['grams'])
                 if shared >= NEAR_SHARE:
-                    matches.append({'line_index': ci, 'ref': r['ref'], 'type': 'near',
-                                    'n_notes': c['n_notes'], 'shared_ngrams': round(shared, 3)})
+                    matches.append({'line': ci + 1, 'line_index': ci, 'ref': r['ref'],
+                                    'type': 'near', 'n_notes': c['n_notes'],
+                                    'shared_ngrams': round(shared, 3)})
                     break
     return {
         'version': VERSION,
