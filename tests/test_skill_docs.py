@@ -195,6 +195,51 @@ class SkillDocsTest(unittest.TestCase):
                 self.assertIn(phrase, philosophy)
         allow = (BASE / "install.sh").read_text(encoding="utf-8")
         self.assertIn("docs/skill-philosophy.md", allow)
+        self.assertIn("scripts/tool_trace.py", allow)
+
+    def test_v070_docs_index_versions_links_and_stale_removal(self):
+        import re
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---", 2)[1]
+        m = re.search(r'^version:\s*"?([0-9][^"\s]*)"?\s*$', front, re.M)
+        self.assertTrue(m)
+        version = m.group(1)
+        docs_index = (BASE / "docs" / "README.md").read_text(encoding="utf-8")
+        root_readme = (BASE / "README.md").read_text(encoding="utf-8")
+        changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
+        latest = re.search(r'^## v([^\s—]+)', changelog, re.M)
+        self.assertEqual(version, latest.group(1))
+        self.assertIn(f"**الإصدار الحالي:** v{version}", docs_index)
+        self.assertIn(f"**الحالة الحالية:** الإصدار **v{version}**", root_readme)
+        for doc_name in ("skill-philosophy.md", "منهج-التكييف-والبنك.md",
+                         "المكتبي-والاسترجاع.md", "الفاحص-والعتبات.md",
+                         "دليل-رصد-الجلسات.md"):
+            with self.subTest(doc=doc_name):
+                self.assertTrue((BASE / "docs" / doc_name).is_file())
+                self.assertIn(doc_name, docs_index)
+        for path in sorted(set(re.findall(r'`((?:docs|reports|scripts|tools)/[^`\s]+)`', docs_index))):
+            if '*' in path or '<' in path or ' ' in path:
+                continue
+            with self.subTest(index_path=path):
+                self.assertTrue((BASE / path).exists(), path)
+        archive_plans = re.findall(r'PLAN-v[0-9.]+\.md', docs_index)
+        self.assertIn("PLAN-v0.7.0.md", archive_plans)
+        for plan in sorted(set(archive_plans)):
+            with self.subTest(archive_plan=plan):
+                self.assertTrue((BASE / "docs" / "archive" / plan).is_file())
+        for stale in ("0–3 مقتطفات", "phrase_budget", "59/59",
+                      "قائمة ما قبل التصدير (v0.4.0)"):
+            with self.subTest(stale=stale):
+                self.assertNotIn(stale, root_readme)
+                self.assertNotIn(stale, docs_index)
+        self.assertNotIn("قائمة ما قبل التصدير (v0.4.0)", (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8"))
+        self.assertIn("tool_trace", root_readme)
+        self.assertIn("session_strip", docs_index)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        self.assertNotIn("شرط التنويع: لا يسيطر قالب واحد", method)
+        self.assertIn("التكرار داخل السكور مطلوب", method)
+        retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
+        self.assertIn("71/71", retrieval)
 
 
 if __name__ == "__main__":

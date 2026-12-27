@@ -103,11 +103,12 @@
 - تحديث اختبارات التثبيت لتشمل الأدوات الجديدة واختبار تشغيلها من مشروع خارجي.
 - تحديث `scripts/test_phase4b.py` ليفحص `yue2/` والـsidecars.
 
-## قائمة ما قبل التصدير (v0.4.0)
+## قائمة ما قبل التصدير (محدثة v0.6.0)
 
-- شغّل `check.py work.abc --by-line --compare` واقرأه؛ إن عدّلت وصلات بسبب `--compare` فسجّل `post_join_review` في `plan.json` وأعد `plan_compile.py` **قبل التصدير الأول**؛ لا تصدّر مرة ثانية لمجرد إضافة توثيق.
-- شغّل `verify_provenance.py --work work.abc --plan plan.json --brief --compact` وتأكد أن `pass` صحيح ورمز الخروج 0؛ `--brief` يطبع المفاتيح `status`/`pass`/`verified_lines`/`n_lines`/`verified_share`/`issues`/`issues_count`/`manual_provenance_unverified`/`fit_cycle_counts`/`warnings`.
-- بعد التصدير شغّل `yue2_check.py` و`check.py score.abc --sidecar ... --compare`، واذكر في التسليم `manual_provenance_unverified: true` إن ظهر.
+- شغّل `verify_provenance.py --work work.abc --plan plan.json --brief --compact` وتأكد أن `pass` صحيح ورمز الخروج 0؛ `--brief` يطبع المفاتيح `status`/`pass`/`verified_lines`/`n_lines`/`verified_share`/`issues`/`issues_count`/`manual_provenance_unverified`/`fit_cycle_counts`/`warnings` (وفارغة افتراضيًا؛ التحذيرات الاستشارية تظهر مع `--review` للمراجعة بعد الكتابة).
+- شغّل بوابة البنية `check.py work.abc --gate --compact` (رمز 0/1/2 فقط، بلا تحذيرات ولا مقارنات). إن عدّلت وصلات بسبب ملاحظة موسيقية فسجّل `post_join_review` في `plan.json` وأعد `plan_compile.py` **قبل التصدير الأول**؛ لا تصدّر مرة ثانية لمجرد إضافة توثيق.
+- بعد التصدير شغّل `yue2_check.py score.abc --compact` ثم `check.py score.abc --gate --sidecar score.sidecar.json --maqam "{MAQAM}" --compact`، واذكر في التسليم `manual_provenance_unverified: true` إن ظهر.
+- المراجعة الفنية الكاملة (`--by-line`/`--compare`/التحذيرات/حارس النسخ) على `work.abc`/`score.abc` تجري بعد التسليم في خط الإنتاج عبر `review.py`؛ ليست حلقة تصفير للوكيل.
 
 ## الثمن / ما نخسره
 
