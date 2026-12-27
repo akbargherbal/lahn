@@ -21,6 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+import tool_trace  # noqa: E402
 
 VERSION = 1
 
@@ -255,4 +256,4 @@ def main(argv=None) -> int:
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    raise SystemExit(tool_trace.run_cli(__file__, main))

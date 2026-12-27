@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+import tool_trace  # noqa: E402
 
 import abclib  # noqa: E402
 import duration_prior  # noqa: E402
@@ -235,4 +236,4 @@ def main(argv=None) -> int:
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    raise SystemExit(tool_trace.run_cli(__file__, main, create_from_arg='--out'))

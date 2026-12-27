@@ -39,6 +39,7 @@ ALLOWLIST=(
   scripts/plan_assemble.py
   scripts/plan_compile.py
   scripts/verify_provenance.py
+  scripts/tool_trace.py
   scripts/copy_guard.py
   scripts/usage_log.py
   scripts/lines_pilot.py

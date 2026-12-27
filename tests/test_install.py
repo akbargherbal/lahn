@@ -100,7 +100,7 @@ class InstallTests(unittest.TestCase):
                     'scripts/plan_scaffold.py', 'scripts/duration_prior.py',
                     'scripts/plan_worksheet.py', 'scripts/plan_assemble.py',
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
-                    'scripts/YUE2_ABC_LICENSE.txt',
+                    'scripts/tool_trace.py', 'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',

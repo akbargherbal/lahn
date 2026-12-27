@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.lahn/
 .DS_Store
 *.npy
 *.wav

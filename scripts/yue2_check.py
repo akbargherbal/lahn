@@ -25,6 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+import tool_trace  # noqa: E402
 
 import yue2_abc  # noqa: E402
 
@@ -180,4 +181,4 @@ def _emit(rep: dict, args) -> None:
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    raise SystemExit(tool_trace.run_cli(__file__, main))
