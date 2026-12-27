@@ -1,7 +1,7 @@
 # Implementation Plan — v0.4.0: close the recurring skill gaps from the v0.3.1 trial
 
 **Date:** 2026-12-27
-**Status:** draft — awaiting owner approval
+**Status:** implemented and released in v0.4.0
 **Base:** `main` at `a837bc1`; version 0.4.0 (from 0.3.1)
 **Source:** owner request after reading `reports/v031_handoff.zip` (`analysis/findings/final_report.md`, `deviations.json`, `open_questions.md`) from the 44-line Ajam v0.3.1 trial
 **One sentence:** Remove the repeatable skill and tool traps that made one v0.3.1 trial spend 62 shell calls and 560s — enforce retrieve before the worksheet, make the worksheet one-pass with partial reruns, put BPM/duration/rest and `fit:cycle` rules into the tools and `SKILL.md`, and add compact verification/schema references — with no automatic melody choice and no new quality gate.
@@ -176,10 +176,10 @@ Add these to `docs/DECISIONS.md` at release.
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|
-| 2026-12-27 | Require saved blueprint and motif briefs before `plan_worksheet`; legacy bypass records missing briefs. | proposed |
-| 2026-12-27 | Worksheet supports `--lines`, `--summary`, real `--brief`, and one non-exact fallback alternative; no automatic choice. | proposed |
-| 2026-12-27 | Add no global selector or melisma generator; state the ban and list mechanical helpers in SKILL. | proposed |
-| 2026-12-27 | Put BPM/duration/rest formulas in SKILL and `rest_share_estimate`/`--bpm-table` in compiler; advisory only. | proposed |
-| 2026-12-27 | Keep `fit:cycle` compatibility but report counts and add non-blocking `bulk_cycle_fit` warning; align docs. | proposed |
-| 2026-12-27 | `verify_provenance --brief` flat summary; `--schema` on authoring tools; `post_join_review` before first export. | proposed |
-| 2026-12-27 | Do not change warning thresholds, gates, bank, or add automatic selectors in v0.4.0. | proposed |
+| 2026-12-27 | Require saved blueprint and motif briefs before `plan_worksheet`; legacy bypass records missing briefs. | accepted by owner |
+| 2026-12-27 | Worksheet supports `--lines`, `--summary`, real `--brief`, and one non-exact fallback alternative; no automatic choice. | accepted by owner |
+| 2026-12-27 | Add no global selector or melisma generator; state the ban and list mechanical helpers in SKILL. | accepted by owner |
+| 2026-12-27 | Put BPM/duration/rest formulas in SKILL and `rest_share_estimate`/`--bpm-table` in compiler; advisory only. | accepted by owner |
+| 2026-12-27 | Keep `fit:cycle` compatibility but report counts and add non-blocking `bulk_cycle_fit` warning; align docs. | accepted by owner |
+| 2026-12-27 | `verify_provenance --brief` flat summary; `--schema` on authoring tools; `post_join_review` before first export. | accepted by owner |
+| 2026-12-27 | Do not change warning thresholds, gates, bank, or add automatic selectors in v0.4.0. | accepted by owner |

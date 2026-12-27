@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.4.0 — 2026-12-27
+
+Closes the repeatable skill and tool traps found in the v0.3.1 trial while keeping the mechanical-only rule: no automatic melody/card/melisma choice, no new warning threshold, no new blocking gate, and no bank change.
+
+### Order gate and worksheet
+- `plan_worksheet.py`: requires valid `blueprint_brief.json` and `motif_brief.json` by default (`--blueprint-brief`/`--motif-brief` or header `briefs: {blueprint, motif}`), failing with exit 1 and `briefs_missing`/`briefs_invalid`; `--allow-missing-briefs` is a marked legacy/pilot escape that records `briefs_missing: true` and `header.briefs`.
+- `plan_worksheet.py`: `--lines 5,9` / `5-9` partial rerun (with `header.lines_filter`), `--summary` compact per-line overview (with `--out` keeping the full file), real `--brief` row shortening, and at most one best non-exact alternative per type marked `fallback_alternative: true` when exact rows exist.
+- `SKILL.md`: retrieve blueprint and motif briefs before the worksheet; decide melisma/note count and `exact_len` before the first run; one worksheet pass plus `--lines` partial reruns; explicit ban on scripts that re-select/rebuild all lines with allowed mechanical helpers listed.
+
+### Planning rules in tools and SKILL
+- `plan_compile.py`: manifest summary adds `rest_share_estimate` (same definition as `check.py`) and `fit_cycle_counts`; top-level `warnings` adds advisory `bulk_cycle_fit` when one component uses `fit: "cycle"` on more than half of lines; `--bpm-table 76,88,104` adds `duration_by_bpm` from compiled ticks without recompiling or changing BPM.
+- `verify_provenance.py`: mirrors `rest_share_estimate`, `fit_cycle_counts`, and advisory `bulk_cycle_fit`; exit codes unchanged.
+- `SKILL.md` and docs state the duration formula `nominal_duration_s = total_ticks_32 / 8 * 60 / BPM`, that lowering BPM lengthens the score, that final `duration_s` includes closing-bar padding, the 15%–50% rest-share band and 0.176 planning estimate, and consistent `fit:cycle` wording (allowed only after per-line review; changed length is `bank_adapted`).
+
+### Compact verification and schemas
+- `verify_provenance.py --brief`: flat summary object with `status`, `pass`, `verified_lines`, `n_lines`, `verified_share`, `issues`, `issues_count`, `manual_provenance_unverified`, `fit_cycle_counts`, `warnings` (full JSON remains default; `--compact` remains minified full).
+- `--schema` added to `plan_scaffold.py`, `plan_worksheet.py`, `plan_compile.py`, and `verify_provenance.py` for concise input/CLI/output descriptions without loading the bank.
+- Pre-export checklist in `SKILL.md` and docs: record `post_join_review` after reading `--compare` before the first export, use `verify_provenance.py --brief`, and mention `manual_provenance_unverified: true` in delivery when present. Example docs updated.
+
+### Tests and replay
+- All 18 suites green: `test_plan_worksheet` 16/16, `test_plan_compile` 17/17, `test_verify_provenance` 7/7, `test_plan_scaffold` 6/6 (1 skip), `test_retrieve` 71/71 + 25 CLI, `test_check`, `test_phase4b`, `test_yue2` 52/52, other suites green, `tests/test_install` 9/9, `tests/test_skill_docs` 8/8.
+- Local replay of the saved v0.3.1 44-line trial input in `/tmp/opencode` (not committed): worksheet without briefs failed `briefs_missing` in 0.08s; with real briefs and `--summary` one run produced 44 lines and a 192,668-byte full file in 37.5s; compile with `--bpm-table` reported 76→410.53s, 88→354.55s, 104→300.0s and `rest_share_estimate=0.2755`; verify `--brief` passed 44/44 and reported `bulk_cycle_fit` (44 rhythm/16 contour cycles) as advisory without changing exit code.
+
 ## v0.3.1 — 2026-12-26
 
 Fixes the three main friction points from the owner review of the v0.3.0 trial: mismatched card lengths, slow worksheet runs with long `used` lists, and misleading provenance labels. No warning threshold, blocking gate, phrase cap, or mechanical-only rule changed; no automatic melody selector was added.

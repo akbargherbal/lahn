@@ -47,3 +47,10 @@
 | 2026-12-26 | Report note-based bank shares; length-changed cycle is `bank_adapted`; keep old source labels for compatibility. | accepted by owner |
 | 2026-12-26 | `--compare` locations use 1-based lyric line numbers; keep `source_line`. | accepted by owner |
 | 2026-12-26 | Do not add auto selector, metric-chasing helpers, motif inserter or fixed style tables in v0.3.1. | accepted by owner |
+| 2026-12-27 | Require saved blueprint and motif briefs before `plan_worksheet`; legacy bypass records missing briefs. | accepted by owner |
+| 2026-12-27 | Worksheet supports `--lines`, `--summary`, real `--brief`, and one non-exact fallback alternative; no automatic choice. | accepted by owner |
+| 2026-12-27 | Add no global selector or melisma generator; state the ban and list mechanical helpers in SKILL. | accepted by owner |
+| 2026-12-27 | Put BPM/duration/rest formulas in SKILL and `rest_share_estimate`/`--bpm-table` in compiler; advisory only. | accepted by owner |
+| 2026-12-27 | Keep `fit:cycle` compatibility but report counts and add non-blocking `bulk_cycle_fit` warning; align docs. | accepted by owner |
+| 2026-12-27 | `verify_provenance --brief` flat summary; `--schema` on authoring tools; `post_join_review` before first export. | accepted by owner |
+| 2026-12-27 | Do not change warning thresholds, gates, bank, or add automatic selectors in v0.4.0. | accepted by owner |
