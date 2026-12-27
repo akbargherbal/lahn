@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -509,6 +510,73 @@ class PlanWorksheetTest(unittest.TestCase):
         for line in rep['lines']:
             for kind in ('phrase', 'rhythm', 'contour', 'cadence'):
                 self.assertIn(line[kind][0]['id'], huge)
+
+    def test_bank_cache_roundtrip_invalidation_and_corruption(self):
+        with tempfile.TemporaryDirectory(prefix='bank_cache_', dir='/tmp/opencode') as tmp:
+            root = Path(tmp)
+            bank_dir = root / 'bank'
+            bank_dir.mkdir()
+            cache_dir = root / 'cache'
+            cards = bank_dir / 'cards.jsonl'
+            card1 = {'id': 'phrase:one', 'unit_type': 'phrase', 'tier': 'A',
+                     'ref': 'ref_001', 'features': {}, 'excerpt': 'X:1\nK:D\n'}
+            cards.write_text(json.dumps(card1, ensure_ascii=False) + '\n', encoding='utf-8')
+            env = {'LAHN_CACHE_DIR': str(cache_dir), 'LAHN_BANK_CACHE': '1'}
+            with mock.patch.dict(os.environ, env, clear=False):
+                b1 = R.Bank(bank_dir, split='all')
+                self.assertEqual(list(b1.by_id), ['phrase:one'])
+                caches = list(cache_dir.glob('*.pkl'))
+                self.assertTrue(caches)
+                b2 = R.Bank(bank_dir, split='all')
+                self.assertEqual(list(b2.by_id), ['phrase:one'])
+                for f in caches:
+                    f.write_bytes(b'corrupt')
+                b3 = R.Bank(bank_dir, split='all')
+                self.assertEqual(list(b3.by_id), ['phrase:one'])
+                card2 = dict(card1, id='phrase:two')
+                cards.write_text(json.dumps(card1, ensure_ascii=False) + '\n'
+                                 + json.dumps(card2, ensure_ascii=False) + '\n', encoding='utf-8')
+                st = cards.stat().st_mtime_ns
+                os.utime(cards, ns=(st + 1_000_000_000, st + 1_000_000_000))
+                b4 = R.Bank(bank_dir, split='all')
+                self.assertEqual(sorted(b4.by_id), ['phrase:one', 'phrase:two'])
+            with mock.patch.dict(os.environ,
+                                 {'LAHN_CACHE_DIR': str(cache_dir), 'LAHN_BANK_CACHE': '0'},
+                                 clear=False):
+                before = set(cache_dir.glob('*.pkl'))
+                b5 = R.Bank(bank_dir, split='all')
+                self.assertEqual(len(b5.by_id), 2)
+                self.assertEqual(set(cache_dir.glob('*.pkl')), before)
+
+    def test_source_key_cache_invalidates_on_file_change(self):
+        with tempfile.TemporaryDirectory(prefix='source_key_', dir='/tmp/opencode') as tmp:
+            refs = Path(tmp) / 'refs'
+            refs.mkdir()
+            ref = refs / 'ref_999.json'
+            ref.write_text(json.dumps({'key': 'Dm'}), encoding='utf-8')
+            card = {'unit_type': 'contour', 'ref': 'ref_999'}
+            self.assertEqual(abclib.card_source_key(card, refs), 'Dm')
+            ref.write_text(json.dumps({'key': 'Em'}), encoding='utf-8')
+            st = ref.stat().st_mtime_ns
+            os.utime(ref, ns=(st + 1_000_000_000, st + 1_000_000_000))
+            self.assertEqual(abclib.card_source_key(card, refs), 'Em')
+
+    def test_fast_scorers_match_full_scores(self):
+        lib = R.Librarian(self.bank)
+        needs = {
+            'phrase': {'type': 'phrase', 'role': 'verse', 'energy': 0.55, 'n_syllables': 10},
+            'contour': {'type': 'contour', 'role': 'verse', 'energy': 0.55, 'shape': 'arch', 'n_notes': 10},
+            'rhythm_template': {'type': 'rhythm_template', 'meter': '4/4', 'n_syllables': 10,
+                                'entry': 'offbeat', 'line_notes': 10},
+            'cadence': {'type': 'cadence', 'role': 'verse', 'end_move': 'down', 'final_long': True},
+        }
+        for ut, need in needs.items():
+            for card in self.bank.by_type[ut][:40]:
+                full = lib._score_card(card, ut, need)
+                fast = lib._score_card_fast(card, ut, need)
+                self.assertEqual(full[0], fast[0], (ut, card.get('id')))
+                self.assertEqual(full[3], fast[3], (ut, card.get('id')))
+                self.assertTrue(fast[4])
 
 
 if __name__ == '__main__':

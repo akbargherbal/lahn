@@ -46,11 +46,16 @@
 from __future__ import annotations
 
 import argparse
+import functools
+import hashlib
 import json
 import math
+import os
+import pickle
 import re
 import sys
-from collections import Counter, defaultdict
+import tempfile
+from collections import Counter, OrderedDict, defaultdict
 from pathlib import Path
 
 import abclib  # noqa: E402
@@ -277,6 +282,7 @@ def _abssim(a, b, scale):
     return _clamp01(1.0 - abs(float(a) - float(b)) / max(1e-9, float(scale)))
 
 
+@functools.lru_cache(maxsize=512)
 def _norm_role(v):
     if v is None:
         return None
@@ -284,6 +290,7 @@ def _norm_role(v):
     return ROLE_ALIASES.get(s, s if s in ROLE_AR else None)
 
 
+@functools.lru_cache(maxsize=1024)
 def _role_sim(actual, target):
     actual, target = _norm_role(actual), _norm_role(target)
     if not actual or not target:
@@ -297,6 +304,7 @@ def _role_sim(actual, target):
     return 0.20
 
 
+@functools.lru_cache(maxsize=512)
 def _norm_shape(v):
     if v is None:
         return None
@@ -310,6 +318,7 @@ def _norm_shape(v):
     return None
 
 
+@functools.lru_cache(maxsize=1024)
 def _shape_sim(actual, target):
     if not actual or not target:
         return 0.0
@@ -329,6 +338,7 @@ def _shape_sim(actual, target):
     return pairs.get((actual, target), 0.15)
 
 
+@functools.lru_cache(maxsize=512)
 def _norm_entry(v):
     if v is None:
         return None
@@ -499,6 +509,23 @@ class _Acc:
         return out
 
 
+class _FastAcc:
+    """Same weighted average as _Acc without building reason strings."""
+    __slots__ = ('parts',)
+
+    def __init__(self):
+        self.parts: list[tuple[float, float]] = []
+
+    def add(self, w, sim):
+        self.parts.append((float(w), _clamp01(sim)))
+
+    def score(self) -> float:
+        tot = sum(w for w, _ in self.parts)
+        if tot <= 0:
+            return 0.0
+        return sum(w * s for w, s in self.parts) / tot
+
+
 class _Live:
     """مقادير مساعدة من عتبات check (كلها 0..1)."""
 
@@ -617,6 +644,30 @@ def load_thresholds(path) -> dict | None:
     return doc if isinstance(doc, dict) else None
 
 
+_BANK_CACHE_VERSION = 2
+
+
+def _bank_cache_dir() -> Path:
+    env = os.environ.get('LAHN_CACHE_DIR')
+    if env:
+        return Path(env)
+    xdg = os.environ.get('XDG_CACHE_HOME')
+    base = Path(xdg) if xdg else Path.home() / '.cache'
+    return base / 'lahn'
+
+
+def _bank_cache_enabled(files: list[Path]) -> bool:
+    flag = os.environ.get('LAHN_BANK_CACHE', '').strip().lower()
+    if flag in ('0', 'false', 'no', 'off'):
+        return False
+    if os.environ.get('LAHN_CACHE_DIR'):
+        return True
+    try:
+        return sum(p.stat().st_size for p in files if p.exists()) >= 1_000_000
+    except OSError:
+        return False
+
+
 class Bank:
     """فهرس البطاقات للاسترجاع (لا يغيّر البنك ولا يكتب شيئًا)."""
 
@@ -649,6 +700,44 @@ class Bank:
             allowed_refs = set(self.thresholds_doc['split']['build_refs'])
 
         bp_file = self.bank_dir / 'blueprints.jsonl'
+        cards_file = self.bank_dir / 'cards.jsonl'
+        if not cards_file.exists():
+            raise FileNotFoundError(f'ملف البطاقات غير موجود: {cards_file}')
+        card_files = [cards_file]
+        cards_c = self.bank_dir / 'cards_c.jsonl'
+        if cards_c.exists():
+            card_files.append(cards_c)
+        fingerprint_paths = card_files + ([bp_file] if bp_file.exists() else [])
+        cache_path = None
+        fp_extra = ''
+        if allowed_refs is not None:
+            fp_extra = hashlib.sha256(
+                json.dumps(sorted(allowed_refs), ensure_ascii=False).encode('utf-8')).hexdigest()
+        if _bank_cache_enabled(fingerprint_paths):
+            h = hashlib.sha256()
+            h.update(f'v{_BANK_CACHE_VERSION}|{split}|{fp_extra}|{self.bank_dir.resolve()}'.encode('utf-8'))
+            for p in fingerprint_paths:
+                try:
+                    st = p.stat()
+                    h.update(f'|{p.name}:{st.st_size}:{st.st_mtime_ns}'.encode('utf-8'))
+                except OSError:
+                    pass
+            cache_path = _bank_cache_dir() / f'bank-v{_BANK_CACHE_VERSION}-{h.hexdigest()}.pkl'
+            fp = h.hexdigest()
+            try:
+                with cache_path.open('rb') as fh:
+                    payload = pickle.load(fh)
+                if isinstance(payload, dict) and payload.get('version') == _BANK_CACHE_VERSION \
+                        and payload.get('fingerprint') == fp:
+                    self.by_type = defaultdict(list, payload['by_type'])
+                    self.by_id = payload['by_id']
+                    self.ref_group = payload['ref_group']
+                    self.blueprint_sections = payload['blueprint_sections']
+                    self.tier_counts = Counter(payload['tier_counts'])
+                    return
+            except Exception:  # noqa: BLE001 - stale/corrupt cache falls back to parsing
+                pass
+
         if bp_file.exists():
             with bp_file.open(encoding='utf-8') as fh:
                 for line in fh:
@@ -668,13 +757,6 @@ class Bank:
                             for s in (u.get('sections') or [])
                         ]
 
-        cards_file = self.bank_dir / 'cards.jsonl'
-        if not cards_file.exists():
-            raise FileNotFoundError(f'ملف البطاقات غير موجود: {cards_file}')
-        card_files = [cards_file]
-        cards_c = self.bank_dir / 'cards_c.jsonl'
-        if cards_c.exists():
-            card_files.append(cards_c)
         for cf in card_files:
             with cf.open(encoding='utf-8') as fh:
                 for line in fh:
@@ -693,6 +775,29 @@ class Bank:
                     self.tier_counts[tier] += 1
                     if c.get('ref') and c.get('lyric_group_id') and c['ref'] not in self.ref_group:
                         self.ref_group[c['ref']] = c['lyric_group_id']
+
+        if cache_path is not None:
+            try:
+                cache_path.parent.mkdir(parents=True, exist_ok=True)
+                payload = {
+                    'version': _BANK_CACHE_VERSION,
+                    'fingerprint': fp,
+                    'by_type': dict(self.by_type),
+                    'by_id': self.by_id,
+                    'ref_group': self.ref_group,
+                    'blueprint_sections': self.blueprint_sections,
+                    'tier_counts': dict(self.tier_counts),
+                }
+                fd, tmp_name = tempfile.mkstemp(prefix='.bank-cache-', dir=str(cache_path.parent))
+                try:
+                    with os.fdopen(fd, 'wb') as fh:
+                        pickle.dump(payload, fh, protocol=pickle.HIGHEST_PROTOCOL)
+                    os.replace(tmp_name, cache_path)
+                finally:
+                    if os.path.exists(tmp_name):
+                        os.unlink(tmp_name)
+            except Exception:  # noqa: BLE001 - cache is optional
+                pass
 
     def pattern_for(self, card: dict) -> str:
         """نمط طويل/قصير تقريبي من نص البطاقة (كاش لكل بطاقة)."""
@@ -893,6 +998,8 @@ class Scorer:
     def __init__(self, bank: Bank):
         self.bank = bank
         self.live = bank.live
+        self._live_phrase_cache: dict[str, float] = {}
+        self._live_contour_cache: dict[str, float] = {}
 
     # ---- قوس ----
     def blueprint(self, c, need):
@@ -1346,14 +1453,212 @@ class Scorer:
             adj.append("أطل/قصّر الفجوة حسب المعنى، وأزح مطلع الجملة التالية إن تكرر على أول المازورة.")
         return acc.score(), acc.why(), adj[:4], cat
 
+    # ---- fast numeric paths (same weights/order as full scorers; no strings) ----
+    def rhythm_template_fast(self, c, need):
+        f = c.get('features') or {}
+        acc = _FastAcc()
+        tmpl = f.get('template') or []
+        meter = f.get('meter')
+        if need.get('meter'):
+            want = str(need['meter'])
+            sim = 1.0 if str(meter) == want else 0.25
+            acc.add(0.20, sim)
+        bn = need.get('bar_notes')
+        if bn is not None:
+            sim = _rel(f.get('n_notes'), bn, 0.5)
+            acc.add(0.22, sim)
+        entry = need.get('entry')
+        off = _num(f.get('offbeat_onset_share')) or 0.0
+        if entry:
+            if entry == 'offbeat':
+                sim = _clamp01(off / 0.65)
+            else:
+                sim = _clamp01(1.0 - off)
+            acc.add(0.20, sim)
+        n_notes = _int(f.get('n_notes')) or len(tmpl) or 1
+        n_uniq = len(set(tmpl))
+        richness = _clamp01(n_notes / 5.0) * (0.5 + 0.5 * _clamp01(n_uniq / 2.0))
+        q_off = _clamp01(1.0 - abs(off - 0.58) / 0.50)
+        cnt = _num(f.get('count')) or 1.0
+        q_freq = _clamp01(1.0 - math.log1p(cnt) / math.log1p(600.0))
+        live = 0.50 * richness + 0.32 * q_off + 0.18 * q_freq
+        acc.add(0.48, live)
+        return acc.score(), tuple(tmpl)
+
+    def contour_fast(self, c, need):
+        f = c.get('features') or {}
+        acc = _FastAcc()
+        role = need.get('role')
+        if role:
+            acc.add(0.25, _role_sim(f.get('role'), role))
+        if need.get('energy') is not None:
+            a = _num(f.get('energy'))
+            acc.add(0.12, _abssim(a, need['energy'], 0.35))
+        shape = need.get('shape')
+        if shape:
+            acc.add(0.22, _shape_sim(f.get('shape'), shape))
+        if need.get('n_syllables') is not None:
+            sim = _rel(_int(f.get('n_syllables')), need['n_syllables'], 0.35)
+            acc.add(0.22, sim)
+        elif need.get('n_notes') is not None:
+            sim = _rel(_int(f.get('n_notes')), need['n_notes'], 0.35)
+            acc.add(0.18, sim)
+        if need.get('n_melisma') is not None:
+            sim = _rel(_int(f.get('n_melisma')), need['n_melisma'], 0.55)
+            acc.add(0.08, sim)
+        if need.get('pattern'):
+            have_pat = self.bank.pattern_for(c)
+            acc.add(0.15, _pattern_similarity(have_pat, need['pattern']))
+        if need.get('entry'):
+            want = need['entry']
+            sim = 1.0 if f.get('entry') == want else 0.2
+            acc.add(0.10, sim)
+        if need.get('gap_before_16') is not None:
+            t = need['gap_before_16']
+            a = _num(f.get('gap_before_16'))
+            acc.add(0.06, _abssim(a, t, 6.0))
+        if need.get('steps'):
+            want_steps = [int(x) for x in need['steps'] if _int(x) is not None]
+            have = list(f.get('steps') or [])
+            if want_steps and have:
+                m = min(len(want_steps), len(have))
+                a = sum(1 for i in range(m) if (want_steps[i] > 0) == (have[i] > 0))
+                acc.add(0.12, a / max(1, len(want_steps)))
+        if need.get('leap_gt4_share') is not None:
+            t = need['leap_gt4_share']
+            a = _num(f.get('leap_gt4_share'))
+            acc.add(0.12, _abssim(a, t, 0.06))
+        if need.get('range_semitones') is not None:
+            t = need['range_semitones']
+            a = _num(f.get('range_semitones'))
+            acc.add(0.14, _rel(a, t, 0.30))
+        cid = c.get('id')
+        live = self._live_contour_cache.get(cid) if cid is not None else None
+        if live is None:
+            live = self.live.contour_live(f)
+            if cid is not None:
+                self._live_contour_cache[cid] = live
+        acc.add(0.25, live)
+        acc.add(0.04, 1.0)
+        return acc.score(), (f.get('shape'), f.get('entry'))
+
+    def phrase_fast(self, c, need):
+        f = c.get('features') or {}
+        acc = _FastAcc()
+        role = need.get('role')
+        if role:
+            acc.add(0.20, _role_sim(f.get('role'), role))
+            end_role = need.get('end_role') or role
+            acc.add(0.10, _role_sim(f.get('end_role'), end_role))
+        if need.get('energy') is not None:
+            a = _num(f.get('energy'))
+            acc.add(0.12, _abssim(a, need['energy'], 0.35))
+        shape = need.get('shape')
+        if shape:
+            acc.add(0.16, _shape_sim(f.get('shape'), shape))
+        if need.get('n_syllables') is not None:
+            total = _int(f.get('n_syllables')) or 0
+            nlines_actual = max(1, _int(f.get('n_lines')) or 1)
+            t = need['n_syllables']
+            a_eff = total if need.get('n_lines') is not None else total / nlines_actual
+            acc.add(0.22, _rel(a_eff, t, 0.35))
+        if need.get('n_lines') is not None:
+            t = need['n_lines']
+            a = _int(f.get('n_lines'))
+            acc.add(0.07, _abssim(a, t, 2.0))
+        if need.get('entry'):
+            want = need['entry']
+            sim = 1.0 if f.get('entry') == want else 0.2
+            acc.add(0.06, sim)
+        if need.get('gap_before_16') is not None:
+            t = need['gap_before_16']
+            a = _num(f.get('gap_before_16'))
+            acc.add(0.05, _abssim(a, t, 8.0))
+        if need.get('n_melisma') is not None:
+            t = need['n_melisma']
+            a = _int(f.get('n_melisma'))
+            acc.add(0.07, _rel(a, t, 0.55))
+        if need.get('pattern'):
+            have_pat = self.bank.pattern_for(c)
+            acc.add(0.15, _pattern_similarity(have_pat, need['pattern']))
+        cid = c.get('id')
+        live = self._live_phrase_cache.get(cid) if cid is not None else None
+        if live is None:
+            live = self.live.phrase_live(f)
+            if cid is not None:
+                self._live_phrase_cache[cid] = live
+        acc.add(0.22, live)
+        return acc.score(), (f.get('role'), f.get('end_role'), f.get('entry'))
+
+    def cadence_fast(self, c, need):
+        f = c.get('features') or {}
+        acc = _FastAcc()
+        t = need.get('n_notes') if need.get('n_notes') is not None else 3
+        a = _int(f.get('n_notes'))
+        sim = 1.0 if a == t else (0.5 if abs((a or 0) - t) == 1 else 0.15)
+        acc.add(0.15, sim)
+        if need.get('end_move'):
+            want = need['end_move']
+            have = _norm_end_dir(f.get('end_move'))
+            sim = 1.0 if want == have else 0.15
+            acc.add(0.25, sim)
+        if need.get('final_long') is not None:
+            want = bool(need['final_long'])
+            a = _num(f.get('example_final_long_share')) or 0.0
+            sim = a if want else 1.0 - a
+            acc.add(0.12, sim)
+        if need.get('melisma_end') is not None:
+            want = bool(need['melisma_end'])
+            a = _num(f.get('example_melisma_end_share')) or 0.0
+            sim = a if want else 1.0 - a
+            acc.add(0.10, sim)
+        if need.get('role'):
+            sim = _has_any_role(f.get('example_roles'), need['role'])
+            acc.add(0.20, sim)
+        steps = f.get('steps') or []
+        settle = 1.0 if (steps and any(int(s) != 0 for s in steps)) else 0.45
+        acc.add(0.08, settle)
+        cnt = _num(f.get('count')) or 0.0
+        nrefs = _num(f.get('n_refs')) or 0.0
+        robust = 0.5 * _clamp01(nrefs / 30.0) + 0.5 * _clamp01(cnt / 40.0)
+        acc.add(0.10, 0.55 + 0.45 * robust)
+        return acc.score(), tuple(steps)
+
 
 # ---------------------------------------------------------------------------
 # 6) الاسترجاع: فلترة، عقوبات، تنويع، اختيار
 # ---------------------------------------------------------------------------
+_SCORE_SKIP_KEYS = {
+    'used', 'seen', 'top', 'split', 'exact_len', 'tiers', 'exclude_refs', 'exclude_groups',
+    'avoid_templates', 'ledger', 'score_id', 'include', 'maqam', 'mood', 'diverse',
+    'avoid_same_end', 'positive_gap_only', 'pool_top', 'context', 'warnings', 'locations',
+}
+
+
+def _freeze_need_value(v):
+    if isinstance(v, dict):
+        return tuple(sorted((str(k), _freeze_need_value(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple)):
+        return tuple(_freeze_need_value(x) for x in v)
+    if isinstance(v, set):
+        return tuple(sorted((_freeze_need_value(x) for x in v), key=repr))
+    return v
+
+
+def _need_score_signature(need: dict):
+    return tuple(sorted(
+        (str(k), _freeze_need_value(v))
+        for k, v in need.items()
+        if not str(k).startswith('_') and k not in _SCORE_SKIP_KEYS
+    ))
+
+
 class Librarian:
     def __init__(self, bank: Bank):
         self.bank = bank
         self.scorer = Scorer(bank)
+        self._tier_ok_cache: dict[tuple, bool] = {}
+        self._score_cache: OrderedDict = OrderedDict()
 
     def _excluded(self, c, need, used_info) -> bool:
         ref = c.get('ref')
@@ -1370,7 +1675,12 @@ class Librarian:
         f = c.get('features') or {}
         allowed_tiers = need.get('tiers')
         strict_c = not (allowed_tiers and 'C' in allowed_tiers)
-        if not tier_allowed(unit_type, c.get('tier'), f, card=c, strict_c=strict_c):
+        ck = (unit_type, c.get('id') or id(c), strict_c)
+        ok = self._tier_ok_cache.get(ck)
+        if ok is None:
+            ok = tier_allowed(unit_type, c.get('tier'), f, card=c, strict_c=strict_c)
+            self._tier_ok_cache[ck] = ok
+        if not ok:
             return False
         if allowed_tiers and str(c.get('tier', 'A')).upper() not in allowed_tiers:
             return False
@@ -1397,6 +1707,13 @@ class Librarian:
         fn = getattr(self.scorer, unit_type)
         base, why, adjust, div_key = fn(c, need)
         return _clamp01(base), list(why), list(adjust), div_key
+
+    def _score_card_fast(self, c, unit_type, need):
+        fn = getattr(self.scorer, f'{unit_type}_fast', None)
+        if fn is None:
+            return self._score_card(c, unit_type, need) + (False,)
+        base, div_key = fn(c, need)
+        return _clamp01(base), [], [], div_key, True
 
     def _reuse_penalty(self, c, unit_type, need, used_info):
         f = c.get('features') or {}
@@ -1529,13 +1846,33 @@ class Librarian:
             group['used_phrase_count'] = used_cnt
         pool = []
         order = 0
+        score_cache = None
+        if unit_type in ('rhythm_template', 'contour'):
+            cache_key = (unit_type, _need_score_signature(need))
+            score_cache = self._score_cache.get(cache_key)
+            if score_cache is None:
+                score_cache = {}
+                self._score_cache[cache_key] = score_cache
+                self._score_cache.move_to_end(cache_key)
+                while len(self._score_cache) > 8:
+                    self._score_cache.popitem(last=False)
+            else:
+                self._score_cache.move_to_end(cache_key)
         for c in self.bank.by_type.get(unit_type, []):
             if self._excluded(c, need, used_info) or not self._hard_filter(c, unit_type, need):
                 continue
-            base, why, adjust, div_key = self._score_card(c, unit_type, need)
+            cid = c.get('id')
+            cached = score_cache.get(cid) if (score_cache is not None and cid is not None) else None
+            if cached is not None:
+                base, div_key = cached
+                why, adjust, is_fast = [], [], True
+            else:
+                base, why, adjust, div_key, is_fast = self._score_card_fast(c, unit_type, need)
+                if score_cache is not None and cid is not None:
+                    score_cache[cid] = (base, div_key)
             pen, flags = self._reuse_penalty(c, unit_type, need, used_info)
             adjusted = base - pen
-            if flags:
+            if flags and not is_fast:
                 # وضّح سبب خفض الوزن في الأسباب
                 if 'template_used' in flags:
                     why.append('قالب الإيقاع مستعمل سابقًا في السكور — خُفّض وزنه')
@@ -1555,6 +1892,7 @@ class Librarian:
                 '_card': c, '_base': base, '_adjusted': adjusted, '_penalty': pen, '_flags': flags,
                 '_ref': c.get('ref'), '_group': self.bank.ref_group.get(c.get('ref')),
                 '_div_key': div_key, '_why': why, '_adjust': adjust, '_order': order,
+                '_fast': is_fast,
             })
             order += 1
         if not pool:
@@ -1569,6 +1907,28 @@ class Librarian:
         out = []
         for p in picked:
             c = p['_card']
+            if p.get('_fast'):
+                # Full reasons are needed only for the displayed shortlist.
+                # Recompute them with the original scorer; keep fast score/order.
+                _base2, why, adjust, _div2 = self._score_card(c, unit_type, need)
+                p['_why'] = why
+                p['_adjust'] = adjust
+                flags = p.get('_flags') or []
+                if flags:
+                    if 'template_used' in flags:
+                        p['_why'].append('قالب الإيقاع مستعمل سابقًا في السكور — خُفّض وزنه')
+                    elif 'template_seen' in flags:
+                        p['_why'].append('قالب الإيقاع ظهر في طلب سابق — خُفّض وزنه')
+                    elif 'card_used' in flags:
+                        p['_why'].append('البطاقة مستعملة سابقًا — خُفّض وزنها')
+                    elif 'card_seen' in flags:
+                        p['_why'].append('البطاقة عُرضت سابقًا — خُفّض وزنها')
+                    elif 'source_used' in flags:
+                        p['_why'].append('من نفس المرجع المستعمل — خُفّض وزنه قليلًا')
+                    elif 'poem_group_used' in flags:
+                        p['_why'].append('من نفس القصيدة المستعملة — خُفّض وزنه قليلًا')
+                    if 'ledger_used' in flags:
+                        p['_why'].append('البطاقة مستعملة في جلسة سابقة (السجل المحلي) — خُفّض وزنها')
             cand = self._public_card(c, p, unit_type, need)
             if need.get('diverse') and unit_type in ('contour', 'phrase'):
                 why_txt = '؛ '.join(cand.get('why') or [])[:220]

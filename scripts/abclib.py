@@ -335,6 +335,13 @@ def map_steps_to_scale(steps: list[int], first_pitch: int | None = 60,
     return mapped_steps, info
 
 
+_REF_SOURCE_KEY_CACHE: dict[tuple[str, int, int], str | None] = {}
+
+
+def clear_source_key_cache() -> None:
+    _REF_SOURCE_KEY_CACHE.clear()
+
+
 def card_source_key(card: dict, refs_dir: str | Path | None = None) -> str | None:
     """Source key of a bank card: explicit key, phrase ABC K:, or refs/ref_NNN.json."""
     if not isinstance(card, dict):
@@ -350,9 +357,14 @@ def card_source_key(card: dict, refs_dir: str | Path | None = None) -> str | Non
     if ref and refs_dir:
         p = Path(refs_dir) / f'{ref}.json'
         try:
+            st = p.stat()
+            ckey = (str(p), int(st.st_mtime_ns), int(st.st_size))
+            if ckey in _REF_SOURCE_KEY_CACHE:
+                return _REF_SOURCE_KEY_CACHE[ckey]
             doc = json.loads(p.read_text(encoding='utf-8'))
-            if doc.get('key'):
-                return str(doc['key']).strip()
+            key = str(doc['key']).strip() if doc.get('key') else None
+            _REF_SOURCE_KEY_CACHE[ckey] = key
+            return key
         except (OSError, ValueError):
             pass
     return None
