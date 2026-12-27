@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.5.0 — 2026-12-27
+
+Catches short/empty scores before export while keeping the mechanical-only rule: no automatic selector/melisma generator, no blocking gate, no change to existing warning thresholds, and no bank change.
+
+### Advisory duration and padding diagnostics
+- `plan_compile.py`: when the plan carries a valid `duration_prior.broad_range_seconds`, compares compiled `nominal_duration_s` against it and adds advisory `duration_far_from_prior` warning with current duration, prior estimate/range, needed beats at current BPM, and suggested BPM range for the same notes. Exit codes unchanged.
+- `abclib.py::liveliness_metrics`: adds `trailing_padding_ticks_32` and `trailing_padding_share` = trailing rests after each line's last note to the end of its bar, divided by total ticks.
+- `thresholds.json`: adds diagnostic `trailing_padding_share.warn_high = 0.15` (documented as a v0.5.0 diagnostic limit, not build-derived); `check.py` emits advisory `trailing_padding_high`. `plan_compile.py` and `verify_provenance.py` report the same metric and warning.
+- `verify_provenance.py`: mirrors compiler warnings and adds `nominal_duration_s`, `trailing_padding_ticks_32`, `trailing_padding_share` to its summary (full and brief warnings include the new codes); exit semantics unchanged.
+
+### Worksheet and guidance
+- `plan_worksheet.py --summary`: each type summary now includes `candidate_ids`; rhythm rows include `top_total_note_units_16` and `candidate_total_note_units_16` (candidate order), so rank and length are visible together. Full worksheet unchanged and still chooses nothing.
+- `SKILL.md` and docs: document the duration reaction rule (one local correction of BPM or melisma/entry rests after `duration_far_from_prior` before export, no full rebuild), trailing-padding/entry-rest overflow note, candidate lengths in summary, and state plainly that `full_bank` is provenance not a target; light adaptation/melisma allowed after review. Pre-export checklist now asks to read `manifest.warnings` and fix duration/padding advisories locally before export.
+- `docs/الفاحص-والعتبات.md` and `docs/منهج-التكييف-والبنك.md` updated for the new metric, warnings, and summary fields.
+
+### Tests and replay
+- All 18 suites green: `test_plan_compile.py` 19/19, `test_plan_worksheet.py` 16/16, `test_verify_provenance.py` 8/8, `test_plan_scaffold.py` 6/6 (1 skip), `test_retrieve.py` 71/71 + 25 CLI, `test_yue2.py` 52/52, `tests/test_install.py` 9/9, `tests/test_skill_docs.py` 9/9, other suites green.
+- Local replay of the saved v0.4.0 44-line plan in `/tmp/opencode` (not committed): compile returns exit 0 with `nominal_duration_s=170.77`, `trailing_padding_ticks_32=616`, `trailing_padding_share=0.2601`, and advisories `duration_far_from_prior` (range 262.8–328.8) and `trailing_padding_high` (0.15); `verify_provenance --brief` passes with both warnings; `check.py` reports `trailing_padding_high` alongside the existing leap advisory, all exit 0.
+
 ## v0.4.0 — 2026-12-27
 
 Closes the repeatable skill and tool traps found in the v0.3.1 trial while keeping the mechanical-only rule: no automatic melody/card/melisma choice, no new warning threshold, no new blocking gate, and no bank change.

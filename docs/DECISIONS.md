@@ -56,3 +56,7 @@
 | 2026-12-27 | Do not change warning thresholds, gates, bank, or add automatic selectors in v0.4.0. | accepted by owner |
 | 2026-12-27 | Give front matter a minimum of care: keep key metadata such as the skill version in one canonical place (e.g. `SKILL.md` front matter) and in sync with the release, without duplicating it across files. | accepted by owner |
 | 2026-12-27 | Keep both session-review methods: short triage (outputs -> hypotheses -> session-only agent prompt) for one bounded question, and the full multi-agent investigation for complex sessions with multiple symptoms or cost/route analysis; choose by the guide's decision table. | accepted by owner |
+| 2026-12-27 | Add advisory `duration_far_from_prior` warning comparing compiled duration to `duration_prior.broad_range_seconds` with needed beats/BPM; no gate, exit codes unchanged. | accepted by owner |
+| 2026-12-27 | Add `trailing_padding_share` metric and diagnostic advisory threshold 0.15 (`trailing_padding_high`) in check/compile/verify; 15% is a v0.5.0 diagnostic limit, not build-derived. | accepted by owner |
+| 2026-12-27 | Show rhythm candidate ids and total units in `plan_worksheet --summary`; keep full worksheet unchanged and choose nothing. | accepted by owner |
+| 2026-12-27 | State in SKILL/docs that `full_bank` is provenance not a goal, and allow one local correction on duration warning before export; no auto selector/melisma generator. | accepted by owner |
