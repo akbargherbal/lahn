@@ -25,6 +25,7 @@ ALLOWLIST=(
   docs/منهج-التكييف-والبنك.md
   docs/خطة-تصدير-YuE2-والتحقق.md
   docs/مثال-كامل.md
+  docs/skill-philosophy.md
   scripts/abclib.py
   scripts/retrieve.py
   scripts/check.py

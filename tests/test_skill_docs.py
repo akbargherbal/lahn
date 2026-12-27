@@ -181,6 +181,21 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 
+    def test_v070_required_philosophy_and_checkpoint(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("docs/skill-philosophy.md", skill)
+        agents = (BASE / "AGENTS.md").read_text(encoding="utf-8")
+        for phrase in ("docs/skill-philosophy.md", "every session",
+                       "unofficial benchmark", "v0.6.0", "checkpoint"):
+            with self.subTest(agents_phrase=phrase):
+                self.assertIn(phrase, agents)
+        philosophy = (BASE / "docs" / "skill-philosophy.md").read_text(encoding="utf-8")
+        for phrase in ("محطة التوقف", "v0.6.0", "7.5–8"):
+            with self.subTest(philosophy_phrase=phrase):
+                self.assertIn(phrase, philosophy)
+        allow = (BASE / "install.sh").read_text(encoding="utf-8")
+        self.assertIn("docs/skill-philosophy.md", allow)
+
 
 if __name__ == "__main__":
     unittest.main()
