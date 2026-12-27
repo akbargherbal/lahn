@@ -16,7 +16,7 @@
 | `docs/data-inventory.md` | جرد البيانات والأرقام المقيسة ومصادرها |
 | `docs/DECISIONS.md` | سجل القرارات المعتمدة |
 | `docs/abc_score_fundamentals.md` | مصطلحات اللحن الأساسية |
-| `docs/لماذا-يصعب-على-النماذج-اللغوية-كتابة-سكور-ممتاز.md` | خلفية المشكلة وحدود النماذج |
+| `docs/skill-philosophy.md` | فلسفة المهارة: البنك والتكييف، ومن يقرر ماذا، وميزان الحكم على أي تغيير |
 | `docs/BENCHMARK-v0.2.1.md` | قياس أداء استرجاع 44 سطرًا بتحميل بنك واحد (خلفية تاريخية للقياس) |
 | `docs/PLAN.example.md` | قالب كتابة خطط الإصدارات |
 | `docs/feasibility-study-improving-the-lahn-skill.md` | دراسة جدوى تحسين مهارة لحن (قراراتها نُفّذت في v0.3.0) |
@@ -29,6 +29,7 @@
 - الخطة الأصلية للمشروع: `docs/archive/PLAN-master.md` (مؤرشفة؛ تحتوي قرارات قديمة).
 - خطط الإصدارات: `PLAN-v0.1.1.md`، `PLAN-v0.2.0.md`، `PLAN-v0.2.1.md`، `PLAN-v0.2.2.md`، `PLAN-v0.2.3.md`، `PLAN-v0.3.0.md`، `PLAN-v0.3.1.md`، `PLAN-v0.4.0.md`، `PLAN-v0.5.0.md`.
 - موجز دراسة الجدوى الأصلي: `feasibility-study-brief-improving-the-lahn-skill.md`.
+- الوثيقة الفلسفية السابقة: `لماذا-يصعب-على-النماذج-اللغوية-كتابة-سكور-ممتاز.md` (أُرشفت وحلّت محلها `docs/skill-philosophy.md`).
 
 ## تقارير الاختبار
 

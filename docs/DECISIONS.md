@@ -60,3 +60,4 @@
 | 2026-12-27 | Add `trailing_padding_share` metric and diagnostic advisory threshold 0.15 (`trailing_padding_high`) in check/compile/verify; 15% is a v0.5.0 diagnostic limit, not build-derived. | accepted by owner |
 | 2026-12-27 | Show rhythm candidate ids and total units in `plan_worksheet --summary`; keep full worksheet unchanged and choose nothing. | accepted by owner |
 | 2026-12-27 | State in SKILL/docs that `full_bank` is provenance not a goal, and allow one local correction on duration warning before export; no auto selector/melisma generator. | accepted by owner |
+| 2026-12-27 | Adopt `docs/skill-philosophy.md` as the canonical philosophy document; archive the earlier `لماذا-يصعب-على-النماذج-اللغوية-كتابة-سكور-ممتاز.md` under `docs/archive/`. | accepted by owner |
