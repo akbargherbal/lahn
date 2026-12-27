@@ -5,6 +5,17 @@ BASE = Path(__file__).resolve().parent.parent
 
 
 class SkillDocsTest(unittest.TestCase):
+    def test_skill_frontmatter_has_release_version(self):
+        import re
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---", 2)[1]
+        m = re.search(r'^version:\s*"?([0-9][^"\s]*)"?\s*$', front, re.M)
+        self.assertTrue(m, "SKILL.md frontmatter must carry a version field")
+        changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
+        latest = re.search(r'^## v([^\s—]+)', changelog, re.M)
+        self.assertTrue(latest, "CHANGELOG.md must have a version heading")
+        self.assertEqual(m.group(1), latest.group(1))
+
     def test_input_contract_terms(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
         required = [
