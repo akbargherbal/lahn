@@ -27,7 +27,7 @@
 خطط المشروع والإصدارات المنفذة في `docs/archive/`:
 
 - الخطة الأصلية للمشروع: `docs/archive/PLAN-master.md` (مؤرشفة؛ تحتوي قرارات قديمة).
-- خطط الإصدارات: `PLAN-v0.1.1.md`، `PLAN-v0.2.0.md`، `PLAN-v0.2.1.md`، `PLAN-v0.2.2.md`، `PLAN-v0.2.3.md`، `PLAN-v0.3.0.md`، `PLAN-v0.3.1.md`، `PLAN-v0.4.0.md`.
+- خطط الإصدارات: `PLAN-v0.1.1.md`، `PLAN-v0.2.0.md`، `PLAN-v0.2.1.md`، `PLAN-v0.2.2.md`، `PLAN-v0.2.3.md`، `PLAN-v0.3.0.md`، `PLAN-v0.3.1.md`، `PLAN-v0.4.0.md`، `PLAN-v0.5.0.md`.
 - موجز دراسة الجدوى الأصلي: `feasibility-study-brief-improving-the-lahn-skill.md`.
 
 ## تقارير الاختبار

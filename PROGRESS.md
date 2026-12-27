@@ -1,6 +1,6 @@
-# Progress — v0.4.0
+# Progress — v0.5.0
 
-- **Last item:** W5 release v0.4.0 (changelog, decisions, archive, tag, merge into main)
-- **Next item:** owner trials v0.4.0 from `main`; next pending design items are the separate harness compaction setting and motif-return helper/check
-- **Suite:** all 18 suites green on release commit (worksheet 16/16, compile 17/17, verify 7/7, scaffold 6/6 incl. 1 skip, retrieve 71/71 + 25 CLI, yue2 52/52, install 9/9, docs 8/8)
-- **Open questions:** none blocking; replay of saved v0.3.1 44-line input passed gate/summary/bpm-table/verify-brief as recorded in CHANGELOG (scratch files not committed)
+- **Last item:** W0 baseline, plan and branch `release/v0.5.0`
+- **Next item:** W1 advisory duration-vs-prior warning in `plan_compile` and `verify_provenance`
+- **Suite:** baseline spot checks green (compile 17/17, worksheet 16/16, verify 7/7, docs 9/9); full release suite at W5
+- **Open questions:** none blocking; padding threshold 15% is a new diagnostic limit for v0.5.0 (not build-derived)
