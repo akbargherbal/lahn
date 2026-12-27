@@ -120,9 +120,19 @@ class SkillDocsTest(unittest.TestCase):
                        "--lines", "--summary", "fallback_alternative"]:
             with self.subTest(method_phrase=phrase):
                 self.assertIn(phrase, method)
-        for phrase in ["--lines", "--summary", "fallback_alternative"]:
+        for phrase in ["--lines", "--summary", "fallback_alternative", "rest_share_estimate",
+                       "--bpm-table", "bulk_cycle_fit", "fit_cycle_counts", "0.176",
+                       "total_ticks_32", "سكربتًا يعيد اختيار/بناء كل الأسطر"]:
             with self.subTest(skill_phrase=phrase):
                 self.assertIn(phrase, skill)
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["rest_share = 1 - note_time / span", "0.176", "duration_s"]:
+            with self.subTest(checker_phrase=phrase):
+                self.assertIn(phrase, checker)
+        for phrase in ["rest_share_estimate", "bulk_cycle_fit", "--bpm-table",
+                       "fit_cycle_counts"]:
+            with self.subTest(method_w3_phrase=phrase):
+                self.assertIn(phrase, method)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

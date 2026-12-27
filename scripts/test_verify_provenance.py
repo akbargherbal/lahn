@@ -57,8 +57,34 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['lines'][0]['bank_note_share'], 1.0)
         self.assertEqual(rep['lines'][2]['bank_note_share'], 0.0)
         self.assertIn('bank_note_share', rep['summary'])
+        self.assertIn('rest_share_estimate', rep['summary'])
+        self.assertEqual(rep['summary']['fit_cycle_counts']['rhythm'], 1)
+        self.assertEqual(rep['warnings'], [])
         self.assertTrue(rep['manual_provenance_unverified'])
         self.assertEqual(rep['score_provenance']['manual_count'], 2)
+
+    def test_bulk_cycle_warning_does_not_change_exit(self):
+        bulk = TP.base_plan()
+        line = bulk['lines'][1]
+        l1 = json.loads(json.dumps(line))
+        l2 = json.loads(json.dumps(line))
+        l1['line'], l2['line'] = 1, 2
+        bulk['lines'] = [l1, l2]
+        text, _ = PC.compile_plan(bulk, BANK)
+        rep = V.verify(text, bulk, BANK)
+        self.assertTrue(rep['pass'])
+        self.assertEqual(rep['summary']['fit_cycle_counts']['rhythm'], 2)
+        self.assertTrue(any(w.get('code') == 'bulk_cycle_fit' for w in rep['warnings']))
+        with tempfile.TemporaryDirectory(prefix='verify_cycle_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            work_path = td / 'work.abc'
+            plan_path.write_text(json.dumps(bulk, ensure_ascii=False), encoding='utf-8')
+            work_path.write_text(text, encoding='utf-8')
+            cp = run_cli('--work', str(work_path), '--plan', str(plan_path),
+                         '--bank', str(BANK), '--compact')
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            self.assertTrue(json.loads(cp.stdout)['pass'])
 
     def test_edit_note_or_provenance_fails(self):
         edited = self.text.replace('C4C4_D4C4F,4=D4|', 'C4C4_D4C4F,4=E4|', 1)

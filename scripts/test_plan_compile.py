@@ -165,6 +165,7 @@ class PlanCompileTest(unittest.TestCase):
             self.assertGreater(rep['metrics']['duration_s'], 0)
             self.assertEqual(rep['metrics']['pitch_span_semitones'],
                              rep['metrics']['midi_max'] - rep['metrics']['midi_min'])
+            self.assertEqual(m1['summary']['rest_share_estimate'], rep['metrics']['rest_share'])
             self.assertNotIn('comparison', rep)
             cp2 = subprocess.run(
                 [sys.executable, str(HERE / 'check.py'), str(work),
@@ -526,6 +527,43 @@ class PlanCompileTest(unittest.TestCase):
         bad2['post_join_review'] = [{'line': 1, 'reason': 'بلا تعديل'}]
         with self.assertRaises(P.PlanError):
             P.compile_plan(bad2, BANK)
+
+    def test_bpm_table_rest_estimate_and_bulk_cycle_warning(self):
+        text, man = P.compile_plan(base_plan(), BANK)
+        self.assertIn('rest_share_estimate', man['summary'])
+        self.assertIsInstance(man['summary']['rest_share_estimate'], float)
+        self.assertEqual(man['summary']['fit_cycle_counts']['rhythm'], 1)
+        self.assertEqual(man['summary']['fit_cycle_counts']['contour'], 1)
+        self.assertEqual(man['summary']['fit_cycle_counts']['any'], 1)
+        self.assertEqual(man['warnings'], [])
+
+        bulk = base_plan()
+        line = bulk['lines'][1]
+        l1 = json.loads(json.dumps(line))
+        l2 = json.loads(json.dumps(line))
+        l1['line'], l2['line'] = 1, 2
+        bulk['lines'] = [l1, l2]
+        _bulk_text, bulk_man = P.compile_plan(bulk, BANK)
+        self.assertEqual(bulk_man['summary']['fit_cycle_counts']['rhythm'], 2)
+        self.assertTrue(any(w.get('code') == 'bulk_cycle_fit' for w in bulk_man['warnings']))
+
+        with tempfile.TemporaryDirectory(prefix='plan_bpm_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            work_path = td / 'work.abc'
+            man_path = td / 'manifest.json'
+            plan_path.write_text(json.dumps(base_plan(), ensure_ascii=False), encoding='utf-8')
+            cp = run_cli('--plan', str(plan_path), '--out', str(work_path),
+                         '--manifest', str(man_path), '--bpm-table', '96,48',
+                         '--bank', str(BANK))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            table_man = json.loads(man_path.read_text(encoding='utf-8'))
+            table = table_man['summary']['duration_by_bpm']
+            self.assertAlmostEqual(table['96'], table_man['summary']['nominal_duration_s'], places=2)
+            self.assertAlmostEqual(table['48'], round(table['96'] * 2, 2), places=2)
+            bad = run_cli('--plan', str(plan_path), '--out', str(work_path),
+                          '--bpm-table', '0', '--bank', str(BANK))
+            self.assertEqual(bad.returncode, 1)
 
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:

@@ -836,6 +836,25 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     out_bpm = parsed_out.get('bpm') or bpm
     nominal_duration_s = round((total_ticks / 8.0) * 60.0 / float(out_bpm), 2) if out_bpm else None
     total_notes = sum(r['n_notes'] for r in manifest_lines)
+    rest_share_estimate = abclib.liveliness_metrics(parsed_out).get('rest_share')
+    def _is_cycle(row: dict, kind: str) -> bool:
+        tr = row.get('transforms') or {}
+        eff = tr.get(f'{kind}_fit_effect') or {}
+        return eff.get('mode') == 'cycle' or tr.get(f'{kind}_fit') == 'cycle'
+    rhythm_cycles = sum(1 for r in manifest_lines if _is_cycle(r, 'rhythm'))
+    contour_cycles = sum(1 for r in manifest_lines if _is_cycle(r, 'contour'))
+    any_cycles = sum(1 for r in manifest_lines if _is_cycle(r, 'rhythm') or _is_cycle(r, 'contour'))
+    fit_cycle_counts = {
+        'rhythm': rhythm_cycles, 'contour': contour_cycles, 'any': any_cycles,
+        'n_lines': n_lines,
+    }
+    warnings: list[dict] = []
+    if rhythm_cycles > n_lines / 2 or contour_cycles > n_lines / 2:
+        warnings.append({
+            'code': 'bulk_cycle_fit', 'severity': 'advisory',
+            'message': 'fit:cycle مستعمل في أكثر من نصف الأسطر لأحد المكوّنات؛ راجع كل سطر وسجّل التكييف الصريح.',
+            'fit_cycle_counts': fit_cycle_counts,
+        })
     weighted_rhythm = sum(r['bank_rhythm_share'] * r['n_notes'] for r in manifest_lines)
     weighted_pitch = sum(r['bank_pitch_share'] * r['n_notes'] for r in manifest_lines)
     weighted_note = sum(r['bank_note_share'] * r['n_notes'] for r in manifest_lines)
@@ -873,9 +892,31 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'total_ticks_32': total_ticks,
             'beats_quarters': round(total_ticks / 8.0, 3),
             'nominal_duration_s': nominal_duration_s,
+            'rest_share_estimate': rest_share_estimate,
+            'fit_cycle_counts': fit_cycle_counts,
         },
+        'warnings': warnings,
     }
     return text, manifest
+
+
+def _parse_bpm_table(spec: str) -> list[float]:
+    out: list[float] = []
+    for part in str(spec or '').split(','):
+        tok = part.strip()
+        if not tok:
+            continue
+        try:
+            n = float(tok)
+        except ValueError as exc:
+            raise PlanError(f'--bpm-table يحتوي قيمة غير رقمية: {tok!r}') from exc
+        if not (1 <= n <= 240):
+            raise PlanError(f'--bpm-table يجب أن يكون بين 1 و240: {tok!r}')
+        if n not in out:
+            out.append(n)
+    if not out:
+        raise PlanError('--bpm-table يحتاج قائمة BPM مثل 76,88,104.')
+    return out
 
 
 def main(argv=None) -> int:
@@ -885,9 +926,12 @@ def main(argv=None) -> int:
     ap.add_argument('--bank', default=str(ROOT / 'bank'), help='مجلد البنك (cards.jsonl)')
     ap.add_argument('--out', default=None, help='اكتب work.abc هنا (افتراضي stdout)')
     ap.add_argument('--manifest', default=None, help='اكتب بيان provenance JSON هنا')
+    ap.add_argument('--bpm-table', default=None,
+                    help='قائمة BPM مفصولة بفواصل (1–240) لحساب duration_by_bpm دون إعادة ترجمة')
     args = ap.parse_args(argv)
 
     try:
+        bpm_values = _parse_bpm_table(args.bpm_table) if args.bpm_table else None
         plan = _read_json_arg(args.plan, 'plan')
         text, manifest = compile_plan(plan, args.bank)
     except PlanError as exc:
@@ -897,6 +941,13 @@ def main(argv=None) -> int:
         print(f'error: {exc}', file=sys.stderr)
         return 2
 
+    bpm_report = None
+    if bpm_values:
+        ticks = manifest['summary'].get('total_ticks_32') or 0
+        bpm_report = {f'{bpm:g}': round((ticks / 8.0) * 60.0 / bpm, 2)
+                      for bpm in bpm_values}
+        manifest['summary']['duration_by_bpm'] = bpm_report
+
     if args.out:
         abclib.atomic_write_text(args.out, text)
     else:
@@ -904,6 +955,11 @@ def main(argv=None) -> int:
     if args.manifest:
         abclib.atomic_write_text(
             args.manifest, json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    if bpm_report and not args.manifest:
+        print(json.dumps({'duration_by_bpm': bpm_report,
+                          'current_bpm': manifest['summary'].get('bpm'),
+                          'note': 'duration_s = total_ticks_32/8*60/BPM؛ لا يغيّر BPM'},
+                         ensure_ascii=False), file=sys.stderr)
     return 0
 
 

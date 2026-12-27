@@ -113,6 +113,23 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
                        'message': 'الملف يختلف عن ناتج ترجمة الخطة (ترويسة أو سطور إضافية).'})
     n_lines = len(exp_blocks)
     msum = manifest['summary']
+    def _is_cycle(row: dict, kind: str) -> bool:
+        tr = row.get('transforms') or {}
+        eff = tr.get(f'{kind}_fit_effect') or {}
+        return eff.get('mode') == 'cycle' or tr.get(f'{kind}_fit') == 'cycle'
+    fit_cycle_counts = {
+        'rhythm': sum(1 for r in mlines if _is_cycle(r, 'rhythm')),
+        'contour': sum(1 for r in mlines if _is_cycle(r, 'contour')),
+        'any': sum(1 for r in mlines if _is_cycle(r, 'rhythm') or _is_cycle(r, 'contour')),
+        'n_lines': len(mlines),
+    }
+    warnings: list[dict] = []
+    if fit_cycle_counts['rhythm'] > len(mlines) / 2 or fit_cycle_counts['contour'] > len(mlines) / 2:
+        warnings.append({
+            'code': 'bulk_cycle_fit', 'severity': 'advisory',
+            'message': 'fit:cycle مستعمل في أكثر من نصف الأسطر لأحد المكوّنات؛ راجع كل سطر وسجّل التكييف الصريح.',
+            'fit_cycle_counts': fit_cycle_counts,
+        })
     summary = {
         'n_lines': n_lines,
         'verified_lines': verified,
@@ -127,6 +144,8 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'bank_pitch_share': msum.get('bank_pitch_share', 0.0),
         'bank_note_share': msum.get('bank_note_share', 0.0),
         'mean_line_bank_note_share': msum.get('mean_line_bank_note_share', 0.0),
+        'rest_share_estimate': msum.get('rest_share_estimate'),
+        'fit_cycle_counts': fit_cycle_counts,
     }
     plan_meta = manifest.get('plan') or {}
     manual_prov = plan_meta.get('provenance') or []
@@ -146,6 +165,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
             'manual_unverified': manual_unverified,
         },
         'issues': issues,
+        'warnings': warnings,
         'lines': lines_report,
     }
 
