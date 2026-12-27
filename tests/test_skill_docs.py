@@ -116,9 +116,13 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(example_phrase=phrase):
                 self.assertIn(phrase, example)
         method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
-        for phrase in ["blueprint_brief.json", "motif_brief.json", "briefs_missing"]:
+        for phrase in ["blueprint_brief.json", "motif_brief.json", "briefs_missing",
+                       "--lines", "--summary", "fallback_alternative"]:
             with self.subTest(method_phrase=phrase):
                 self.assertIn(phrase, method)
+        for phrase in ["--lines", "--summary", "fallback_alternative"]:
+            with self.subTest(skill_phrase=phrase):
+                self.assertIn(phrase, skill)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

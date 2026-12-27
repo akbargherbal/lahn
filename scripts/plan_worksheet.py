@@ -358,8 +358,114 @@ def _line_params(ldoc: dict, idx: int, header: dict) -> dict:
     }
 
 
+def _brief_row(row: dict) -> dict:
+    out = {k: v for k, v in row.items() if k != 'fallback_alternative'}
+    if row.get('fallback_alternative'):
+        out['fallback_alternative'] = True
+    out.pop('template', None)
+    out.pop('preview_durs_16', None)
+    out.pop('preview_steps', None)
+    out.pop('near_prev_starts', None)
+    out.pop('steps', None)
+    out.pop('resulting_segment', None)
+    return out
+
+
+def _brief_report(rep: dict) -> dict:
+    out = dict(rep)
+    out['brief'] = True
+    out['lines'] = []
+    for line in rep.get('lines') or []:
+        row = {k: line.get(k) for k in (
+            'line', 'section', 'role', 'syllable_count', 'tokens_preview',
+            'melisma_positions', 'n_notes', 'exact_preference',
+            'cadence_preview_basis', 'preview_reference_last_pitch', 'notes')}
+        for key in ('rhythm', 'contour', 'cadence'):
+            row[key] = [_brief_row(r) for r in line.get(key) or []]
+        out['lines'].append(row)
+    return out
+
+
+def _type_summary(rows: list[dict]) -> dict:
+    if not rows:
+        return {'n': 0, 'top_id': None, 'top_mode': None, 'top_score': None,
+                'fallback_alternative_id': None}
+    top = rows[0]
+    return {
+        'n': len(rows),
+        'top_id': top.get('id'),
+        'top_mode': (top.get('fit') or {}).get('mode') if isinstance(top.get('fit'), dict) else None,
+        'top_score': top.get('score'),
+        'fallback_alternative_id': next(
+            (r.get('id') for r in rows if r.get('fallback_alternative')), None),
+    }
+
+
+def _summary_report(rep: dict) -> dict:
+    lines = []
+    for line in rep.get('lines') or []:
+        lines.append({
+            'line': line.get('line'),
+            'section': line.get('section'),
+            'role': line.get('role'),
+            'syllable_count': line.get('syllable_count'),
+            'n_notes': line.get('n_notes'),
+            'melisma_positions': line.get('melisma_positions'),
+            'tokens_preview': line.get('tokens_preview'),
+            'exact_preference': line.get('exact_preference'),
+            'rhythm': _type_summary(line.get('rhythm') or []),
+            'contour': _type_summary(line.get('contour') or []),
+            'cadence': _type_summary(line.get('cadence') or []),
+        })
+    return {
+        'version': rep.get('version'), 'tool': rep.get('tool'),
+        'status': rep.get('status'), 'summary': True,
+        'header': rep.get('header'), 'n_lines': len(lines), 'lines': lines,
+    }
+
+
+def _parse_lines_spec(spec: str) -> list[int]:
+    if spec is None or not str(spec).strip():
+        raise WorksheetError('--lines يتطلب أرقام أسطر مثل 5,9 أو 5-9.')
+    out: list[int] = []
+    for part in str(spec).split(','):
+        tok = part.strip()
+        if not tok:
+            continue
+        if '-' in tok:
+            a, b = tok.split('-', 1)
+            try:
+                lo, hi = int(a), int(b)
+            except ValueError as exc:
+                raise WorksheetError(f'--lines صيغة غير صالحة: {spec!r}') from exc
+            if lo < 1 or hi < lo:
+                raise WorksheetError(f'--lines مدى غير صالح: {tok!r}')
+            vals = range(lo, hi + 1)
+        else:
+            try:
+                n = int(tok)
+            except ValueError as exc:
+                raise WorksheetError(f'--lines صيغة غير صالحة: {spec!r}') from exc
+            if n < 1:
+                raise WorksheetError(f'--lines رقم غير صالح: {tok!r}')
+            vals = [n]
+        for n in vals:
+            if n not in out:
+                out.append(n)
+    if not out:
+        raise WorksheetError('--lines لا يحتوي أرقام أسطر صالحة.')
+    return out
+
+
+def _line_number_of(ldoc, idx: int) -> int:
+    if not isinstance(ldoc, dict):
+        raise WorksheetError(f'lines[{idx}] يجب أن يكون كائنًا.')
+    return _int_value(ldoc.get('line', idx + 1), f'lines[{idx}].line', minimum=1)
+
+
 def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
-                  independent: bool = False, brief_info: dict | None = None) -> dict:
+                  independent: bool = False, brief_info: dict | None = None,
+                  lines_filter: list[int] | None = None) -> dict:
     if not isinstance(doc, dict):
         raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
     meter = str(doc.get('meter') or '4/4').replace(' ', '')
@@ -434,17 +540,17 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             if p[k] is not None:
                 cadence_need[k] = p[k]
 
-        def _retrieve_pref(need: dict) -> tuple[dict, str]:
+        def _retrieve_pref(need: dict) -> tuple[dict, str, dict | None]:
             if not exact_preference:
-                return lib.retrieve(need), 'off'
+                return lib.retrieve(need), 'off', None
             resp = lib.retrieve(dict(need, exact_len=True))
             has = any((g.get('candidates') or []) for g in (resp.get('groups') or []))
             if has:
-                return resp, 'exact'
-            return lib.retrieve(need), 'fallback'
+                return resp, 'exact', lib.retrieve(need)
+            return lib.retrieve(need), 'fallback', None
 
-        r_resp, r_pref = _retrieve_pref(rhythm_need)
-        c_resp, c_pref = _retrieve_pref(contour_need)
+        r_resp, r_pref, r_alt_resp = _retrieve_pref(rhythm_need)
+        c_resp, c_pref, c_alt_resp = _retrieve_pref(contour_need)
         d_resp = lib.retrieve(cadence_need)
         rhythm_rows = [
             _rhythm_row(c, p['n_notes'], used_set)
@@ -459,6 +565,27 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
                                         -(r.get('score') or 0.0)))
         contour_rows.sort(key=lambda r: (0 if r['fit']['mode'] == 'exact' else 1,
                                          -(r.get('score') or 0.0)))
+        if r_alt_resp is not None and any(r['fit']['mode'] == 'exact' for r in rhythm_rows):
+            alt_rows = [_rhythm_row(c, p['n_notes'], used_set)
+                        for g in (r_alt_resp.get('groups') or [])
+                        for c in (g.get('candidates') or [])]
+            seen_ids = {r.get('id') for r in rhythm_rows}
+            alt = next((r for r in alt_rows if r['fit']['mode'] != 'exact'
+                        and r.get('id') not in seen_ids), None)
+            if alt is not None:
+                alt['fallback_alternative'] = True
+                rhythm_rows.append(alt)
+        if c_alt_resp is not None and any(r['fit']['mode'] == 'exact' for r in contour_rows):
+            alt_rows = [_contour_row(c, p['n_notes'], min_midi, max_midi,
+                                     p['prev_end_midi'], used_set)
+                        for g in (c_alt_resp.get('groups') or [])
+                        for c in (g.get('candidates') or [])]
+            seen_ids = {r.get('id') for r in contour_rows}
+            alt = next((r for r in alt_rows if r['fit']['mode'] != 'exact'
+                        and r.get('id') not in seen_ids), None)
+            if alt is not None:
+                alt['fallback_alternative'] = True
+                contour_rows.append(alt)
 
         reference_last = p['target_last_midi']
         basis = 'target_last_midi' if reference_last is not None else None
@@ -518,7 +645,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'exact_len': exact_preference,
         }, **({'briefs': brief_info['briefs'],
                'briefs_missing': bool(brief_info.get('missing'))}
-              if brief_info else {})),
+              if brief_info else {}),
+            **({'lines_filter': lines_filter} if lines_filter is not None else {})),
         'n_lines': len(out_lines),
         'lines': out_lines,
     }
@@ -560,7 +688,11 @@ def main(argv=None) -> int:
     ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--brief', action='store_true',
-                    help='الاحتفاظ بصفوف مختصرة فقط (نفس الحقول المختصرة أصلًا)')
+                    help='صفوف مرشحين مختصرة فعليًا (بلا قوائم المعاينات الطويلة)')
+    ap.add_argument('--summary', action='store_true',
+                    help='اطبع ملخصًا مختصرًا لكل سطر إلى stdout؛ --out يكتب التقرير الكامل')
+    ap.add_argument('--lines', default=None,
+                    help='فلتر أرقام الأسطر المطلوبة مثل 5,9 أو 5-9 لإعادة جزئية')
     args = ap.parse_args(argv)
 
     def _dump(rep: dict) -> str:
@@ -587,6 +719,22 @@ def main(argv=None) -> int:
         top_override = None
         if args.top is not None:
             top_override = _int_value(args.top, '--top', minimum=1)
+        lines_filter = None
+        if args.lines is not None:
+            lines_filter = _parse_lines_spec(args.lines)
+            raw_lines = doc.get('lines')
+            if not isinstance(raw_lines, list):
+                raise WorksheetError('lines يجب أن تكون قائمة غير فارغة.')
+            by_line = {}
+            for i, ldoc in enumerate(raw_lines):
+                ln = _line_number_of(ldoc, i)
+                if ln in by_line:
+                    raise WorksheetError(f'رقم السطر مكرر: {ln}')
+                by_line[ln] = ldoc
+            missing_lines = [n for n in lines_filter if n not in by_line]
+            if missing_lines:
+                raise WorksheetError(f'--lines يطلب أسطرًا غير موجودة: {missing_lines}')
+            doc = dict(doc, lines=[by_line[n] for n in lines_filter if n in by_line])
         brief_info = _resolve_briefs(doc, args.blueprint_brief, args.motif_brief,
                                      args.allow_missing_briefs)
         tdoc = R.load_thresholds(args.thresholds)
@@ -594,9 +742,10 @@ def main(argv=None) -> int:
             raise OSError(f'thresholds غير متاح: {args.thresholds}')
         bank = R.Bank(args.bank, thresholds_doc=tdoc, split='all')
         rep = run_worksheet(doc, bank, top_override=top_override,
-                            independent=args.independent, brief_info=brief_info)
+                            independent=args.independent, brief_info=brief_info,
+                            lines_filter=lines_filter)
         if args.brief:
-            rep = dict(rep, brief=True)
+            rep = _brief_report(rep)
     except BriefError as exc:
         err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
                'error': {'code': exc.code, 'message': str(exc)}}
@@ -615,10 +764,13 @@ def main(argv=None) -> int:
         txt = _dump(err)
         print(txt)
         return 2
-    txt = _dump(rep)
+    full_txt = _dump(rep)
     if args.out:
-        abclib.atomic_write_text(args.out, txt + '\n')
-    print(txt)
+        abclib.atomic_write_text(args.out, full_txt + '\n')
+    if args.summary:
+        print(_dump(_summary_report(rep)))
+    else:
+        print(full_txt)
     return 0
 
 

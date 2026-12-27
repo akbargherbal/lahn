@@ -122,8 +122,12 @@ class PlanWorksheetTest(unittest.TestCase):
         for line in rep['lines']:
             self.assertEqual(line['exact_preference']['rhythm'], 'exact')
             self.assertEqual(line['exact_preference']['contour'], 'exact')
-            self.assertTrue(all(r['fit']['mode'] == 'exact' for r in line['rhythm']))
-            self.assertTrue(all(r['fit']['mode'] == 'exact' for r in line['contour']))
+            self.assertTrue(any(r['fit']['mode'] == 'exact' for r in line['rhythm']))
+            self.assertTrue(any(r['fit']['mode'] == 'exact' for r in line['contour']))
+            self.assertTrue(any(r.get('fallback_alternative') and r['fit']['mode'] != 'exact'
+                                for r in line['rhythm']))
+            self.assertTrue(any(r.get('fallback_alternative') and r['fit']['mode'] != 'exact'
+                                for r in line['contour']))
         rep_off = W.run_worksheet(dict(base_doc(), exact_len=False), self.bank)
         self.assertFalse(rep_off['header']['exact_len'])
         self.assertEqual({l['exact_preference']['rhythm'] for l in rep_off['lines']}, {'off'})
@@ -314,6 +318,57 @@ class PlanWorksheetTest(unittest.TestCase):
             ej = json.loads(esc.stdout)
             self.assertTrue(ej['header']['briefs_missing'])
             self.assertEqual(ej['header']['briefs']['blueprint']['status'], 'missing')
+
+    def test_cli_lines_summary_and_real_brief(self):
+        with tempfile.TemporaryDirectory(prefix='worksheet_w2_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            bp = write_brief(td, 'blueprint')
+            motif = write_brief(td, 'motif')
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            out = td / 'worksheet_full.json'
+            # Structured summary to stdout, full JSON to file.
+            cp = _run_cli('--input', str(inp), '--compact', '--summary', '--out', str(out),
+                          '--blueprint-brief', str(bp), '--motif-brief', str(motif),
+                          '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            summ = json.loads(cp.stdout)
+            self.assertTrue(summ.get('summary'))
+            self.assertEqual(summ['n_lines'], 2)
+            self.assertIn('top_id', summ['lines'][0]['rhythm'])
+            self.assertTrue(out.is_file())
+            full = json.loads(out.read_text(encoding='utf-8'))
+            self.assertEqual(len(full['lines'][0]['rhythm'][0]['preview_durs_16']),
+                             full['lines'][0]['rhythm'][0]['required_len'])
+
+            # Partial rerun by --lines keeps only the requested line.
+            partial = _run_cli('--input', str(inp), '--compact', '--lines', '2-2',
+                               '--blueprint-brief', str(bp), '--motif-brief', str(motif),
+                               '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(partial.returncode, 0, partial.stderr or partial.stdout)
+            pj = json.loads(partial.stdout)
+            self.assertEqual([l['line'] for l in pj['lines']], [2])
+            self.assertEqual(pj['header']['lines_filter'], [2])
+
+            bad_lines = _run_cli('--input', str(inp), '--compact', '--lines', '9',
+                                 '--blueprint-brief', str(bp), '--motif-brief', str(motif),
+                                 '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(bad_lines.returncode, 1)
+            self.assertEqual((json.loads(bad_lines.stdout).get('error') or {}).get('code'),
+                             'invalid_input')
+
+            # Brief rows are genuinely shorter than full rows.
+            brief_cp = _run_cli('--input', str(inp), '--compact', '--brief',
+                                '--blueprint-brief', str(bp), '--motif-brief', str(motif),
+                                '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
+            self.assertEqual(brief_cp.returncode, 0, brief_cp.stderr or brief_cp.stdout)
+            bj = json.loads(brief_cp.stdout)
+            self.assertTrue(bj.get('brief'))
+            self.assertNotIn('preview_durs_16', bj['lines'][0]['rhythm'][0])
+            self.assertNotIn('template', bj['lines'][0]['rhythm'][0])
+            self.assertNotIn('preview_steps', bj['lines'][0]['contour'][0])
+            self.assertIn('legal_start_range', bj['lines'][0]['contour'][0])
+            self.assertLess(len(brief_cp.stdout), len(json.dumps(full, ensure_ascii=False)))
 
     def test_cli_loads_bank_once(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_bank_', dir='/tmp/opencode') as tmp:
