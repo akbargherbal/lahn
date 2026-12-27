@@ -54,3 +54,4 @@
 | 2026-12-27 | Keep `fit:cycle` compatibility but report counts and add non-blocking `bulk_cycle_fit` warning; align docs. | accepted by owner |
 | 2026-12-27 | `verify_provenance --brief` flat summary; `--schema` on authoring tools; `post_join_review` before first export. | accepted by owner |
 | 2026-12-27 | Do not change warning thresholds, gates, bank, or add automatic selectors in v0.4.0. | accepted by owner |
+| 2026-12-27 | Give front matter a minimum of care: keep key metadata such as the skill version in one canonical place (e.g. `SKILL.md` front matter) and in sync with the release, without duplicating it across files. | accepted by owner |
