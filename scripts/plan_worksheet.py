@@ -39,6 +39,94 @@ class WorksheetError(ValueError):
     """مدخل ورقة الخيارات غير صالح."""
 
 
+class BriefError(WorksheetError):
+    """بوابة موجز القوس/الموتيف: الملف مفقود أو غير صالح."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def _brief_candidate_count(doc: dict) -> int:
+    total = 0
+    groups = doc.get('groups')
+    if isinstance(groups, list):
+        for g in groups:
+            if isinstance(g, dict) and isinstance(g.get('candidates'), list):
+                total += len(g['candidates'])
+    return total
+
+
+def _first_brief_id(doc: dict) -> str | None:
+    for g in doc.get('groups') or []:
+        if not isinstance(g, dict):
+            continue
+        for c in g.get('candidates') or []:
+            if isinstance(c, dict) and c.get('id'):
+                return str(c['id'])
+    return None
+
+
+def _load_brief(path, kind: str) -> dict:
+    if not isinstance(path, str) or not path.strip():
+        raise BriefError('briefs_missing', f'موجز {kind} مفقود: مرّر --{kind}-brief أو briefs.{kind} في المدخل.')
+    p = Path(path)
+    try:
+        raw = p.read_text(encoding='utf-8')
+    except OSError as exc:
+        raise BriefError('briefs_missing', f'تعذّر قراءة موجز {kind} ({p}): {exc}') from exc
+    try:
+        doc = json.loads(raw)
+    except Exception as exc:  # noqa: BLE001
+        raise BriefError('briefs_invalid', f'موجز {kind} ليس JSON صالحًا ({p}): {exc}') from exc
+    if not isinstance(doc, dict):
+        raise BriefError('briefs_invalid', f'موجز {kind} يجب أن يكون كائن JSON ({p}).')
+    if doc.get('status') != 'ok':
+        raise BriefError('briefs_invalid', f'موجز {kind} حالته ليست ok ({p}).')
+    groups = doc.get('groups')
+    if not isinstance(groups, list) or not groups:
+        raise BriefError('briefs_invalid', f'موجز {kind} بلا groups ({p}).')
+    want_types = {'blueprint'} if kind == 'blueprint' else {'motif'}
+    matched = False
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        ut = g.get('unit_type')
+        cands = g.get('candidates')
+        if isinstance(cands, list):
+            for c in cands:
+                if isinstance(c, dict) and (ut in want_types or c.get('type') in want_types or ut is None):
+                    matched = True
+                    break
+        if matched:
+            break
+    if not matched:
+        raise BriefError('briefs_invalid', f'موجز {kind} لا يحتوي مرشحًا من نوع {kind} ({p}).')
+    n = _brief_candidate_count(doc)
+    if n <= 0:
+        raise BriefError('briefs_invalid', f'موجز {kind} لا يحتوي مرشحين ({p}).')
+    return {'path': str(p), 'status': 'ok', 'n_candidates': n,
+            'first_id': _first_brief_id(doc)}
+
+
+def _resolve_briefs(doc: dict, bp_path, motif_path, allow_missing: bool) -> dict:
+    header = doc.get('briefs') if isinstance(doc.get('briefs'), dict) else {}
+    bp = bp_path if bp_path is not None else header.get('blueprint')
+    motif = motif_path if motif_path is not None else header.get('motif')
+    info = {}
+    missing = False
+    for kind, path in (('blueprint', bp), ('motif', motif)):
+        if path is None or (isinstance(path, str) and not path.strip()):
+            if not allow_missing:
+                raise BriefError('briefs_missing',
+                                 f'موجز {kind} مفقود قبل ورقة الخيارات: شغّل retrieve.py واحفظ {kind}_brief.json ثم مرّر --{kind}-brief.')
+            info[kind] = {'path': None, 'status': 'missing', 'n_candidates': 0, 'first_id': None}
+            missing = True
+        else:
+            info[kind] = _load_brief(str(path), kind)
+    return {'briefs': info, 'missing': missing}
+
+
 def _int_value(v, label: str, *, minimum: int | None = None, maximum: int | None = None) -> int:
     if isinstance(v, bool) or not isinstance(v, (int, float, str)):
         raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.')
@@ -271,7 +359,7 @@ def _line_params(ldoc: dict, idx: int, header: dict) -> dict:
 
 
 def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
-                  independent: bool = False) -> dict:
+                  independent: bool = False, brief_info: dict | None = None) -> dict:
     if not isinstance(doc, dict):
         raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
     meter = str(doc.get('meter') or '4/4').replace(' ', '')
@@ -424,11 +512,13 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'version': VERSION,
         'tool': 'scripts/plan_worksheet.py',
         'status': 'ok',
-        'header': {
+        'header': dict({
             'meter': meter, 'key': key, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
-        },
+        }, **({'briefs': brief_info['briefs'],
+               'briefs_missing': bool(brief_info.get('missing'))}
+              if brief_info else {})),
         'n_lines': len(out_lines),
         'lines': out_lines,
     }
@@ -461,6 +551,12 @@ def main(argv=None) -> int:
                     help='لا تورّث seen بين الأسطر')
     ap.add_argument('--no-exact-preference', action='store_true',
                     help='لا تفضّل البطاقات المطابقة لطول الشطر (السلوك القديم)')
+    ap.add_argument('--blueprint-brief', default=None,
+                    help='ملف موجز القوس من retrieve.py (إلزامي افتراضيًا)')
+    ap.add_argument('--motif-brief', default=None,
+                    help='ملف موجز الموتيف من retrieve.py (إلزامي افتراضيًا)')
+    ap.add_argument('--allow-missing-briefs', action='store_true',
+                    help='مسار قديم/تجريبي فقط: يسمح بغياب الموجزين ويسجّل briefs_missing')
     ap.add_argument('--out', default=None, help='اكتب ورقة الخيارات JSON هنا')
     ap.add_argument('--compact', action='store_true', help='JSON مضغوط')
     ap.add_argument('--brief', action='store_true',
@@ -491,14 +587,22 @@ def main(argv=None) -> int:
         top_override = None
         if args.top is not None:
             top_override = _int_value(args.top, '--top', minimum=1)
+        brief_info = _resolve_briefs(doc, args.blueprint_brief, args.motif_brief,
+                                     args.allow_missing_briefs)
         tdoc = R.load_thresholds(args.thresholds)
         if tdoc is None:
             raise OSError(f'thresholds غير متاح: {args.thresholds}')
         bank = R.Bank(args.bank, thresholds_doc=tdoc, split='all')
         rep = run_worksheet(doc, bank, top_override=top_override,
-                            independent=args.independent)
+                            independent=args.independent, brief_info=brief_info)
         if args.brief:
             rep = dict(rep, brief=True)
+    except BriefError as exc:
+        err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
+               'error': {'code': exc.code, 'message': str(exc)}}
+        txt = _dump(err)
+        print(txt)
+        return 1
     except WorksheetError as exc:
         err = {'version': VERSION, 'tool': 'scripts/plan_worksheet.py', 'status': 'error',
                'error': {'code': 'invalid_input', 'message': str(exc)}}

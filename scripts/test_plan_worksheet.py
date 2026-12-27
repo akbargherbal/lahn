@@ -46,6 +46,16 @@ def base_doc() -> dict:
     }
 
 
+def write_brief(td: Path, kind: str) -> Path:
+    p = td / f'{kind}_brief.json'
+    p.write_text(json.dumps({
+        'status': 'ok',
+        'groups': [{'unit_type': kind, 'candidates': [
+            {'id': 'bp:ref_110' if kind == 'blueprint' else 'mt:01007', 'type': kind}]}],
+    }, ensure_ascii=False), encoding='utf-8')
+    return p
+
+
 def _run_cli(*args, stdin=None):
     return subprocess.run([sys.executable, str(HERE / 'plan_worksheet.py'), *args],
                           input=stdin, capture_output=True, text=True,
@@ -237,16 +247,21 @@ class PlanWorksheetTest(unittest.TestCase):
     def test_cli_exit_codes_out_and_brief(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)
+            bp = write_brief(td, 'blueprint')
+            motif = write_brief(td, 'motif')
             inp = td / 'input.json'
             inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
             before = hashlib.sha256(inp.read_bytes()).hexdigest()
             out = td / 'worksheet.json'
             cp = _run_cli('--input', str(inp), '--compact', '--brief', '--out', str(out),
+                          '--blueprint-brief', str(bp), '--motif-brief', str(motif),
                           '--bank', str(BANK_DIR), '--thresholds', str(THRESH))
             self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
             j = json.loads(cp.stdout)
             self.assertEqual(j.get('status'), 'ok')
             self.assertTrue(j.get('brief'))
+            self.assertEqual(j['header']['briefs']['blueprint']['first_id'], 'bp:ref_110')
+            self.assertEqual(j['header']['briefs']['motif']['first_id'], 'mt:01007')
             self.assertTrue(out.exists())
             self.assertEqual(out.read_text(encoding='utf-8').strip(), cp.stdout.strip())
             self.assertEqual(hashlib.sha256(inp.read_bytes()).hexdigest(), before)
@@ -260,7 +275,8 @@ class PlanWorksheetTest(unittest.TestCase):
 
             bad_schema = td / 'bad_schema.json'
             bad_schema.write_text(json.dumps({'lines': []}), encoding='utf-8')
-            cp_schema = _run_cli('--input', str(bad_schema), '--compact')
+            cp_schema = _run_cli('--input', str(bad_schema), '--compact',
+                                 '--blueprint-brief', str(bp), '--motif-brief', str(motif))
             self.assertEqual(cp_schema.returncode, 1)
 
             cp_missing = _run_cli('--input', str(td / 'missing.json'), '--compact')
@@ -268,14 +284,49 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),
                              'unavailable')
 
+    def test_cli_requires_briefs_with_marked_legacy_escape(self):
+        with tempfile.TemporaryDirectory(prefix='worksheet_briefs_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            missing = _run_cli('--input', str(inp), '--compact')
+            self.assertEqual(missing.returncode, 1)
+            self.assertEqual((json.loads(missing.stdout).get('error') or {}).get('code'),
+                             'briefs_missing')
+            bad = td / 'bad_brief.json'
+            bad.write_text(json.dumps({'status': 'error', 'groups': []}), encoding='utf-8')
+            bp = write_brief(td, 'blueprint')
+            invalid = _run_cli('--input', str(inp), '--compact',
+                               '--blueprint-brief', str(bad), '--motif-brief', str(bp))
+            self.assertEqual(invalid.returncode, 1)
+            self.assertEqual((json.loads(invalid.stdout).get('error') or {}).get('code'),
+                             'briefs_invalid')
+            # Header paths work without CLI flags.
+            doc = base_doc()
+            doc['briefs'] = {'blueprint': str(bp), 'motif': str(write_brief(td, 'motif'))}
+            inp_header = td / 'input_header.json'
+            inp_header.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+            ok = _run_cli('--input', str(inp_header), '--compact')
+            self.assertEqual(ok.returncode, 0, ok.stderr or ok.stdout)
+            self.assertFalse(json.loads(ok.stdout)['header']['briefs_missing'])
+            esc = _run_cli('--input', str(inp), '--compact', '--allow-missing-briefs')
+            self.assertEqual(esc.returncode, 0, esc.stderr or esc.stdout)
+            ej = json.loads(esc.stdout)
+            self.assertTrue(ej['header']['briefs_missing'])
+            self.assertEqual(ej['header']['briefs']['blueprint']['status'], 'missing')
+
     def test_cli_loads_bank_once(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_bank_', dir='/tmp/opencode') as tmp:
-            inp = Path(tmp) / 'input.json'
+            td = Path(tmp)
+            bp = write_brief(td, 'blueprint')
+            motif = write_brief(td, 'motif')
+            inp = td / 'input.json'
             inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
             buf = io.StringIO()
             with mock.patch.object(R, 'Bank', wraps=R.Bank) as bank_cls:
                 with contextlib.redirect_stdout(buf):
                     rc = W.main(['--input', str(inp), '--compact', '--brief',
+                                 '--blueprint-brief', str(bp), '--motif-brief', str(motif),
                                  '--bank', str(BANK_DIR), '--thresholds', str(THRESH)])
             self.assertEqual(rc, 0)
             self.assertEqual(bank_cls.call_count, 1)

@@ -104,6 +104,22 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(example_phrase=phrase):
                 self.assertIn(phrase, example)
 
+    def test_v040_brief_order_and_worksheet_terms(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ["blueprint_brief.json", "motif_brief.json", "--blueprint-brief",
+                       "--motif-brief", "--allow-missing-briefs", "briefs_missing"]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        for phrase in ["blueprint_brief.json", "motif_brief.json",
+                       "--blueprint-brief", "--motif-brief"]:
+            with self.subTest(example_phrase=phrase):
+                self.assertIn(phrase, example)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["blueprint_brief.json", "motif_brief.json", "briefs_missing"]:
+            with self.subTest(method_phrase=phrase):
+                self.assertIn(phrase, method)
+
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
         for phrase in ["عقد المدخلات", "سكتات كاملة فقط", "تعليقات الأصل", "Z|"]:

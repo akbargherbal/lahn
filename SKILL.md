@@ -20,7 +20,7 @@ description: تلحين الشعر العربي وكتابته بصيغة ABC م
 ## المسار السريع (سكور واحد)
 
 1. **هيكل الخطة:** `plan_scaffold.py` من ملف القصيدة، واحفظه `plan.json` (نسخة مرقّمة قبل كل تعديل مهم). يضيف تقدير مدة استرشاديًا (`duration_prior`: من الأحرف العربية مع الحركات + توزيع 177 مرجعًا) ونطاقًا واسعًا؛ هذه توصية لا بوابة. الـBPM قرار موسيقي ضمن مدى المستخدم ولا نستنتجه من عدد الأحرف.
-2. **الخيارات بتحميل بنك واحد:** جهّز احتياجات السطور واستعمل `retrieve.py --needs-file` أو `plan_worksheet.py` (للقراءة فقط؛ يعرض التوافق والأطوال ونطاق الطبقة والقفلة وأوزان المقاطع التقريبية). الورقة تفضّل تلقائيًا البطاقات المطابقة لطول الشطر (إيقاعًا وكنتورًا) وتسجّل `exact_preference`؛ جولة واحدة تكفي — أعد الورقة للأسطر التي تحتاج بديلًا فقط، لا لكل القصيدة.
+2. **القوس والموتيف ثم الخيارات بتحميل بنك واحد:** استدعِ `retrieve.py` للقوس (`blueprint`) واحفظ `blueprint_brief.json`، وللموتيف (`motif`) واحفظ `motif_brief.json` (الموجزات قبل الورقة، والأوامر أدناه). ثم استعمل `retrieve.py --needs-file` أو `plan_worksheet.py` (للقراءة فقط؛ يعرض التوافق والأطوال ونطاق الطبقة والقفلة وأوزان المقاطع التقريبية). الورقة ترفض افتراضيًا بلا موجزي القوس والموتيف (`--blueprint-brief` و`--motif-brief` أو `briefs` في المدخل؛ `--allow-missing-briefs` مسار قديم/تجريبي فقط ويسجّل `briefs_missing`). تفضّل تلقائيًا البطاقات المطابقة لطول الشطر (إيقاعًا وكنتورًا) وتسجّل `exact_preference`؛ جولة واحدة تكفي — أعد الورقة للأسطر التي تحتاج بديلًا فقط، لا لكل القصيدة.
 3. **اختر الموسيقى:** اختر البطاقات و`start_midi` ومواضع `_` بنفسك واكتبها في الخطة. البطاقة بلا قائمة صريحة يجب أن تطابق عدد النوتات المطلوب تمامًا؛ إن كيّفت بطاقة فاكتب القائمة الصريحة (`rhythm.template`/`rhythm.durs_16` أو `contour.steps`). لا تضع `fit: "cycle"` لكل الأسطر، واعلم أن `cycle` الذي يغيّر الطول يُسجّل `bank_adapted` لا `bank`. **16 وحدة = مازورة 4/4** (`entry_rest_16` والنوتات كلها بوحدات 1/16 وتُقرَّب غلافاتها لمازورات كاملة).
 4. **ترجم وتحقق:** `plan_compile.py` ثم `verify_provenance.py` (رمز 0 = الملف يطابق الخطة).
 5. **افحص محليًا:** `check.py --by-line`؛ اقرأ التشخيصات وأصلح الأسطر المساهمة فقط (حتى 3 محاولات)، ولا تستبدل الخطة كلها لتحريك مقياس.
@@ -29,6 +29,7 @@ description: تلحين الشعر العربي وكتابته بصيغة ABC م
 ## أخطاء شائعة تكلّف وقتًا
 
 - لا تستدعِ `retrieve.py` في حلقة استدعاءات CLI؛ استعمل `--needs-file` أو `plan_worksheet.py` لتحميل البنك مرة واحدة.
+- لا تشغّل `plan_worksheet.py` قبل حفظ موجزي القوس والموتيف من `retrieve.py` (`blueprint_brief.json` و`motif_brief.json`)؛ لا تستعمل `--allow-missing-briefs` إلا لمسار قديم/تجريبي.
 - لا تعِد تشغيل الورقة على القصيدة كلها لجمع عينات إضافية؛ الأعِد الأسطر الناقصة فقط.
 - لا تضبط `fit: "cycle"` جماعيًا دون مراجعة كل سطر؛ سجّل التكييف الصريح عند قبوله.
 - لا تحسّن التحذيرات الكلية بإعادة كتابة أسطر سليمة، ولا تكتب سكربت تحليل خاصًا بدل `--by-line` و`--compare` وتعريفاتهما. سكربت يعيد اختيار الأسطر كلها لتصفير تحذير ليس إصلاحًا موضعيًا.
@@ -52,12 +53,14 @@ description: تلحين الشعر العربي وكتابته بصيغة ABC م
 ```bash
 python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact
 python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact --brief
+python3 "$SKILL/scripts/retrieve.py" --need '<blueprint JSON>' --brief --out blueprint_brief.json
+python3 "$SKILL/scripts/retrieve.py" --need '<motif JSON>' --brief --out motif_brief.json
 python3 "$SKILL/scripts/retrieve.py" --needs-file needs.jsonl --compact --brief
 python3 "$SKILL/scripts/check.py" work.abc --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/check.py" work.abc --by-line --compare --compact --maqam "{MAQAM}"
 python3 "$SKILL/scripts/duration_prior.py" --source poem.txt --compact
 python3 "$SKILL/scripts/plan_scaffold.py" --source poem.txt --meter 4/4 --key D --bpm 80 --out plan.json
-python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --compact
+python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --blueprint-brief blueprint_brief.json --motif-brief motif_brief.json --out worksheet.json --compact
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json
 python3 "$SKILL/scripts/verify_provenance.py" --work work.abc --plan plan.json --compact
 python3 "$SKILL/scripts/yue2_export.py" work.abc -o score.abc --sidecar score.sidecar.json
@@ -67,7 +70,7 @@ python3 "$SKILL/scripts/check.py" score.abc --compact --maqam "{MAQAM}" --sideca
 
 - **مثال كامل صغير** (ثلاثة أسطر من القصيدة إلى التصدير مع الخطة و`work.abc` وتقرير `--compare`): `docs/مثال-كامل.md`.
 - **المكتبي** (`docs/المكتبي-والاسترجاع.md`): يرجع 3–5 بطاقات لكل سؤال مع `why` و`adjust` و`adaptation_handles`. أضف `--brief` لقائمة مختصرة، و`--needs-file` لعدة حاجات بتحميل بنك واحد، و`--pool-top 6–12` مع `--brief` فقط عند الحاجة. `exact_len` مع `line_notes` (إيقاع) أو `n_notes` (كنتور) يرجع المطابق طولًا فقط. طبقة C (YT500) تُستعمل بنفس الدورة، ومعها `--tiers`/`tiers` للفلترة؛ مقتطفات C المعطوبة (بلا حركات أو عدّ المقاطع=الكلمات) مستبعدة افتراضيًا وتظهر بـ`--tiers C`.
-- **هيكل الخطة وورقة الخيارات** (`docs/منهج-التكييف-والبنك.md`): `plan_scaffold.py` يبني `plan.json` من القصيدة مع حقول فارغة و`duration_prior` استرشاديًا ولا يختار شيئًا. `plan_worksheet.py` للقراءة فقط: يعرض لكل سطر المرشحين وأثر الملاءمة والطبقات و`tokens` و`syllable_weights` التقريبية ومعاينة القفلة من `target_last_midi` إن أعطيته. يفضّل افتراضيًا المطابق طولًا وإلا يعود لذلك النوع وحده ويسجّل `exact_preference: {rhythm, contour}`؛ يعطّل التفضيل `--no-exact-preference` أو `exact_len: false`.
+- **هيكل الخطة وورقة الخيارات** (`docs/منهج-التكييف-والبنك.md`): `plan_scaffold.py` يبني `plan.json` من القصيدة مع حقول فارغة و`duration_prior` استرشاديًا ولا يختار شيئًا. `plan_worksheet.py` للقراءة فقط: يشترط موجزي القوس والموتيف (`--blueprint-brief` و`--motif-brief` أو `briefs` في المدخل) ويسجّل `briefs` في الرأس؛ `--allow-missing-briefs` للقديم/التجريبي فقط. يعرض لكل سطر المرشحين وأثر الملاءمة والطبقات و`tokens` و`syllable_weights` التقريبية ومعاينة القفلة من `target_last_midi` إن أعطيته. يفضّل افتراضيًا المطابق طولًا وإلا يعود لذلك النوع وحده ويسجّل `exact_preference: {rhythm, contour}`؛ يعطّل التفضيل `--no-exact-preference` أو `exact_len: false`.
 - **مترجم الخطة** `plan_compile.py`: أداة ميكانيكية لكتابة `work.abc` من خطة JSON. لكل سطر `line` و`section` و`lyrics` ثم إما بطاقات (`rhythm.card` و`contour.card` مع `start_midi`، و`cadence.card` مع `override_last_midi`، و`melisma.positions` لمواضع `_` على قائمة النوتات النهائية، و`entry_rest_16`)، وإما `free` بنغمات ومدد صريحة و`reason`. إن لم تذكر `entry_rest_16` يأخذ المترجم أول سكتة من بطاقة الإيقاع ثم فراغ الكنتور، والقيمة الصريحة تتقدّم وتُعلَّم `override: true`. الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تبني `w:` وتقسم المازورات وتكتب `% provenance:` من الوقائع + بيان JSON. القائمة الصريحة بجانب بطاقة تُسجّل `bank_adapted` إن كانت تكييفًا خفيفًا فقط وإلا فـ`explicit`، و`cycle` الذي يغيّر الطول `bank_adapted`. لكل سطر `source` إما `full_bank` أو `partial_bank` أو `free` مع `components` وأثر الملاءمة، وحصص `bank_rhythm_share`/`bank_pitch_share`/`bank_note_share` تُظهر كم نوتة جاءت من البنك فعلًا (قفلة 3 نوتات وحدها تجعل `bank_note_share` قريبًا من الصفر). في رأس الخطة `provenance` و`motif_returns` (مثل `[{"lines":[32,42]}]`).
 - **مدقق الأصل** `verify_provenance.py`: يعيد ترجمة الخطة ويقارن كل كتلة سطر (القسم، الأصل، الموسيقى، `w:`) بالمخرج، ويعيد `verified_share` والنِسب وحصص البنك وتفصيل المكوّنات وأثر الملاءمة وسطر `entry_rest`، ويعلّم `manual_provenance_unverified` (تعني فقط أن نص الأصل في رأس الخطة غير مفحوص آليًا). رمز 0 = مطابق، 1 = عدم تطابق، 2 = غير مقروء.
 - **الفاحص** (`docs/الفاحص-والعتبات.md`): يقبل/يرفض بنيويًا ويعطي تحذيرات رتابة. `--by-line` جدول لكل سطر و`--compare` تقرير مقارنات استرشادي بلا تحذير أو بوابة (أقسام، متوسط طبقة الذروة، افتتاحيات الأسطر المتجاورة، تكرار الموتيف، توزيع القفلات، المدة، المدى الكامل، نبر تقريبي؛ `line` فيه رقم السطر الغنائي 1..N). `range_semitones` = p95−p05، و`pitch_span_semitones` = أعلى−أدنى، و`duration_s` = المدة الاسمية.

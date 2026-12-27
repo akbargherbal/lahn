@@ -292,6 +292,16 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(len(scaffold.get('lines') or []), 2)
             self.assertEqual(scaffold['lines'][0]['section'], 'verse')
             self.assertEqual(scaffold_out.read_text(encoding='utf-8').strip(), sp.stdout.strip())
+            bp_brief = work / 'blueprint_brief.json'
+            bp_brief.write_text(json.dumps({
+                'status': 'ok',
+                'groups': [{'unit_type': 'blueprint', 'candidates': [{'id': 'bp:ref_110', 'type': 'blueprint'}]}],
+            }), encoding='utf-8')
+            motif_brief = work / 'motif_brief.json'
+            motif_brief.write_text(json.dumps({
+                'status': 'ok',
+                'groups': [{'unit_type': 'motif', 'candidates': [{'id': 'mt:01007', 'type': 'motif'}]}],
+            }), encoding='utf-8')
             ws_input = work / 'ws_input.json'
             ws_input.write_text(json.dumps({
                 'meter': '4/4', 'key': 'Bb', 'bpm': 96,
@@ -301,6 +311,8 @@ class InstallTests(unittest.TestCase):
             ws_out = work / 'worksheet.json'
             wp = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_worksheet.py'),
                                  '--input', str(ws_input), '--out', str(ws_out),
+                                 '--blueprint-brief', str(bp_brief),
+                                 '--motif-brief', str(motif_brief),
                                  '--compact', '--brief'],
                                 cwd=str(work), capture_output=True, text=True, encoding='utf-8',
                                 timeout=180, env=env)
