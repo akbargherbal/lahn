@@ -184,6 +184,180 @@ def key_is_sharp(key: str) -> bool:
     return sum(1 for v in alt.values() if v > 0) > sum(1 for v in alt.values() if v < 0)
 
 
+_SCALE_MODES = {
+    '': [0, 2, 4, 5, 7, 9, 11],
+    'maj': [0, 2, 4, 5, 7, 9, 11],
+    'major': [0, 2, 4, 5, 7, 9, 11],
+    'ajam': [0, 2, 4, 5, 7, 9, 11],
+    'عجم': [0, 2, 4, 5, 7, 9, 11],
+    'm': [0, 2, 3, 5, 7, 8, 10],
+    'min': [0, 2, 3, 5, 7, 8, 10],
+    'minor': [0, 2, 3, 5, 7, 8, 10],
+    'nahawand': [0, 2, 3, 5, 7, 8, 10],
+    'نهاوند': [0, 2, 3, 5, 7, 8, 10],
+    'hijaz': [0, 1, 4, 5, 7, 8, 10],
+    'حجاز': [0, 1, 4, 5, 7, 8, 10],
+    'kurd': [0, 1, 3, 5, 7, 8, 10],
+    'كرد': [0, 1, 3, 5, 7, 8, 10],
+}
+_KEY_TOKEN_RE = re.compile(r'^([A-Ga-g])([#b]?)$')
+
+
+def parse_key_scale(key: str | None) -> dict | None:
+    """Parse a key like D, Dm, F#m, D major, D Ajam, D Nahawand.
+
+    Returns {'key', 'tonic_pc', 'mode', 'intervals', 'pitch_classes'} or None.
+    """
+    if not key:
+        return None
+    raw = str(key).strip()
+    if not raw:
+        return None
+    parts = raw.replace('_', ' ').split()
+    tonic_tok = None
+    mode_tok = ''
+    if len(parts) == 1:
+        m = re.match(r'^([A-Ga-g])([#b]?)(m|min|minor|maj|major)?$', parts[0])
+        if not m:
+            return None
+        tonic_tok = m.group(1) + (m.group(2) or '')
+        mode_tok = (m.group(3) or '').lower()
+    elif len(parts) >= 2:
+        m = _KEY_TOKEN_RE.match(parts[0])
+        if not m:
+            return None
+        tonic_tok = m.group(1) + (m.group(2) or '')
+        mode_tok = ' '.join(parts[1:]).strip().lower()
+    if mode_tok not in _SCALE_MODES:
+        return None
+    m = _KEY_TOKEN_RE.match(tonic_tok)
+    if not m:
+        return None
+    pc = (BASE[m.group(1).upper()] + (1 if m.group(2) == '#' else -1 if m.group(2) == 'b' else 0)) % 12
+    ivs = _SCALE_MODES[mode_tok]
+    return {
+        'key': raw, 'tonic_pc': pc,
+        'mode': mode_tok or 'major',
+        'intervals': list(ivs),
+        'pitch_classes': sorted({(pc + iv) % 12 for iv in ivs}),
+    }
+
+
+def target_scale_pcs(key: str | None) -> set[int] | None:
+    info = parse_key_scale(key)
+    return set(info['pitch_classes']) if info else None
+
+
+def map_pitches_to_scale(pitches: list[int], source_key: str | None,
+                         target_key: str | None) -> tuple[list[int] | None, dict]:
+    """Map source-scale pitches to the same scale degrees in target_key.
+
+    Degree-preserving: each pitch's nearest source-scale degree is played on the
+    same degree of the target scale, keeping the octave relative to the tonic.
+    Pitches already in the source scale are never snapped.
+    """
+    src = parse_key_scale(source_key)
+    tgt = parse_key_scale(target_key)
+    base_info = {
+        'mode': 'diatonic',
+        'source_key': source_key, 'target_key': target_key,
+        'source_ok': bool(src), 'target_ok': bool(tgt),
+        'mapped_notes': 0, 'snapped_notes': 0, 'snap_details': [],
+    }
+    if not src or not tgt:
+        base_info['mode'] = 'none'
+        return None, base_info
+    out: list[int] = []
+    snapped = 0
+    details = []
+    for p in pitches:
+        p = int(p)
+        best = None
+        for di, iv in enumerate(src['intervals']):
+            # nearest pitch of this degree around p
+            k = round((p - (src['tonic_pc'] + iv)) / 12.0)
+            src_pitch = src['tonic_pc'] + 12 * int(k) + iv
+            diff = abs(src_pitch - p)
+            cand_key = (diff, src_pitch, di)
+            if best is None or cand_key < best[0]:
+                best = (cand_key, di, int(k), src_pitch)
+        _, di, k, src_pitch = best
+        target_pitch = tgt['tonic_pc'] + 12 * k + tgt['intervals'][di]
+        if src_pitch != p:
+            snapped += 1
+            details.append({'midi': p, 'snapped_to': src_pitch, 'degree': di + 1,
+                            'mapped_midi': target_pitch})
+        out.append(int(target_pitch))
+    base_info.update({
+        'mode': 'diatonic',
+        'mapped_notes': len(out),
+        'snapped_notes': snapped,
+        'snap_details': details[:20],
+    })
+    return out, base_info
+
+
+def map_steps_to_scale(steps: list[int], first_pitch: int | None = 60,
+                       source_key: str | None = None,
+                       target_key: str | None = None,
+                       anchor_midi: int | None = None) -> tuple[list[int] | None, dict]:
+    """Map a relative step sequence through source/target scale degree mapping.
+
+    Returns mapped semitone steps relative to the first mapped pitch. When
+    anchor_midi is given, the mapped pitches are shifted by whole octaves so the
+    first mapped pitch is nearest to the requested register anchor.
+    """
+    try:
+        fp = int(round(float(first_pitch))) if first_pitch is not None else 60
+    except (TypeError, ValueError):
+        fp = 60
+    src_pitches = [fp]
+    for st in steps:
+        src_pitches.append(src_pitches[-1] + int(st))
+    mapped, info = map_pitches_to_scale(src_pitches, source_key, target_key)
+    if mapped is None:
+        return None, info
+    if anchor_midi is not None:
+        try:
+            anchor = int(round(float(anchor_midi)))
+            k = int(round((anchor - mapped[0]) / 12.0))
+            if k:
+                mapped = [m + 12 * k for m in mapped]
+                info['octave_align'] = k
+        except (TypeError, ValueError):
+            pass
+    mapped_steps = [b - a for a, b in zip(mapped, mapped[1:])]
+    info['first_pitch_used'] = fp
+    info['mapped_first_pitch'] = mapped[0]
+    info['mapped_start_midi'] = mapped[0]
+    info['mapped_last_pitch'] = mapped[-1]
+    info['mapped_steps'] = mapped_steps
+    return mapped_steps, info
+
+
+def card_source_key(card: dict, refs_dir: str | Path | None = None) -> str | None:
+    """Source key of a bank card: explicit key, phrase ABC K:, or refs/ref_NNN.json."""
+    if not isinstance(card, dict):
+        return None
+    if card.get('key'):
+        return str(card['key']).strip()
+    if card.get('unit_type') == 'phrase':
+        excerpt = card.get('excerpt') or ''
+        m = re.search(r'^K:\s*(\S+)', str(excerpt), re.M)
+        if m:
+            return m.group(1).strip()
+    ref = card.get('ref')
+    if ref and refs_dir:
+        p = Path(refs_dir) / f'{ref}.json'
+        try:
+            doc = json.loads(p.read_text(encoding='utf-8'))
+            if doc.get('key'):
+                return str(doc['key']).strip()
+        except (OSError, ValueError):
+            pass
+    return None
+
+
 def meter_ticks(meter: str) -> int:
     """طول المازورة بالتكات (1/32 من النغمة الكاملة) لوزن مثل 4/4 أو 3/8."""
     a, b = meter.strip().split('/')

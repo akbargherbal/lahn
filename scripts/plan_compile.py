@@ -255,7 +255,10 @@ def _tokens_for_line(syllables: list[str], melisma_cfg, line_no: int) -> tuple[l
 
 
 def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
-                min_midi: int, max_midi: int) -> dict:
+                min_midi: int, max_midi: int,
+                header_key: str | None = None,
+                refs_dir: Path | None = None,
+                header_scale_map: str = 'chromatic') -> dict:
     if not isinstance(ldoc, dict):
         raise PlanError(f'lines[{idx}] يجب أن يكون كائنًا.')
     line_no = _int_value(ldoc.get('line', idx + 1), f'lines[{idx}].line', minimum=1)
@@ -292,6 +295,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'octave_shift': 0,
         'target_mean_midi': None,
         'override_last_midi': None,
+        'scale_map': None,
     }
 
     card_meta = {}
@@ -414,8 +418,10 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         ccard_present = ccard_id is not None and str(ccard_id).strip() != ''
         card_steps = None
         c_feat = None
+        contour_card_obj = None
         if ccard_present:
             ccard = _card(cards, str(ccard_id).strip(), 'contour', line_no)
+            contour_card_obj = ccard
             cards_used['contour'] = ccard['id']
             c_feat = ccard.get('features') or {}
             card_steps = c_feat.get('steps')
@@ -467,6 +473,35 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 components['contour'] = 'explicit'
                 contour_effect = _fit_effect(steps, steps, 'manual')
         transforms['contour_fit_effect'] = contour_effect
+        scale_mode = str(contour.get('scale_map') or header_scale_map or 'chromatic').strip().lower()
+        if scale_mode not in ('diatonic', 'chromatic', 'none'):
+            raise PlanError(f'line {line_no}: contour.scale_map يجب أن يكون diatonic أو chromatic.')
+        if explicit_steps is not None:
+            transforms['scale_map'] = {'mode': 'explicit', 'applied': False,
+                                       'note': 'explicit contour.steps are kept untouched'}
+        elif ccard_present and scale_mode == 'diatonic':
+            source_key = abclib.card_source_key(contour_card_obj or {}, refs_dir)
+            first_p = c_feat.get('first_pitch') if isinstance(c_feat, dict) else None
+            if first_p is None:
+                first_p = start_midi
+            mapped_steps, map_info = abclib.map_steps_to_scale(
+                steps, first_p, source_key, header_key, anchor_midi=start_midi)
+            if mapped_steps is not None:
+                steps = mapped_steps
+                mapped_start = map_info.get('mapped_start_midi')
+                if mapped_start is not None:
+                    start_midi = int(mapped_start)
+                map_info['applied'] = True
+                map_info['requested_start_midi'] = int(contour.get('start_midi'))
+                transforms['scale_map'] = map_info
+                transforms['mapped_start_midi'] = start_midi
+            else:
+                map_info['applied'] = False
+                transforms['scale_map'] = map_info
+        elif scale_mode == 'chromatic':
+            transforms['scale_map'] = {'mode': 'chromatic', 'applied': False}
+        elif scale_mode == 'none':
+            transforms['scale_map'] = {'mode': 'none', 'applied': False}
         if not entry_explicit:
             rf = r_feat if isinstance(r_feat, dict) else {}
             cf = c_feat if isinstance(c_feat, dict) else {}
@@ -571,6 +606,11 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 cpart += f", octave {transforms['octave_shift']:+d}"
             if transforms['target_mean_midi'] is not None:
                 cpart += f", target_mean {transforms['target_mean_midi']:g}"
+            sm = transforms.get('scale_map') or {}
+            if sm.get('applied'):
+                cpart += f", scale_map {sm.get('source_key')}→{sm.get('target_key')}"
+                if sm.get('snapped_notes'):
+                    cpart += f" (snapped {sm.get('snapped_notes')})"
             cpart += ')'
             ceff = transforms.get('contour_fit_effect') or {}
             if components['contour'] == 'bank_adapted':
@@ -681,6 +721,9 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     lines_in = plan.get('lines')
     if not isinstance(lines_in, list) or not lines_in:
         raise PlanError('lines يجب أن تكون قائمة غير فارغة.')
+    header_scale_map = str(plan.get('scale_map') or 'chromatic').strip().lower()
+    if header_scale_map not in ('diatonic', 'chromatic', 'none'):
+        raise PlanError('scale_map في رأس الخطة يجب أن يكون diatonic أو chromatic.')
 
     # Collect card IDs first so cards.jsonl is scanned once.
     needed: set[str] = set()
@@ -692,12 +735,15 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             if isinstance(obj, dict) and obj.get('card'):
                 needed.add(str(obj['card']).strip())
     bank_dir = Path(bank_dir)
+    refs_dir = bank_dir.parent / 'refs'
     cards = _load_cards(needed, bank_dir)
 
     parsed_lines = []
     seen_line_nos = set()
     for idx, ldoc in enumerate(lines_in):
-        row = _parse_line(ldoc, idx, cards, min_midi=min_midi, max_midi=max_midi)
+        row = _parse_line(ldoc, idx, cards, min_midi=min_midi, max_midi=max_midi,
+                          header_key=key, refs_dir=refs_dir,
+                          header_scale_map=header_scale_map)
         # Render with the real meter/key after parsing (parse is meter-independent).
         bars = line_helper._render_items(row['items'], meter, key)
         row['bars'] = bars
@@ -983,14 +1029,14 @@ SCHEMA = {
     'tool': 'scripts/plan_compile.py', 'version': 1,
     'description': 'Mechanical compiler: plan JSON -> work.abc + manifest; chooses nothing.',
     'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--schema'],
-    'input_top_keys': ['title', 'meter', 'key', 'bpm', 'min_midi', 'max_midi',
+    'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
                        'duration_prior', 'lines'],
     'line_keys': ['line', 'section', 'lyrics', 'role', 'rhythm', 'contour', 'cadence',
                   'melisma', 'entry_rest_16', 'free'],
     'rhythm_keys': ['card', 'template', 'durs_16', 'fit'],
     'contour_keys': ['card', 'steps', 'start_midi', 'transpose_semitones',
-                     'target_mean_midi', 'fit'],
+                     'target_mean_midi', 'fit', 'scale_map'],
     'cadence_keys': ['card', 'override_last_midi'],
     'manifest_summary_keys': ['n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',

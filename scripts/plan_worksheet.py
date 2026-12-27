@@ -242,13 +242,61 @@ def _rhythm_row(c: dict, n_notes: int, used_set: set[str]) -> dict:
 
 
 def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
-                 prev_end_midi, used_set: set[str]) -> dict:
+                 prev_end_midi, used_set: set[str], scale_cfg: dict | None = None) -> dict:
     feat = c.get('features') or {}
     steps = feat.get('steps')
     steps = list(steps) if isinstance(steps, list) else []
     required = max(0, n_notes - 1)
     mode, preview, added, removed = _fit_preview(steps, required)
-    geo = _contour_geometry(preview, min_midi, max_midi, prev_end_midi)
+    scale_cfg = scale_cfg or {}
+    scale_mode = str(scale_cfg.get('mode') or 'chromatic').strip().lower()
+    target_key = scale_cfg.get('target_key')
+    scale_info = {'mode': scale_mode, 'applied': False,
+                  'source_key': None, 'target_key': target_key}
+    mapped_preview = preview
+    scale_mode_eff = scale_mode
+    mapped_first_pitch = None
+    if scale_mode == 'diatonic':
+        src_key = abclib.card_source_key(c, scale_cfg.get('refs_dir') or (ROOT / 'refs'))
+        scale_info['source_key'] = src_key
+        first_p = feat.get('first_pitch')
+        mapped_steps, minfo = abclib.map_steps_to_scale(
+            preview, first_p if first_p is not None else 60, src_key, target_key)
+        if mapped_steps is not None:
+            mapped_preview = mapped_steps
+            mapped_first_pitch = minfo.get('mapped_first_pitch')
+            scale_info.update({
+                'mode': 'diatonic', 'applied': True,
+                'mapped_notes': minfo.get('mapped_notes'),
+                'snapped_notes': minfo.get('snapped_notes'),
+            })
+        else:
+            scale_mode_eff = 'none'
+            scale_info.update({'mode': 'none', 'applied': False,
+                               'source_ok': minfo.get('source_ok'),
+                               'target_ok': minfo.get('target_ok')})
+    geo = _contour_geometry(mapped_preview, min_midi, max_midi, prev_end_midi)
+    target_pcs = abclib.target_scale_pcs(target_key)
+    outside_est = None
+    outside_raw = None
+    if target_pcs is not None and geo.get('legal_start_range'):
+        lo, hi = geo['legal_start_range']
+        sample_start = geo.get('nearest_to_prev')
+        if sample_start is None:
+            sample_start = (lo + hi) // 2
+        mapped_sample_start = sample_start
+        if scale_info.get('applied') and mapped_first_pitch is not None:
+            k = round((sample_start - mapped_first_pitch) / 12.0)
+            mapped_sample_start = mapped_first_pitch + 12 * k
+            scale_info['mapped_start_estimate'] = mapped_sample_start
+
+        def _count_outside(start_p, sts):
+            rel = [start_p]
+            for st in sts:
+                rel.append(rel[-1] + st)
+            return sum(1 for p in rel if p % 12 not in target_pcs)
+        outside_est = _count_outside(mapped_sample_start, mapped_preview)
+        outside_raw = _count_outside(sample_start, preview)
     return {
         'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
         'score': c.get('score'),
@@ -256,6 +304,10 @@ def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
         'steps_len': len(steps), 'required_steps': required,
         'fit': _fit_obj(mode, added, removed),
         'preview_steps': preview,
+        'scale_map': scale_info,
+        'mapped_preview_steps': mapped_preview if mapped_preview != preview else None,
+        'outside_target_scale_estimate': outside_est,
+        'outside_target_scale_without_map': outside_raw,
         'fits_range': geo['fits_range'],
         'legal_start_range': geo['legal_start_range'],
         'near_prev_starts': geo['near_prev_starts'],
@@ -406,6 +458,11 @@ def _type_summary(rows: list[dict]) -> dict:
     if units:
         out['top_total_note_units_16'] = units[0]
         out['candidate_total_note_units_16'] = units
+    outs = [r.get('outside_target_scale_estimate') for r in rows
+            if isinstance(r.get('outside_target_scale_estimate'), int)]
+    if outs:
+        out['top_outside_target_scale_estimate'] = outs[0]
+        out['candidate_outside_target_scale_estimate'] = outs
     return out
 
 
@@ -501,8 +558,13 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     if not isinstance(lines_in, list) or not lines_in:
         raise WorksheetError('lines يجب أن تكون قائمة غير فارغة.')
 
+    scale_mode = str(doc.get('scale_map') or 'chromatic').strip().lower()
+    if scale_mode not in ('diatonic', 'chromatic'):
+        raise WorksheetError('scale_map يجب أن يكون diatonic أو chromatic.')
+    scale_cfg = {'mode': scale_mode, 'target_key': key,
+                 'refs_dir': ROOT / 'refs'}
     header = {
-        'meter': meter, 'key': key, 'bpm': bpm,
+        'meter': meter, 'key': key, 'scale_map': scale_mode, 'bpm': bpm,
         'min_midi': min_midi, 'max_midi': max_midi,
         'exact_len': exact_preference,
         'default_section': doc.get('default_section'),
@@ -566,7 +628,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         ]
         contour_rows = [
             _contour_row(c, p['n_notes'], min_midi, max_midi,
-                         p['prev_end_midi'], used_set)
+                         p['prev_end_midi'], used_set, scale_cfg)
             for g in (c_resp.get('groups') or []) for c in (g.get('candidates') or [])
         ]
         rhythm_rows.sort(key=lambda r: (0 if r['fit']['mode'] == 'exact' else 1,
@@ -585,7 +647,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
                 rhythm_rows.append(alt)
         if c_alt_resp is not None and any(r['fit']['mode'] == 'exact' for r in contour_rows):
             alt_rows = [_contour_row(c, p['n_notes'], min_midi, max_midi,
-                                     p['prev_end_midi'], used_set)
+                                     p['prev_end_midi'], used_set, scale_cfg)
                         for g in (c_alt_resp.get('groups') or [])
                         for c in (g.get('candidates') or [])]
             seen_ids = {r.get('id') for r in contour_rows}
@@ -648,7 +710,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'tool': 'scripts/plan_worksheet.py',
         'status': 'ok',
         'header': dict({
-            'meter': meter, 'key': key, 'bpm': bpm,
+            'meter': meter, 'key': key, 'scale_map': scale_mode, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
         }, **({'briefs': brief_info['briefs'],

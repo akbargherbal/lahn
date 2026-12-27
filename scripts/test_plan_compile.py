@@ -687,6 +687,60 @@ class PlanCompileTest(unittest.TestCase):
             self.assertIn('--bpm-table', schema['cli_flags'])
             self.assertIn('rest_share_estimate', schema['manifest_summary_keys'])
 
+    def test_scale_map_diatonic_and_opt_out(self):
+        # ref_037 is in Dm; mapping its contour onto D major must stay in D major.
+        p = base_plan()
+        p['key'] = 'D'
+        p['scale_map'] = 'diatonic'
+        for ln in p['lines']:
+            if 'contour' in ln:
+                ln['contour'].pop('cadence', None)
+                ln.pop('cadence', None)
+                ln['contour'].pop('fit', None)
+        # use one exact 8-note card line only (no cadence/free)
+        pl = {
+            'title': 'scale test', 'meter': '4/4', 'key': 'D', 'scale_map': 'diatonic',
+            'bpm': 96, 'lines': [{
+                'line': 1, 'section': 'verse',
+                'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                'rhythm': {'card': RT},
+                'contour': {'card': CT, 'start_midi': 62},
+                'entry_rest_16': 0,
+            }],
+        }
+        _, man = P.compile_plan(pl, BANK)
+        row = man['lines'][0]
+        sm = row['transforms']['scale_map']
+        self.assertTrue(sm.get('applied'))
+        self.assertEqual(sm.get('source_key'), 'Dm')
+        self.assertEqual(sm.get('target_key'), 'D')
+        pcs = abclib.target_scale_pcs('D')
+        self.assertTrue(all(p % 12 in pcs for p in row['pitches']), row['pitches'])
+        self.assertIn('scale_map Dm→D', row['provenance'])
+
+        pl['scale_map'] = 'chromatic'
+        _, man2 = P.compile_plan(pl, BANK)
+        self.assertFalse(man2['lines'][0]['transforms']['scale_map'].get('applied'))
+        self.assertNotEqual(row['pitches'], man2['lines'][0]['pitches'])
+
+        # old plans without header scale_map stay chromatic
+        pl.pop('scale_map')
+        _, man3 = P.compile_plan(pl, BANK)
+        self.assertEqual(man3['lines'][0]['transforms']['scale_map']['mode'], 'chromatic')
+        self.assertEqual(man2['lines'][0]['pitches'], man3['lines'][0]['pitches'])
+
+        # explicit contour.steps are untouched even with diatonic header
+        pl['scale_map'] = 'diatonic'
+        pl['lines'][0]['contour']['steps'] = [2, 2, 1, 2, 2, 2, 1]
+        _, man4 = P.compile_plan(pl, BANK)
+        self.assertEqual(man4['lines'][0]['transforms']['scale_map']['mode'], 'explicit')
+        self.assertEqual(man4['lines'][0]['pitches'][-1] - man4['lines'][0]['pitches'][0], 12)
+
+        # map helper falls back without source key
+        out, info = abclib.map_steps_to_scale([2, 2, 1], 60, None, 'D')
+        self.assertIsNone(out)
+        self.assertEqual(info['mode'], 'none')
+
 
 if __name__ == '__main__':
     unittest.main()

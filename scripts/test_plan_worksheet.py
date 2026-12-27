@@ -416,6 +416,23 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertTrue(all(r['tier'] == 'C' for r in rows))
         self.assertEqual(line_c['contour'], [])
 
+    def test_scale_map_preview_and_outside_estimate(self):
+        doc = base_doc()
+        doc['scale_map'] = 'diatonic'
+        rep = W.run_worksheet(doc, self.bank)
+        l1 = rep['lines'][0]
+        self.assertEqual(rep['header'].get('scale_map'), 'diatonic')
+        rows = l1['contour']
+        self.assertTrue(rows)
+        self.assertTrue(any('scale_map' in r for r in rows))
+        r0 = rows[0]
+        self.assertIn('outside_target_scale_estimate', r0)
+        self.assertIn('mapped_preview_steps', r0)
+        # old input without scale_map keeps chromatic
+        rep2 = W.run_worksheet(base_doc(), self.bank)
+        self.assertEqual(rep2['header'].get('scale_map'), 'chromatic')
+        self.assertEqual(rep2['lines'][0]['contour'][0]['scale_map']['mode'], 'chromatic')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -50,6 +50,7 @@ class PlanScaffoldTest(unittest.TestCase):
         plan = S.scaffold_from_text(POEM, meter='4/4', key='D', bpm='80', title='test')
         self.assertEqual(plan['title'], 'test')
         self.assertEqual((plan['meter'], plan['key'], plan['bpm']), ('4/4', 'D', 80))
+        self.assertEqual(plan.get('scale_map'), 'diatonic')
         self.assertEqual(plan['min_midi'], 40)
         self.assertEqual(plan['max_midi'], 96)
         self.assertEqual(len(plan['lines']), 7)
