@@ -13,6 +13,7 @@
 | `phrases.jsonl` | 9,204 | 22MB | مقتطفات 2–4 أسطر مع ABC مستقل صالح و`w:` — **وحدة أساسية منذ v0.6.0 بلا حد لكل سكور** |
 | `motifs.jsonl` | 19,348 | 37MB | موتيفات 2–5 نوتات (خطوات + مدد 1/16) المتكررة ≥2 مع سياقها |
 | `cadences.jsonl` | 3,005 | 4MB | 1,152 قفلة (آخر 3 نوتات/سطر) + 1,843 مليسما + 10 أنماط نَفَس (`unit_type`/`kind`) |
+| `cards_c.jsonl` | 54,084 | 63MB | بطاقات طبقة C إضافية من YT500 (تُقرأ تلقائيًا مع `cards.jsonl`) |
 | `cards.jsonl` | **38,547** | 50MB | **بطاقة مختصرة لكل وحدة**: نوع، مصدر/طبقة، مزايا، مقابض تكييف، مقتطف |
 | `bank_report.json` | — | — | إحصاءات البناء، فحوص المقتطفات، تعريفات الوحدات والتجميع |
 | `README.md` | — | — | هذا الملف |
@@ -42,15 +43,31 @@
 }
 ```
 
+### جدول حقول البطاقة (`cards.jsonl`)
+
+| الحقل | المعنى |
+|---|---|
+| `id` | معرّف البطاقة (انظر المعرّفات أدناه) |
+| `unit_type` | نوع الوحدة: `blueprint` / `rhythm_template` / `contour` / `phrase` / `motif` / `cadence` / `melisma` / `breath` — **هذا هو الحقل الصحيح، لا `type`** |
+| `tier` | الطبقة `A`/`B`/`C` |
+| `ref` | المرجع المصدر `ref_NNN` (أو `yt_*` لطبقة C) |
+| `source_track_id` · `pkl_row` · `lines` | أثر المصدر والصف والسطور (0-based) |
+| `lyric_group_id` | مجموعة القصيدة لتنويع المصادر (تظهر في A/C) |
+| `occurrences` · `n_refs` | عدد التكرارات وعدد المراجع (للمجمّعات) |
+| `features` | قائمة مزايا مختصرة حسب النوع (مثل `template`/`steps`/`role`/`energy`/`segments`/`n_lines`/`n_syllables`) |
+| `adaptation_handles` | مقابض التكييف المعروضة للوكيل |
+| `excerpt` | نص ABC الكامل للمقتطف `phrase` (مع `w:` وترويسة `M/L/Q/K`) أو وصف قصير لبقية الأنواع |
+| `text` · `key` · `usage_limit_per_score` | حقول إضافية تظهر في بعض البطاقات؛ `usage_limit_per_score` للتوافق القديم فقط ولا يقيّد المقتطفات منذ v0.6.0 |
+
 - **المعرّفات:** `bp:ref_NNN` (قوس)، `rt:00001…` (إيقاع، مرتّب بالتكرار تنازليًا)، `ct:ref_NNN:Lnn` (كنتور سطر 1-based)، `ref_NNN:eNN` (مقتطف — نفس معرّف `excerpts.jsonl`)، `mt:00001…` (موتيف)، `cd:00001…` (قفلة)، `ml:00001…` (مليسما)، `br:01…` (نَفَس).
-- **بطاقة `phrase`:** `excerpt` هو نص ABC الكامل (2–4 أسطر، مع `w:` وترويسة `M/L/Q/K`)، وصالح للقراءة المباشرة؛ لكن **المسموح 1–3 مقتطفات لكل سكور وبلا نسخ حرفي**.
+- **بطاقة `phrase`:** `excerpt` هو نص ABC الكامل (2–4 أسطر، مع `w:` وترويسة `M/L/Q/K`)، وصالح للقراءة المباشرة؛ **الوحدة الأساسية منذ v0.6.0 وبلا حد لكل سكور**، وكيّفها وأعد كتابة كلماتها بأمانة؛ النسخ يُفحص بعد الكتابة عبر `review.py`/`copy_guard.py` (لا حارس أثناء العمل).
 
 ## مخطط الوحدات في الملفات التفصيلية
 
 - **`blueprint`**: `n_sections`, `n_lines`, `sections[]` (نوع، دور، أسطر، كلمات/مقاطع/نوتات/مليسما، متوسط/أدنى/أعلى MIDI، مدى، شكل، rest_share، ticks، role)، `peak_line`, `peak_pitch`, `calm_line`, `calm_mean_pitch`, `breath{}` (فجوات: legato_share، وسيط 1/16 داخل/عبر الأقسام، أطول فجوة)، `features` (مزايا المرجع كاملة + `section_roles` + `line_roles` + موضعا الذروة/الهدوء). الأدوار إرشادية محسوبة (طاقة/نوع قسم) لا حقيقة شرعية.
 - **`rhythm_template`**: `features.template` = مدد نوتات المازورة (بلا سكتات) بوحدات 1/16؛ `meter`؛ `typical_rest_patterns` (مواضع/مدد السكتات داخل المازورة 1/16)؛ `offbeat_onset_share`؛ `count`؛ `n_refs`؛ `examples[]` (مازورة كاملة: MIDI النوتات، المقاطع، rest_pattern، onsets، عدد المقاطع/المليسما، الخطوط).
 - **`contour`**: `features.steps` = فروق MIDI للمتتالية (إشارة)، `shape` (flat/arch/valley/rising/falling/wave)، `net_contour`، `range_semitones`، `peak_position`، `first_pitch/last_pitch/mean_pitch/min_pitch/max_pitch`، `entry` (downbeat/offbeat) و`entry_offset_16`، `gap_before_16`، `first/last/median dur` و`last_dur_ratio`، `cadence_steps` (آخر 3)، `end_move`/`start_move`، `melisma_rate`، `energy` (تطبيع متوسط الطبقة داخل التراك 0–1)، `role`، `section_type`، و`text` أعلى الوحدة.
-- **`phrase`**: `abc` (النص الكامل)، `lines` (0-based)، `line_start/end`، `text`، `n_words/n_syllables/n_notes/n_melisma`، `key`/`meter`/`bpm`/`l_unit`، `gaps_capped` (عدد الفجوات الداخلية التي قُصّت إلى مازورة واحدة)، `role/end_role/energy`، `usage_limit_per_score: 3`، `features` (range، leap_gt4_share، net، peak_position، shape، n_barline_ties، n_unique_dur16، entry، entry_offset_16، gap_before_16، melisma_rate، role، end_role، energy، gaps_capped).
+- **`phrase`**: `abc` (النص الكامل)، `lines` (0-based)، `line_start/end`، `text`، `n_words/n_syllables/n_notes/n_melisma`، `key`/`meter`/`bpm`/`l_unit`، `gaps_capped` (عدد الفجوات الداخلية التي قُصّت إلى مازورة واحدة)، `role/end_role/energy`، `usage_limit_per_score` (توافق قديم فقط؛ لا حد للمقتطفات منذ v0.6.0)، `features` (range، leap_gt4_share، net، peak_position، shape، n_barline_ties، n_unique_dur16، entry، entry_offset_16، gap_before_16، melisma_rate، role، end_role، energy، gaps_capped).
 - **`motif`**: `examples[]` (ref، line، pos، line_notes، midi، lyrics، prev/next MIDI، role، starts/ends at line edges)، `features`: `n_notes`, `steps`, `durs16`, `range_semitones`, `net_contour`, `shape`, `has_leap_gt4`, `has_repeated_note`, `count`, `n_refs`, share البداية/النهاية على حافة السطر.
 - **`cadence`** (`kind='cadence'`): آخر 3 نوتات لكل سطر؛ `steps`, `durs16`, `final_dur16`, `end_move`, `shape`, `example_final_long_share` (حصة الأمثلة التي مدة نوتتها الأخيرة ≥ 1.5× وسيط السطر)، `example_melisma_end_share`، `example_roles`، `examples[]`.
 - **`melisma`** (`kind='melisma'`): مقطع + كل نوتاته الزائدة (≥2 نوتة للمقطع)؛ `position` (initial/internal/final)، `steps`, `durs16`, `shape`, `range_semitones`, `net_contour`، `examples[]` (المقطع، كلماته، سياقه).
@@ -79,7 +96,7 @@
 | قوس | إعادة توزيع الأسطر على الأقسام، إزاحة الذروة/الهدوء، تعديل السكتات بين الأقسام، تغيير نوع الأقسام مع حفظ القوس |
 | قالب إيقاع | إزاحة الدخول، دمج/تقسيم نوتة، ربط عبر المازورة، توسيع/تقليص لعدد مقاطع مختلف، إعادة ترتيب داخل القالب |
 | كنتور | نقل الطبقة ±، عكس/قلب القفزات، تبديل القفلة والنوتة الأطول، إزاحة الدخول، إعادة توزيع المقاطع |
-| مقتطف | تغيير الطبقة/المفتاح وإعادة توزيع المقاطع، تعديل الأطراف والربطات، إدخال/إخراج مليسما، تبديل القفلة؛ **1–3/سكور ولا نسخ حرفي** |
+| مقتطف | تغيير الطبقة/المفتاح وإعادة توزيع المقاطع، تعديل الأطراف والربطات، إدخال/إخراج مليسما، تبديل القفلة؛ **الوحدة الأساسية بلا حد/سكور، والنسخ يُفحص بعد الكتابة** |
 | موتيف | نقل الطبقة/الأوكتاف، تغيير الإيقاع، تبديل الخاتمة أو خطوة، إعادة الإدخال في قسم آخر متغيّرًا |
 | قفلة | تبديل الدرجة الأخيرة، إطالة/تقصير الأخيرة، تحويلها لمليسما أو العكس، إضافة/إزالة ربط |
 | مليسما | تبديل المقطع الحامل، تقصير/تمديد، تغيير الاتجاه، تقسيمها أو ربطها |

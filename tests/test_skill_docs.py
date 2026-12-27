@@ -118,7 +118,7 @@ class SkillDocsTest(unittest.TestCase):
         for phrase in ["blueprint_brief.json", "motif_brief.json",
                        "--lines", "--summary", "fallback_alternative", "rest_share_estimate",
                        "--bpm-table", "bulk_cycle_fit", "fit_cycle_counts", "0.176",
-                       "total_ticks_32", "سكربتًا يعيد اختيار/بناء كل الأسطر",
+                       "total_ticks_32", "لا تكتب سكربتًا يختار بطاقة/نغمة",
                        "duration_far_from_prior", "trailing_padding_share",
                        "trailing_padding_high", "candidate_total_note_units_16",
                        "`full_bank` وسم أصل"]:
@@ -241,6 +241,16 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("ملخص اختيار", method)
         self.assertIn("trim`/`tile` معاينات ورقة فقط", method)
         self.assertIn("LAHN_BANK_CACHE", method)
+        bank = (BASE / "bank" / "README.md").read_text(encoding="utf-8")
+        for phrase in ("unit_type", "لا `type`", "حقول البطاقة", "بلا حد لكل سكور"):
+            with self.subTest(bank_phrase=phrase):
+                self.assertIn(phrase, bank)
+        for stale in ("1–3 مقتطفات لكل سكور", "usage_limit_per_score: 3", "1–3/سكور"):
+            with self.subTest(bank_stale=stale):
+                self.assertNotIn(stale, bank)
+        for phrase in ("unit_type", "سكربتات مساعدة", "مساعد ميكانيكي", "في الخطة:** `strict`"):
+            with self.subTest(skill_v080=phrase):
+                self.assertIn(phrase, skill)
         self.assertNotIn("شرط التنويع: لا يسيطر قالب واحد", method)
         self.assertIn("التكرار داخل السكور مطلوب", method)
         retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
