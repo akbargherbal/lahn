@@ -1,6 +1,6 @@
 # فهرس الوثائق
 
-**الإصدار الحالي:** v0.6.0 (2026-12-27) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.6.0.md`.
+**الإصدار الحالي:** v0.7.0 (2026-12-27) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.7.0.md`.
 **البداية السريعة للوكيل:** اقرأ `docs/skill-philosophy.md` أولًا (الميزان غير الرسمي والأهداف)، ثم `SKILL.md` (المصدر التشغيلي الوحيد).
 **قاعدة بقاء الوثائق طازجة:** كل إصدار يحدّث سطر الإصدار الحالي هنا وفي `README.md`، ويضيف خطته إلى الأرشيف، ويحذف النص القديم بدل ترك نسختين، وتتحقق اختبارات `tests/test_skill_docs.py` من الإصدار والروابط والعبارات القديمة.
 
@@ -48,5 +48,6 @@
 ## تقارير التحقيق
 
 - `reports/v031_handoff.zip` — **تحقيق شامل لجلسة lahn v0.3.1 (2026-12-27)**: حزمة موثقة (الجلسة الخام، التحليل الرخيص، تقارير `SA1`–`SA4`، `final_report.md`، `deviations.json`، `open_questions.md`، وتوزيع النماذج حسب الجهد). كلفت كثيرًا (62 استدعاءً، ~560s، ~307KB مخرجات أدوات، ذروة سياق 170k) وتُحفظ مرجعًا لأي تحسين لاحق للمهارة.
-- `reports/v060_findings/expected_path_v0.6.0.md` — ورقة المسار المتوقع لجلستي v0.6.0 (كُتبت قبل فتحهما) لخط أساس v0.8.0.
-- `reports/v060_handoff.zip` — **حزمة المنسّق لرصد جلستي v0.6.0 على جهاز آخر** (مثل `reports/v050_handoff.zip`) وفيها `v060_handoff_A.zip` و`v060_handoff_B.zip` منفصلتان تمامًا: كل مجموعة وكلاء ترى جلسة واحدة فقط ولا تعرف الأخرى؛ لكل حزمة جلستها ومخرجاتها والتقرير الرخيص الحتمي وفحص مخرجاتها وخطة SA1–SA4/HP1–HP8 (تفكير عالٍ: DeepSeek V4.1 Flash المجاني من OpenCode؛ متوسط: NVIDIA super). بعد اكتمال المجموعتين تُقارن التقارير المستقلة لتحديد النمط مقابل الصدفة.
+- `reports/v050_findings/` — تقارير رصد جلسة v0.5.0 (SA1–SA4، `final_report.md`، `deviations.json`، `open_questions.md`).
+- `reports/v060_findings/` — **خط أساس v0.6.0 لتقليل تكلفة v0.8.0**: فيه `reports/v060_findings/expected_path_v0.6.0.md` (كُتبت قبل فتح الجلستين)، `reports/v060_findings/outputs_check.md`، وتقرير الدمج `reports/v060_findings/final_report.md`، و`reports/v060_findings/deviations.json`، و`reports/v060_findings/v080_candidates.md`، و`reports/v060_findings/open_questions.md`، وتقارير المجموعتين المستقلتين كاملتين في `reports/v060_findings/group_A/` و`reports/v060_findings/group_B/`. كل مجموعة رأت جلسة واحدة فقط؛ الأنماط المتكررة في الجلستين موسومة `both` وما ظهر في واحدة `single`.
+- `reports/v060_handoff.zip` — **حزمة المنسّق لرصد جلستي v0.6.0 على جهاز آخر** (مثل `reports/v050_handoff.zip`) وفيها `reports/v060_handoff_A.zip` و`reports/v060_handoff_B.zip` منفصلتان تمامًا: كل مجموعة وكلاء ترى جلسة واحدة فقط ولا تعرف الأخرى؛ لكل حزمة جلستها ومخرجاتها والتقرير الرخيص الحتمي وفحص مخرجاتها وخطة SA1–SA4/HP1–HP8 (تفكير عالٍ: DeepSeek V4.1 Flash المجاني من OpenCode؛ متوسط: NVIDIA super). اكتمل التحقيق المستقل للمجموعتين ودُمجت النتائج في `reports/v060_findings/`.

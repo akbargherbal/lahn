@@ -1,6 +1,6 @@
 # Progress — v0.7.0
 
-- **Last item:** W3g: split VM handoff into two fully isolated per-session packages (`v060_handoff_A.zip`, `v060_handoff_B.zip`) inside orchestrator `v060_handoff.zip`; fixed session_strip script-invocation counting
-- **Next item:** export this session and run two independent investigations on VM; return merged findings; then archive into `reports/v060_findings/` and release W6
-- **Suite:** session_strip 3, docs 12 green; package self-tests pass for A and B
-- **Open questions:** each group sees one session only; no comparison until both independent reports are complete
+- **Last item:** W3/W6: independent two-group monitoring of the two v0.6.0 trials completed and merged into `reports/v060_findings/` (`group_A/`, `group_B/`, merged report/deviations/candidates/open questions); version/docs/changelog/decisions/plan updated; release tagged and merged into `main`.
+- **Next item:** owner reviews v0.8.0 candidates (priority `both` patterns); no code or musical-workflow changes until v0.8.0 plan is approved and measured before/after.
+- **Suite:** `tests` 30 OK; `scripts` 106 OK (1 skipped).
+- **Open questions:** repeated patterns are a two-session same-model pattern (`both`), single-session items are coincidences pending evidence; v0.8.0 estimates need a new run on the same model/input.

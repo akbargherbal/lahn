@@ -1,7 +1,7 @@
 # Implementation Plan — v0.7.0: checkpoint, philosophy, trace log, and docs housekeeping
 
 **Date:** 2026-12-27
-**Status:** approved
+**Status:** released
 **Base:** `main` at `77f2ab6`; version 0.6.0
 **Source:** owner trial review of v0.6.0 (two sessions, score 7.5–8/10) and owner request for v0.7.0 (2026-12-27)
 **One sentence:** Freeze v0.6.0 as the quality checkpoint, make `docs/skill-philosophy.md` required reading, add a cheap automatic tool/script trace strip, record the two v0.6.0 trials, and remove documentation rot — without changing the musical workflow.
@@ -166,17 +166,17 @@ W0 is baseline and branch. The last one is release and merges the release branch
 
 ## 8. Definition of done
 
-- [ ] v0.6.0 checkpoint recorded (DECISIONS/philosophy) and guarded by `tests/test_checkpoint_v060.py`.
-- [ ] `docs/skill-philosophy.md` is required reading in `AGENTS.md` and `SKILL.md`, and shipped by `install.sh`.
-- [ ] A normal skill run leaves `.lahn/tool_trace.jsonl` + readable `.lahn/tool_trace.md`; no extra model call/flag needed; tests green.
-- [ ] `tools/session_strip.py` converts exported session JSON to cheap strip/timeline/summary; guide updated.
-- [ ] Both v0.6.0 sessions recorded in `reports/v060_findings/` using the monitoring guide and owner exports; raw sessions not committed.
-- [ ] `README.md`, `docs/README.md`, and active docs updated for current state; docs link/version/stale tests green; fresh read done.
-- [ ] Full suite green; version/changelog/decisions/README/plan archive updated; release branch merged into `main`, pushed, `v0.7.0` tag points at release commit; `PROGRESS.md` current.
+- [x] v0.6.0 checkpoint recorded (DECISIONS/philosophy) and guarded by `tests/test_checkpoint_v060.py`.
+- [x] `docs/skill-philosophy.md` is required reading in `AGENTS.md` and `SKILL.md`, and shipped by `install.sh`.
+- [x] A normal skill run leaves `.lahn/tool_trace.jsonl` + readable `.lahn/tool_trace.md`; no extra model call/flag needed; tests green.
+- [x] `tools/session_strip.py` converts exported session JSON to cheap strip/timeline/summary; guide updated.
+- [x] Both v0.6.0 sessions recorded in `reports/v060_findings/` using the monitoring guide and owner exports; raw sessions not committed.
+- [x] `README.md`, `docs/README.md`, and active docs updated for current state; docs link/version/stale tests green; fresh read done.
+- [x] Full suite green; version/changelog/decisions/README/plan archive updated; release branch merged into `main`, pushed, `v0.7.0` tag points at release commit; `PROGRESS.md` current.
 
 ## 9. Decision rows
 
-Add these to `docs/DECISIONS.md` at release.
+These rows are recorded in `docs/DECISIONS.md` (the independent two-group monitoring decision is also recorded there).
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|

@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.7.0 — 2026-12-27
+
+Housekeeping, documentation, and observability only. The musical workflow, thresholds, gates, bank data, and export contract are unchanged from v0.6.0, which is recorded as the quality checkpoint and guarded by a regression test.
+
+### Checkpoint and required philosophy
+- `AGENTS.md`: added required reading of `docs/skill-philosophy.md` every session and the v0.6.0 checkpoint rule (owner trial 7.5–8/10; do not weaken phrase-first/scale-map/gate behavior without evidence and owner approval).
+- `SKILL.md`, `install.sh`, `tests/test_skill_docs.py`, `tests/test_install.py`: skill sessions are told to read the philosophy, and a fresh install ships it.
+- New `tests/test_checkpoint_v060.py`: pins diatonic `scale_map`, `design_order`, phrase provenance, default warning-free compile/verify, structural-only `--gate`, production `review.py`, optional briefs, and `plan_assemble` required choices.
+- `docs/DECISIONS.md` and `docs/skill-philosophy.md`: checkpoint and philosophy decisions recorded.
+
+### Cheap trace and offline session strip
+- New `scripts/tool_trace.py`: zero-token local trace in `.lahn/tool_trace.jsonl` plus readable `.lahn/tool_trace.md`, auto-started by `plan_scaffold.py --out`; runtime CLI scripts append name, short args, duration, and exit code without changing behavior or music.
+- New `tools/session_strip.py`: deterministic extractor for exported OpenCode session JSON (summary, timeline, tool calls, strip) with no model calls; counts real script invocations separately from help/schema/mentions and reports inline Python heredocs.
+- `.lahn/` is ignored; `scripts/test_tool_trace.py` and `tests/test_session_strip.py` cover trace logging, error exits, scaffold creation, and bounded extraction.
+
+### Documentation housekeeping
+- Rewrote `README.md` and cleaned active docs (`docs/خطة-تصدير-YuE2-والتحقق.md`, `docs/المكتبي-والاسترجاع.md`, `docs/منهج-التكييف-والبنك.md`, `docs/data-inventory.md`, `docs/دليل-رصد-الجلسات.md`, `docs/مثال-كامل.md`) to remove stale phrases and contradictions.
+- `docs/README.md` now indexes current docs, archive plans through v0.7.0, findings reports, and reports; `tests/test_skill_docs.py` checks version sync, index links, and stale phrases.
+
+### v0.6.0 trial baseline (two isolated groups)
+- Built isolated handoff packages (`reports/v060_handoff.zip` containing `reports/v060_handoff_A.zip` and `reports/v060_handoff_B.zip`) so each investigation group sees one session only.
+- Recorded both independent reports and their post-completion merge in `reports/v060_findings/` (`group_A/`, `group_B/`, `final_report.md`, `deviations.json`, `v080_candidates.md`, `open_questions.md`) with `both`/`single` pattern tags; raw session exports stay out of git.
+- Baseline headline: both sessions passed all gates in order with no warning chasing; both exceeded the call/output budget (A: 55 calls, 229,722 tool-output chars, peak 169,935 with compaction; B: 34 calls, 239,047 chars, peak 156,846). Repeated patterns (`both`): worksheet summary/detail gap and large inspection prints, full doc reads in S0, inline scripts/rule ambiguity, silent `plan_compile`, retry friction in `plan_assemble`, and worksheet/retrieve load time. Single-session observations are tagged `single`; v0.8.0 candidates are proposals only, not implemented here.
+
+### Tests
+- `python3 -m unittest discover -s tests -p 'test_*.py'` = **30 tests OK** (install 9, docs 12, session_strip 3, checkpoint 6); `python3 -m unittest discover -s scripts -p 'test_*.py'` = **106 tests OK (1 skipped)**.
+
 ## v0.6.0 — 2026-12-27
 
 Makes the full phrase card the main bank unit, maps bank notes into the plan scale, and moves musical warnings, copy checking, and cross-score variety out of the agent loop. No new thresholds, no changed threshold values, no automatic selector/melisma generator, and no bank data rebuild.
