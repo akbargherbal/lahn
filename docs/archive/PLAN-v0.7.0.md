@@ -87,15 +87,16 @@ W0 is baseline and branch. The last one is release and merges the release branch
 **Tests:** scaffold creates trace log + self event; subsequent script logs and updates strip; no-log script run creates nothing; error exit still logs; `strip`/`summary` output stable; session_strip extracts synthetic session with tool calls/exit codes/totals and leaves raw session untouched; install includes `tool_trace.py`; existing suites green (update scaffold exact-file test for `.lahn`).
 **Done when:** a normal scaffold→retrieve→compile→check run leaves a readable `.lahn/tool_trace.md` with all calls and exits; exported session JSON produces a cheap strip; tests green.
 
-### W3 — Record the two v0.6.0 trial sessions (P1)
+### W3 — Full baseline monitoring of the two v0.6.0 trial sessions (P1)
 
-**Files:** `reports/v060_findings/` (`README.md`, `final_report.md`, per-session `session_A_summary.json`/`timeline.md`/`strip.md`, `open_questions.md`), `docs/README.md`, `README.md`, `CHANGELOG.md`
+**Files:** `reports/v060_findings/` (`expected_path_v0.6.0.md`, `README.md`, `cheap_report.md`, per-session `analysis_A/`/`analysis_B/` outputs, `deviations.json`, `SA*.md` when subagents are used, `final_report.md`, `open_questions.md`), `docs/README.md`, `README.md`, `CHANGELOG.md`
 **Change:**
-- Inputs: two session exports supplied by the owner in `local_workspace/v060/` (raw session JSON; optional output zips). Do not search other machines or upload raw sessions.
-- Follow `docs/دليل-رصد-الجلسات.md`: identify each session's model/variant, input poem, outputs; run `tools/session_strip.py` deterministically; build a compact per-session comparison of tool calls/scripts, exits, token/wall/tool-time cost, context peak/compaction, and stage order S0–S8; list observations vs inferences; separately note musical output facts only from saved files if supplied.
-- Write `reports/v060_findings/final_report.md` (≤200 lines, Arabic like prior findings): what both sessions used, what worked, what cost time/tokens, what remains unknown, and concrete inputs for the next cost-focused release. Use subagents only if a specific decision point remains unexplained after deterministic extraction.
-**Tests:** scripts exit 0 and numbers cross-check against session totals; no raw session in git; docs point to findings.
-**Done when:** both sessions documented with command/tool table and limits; no claim beyond exports.
+- Inputs: two session exports supplied by the owner in `local_workspace/v060/` (raw session JSON; optional output zips and skill snapshot). Do not search other machines or upload raw sessions.
+- Follow **الطريقة الثانية: التحقيق الشامل** in `docs/دليل-رصد-الجلسات.md`, treating v0.6.0 as the baseline for v0.8.0: expected path was written before opening sessions (step 0, tracked now); collect sessions/outputs; deterministic extraction with `tools/session_strip.py` and optional parser; cheap report first (totals, context curve, S0–S8 table, script/command counts, repeat counts, candidate deviations); bounded decision-point tracing with `slice.py`/bounded prompts (subagents only where a hot message needs explanation, each ≤150 lines, every claim with `seq` and observation vs inference); deviations JSON with cost, cause (`skill`/`tool`/`agent`/`harness`), proposed edit, confidence; final report ≤200 lines + `open_questions.md`.
+- The final report must state the v0.6.0 baseline numbers (tool calls, wall/tool time, tokens new/cached, output/reasoning, tool output chars, context peak/compaction if any, per-stage S0–S8), compare them with the expected path and with v0.3.1/v0.5.0 where relevant, and translate the remaining cost drivers into candidate v0.8.0 fixes with evidence. No fix is implemented here; owner approves diagnosis before v0.8.0 plan.
+- Use subagents only if a specific decision point remains unexplained after deterministic extraction; prefer deterministic output when the question is just counting/routing. Keep raw sessions out of git; track only sanitized reports.
+**Tests:** `tools/session_strip.py` exits 0 for both sessions and numbers cross-check against session totals; every deviation has `seq` evidence; no raw session or output zip committed (unless sanitized and owner-approved); docs point to findings.
+**Done when:** both v0.6.0 sessions fully monitored per guide with baseline + deviations + open questions ready for v0.8.0 planning; no claim beyond exports.
 
 ### W4 — Docs housekeeping and rot removal (P1)
 
