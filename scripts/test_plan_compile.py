@@ -871,6 +871,45 @@ class PlanCompileTest(unittest.TestCase):
             P.compile_plan(pl, BANK)
         self.assertIn('phrase', str(ctx.exception))
 
+        # Partial phrase message names card, required segments, and lines.
+        pl = self.phrase_plan()
+        pl['lines'] = pl['lines'][:1]
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        msg = str(ctx.exception)
+        for piece in ('ref_001:e01', '[0, 1]', 'الأسطر: [1]', 'أضف المقاطع الناقصة'):
+            self.assertIn(piece, msg)
+
+    def test_actionable_error_messages_and_fit_contract(self):
+        # Out-of-range start_midi shows card, requested start, and legal range.
+        pl = base_plan()
+        pl['lines'] = [pl['lines'][0]]
+        pl['lines'][0]['contour'] = {'card': CT, 'start_midi': 20}
+        pl['lines'][0].pop('cadence', None)
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        msg = str(ctx.exception)
+        for piece in ('خارج المدى', CT, 'start_midi المطلوب 20', 'المدى الصالح لـstart_midi'):
+            self.assertIn(piece, msg)
+
+        # Explicit contour steps length error names required/actual, card, and options.
+        pl = base_plan()
+        pl['lines'] = [pl['lines'][0]]
+        pl['lines'][0]['contour'] = {'card': CT, 'start_midi': 60, 'steps': [1, 2, 3]}
+        pl['lines'][0].pop('cadence', None)
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        msg = str(ctx.exception)
+        for piece in ('contour.steps', '(3)', '(7)', CT, 'trim/tile', 'fit="cycle"'):
+            self.assertIn(piece, msg)
+
+        # trim/tile stay preview-only: explicit fit values are strict/cycle.
+        with self.assertRaises(P.PlanError) as ctx:
+            P._fit_list([1, 2], 3, 'trim', 'contour.steps', 9)
+        msg = str(ctx.exception)
+        for piece in ("fit='trim'", 'strict', 'cycle', 'trim/tile'):
+            self.assertIn(piece, msg)
+
 
 if __name__ == '__main__':
     unittest.main()

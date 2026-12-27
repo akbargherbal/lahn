@@ -137,6 +137,34 @@ class PlanAssembleTest(unittest.TestCase):
             self.assertEqual(cp_schema.returncode, 0, cp_schema.stderr)
             schema = json.loads(cp_schema.stdout)
             self.assertIn('--choices', schema['cli_flags'])
+            self.assertEqual(schema.get('fit_values'), ['strict', 'cycle'])
+            self.assertEqual(schema.get('preview_only_fit_modes'), ['trim', 'tile'])
+
+    def test_actionable_errors_for_fit_and_midi_range(self):
+        ch = {'lines': [{
+            'line': 1,
+            'rhythm': {'card': 'rt:00003'},
+            'contour': {'card': 'ct:ref_037:L01', 'start_midi': 60, 'fit': 'trim'},
+            'entry_rest_16': 0,
+        }]}
+        with self.assertRaises(A.AssembleError) as ctx:
+            A.assemble_plan(_base(), ch, BANK, lines_filter={1})
+        msg = str(ctx.exception)
+        for piece in ("fit='trim'", 'line 1', 'strict', 'cycle', 'trim/tile'):
+            self.assertIn(piece, msg)
+
+        ch = {'lines': [{
+            'line': 1,
+            'rhythm': {'card': 'rt:00003'},
+            'contour': {'card': 'ct:ref_037:L01', 'start_midi': 20},
+            'entry_rest_16': 0,
+        }]}
+        with self.assertRaises(A.AssembleError) as ctx:
+            A.assemble_plan(_base(), ch, BANK, lines_filter={1})
+        msg = str(ctx.exception)
+        for piece in ('خارج المدى', 'start_midi المطلوب 20', 'المدى الصالح لـstart_midi',
+                      'ct:ref_037:L01'):
+            self.assertIn(piece, msg)
 
 
 if __name__ == '__main__':

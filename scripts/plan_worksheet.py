@@ -979,6 +979,8 @@ SCHEMA = {
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence', 'phrase'],
     'candidate_fit_modes': ['exact', 'trim', 'tile'],
+    'plan_fit_values': ['strict', 'cycle'],
+    'preview_only_fit_modes': ['trim', 'tile'],
     'summary_type_keys': ['n', 'top_id', 'top_mode', 'top_score', 'candidate_ids',
                           'candidate_total_note_units_16', 'fallback_alternative_id'],
     'choice_summary': {

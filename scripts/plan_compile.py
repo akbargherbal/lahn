@@ -138,9 +138,15 @@ def _fit_list(src: list, target_len: int, fit: str, label: str, line_no: int) ->
     if fit == 'cycle':
         reps = (target_len + len(src) - 1) // len(src)
         return (list(src) * reps)[:target_len]
+    if fit not in ('strict', 'cycle'):
+        raise PlanError(
+            f'line {line_no}: fit={fit!r} غير مدعوم لـ{label}. القيم المقبولة في الخطة: '
+            f'strict (افتراضي، يتطلب طولًا مطابقًا) أو cycle (تكرار/قصّ ميكانيكي)؛ '
+            f'trim/tile معاينات ورقة فقط. اكتب {label} صريحة بطول {target_len} أو استعمل fit="cycle".')
     raise PlanError(
         f'line {line_no}: طول {label} ({len(src)}) لا يساوي المطلوب ({target_len}). '
-        f'عدّل مواضع المليسما/البطاقة أو اضبط fit="cycle" صراحةً.')
+        f'الخيارات: مرّر {label} صريحة بطول {target_len}، أو fit="cycle" (تكرار/قصّ ميكانيكي)، '
+        f'أو اختر بطاقة/سطرًا بطول مناسب. trim/tile معاينات ورقة فقط ولا تُقبل في الخطة.')
 
 
 LIGHT_ADAPT_MAX_SHARE = 1.0 / 3.0
@@ -345,6 +351,9 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
     }
 
     card_meta = {}
+    start_midi = None
+    source_kind = 'free'
+    source_card_id = None
     if is_free:
         free = ldoc.get('free')
         if not isinstance(free, dict):
@@ -384,10 +393,12 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         pcard = _card(cards, str(cid).strip(), 'phrase', line_no)
         seg_idx = _int_value(phrase.get('segment', 0), f'line {line_no}: phrase.segment', minimum=0)
         segs = _phrase_segments(pcard)
+        source_kind = 'phrase'
+        source_card_id = pcard['id']
         if seg_idx >= len(segs):
             raise PlanError(
                 f'line {line_no}: phrase.segment {seg_idx} خارج نطاق البطاقة {pcard["id"]} '
-                f'({len(segs)} مقاطع).')
+                f'({len(segs)} مقاطع؛ المتاح 0..{len(segs) - 1}).')
         seg = segs[seg_idx]
         if seg['n_notes'] != n_notes:
             raise PlanError(
@@ -558,7 +569,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if len(explicit_durs) != n_notes:
                 raise PlanError(
                     f'line {line_no}: طول rhythm.durs_16/template ({len(explicit_durs)}) '
-                    f'لا يساوي المطلوب ({n_notes}). عدّل القائمة صراحةً أو استعمل fit="cycle" مع بطاقة فقط.')
+                    f'لا يساوي المطلوب ({n_notes}). عدّل القائمة لتطابق {n_notes} أو استعمل '
+                    f'fit="cycle" مع بطاقة فقط؛ trim/tile معاينات ورقة فقط.')
             durs_16 = [_int_value(d, f'line {line_no}: rhythm duration', minimum=1)
                        for d in explicit_durs]
             if rcard_present:
@@ -597,6 +609,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         transforms['rhythm_fit_effect'] = rhythm_effect
 
         # Contour (steps in semitones)
+        source_kind = 'contour'
         if 'start_midi' not in contour or contour.get('start_midi') is None:
             raise PlanError(f'line {line_no}: contour.start_midi مطلوب؛ الأداة لا تختر الطبقة.')
         start_midi = _int_value(contour['start_midi'], f'line {line_no}: contour.start_midi')
@@ -604,6 +617,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         transforms['contour_fit'] = contour_fit
         ccard_id = contour.get('card')
         ccard_present = ccard_id is not None and str(ccard_id).strip() != ''
+        source_card_id = str(ccard_id).strip() if ccard_present else None
         card_steps = None
         c_feat = None
         contour_card_obj = None
@@ -621,9 +635,11 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if not isinstance(explicit_steps, list):
                 raise PlanError(f'line {line_no}: contour.steps يجب أن تكون قائمة.')
             if len(explicit_steps) != required_steps:
+                cid_txt = f' للبطاقة {source_card_id}' if source_card_id else ''
                 raise PlanError(
                     f'line {line_no}: طول contour.steps ({len(explicit_steps)}) '
-                    f'لا يساوي المطلوب ({required_steps}). عدّل القائمة صراحةً أو استعمل fit="cycle" مع بطاقة فقط.')
+                    f'لا يساوي المطلوب ({required_steps}){cid_txt}. عدّل القائمة لتطابق '
+                    f'{required_steps} أو استعمل fit="cycle" مع بطاقة فقط؛ trim/tile معاينات ورقة فقط.')
             steps = [_int_value(s, f'line {line_no}: contour step') for s in explicit_steps]
             if ccard_present:
                 if card_steps is not None and list(card_steps) == steps:
@@ -833,8 +849,23 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         raise PlanError(f'line {line_no}: عدم تطابق داخلي بين النغمات/المدد/الرموز.')
     for i, p in enumerate(pitches):
         if not (min_midi <= p <= max_midi):
-            raise PlanError(
-                f'line {line_no}: النغمة {i + 1} MIDI {p} خارج المدى {min_midi}–{max_midi}.')
+            msg = f'line {line_no}: النغمة {i + 1} MIDI {p} خارج المدى {min_midi}–{max_midi}'
+            if source_card_id:
+                msg += f' (بطاقة {source_kind} {source_card_id})'
+            if start_midi is not None:
+                sm = transforms.get('scale_map') if isinstance(transforms.get('scale_map'), dict) else {}
+                req_start = sm.get('requested_start_midi')
+                shown_start = req_start if req_start is not None else start_midi
+                msg += f'؛ start_midi المطلوب {shown_start}'
+                if shown_start != start_midi:
+                    msg += f' (المحوّل {start_midi})'
+                if pitches:
+                    lo = start_midi + (min_midi - min(pitches))
+                    hi = start_midi + (max_midi - max(pitches))
+                    if lo <= hi:
+                        msg += f'؛ المدى الصالح لـstart_midi تقريبًا {lo}–{hi}'
+            msg += '. عدّل start_midi أو الطبقة/الإزاحة.'
+            raise PlanError(msg)
     for i, d in enumerate(durs_16):
         if d <= 0:
             raise PlanError(f'line {line_no}: المدة {i + 1} يجب أن تكون > 0.')
@@ -960,18 +991,21 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         total = items[0][3]
         idxs = [it[0] for it in items]
         segs_used = [it[2] for it in items]
-        if len(items) != total or sorted(segs_used) != list(range(total)):
-            raise PlanError(
-                f'بطاقة المقتطف {pcid} تحتاج كل مقاطعها ({total}) في أسطر متتالية؛ '
-                f'المستعمل: {sorted(segs_used)} على {len(items)} أسطر.')
-        if max(idxs) - min(idxs) + 1 != len(idxs) or segs_used != list(range(total)):
-            raise PlanError(
-                f'بطاقة المقتطف {pcid}: يجب استعمال المقاطع بالترتيب 0..{total - 1} '
-                f'في أسطر خطة متتالية.')
         lines_here = [it[1] for it in items]
+        required = list(range(total))
+        if len(items) != total or sorted(segs_used) != required:
+            raise PlanError(
+                f'بطاقة المقتطف {pcid} ({total} مقاطع) تحتاج كل مقاطعها {required} في أسطر متتالية؛ '
+                f'المستعمل: {sorted(segs_used)} على {len(items)} أسطر (أرقام الأسطر: {lines_here}). '
+                f'أضف المقاطع الناقصة أو احذف البطاقة كاملة.')
+        if max(idxs) - min(idxs) + 1 != len(idxs) or segs_used != required:
+            raise PlanError(
+                f'بطاقة المقتطف {pcid} ({total} مقاطع): يجب استعمال المقاطع بالترتيب '
+                f'{required} في أسطر خطة متتالية؛ وجدت المقاطع {segs_used} على الأسطر {lines_here}.')
         if lines_here != list(range(lines_here[0], lines_here[0] + total)):
             raise PlanError(
-                f'بطاقة المقتطف {pcid}: أرقام الأسطر يجب أن تكون متتالية؛ وجدت {lines_here}.')
+                f'بطاقة المقتطف {pcid} ({total} مقاطع): أرقام الأسطر يجب أن تكون متتالية؛ '
+                f'وجدت {lines_here} والمطلوب مثل {list(range(lines_here[0], lines_here[0] + total))}.')
 
     # Structured motif-return provenance: generated from compiled facts so it cannot go stale.
     raw_motif = plan.get('motif_returns')
@@ -1277,6 +1311,8 @@ SCHEMA = {
     'warnings': ['bulk_cycle_fit', 'duration_far_from_prior', 'trailing_padding_high'],
     'review_flag': '--review restores advisory warnings; default output has warnings=[]',
     'summary_behavior': 'when --out writes work.abc, print a short JSON summary; without --out stdout stays pure ABC',
+    'fit_values': ['strict', 'cycle'],
+    'preview_only_fit_modes': ['trim', 'tile'],
     'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
 }
 

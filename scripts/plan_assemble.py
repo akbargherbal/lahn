@@ -236,6 +236,16 @@ def assemble_plan(base_plan: dict, choices: dict, bank_dir: Path | str, *,
         lno = int(ln.get('line', idx + 1))
         if lno not in updated_lines:
             continue
+        for field in ('rhythm', 'contour'):
+            obj = ln.get(field)
+            if isinstance(obj, dict) and obj.get('fit') is not None:
+                fit = str(obj.get('fit'))
+                if fit not in ('strict', 'cycle'):
+                    raise AssembleError(
+                        f"line {lno}: fit={fit!r} غير مدعوم في {field}. القيم المقبولة في الخطة: "
+                        f"strict (افتراضي، طول مطابق) أو cycle (تكرار/قصّ ميكانيكي)؛ "
+                        f"trim/tile معاينات ورقة فقط. اكتب {field}.steps/template صريحة بالطول "
+                        f"المطلوب أو استعمل fit=\"cycle\".")
         try:
             PC._parse_line(ln, idx, cards, min_midi=int(min_midi), max_midi=int(max_midi),
                            header_key=key, refs_dir=refs_dir,
@@ -269,6 +279,8 @@ SCHEMA = {
                      'key', 'scale_map', 'bpm', 'meter', 'design_order'],
     'line_keys': ['line', 'phrase', 'rhythm', 'contour', 'cadence', 'free',
                   'melisma', 'entry_rest_16', 'start_rest_16'],
+    'fit_values': ['strict', 'cycle'],
+    'preview_only_fit_modes': ['trim', 'tile'],
     'exit_codes': {'0': 'ok', '1': 'invalid choices/plan', '2': 'unreadable input/bank'},
 }
 

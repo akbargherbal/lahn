@@ -295,6 +295,9 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertIn('--schema', schema['cli_flags'])
             self.assertIn('briefs', schema['input_header_keys'])
             self.assertIn('--lines', schema['cli_flags'])
+            self.assertIn('phrase', schema['line_keys'])
+            self.assertEqual(schema.get('plan_fit_values'), ['strict', 'cycle'])
+            self.assertEqual(schema.get('preview_only_fit_modes'), ['trim', 'tile'])
 
     def test_briefs_are_optional_and_recorded_when_passed(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_briefs_', dir='/tmp/opencode') as tmp:
