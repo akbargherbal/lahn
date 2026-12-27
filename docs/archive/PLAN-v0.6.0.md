@@ -1,7 +1,7 @@
 # Implementation Plan — v0.6.0: phrase-first material, scale-aware notes, and review outside the agent loop
 
 **Date:** 2026-12-27
-**Status:** draft
+**Status:** implemented and released in v0.6.0
 **Base:** `main` at `6dcdcf3`; version 0.6.0 (from 0.5.0)
 **Source:** `local_workspace/v050/verification_of_claude_hypotheses.md`, `reports/v050_findings/`, and `docs/skill-philosophy.md` (owner discussion 2026-12-27)
 **One sentence:** Make the bank's working passages (phrase cards) usable end-to-end, map bank notes into the target scale, and move musical warnings, copy checking, and cross-score variety out of the agent's work loop so the agent chooses and adapts instead of chasing numbers.

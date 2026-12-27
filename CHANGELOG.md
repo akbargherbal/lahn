@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.6.0 — 2026-12-27
+
+Makes the full phrase card the main bank unit, maps bank notes into the plan scale, and moves musical warnings, copy checking, and cross-score variety out of the agent loop. No new thresholds, no changed threshold values, no automatic selector/melisma generator, and no bank data rebuild.
+
+### Phrase-first material and scale-aware notes
+- `scripts/plan_compile.py`: plan lines accept `phrase: {card, segment, start_midi, scale_map?, notes?/steps?/durs_16?}`. Phrase ABC segments supply notes and durations together; all segments of a card must be used in order on consecutive plan lines; poem lyrics and `melisma.positions` must match the segment note count. Provenance reports `components.phrase` (`bank`/`bank_adapted`/`explicit`), `phrase_card`, `phrase_segment`, `phrase_fit_effect`, `phrase_lines`/`phrase_line_share`, and `bank_*_share`. Light duration/step adaptations stay `bank_adapted`.
+- `scripts/abclib.py`: `parse_key_scale`, `target_scale_pcs`, `map_pitches_to_scale`, `map_steps_to_scale` (degree-preserving mapping with octave alignment), and `card_source_key` (phrase ABC `K:` or `refs/ref_NNN.json`). New plans get `scale_map: "diatonic"` from `plan_scaffold.py`; plans without the field keep chromatic for replay; `scale_map: "chromatic"` opts out; explicit notes/steps stay untouched.
+- `scripts/plan_worksheet.py`: returns `phrase` candidates per line with segments, per-segment note/syllable counts, source key and `feasible_for_line_segments`; contour rows carry `scale_map`, `mapped_preview_steps`, and `outside_target_scale_estimate`/`outside_target_scale_without_map`; summary includes phrase candidate ids and outside-scale estimates.
+- `scripts/retrieve.py` and `bank/README.md`: lift the 0–3 phrase-per-score cap (`PHRASE_LIMIT_PER_SCORE = None`); responses carry `used_phrase_count` and no `phrase_budget` blocking; phrase cards remain readable from the installed compact bank.
+
+### Structural gate and production review
+- `scripts/plan_compile.py` and `scripts/verify_provenance.py`: default output has `warnings: []`; `--review` restores the advisory codes (`bulk_cycle_fit`, `duration_far_from_prior`, `trailing_padding_high`). Exit codes and summary metrics unchanged.
+- `scripts/check.py --gate`: agent-facing structural gate returning `status`, `exit_code`, `blocking_errors`, `structural_errors`, `n_bars`, `duration_s` with no warnings, `by_line`, `comparison`, or `maqam_note`; exit codes 0/1/2 unchanged.
+- New production-line `scripts/review.py`: one JSON report with full `check.py` report for `work.abc` (and optional `score.abc`+sidecar), `--by-line`/`--compare`, `copy_guard` on `work.abc` with 1-based lyric line numbers, optional `--plan` advisory warnings, and optional `--ledger` usage record; default exit 0, `--fail-on-copy` exit 1 on copy match.
+- `scripts/copy_guard.py`: matches now include `line` (1-based) beside `line_index`.
+
+### Worksheet and plan-writing mechanics
+- `scripts/plan_worksheet.py`: blueprint/motif briefs are optional (recorded when passed, recorded as `briefs_missing`/`briefs_invalid` info when bad, never fail); `--brief` keeps compact choice fields (`template`, `preview_durs_16`, `preview_steps`, `mapped_preview_steps`, `steps`, legal/end ranges) bounded to 24 items; `design_order` is echoed in header and summary.
+- New `scripts/plan_assemble.py`: merges explicit agent choices into a numbered plan atomically, validates cards/fields with compiler helpers, accepts `--lines` for anchor-first work, rejects missing musical values, unknown cards and poem-lyric edits; chooses nothing.
+- `scripts/plan_scaffold.py`: writes `scale_map: "diatonic"`, `design_order` (climax line then calm line then rest; new `--climax-line`/`--calm-line` flags), and `plan.climax_line`/`plan.calm_line` when given.
+- `install.sh`: adds `scripts/plan_assemble.py` to the runtime allowlist (`review.py` stays production-line only).
+
+### Skill, docs, and philosophy alignment
+- `SKILL.md` rewritten as one instruction set: phrase cards first, scale_map, optional briefs, `plan_assemble.py`, `check.py --gate`, `review.py` outside the agent loop; removed mandatory briefs, 0–3 phrase cap, duration/padding warning-fix loop, pre-export `--compare` loop, and in-song variety rule; inside-score repetition explicitly allowed; cross-score variety and copy checking owned by the production line.
+- Docs aligned: `docs/منهج-التكييف-والبنك.md`, `docs/المكتبي-والاسترجاع.md`, `docs/الفاحص-والعتبات.md`, `docs/خطة-تصدير-YuE2-والتحقق.md`, `docs/مثال-كامل.md`, `docs/data-inventory.md` (fixed the false "no automated copy check since v0.2.2" line), `docs/README.md`, `README.md`, `tests/test_skill_docs.py`.
+
+### Tests and replay
+- All 20 suites green: check PASS, phase4b PASS, retrieve 71/71 + 25 CLI, yue2 52/52, plan_compile 22, plan_worksheet 19, verify_provenance 9, plan_scaffold 6, plan_assemble 4, review 5, copy_guard 5, skill_docs 10, install 9, other suites green.
+- Local replay of v0.5.0 session outputs in `/tmp/opencode` (not committed): old plan without `scale_map` compiles byte-identically to saved `work.abc`, default manifest/verify warnings empty, `check.py --gate` exit 0, `review.py` on `work.abc` flags the 2 copy near-matches (lines 38/42 vs ref_051/ref_037), and a new scaffold+phrase smoke test on a 4-line poem returns phrase candidates for all lines.
+
 ## v0.5.0 — 2026-12-27
 
 Catches short/empty scores before export while keeping the mechanical-only rule: no automatic selector/melisma generator, no blocking gate, no change to existing warning thresholds, and no bank change.
