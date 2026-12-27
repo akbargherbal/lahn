@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.8.0 — 2026-12-27
+
+Quality-first cost reduction: make the choice material readable without calculation, speed up the mechanical bank tools, and clarify their contracts. The musical workflow, bank data, thresholds, gates, export contract, manual choice, and v0.6.0 checkpoint behavior are unchanged; C7–C9 single-session candidates are deferred.
+
+### Readable choice summary (C1)
+- `scripts/plan_worksheet.py`: `--summary --brief` now prints a bounded structured text choice view (hard cap 24,000 chars; A/B 44-line replays 23,666/23,934 chars). Each line shows candidate counts, a shortlist row per type with the decision fields (phrase segments/feasibility/source/role/energy plus short first-segment preview; rhythm/contour/cadence fit/length/range/validity), and compact `+` IDs of the remaining returned candidates. `--summary` alone and `--brief` alone keep their prior shapes; `--out` still writes the full worksheet unchanged. No choice/ranking is made.
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`: quick path uses `--out worksheet.json --summary --brief`; `SCHEMA.line_keys` now includes `phrase`.
+
+### Bank/source caching and fast scoring (C2)
+- `scripts/retrieve.py`: optional fingerprinted on-disk `Bank` index cache (default `~/.cache/lahn`, `LAHN_CACHE_DIR` override, `LAHN_BANK_CACHE=0` disable, atomic write, corrupt/stale fallback, small banks untouched unless cache dir is explicit); fast numeric scoring paths for phrase/contour/rhythm/cadence with full reasons recomputed only for the displayed shortlist; tier-check and repeat-query caches. Outputs stay identical.
+- `scripts/abclib.py`: `card_source_key` ref-JSON cache keyed by path + mtime + size; `clear_source_key_cache()` helper. `scripts/test_plan_worksheet.py` adds cache roundtrip/invalidation/corruption/disable and fast-vs-full scorer equality tests.
+- Local replay timing: pre-W2 B worksheet run 20.87 s; post-W2 15.57–16.81 s on the same machine (indicative, hardware-dependent); no session token claim.
+
+### Compile summary and fit/error contracts (C4/C5)
+- `scripts/plan_compile.py`: accepts `--compact`; when `--out` writes `work.abc` (with or without `--manifest`) prints a short JSON summary (A/B 397/413 chars) with line counts, shares, BPM, nominal duration, rest/padding metrics, and default-empty warning codes; `--review` keeps advisory codes only. Without `--out` stdout remains pure ABC. No default duration-range alert; `work.abc` and `manifest.json` unchanged.
+- `scripts/plan_compile.py` + `scripts/plan_assemble.py`: actionable errors include line, card/type, required vs actual length, valid `start_midi` range, requested value, required phrase segments/lines, and accepted `fit` values. Contract documented: plan `fit` is `strict` (default) or `cycle`; `trim`/`tile` remain worksheet preview labels only. Schemas list `fit_values`/`preview_only_fit_modes`; validation pass/fail rules are unchanged.
+
+### Skill, docs, and bank fields (C3/C6)
+- `SKILL.md`: quick-reference section for bank card fields (`unit_type`, not `type`), plan fields, and schemas; clarified mechanical-helper examples (small format/count/check helper writing long output to a file; forbidden choosing/generating choices/plan/melisma) without a blanket Python ban or agent print cap; fit/summary/compile guidance aligned.
+- `bank/README.md`: added `cards.jsonl` field table (`unit_type`, `tier`, `ref`, `features`, `excerpt`, etc.), added `cards_c.jsonl` row, and removed stale phrase-cap text.
+- `docs/المكتبي-والاسترجاع.md`, `docs/منهج-التكييف-والبنك.md`: cache/CLI/contract notes and updated retrieve test count.
+
+### Validation and tests
+- `reports/v080_validation.md`: deterministic replay on saved v0.6.0 artifacts — full `worksheet.json` equal for A/B, compiled `work.abc` byte-identical and manifests equal; choice summary caps and compile summaries recorded. No raw sessions committed.
+- `tests`: **30 OK**; `scripts`: **114 OK**; retrieve script: **71/71 + 25 CLI PASS**.
+
 ## v0.7.0 — 2026-12-27
 
 Housekeeping, documentation, and observability only. The musical workflow, thresholds, gates, bank data, and export contract are unchanged from v0.6.0, which is recorded as the quality checkpoint and guarded by a regression test.

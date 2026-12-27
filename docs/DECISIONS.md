@@ -72,3 +72,11 @@
 | 2026-12-27 | Record the two v0.6.0 trial sessions from owner-supplied exports in `reports/v060_findings/` using deterministic extraction first and the monitoring guide; raw sessions stay out of git. | accepted by owner |
 | 2026-12-27 | Monitor the two v0.6.0 trials with two fully isolated agent groups on a separate machine; each group sees one session only, uses the high/medium model split, and writes its own report before any comparison; merge with `both`/`single` pattern tags. | accepted by owner |
 | 2026-12-27 | v0.7.0 is docs/housekeeping/observability only: no change to the musical workflow, thresholds, gates, bank, or export contract; cost reduction is the next release's goal. | accepted by owner |
+| 2026-12-27 | v0.8.0 is quality-first cost reduction: change only tool interfaces, tool speed, and documentation clarity; preserve v0.6.0 workflow/checkpoint, bank, thresholds, gates, export, and manual choice. | accepted by owner |
+| 2026-12-27 | Add a bounded structured `--summary --brief` worksheet choice view; full worksheet and candidate sets/order unchanged; no hidden ranking or automatic choice. | accepted by owner |
+| 2026-12-27 | Cache the parsed bank index and source-key metadata by file fingerprint with atomic fallback and opt-out; outputs must remain identical. | accepted by owner |
+| 2026-12-27 | `plan_compile` accepts `--compact` and prints a short summary when writing files; stdout ABC remains pure without `--out`; default warnings stay empty. | accepted by owner |
+| 2026-12-27 | Keep plan/compile `fit` at strict/cycle only; `trim`/`tile` remain worksheet preview labels; improve assemble/compile error messages without relaxing validation. | accepted by owner |
+| 2026-12-27 | Clarify script boundary/bank fields/schema and shorten SKILL quick path without adding “do not read docs”, blanket script ban, or agent print cap. | accepted by owner |
+| 2026-12-27 | Defer C7–C9 single-session candidates; keep copy checking, cross-score variety, and advisory warnings outside the agent loop; do not make `full_bank`/44 coverage a target. | accepted by owner |
+| 2026-12-27 | Validate with deterministic replay and preservation tests; do not claim session token/time savings until an owner trial on another VM with the updated checklist. | accepted by owner |

@@ -1,7 +1,7 @@
 # فهرس الوثائق
 
-**الإصدار الحالي:** v0.7.0 (2026-12-27) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.7.0.md`.
-**البداية السريعة للوكيل:** اقرأ `docs/skill-philosophy.md` أولًا (الميزان غير الرسمي والأهداف)، ثم `SKILL.md` (المصدر التشغيلي الوحيد).
+**الإصدار الحالي:** v0.8.0 (2026-12-27) — التفاصيل في `CHANGELOG.md` و`docs/archive/PLAN-v0.8.0.md`.
+**البداية السريعة للوكيل:** اقرأ `docs/skill-philosophy.md` أولًا (الميزان غير الرسمي والأهداف)، ثم `SKILL.md` (المصدر التشغيلي الوحيد)؛ ولرصد جلسة بقائمة الفلسفة استعمل `docs/قائمة-فحص-الفلسفة.md`.
 **قاعدة بقاء الوثائق طازجة:** كل إصدار يحدّث سطر الإصدار الحالي هنا وفي `README.md`، ويضيف خطته إلى الأرشيف، ويحذف النص القديم بدل ترك نسختين، وتتحقق اختبارات `tests/test_skill_docs.py` من الإصدار والروابط والعبارات القديمة.
 
 ## الوثائق الأساسية السارية
@@ -52,3 +52,4 @@
 - `reports/v050_findings/` — تقارير رصد جلسة v0.5.0 (SA1–SA4، `final_report.md`، `deviations.json`، `open_questions.md`).
 - `reports/v060_findings/` — **خط أساس v0.6.0 لتقليل تكلفة v0.8.0**: فيه `reports/v060_findings/expected_path_v0.6.0.md` (كُتبت قبل فتح الجلستين)، `reports/v060_findings/outputs_check.md`، وتقرير الدمج `reports/v060_findings/final_report.md`، و`reports/v060_findings/deviations.json`، و`reports/v060_findings/v080_candidates.md`، و`reports/v060_findings/philosophy_checklist_review.md` (تعبئة قائمة فحص الفلسفة وترتيب الإصلاحات بميزانها)، و`reports/v060_findings/open_questions.md`، وتقارير المجموعتين المستقلتين كاملتين في `reports/v060_findings/group_A/` و`reports/v060_findings/group_B/`. كل مجموعة رأت جلسة واحدة فقط؛ الأنماط المتكررة في الجلستين موسومة `both` وما ظهر في واحدة `single`.
 - `reports/v060_handoff.zip` — **حزمة المنسّق لرصد جلستي v0.6.0 على جهاز آخر** (مثل `reports/v050_handoff.zip`) وفيها `reports/v060_handoff_A.zip` و`reports/v060_handoff_B.zip` منفصلتان تمامًا: كل مجموعة وكلاء ترى جلسة واحدة فقط ولا تعرف الأخرى؛ لكل حزمة جلستها ومخرجاتها والتقرير الرخيص الحتمي وفحص مخرجاتها وخطة SA1–SA4/HP1–HP8 (تفكير عالٍ: DeepSeek V4.1 Flash المجاني من OpenCode؛ متوسط: NVIDIA super). اكتمل التحقيق المستقل للمجموعتين ودُمجت النتائج في `reports/v060_findings/`.
+- `reports/v080_validation.md` — **تحقق v0.8.0:** إعادة تشغيل حتمية على مخارج جلستي v0.6.0 المحفوظة (تساوي `worksheet.json` الكامل، تطابق `work.abc`/manifest بالبايت، أحجام ملخص الاختيار/compile، قياسات زمن استرشادية، وحدود عدم ادعاء توفير الجلسة قبل تجربة المالك).

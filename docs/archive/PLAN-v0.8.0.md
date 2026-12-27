@@ -1,7 +1,7 @@
 # Implementation Plan — v0.8.0: readable choice material, faster tools, and clearer mechanical contracts
 
 **Date:** 2026-12-27
-**Status:** approved
+**Status:** released
 **Base:** `main` at `5f8d5a8`; version 0.7.0
 **Source:** `docs/skill-philosophy.md`, `docs/قائمة-فحص-الفلسفة.md`, `reports/v060_findings/philosophy_checklist_review.md`, `reports/v060_findings/v080_candidates.md`, `reports/v060_findings/final_report.md`
 **One sentence:** Reduce wasted session cost by making the bank material readable without arithmetic, speeding up the mechanical bank tools, and clarifying their contracts — while keeping the v0.6.0 musical workflow, manual choice, gates, and export contract unchanged.
