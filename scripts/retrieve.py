@@ -62,7 +62,7 @@ VERSION = 1
 UNIT_TYPES = ('blueprint', 'rhythm_template', 'contour', 'phrase', 'motif', 'cadence', 'melisma', 'breath')
 TOP_MIN, TOP_MAX, TOP_DEFAULT = 3, 5, 4
 POOL_TOP_MIN, POOL_TOP_MAX = 6, 12
-PHRASE_LIMIT_PER_SCORE = 3
+PHRASE_LIMIT_PER_SCORE = None  # v0.6.0: phrase cards are the main unit; no per-score cap
 
 # سياسة الطبقات: A أساس الكل؛ B يوسّع؛ C مفردات/خلايا ولا يدخل الأقواس/العتبات.
 ALLOWED_TIERS = {
@@ -1523,13 +1523,9 @@ class Librarian:
             'candidates': [],
         }
         if unit_type == 'phrase':
+            # v0.6.0: no per-score phrase cap; phrases are the main plan unit.
             used_cnt = len(used_info['phrase_ids'])
-            remaining = max(0, PHRASE_LIMIT_PER_SCORE - used_cnt)
-            group['phrase_budget'] = {'limit': PHRASE_LIMIT_PER_SCORE, 'used': used_cnt, 'remaining': remaining}
-            if remaining <= 0:
-                group['note'] = (f"بلغ السكور حد المقتطفات ({PHRASE_LIMIT_PER_SCORE}/{PHRASE_LIMIT_PER_SCORE}). "
-                                 "لا تُرجع بطاقات مقتطف؛ استخدم rhythm_template/contour/motif بدلًا منها.")
-                return group
+            group['used_phrase_count'] = used_cnt
         pool = []
         order = 0
         for c in self.bank.by_type.get(unit_type, []):
@@ -1585,15 +1581,7 @@ class Librarian:
         if len(out) < top:
             group['note'] = f'المتاح بعد الشروط {len(out)} بطاقات فقط (المطلوب {top}).'
         if unit_type == 'phrase':
-            rem = group['phrase_budget']['remaining']
-            if rem == 1:
-                extra = "المتبقي للسكور مقتطف واحد فقط — اختر واحدًا ولا تستعمله حرفيًا."
-                group['note'] = (group.get('note', '') + ' ' + extra).strip()
-            elif rem == 2:
-                extra = "المتبقي للسكور مقتطفان — اختر منهما بما يكفي (الحد 3) ولا تستعملهما حرفيًا."
-                group['note'] = (group.get('note', '') + ' ' + extra).strip()
-            if need.get('_line_with_include'):
-                group['note'] = (group.get('note', '') + ' المقتطف اختياري ضمن طلب السطر.').strip()
+            group['note'] = (group.get('note', '') + ' المقتطف وحدة أساسية: كيّفه وأعد كتابة كلماته بأمانة، والنسخ يُفحص بعد الكتابة.').strip()
         return group
 
     def _public_card(self, c, p, unit_type, need) -> dict:
@@ -1675,10 +1663,6 @@ class Librarian:
             return self._retrieve_repair(n, used_info, notes, top_override=top_override)
         if req == 'line':
             include = list(n.get('include') or [])
-            # المقتطف إن بلغ الحد لا يحجز خانة؛ البقية تُرتّب كما هي
-            if 'phrase' in include and used_cnt >= PHRASE_LIMIT_PER_SCORE:
-                include = [x for x in include if x != 'phrase']
-                notes.append('طلب السطر تضمّن مقتطفًا لكن حد المقتطفات الثلاثة مكتمل؛ استُبدل بالقالب/الكنتور.')
             extras = include[:max(0, top - 2)]
             quotas: Counter = Counter()
             if extras:
@@ -1707,13 +1691,7 @@ class Librarian:
                 g['role_in_request'] = 'أساسي' if ut in ('rhythm_template', 'contour') else 'إضافة'
                 result_groups.append(g)
             if 'phrase' in extras:
-                # ضمان وجود budget معلومة حتى لو أُفرغت
-                pass
-            elif used_cnt >= PHRASE_LIMIT_PER_SCORE:
-                notes.append(f"حد المقتطفات مكتمل ({used_cnt}/{PHRASE_LIMIT_PER_SCORE})؛ لا مقتطفات في هذا الطلب.")
-            # ملاحظة budget المقتطفات في طلب السطر
-            if used_cnt and used_cnt < PHRASE_LIMIT_PER_SCORE:
-                notes.append(f"مستعمل من المقتطفات: {used_cnt}/{PHRASE_LIMIT_PER_SCORE}؛ المتبقي {PHRASE_LIMIT_PER_SCORE - used_cnt}.")
+                notes.append('المقتطف وحدة أساسية ضمن طلب السطر؛ كيّفه وأعد صياغة كلماته.')
         else:
             g = self.group(req, n, top, used_info)
             result_groups.append(g)
@@ -1874,7 +1852,7 @@ class Librarian:
                 'max_cards_per_request': '3–5 بطاقات لكل سؤال (مجموع الرد ≤ top في line وrepair معًا)',
                 'index': 'بالمزايا فقط: دور، طاقة، إيقاع، كنتور، مقاطع، مدخل، قفلة — لا مقام ولا mood',
                 'tiers': 'الأقواس A فقط؛ B/C حسب سياسة النوع؛ المقتطف C لا يُقبل إلا بكلمات موثوقة',
-                'phrase_limit_per_score': PHRASE_LIMIT_PER_SCORE,
+                'phrase_limit_per_score': PHRASE_LIMIT_PER_SCORE,  # None = بلا حد منذ v0.6.0
                 'reuse': 'عقوبة للبطاقة/القالب/المصدر المستعمل + تنويع داخل الاستجابة (مصدر/قصيدة/قالب)',
             },
             'notes': notes,

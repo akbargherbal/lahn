@@ -209,8 +209,9 @@ def main(argv=None) -> int:
 
     r_phrase = base_results['phrase']
     ph_cs = r_phrase['groups'][0]['candidates']
-    ph_budget = r_phrase['groups'][0].get('phrase_budget') or {}
-    add('retrieve_phrase_budget_field', ph_budget == {'limit': 3, 'used': 0, 'remaining': 3},
+    ph_budget = r_phrase['groups'][0].get('phrase_budget')
+    add('retrieve_phrase_no_budget_cap', ph_budget is None
+        and r_phrase['groups'][0].get('used_phrase_count') == 0,
         budget=ph_budget)
     # المقتطفات C المعطوبة (بلا حركات أو عدّ المقاطع=الكلمات) لا تُرجع افتراضيًا وتظهر بـtiers=C
     def _broken_c(c):
@@ -378,31 +379,28 @@ def main(argv=None) -> int:
     else:
         add('penalty_used_card_flag', False, reason='no other card from same ref')
 
-    # حد المقتطفات 3 لكل سكور
+    # v0.6.0: المقتطف وحدة أساسية بلا حد لكل سكور
     phrase_ids = [c['id'] for c in bank.by_type['phrase'][:3]]
     r_ph_full = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'used': phrase_ids})
     g_full = r_ph_full['groups'][0]
-    add('phrase_cap_full',
-        r_ph_full['n_candidates'] == 0 and (g_full.get('phrase_budget') or {}).get('remaining') == 0
-        and 'حد المقتطفات' in (g_full.get('note') or ''),
-        budget=g_full.get('phrase_budget'), note=g_full.get('note'))
+    add('phrase_no_cap_after_three_used',
+        r_ph_full['n_candidates'] > 0 and g_full.get('phrase_budget') is None
+        and g_full.get('used_phrase_count', 0) >= 3,
+        n=r_ph_full['n_candidates'], note=g_full.get('note'))
 
     r_ph_one = lib.retrieve({'type': 'phrase', 'role': 'verse', 'n_syllables': 12, 'used': [phrase_ids[0]]})
     g_one = r_ph_one['groups'][0]
-    one_ok = (r_ph_one['n_candidates'] == 4 and phrase_ids[0] not in _ids(r_ph_one)
-              and (g_one.get('phrase_budget') or {}).get('remaining') == 2
-              and 'مقتطفان' in (g_one.get('note') or ''))
-    add('phrase_cap_one_used', one_ok, budget=g_one.get('phrase_budget'), note=g_one.get('note'))
+    one_ok = (r_ph_one['n_candidates'] > 0 and phrase_ids[0] not in _ids(r_ph_one)
+              and g_one.get('phrase_budget') is None)
+    add('phrase_one_used_still_returns', one_ok, n=r_ph_one['n_candidates'], note=g_one.get('note'))
 
-    # طلب line مع مقتطف والمقتطفات مكتملة → يُستبعد المقتطف وتبقى البقية
+    # طلب line مع مقتطف يستعمل used ولا يحذف المقتطف
     r_line_full = lib.retrieve({'type': 'line', 'role': 'verse', 'n_syllables': 11, 'energy': 0.5,
                                 'include': ['phrase', 'motif'], 'used': phrase_ids, 'top': 4})
     lf_types = [g['unit_type'] for g in r_line_full['groups']]
-    lf_ok = ('phrase' not in lf_types and 'motif' in lf_types
-             and r_line_full['n_candidates'] == 4
-             and all(c['unit_type'] != 'phrase' for g in r_line_full['groups'] for c in g['candidates'])
-             and any('حد المقتطفات' in n for n in r_line_full['notes']))
-    add('line_respects_phrase_cap', lf_ok, groups=lf_types, n=r_line_full['n_candidates'], notes=r_line_full['notes'])
+    lf_ok = ('phrase' in lf_types and 'motif' in lf_types
+             and any(c['unit_type'] == 'phrase' for g in r_line_full['groups'] for c in g['candidates']))
+    add('line_includes_phrase_without_cap', lf_ok, groups=lf_types, n=r_line_full['n_candidates'], notes=r_line_full['notes'])
 
     # ------------------------------------------------------------------
     # 4) سياسة الطبقات (دالة + بنك مصغّر)

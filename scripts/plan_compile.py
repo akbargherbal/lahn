@@ -254,6 +254,46 @@ def _tokens_for_line(syllables: list[str], melisma_cfg, line_no: int) -> tuple[l
     return tokens, sorted(positions), n_notes
 
 
+_PHRASE_SEGMENT_CACHE: dict[str, list[dict]] = {}
+
+
+def _phrase_segments(card: dict) -> list[dict]:
+    cid = str(card.get('id') or '')
+    if cid in _PHRASE_SEGMENT_CACHE:
+        return _PHRASE_SEGMENT_CACHE[cid]
+    excerpt = card.get('excerpt') or card.get('abc')
+    if not isinstance(excerpt, str) or not excerpt.strip():
+        raise PlanError(f'بطاقة المقتطف {cid} بلا excerpt/abc.')
+    try:
+        parsed = abclib.read_abc(excerpt, strict=True, require_lyrics=True)
+    except Exception as exc:  # noqa: BLE001
+        raise PlanError(f'تعذّر قراءة مقتطف البطاقة {cid}: {exc}') from exc
+    if not parsed.get('ok'):
+        raise PlanError(f'مقتطف البطاقة {cid} غير صالح: {parsed.get("errors")}')
+    events = parsed.get('events') or []
+    groups = parsed.get('lyric_groups') or []
+    segs = []
+    for g in groups:
+        a, b = int(g.get('event_start', 0)), int(g.get('event_end', 0))
+        evs = events[a:b]
+        if not evs:
+            raise PlanError(f'مقتطف البطاقة {cid}: مقطع فارغ.')
+        pitches = [int(e['midi']) for e in evs]
+        durs = [max(1, int(round(float(e['dur']) / 2.0))) for e in evs]
+        segs.append({
+            'idx': len(segs),
+            'pitches': pitches,
+            'durs_16': durs,
+            'n_notes': len(pitches),
+            'source_tokens': [str(t) for t in (g.get('tokens') or [])],
+            'source_key': abclib.card_source_key(card, None),
+        })
+    if not segs:
+        raise PlanError(f'مقتطف البطاقة {cid} بلا مقاطع غنائية.')
+    _PHRASE_SEGMENT_CACHE[cid] = segs
+    return segs
+
+
 def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 min_midi: int, max_midi: int,
                 header_key: str | None = None,
@@ -274,12 +314,15 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
     tokens, melisma_positions, n_notes = _tokens_for_line(syllables, ldoc.get('melisma'), line_no)
 
     is_free = 'free' in ldoc and ldoc.get('free') is not None
+    is_phrase = ldoc.get('phrase') is not None
     bank_fields = [k for k in ('rhythm', 'contour', 'cadence') if ldoc.get(k) is not None]
+    if is_phrase and (is_free or bank_fields):
+        raise PlanError(f'line {line_no}: لا تجمع phrase مع free أو {bank_fields}; اختر مصدرًا واحدًا.')
     if is_free and bank_fields:
         raise PlanError(f'line {line_no}: لا تجمع free مع {bank_fields}; اختر مصدرًا واحدًا.')
-    if not is_free and not bank_fields:
+    if not is_free and not is_phrase and not bank_fields:
         raise PlanError(
-            f'line {line_no}: لا مصدر لحني. أعطِ rhythm/contour/cadence أو free مع notes وreason.')
+            f'line {line_no}: لا مصدر لحني. أعطِ phrase أو rhythm/contour/cadence أو free مع notes وreason.')
 
     cards_used: dict[str, str | None] = {'rhythm': None, 'contour': None, 'cadence': None}
     components: dict[str, str] = {'rhythm': 'none', 'contour': 'none', 'cadence': 'none'}
@@ -296,6 +339,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'target_mean_midi': None,
         'override_last_midi': None,
         'scale_map': None,
+        'phrase_fit_effect': None,
+        'phrase_segment': None,
     }
 
     card_meta = {}
@@ -327,6 +372,148 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         provenance = f'line {line_no}: free — reason: {reason}'
         free_reason = reason
         entry_rest_16 = 0
+    elif is_phrase:
+        free_reason = None
+        phrase = ldoc.get('phrase')
+        if not isinstance(phrase, dict):
+            raise PlanError(f'line {line_no}: phrase يجب أن يكون كائنًا فيه card وsegment وstart_midi.')
+        cid = phrase.get('card')
+        if not cid:
+            raise PlanError(f'line {line_no}: phrase.card مطلوب.')
+        pcard = _card(cards, str(cid).strip(), 'phrase', line_no)
+        seg_idx = _int_value(phrase.get('segment', 0), f'line {line_no}: phrase.segment', minimum=0)
+        segs = _phrase_segments(pcard)
+        if seg_idx >= len(segs):
+            raise PlanError(
+                f'line {line_no}: phrase.segment {seg_idx} خارج نطاق البطاقة {pcard["id"]} '
+                f'({len(segs)} مقاطع).')
+        seg = segs[seg_idx]
+        if seg['n_notes'] != n_notes:
+            raise PlanError(
+                f'line {line_no}: عدد نوتات المقطع {seg_idx} من {pcard["id"]} هو {seg["n_notes"]} '
+                f'لكن السطر يحتاج {n_notes} (المقاطع {len(syllables)} + المليسما {len(melisma_positions)}). '
+                f'اضبط melisma.positions أو استعمل مصدرًا آخر.')
+        if 'start_midi' not in phrase or phrase.get('start_midi') is None:
+            raise PlanError(f'line {line_no}: phrase.start_midi مطلوب؛ الأداة لا تختر الطبقة.')
+        start_midi = _int_value(phrase['start_midi'], f'line {line_no}: phrase.start_midi')
+        cards_used['phrase'] = pcard['id']
+        transforms['phrase_segment'] = seg_idx
+        transforms['phrase_segments_total'] = len(segs)
+        transforms['phrase_card'] = pcard['id']
+        # entry rest
+        entry_explicit = ('entry_rest_16' in ldoc) or ('start_rest_16' in ldoc)
+        entry_req = ldoc.get('entry_rest_16', ldoc.get('start_rest_16', 0))
+        entry_rest_16 = _int_value(entry_req, f'line {line_no}: entry_rest_16', minimum=0)
+        entry_detail = {
+            'value': entry_rest_16,
+            'source': 'explicit' if entry_explicit else 'none',
+            'override': bool(entry_explicit), 'card': None,
+        }
+        transforms['entry_rest_16'] = entry_rest_16
+        transforms['entry_rest'] = entry_detail
+        # scale mapping / register
+        scale_mode = str(phrase.get('scale_map') or header_scale_map or 'chromatic').strip().lower()
+        if scale_mode not in ('diatonic', 'chromatic', 'none'):
+            raise PlanError(f'line {line_no}: phrase.scale_map يجب أن يكون diatonic أو chromatic.')
+        src_key = seg.get('source_key') or abclib.card_source_key(pcard, refs_dir)
+        base_pitches = list(seg['pitches'])
+        base_durs = list(seg['durs_16'])
+        sm_info = {'mode': scale_mode, 'applied': False, 'source_key': src_key,
+                   'target_key': header_key, 'mapped_notes': 0, 'snapped_notes': 0}
+        if scale_mode == 'diatonic':
+            mapped, minfo = abclib.map_pitches_to_scale(base_pitches, src_key, header_key)
+            if mapped is not None:
+                k = int(round((start_midi - mapped[0]) / 12.0))
+                if k:
+                    mapped = [m + 12 * k for m in mapped]
+                    minfo['octave_align'] = k
+                base_pitches = mapped
+                sm_info.update(minfo)
+                sm_info['applied'] = True
+            else:
+                sm_info.update(minfo)
+                # fallback chromatic shift keeps old behavior
+                shift = start_midi - base_pitches[0]
+                base_pitches = [p + shift for p in base_pitches]
+        else:
+            shift = start_midi - base_pitches[0]
+            base_pitches = [p + shift for p in base_pitches]
+        sm_info['requested_start_midi'] = start_midi
+        sm_info['mapped_start_midi'] = base_pitches[0]
+        transforms['scale_map'] = sm_info
+        transforms['mapped_start_midi'] = base_pitches[0]
+        source_steps = [b - a for a, b in zip(base_pitches, base_pitches[1:])]
+        # explicit overrides (notes/steps/durs)
+        exp_notes = phrase.get('notes')
+        exp_steps = phrase.get('steps')
+        exp_durs = phrase.get('durs_16', phrase.get('template'))
+        if exp_notes is not None:
+            if not isinstance(exp_notes, list) or len(exp_notes) != n_notes:
+                raise PlanError(f'line {line_no}: phrase.notes يجب أن تكون قائمة بطول {n_notes}.')
+            pitches = [_int_value(x, f'line {line_no}: phrase.notes[]') for x in exp_notes]
+        elif exp_steps is not None:
+            if not isinstance(exp_steps, list) or len(exp_steps) != n_notes - 1:
+                raise PlanError(f'line {line_no}: phrase.steps يجب أن تكون قائمة بطول {n_notes - 1}.')
+            steps = [_int_value(x, f'line {line_no}: phrase.steps[]') for x in exp_steps]
+            pitches = [start_midi]
+            for st in steps:
+                pitches.append(pitches[-1] + st)
+        else:
+            pitches = base_pitches
+        if exp_durs is not None:
+            if not isinstance(exp_durs, list) or len(exp_durs) != n_notes:
+                raise PlanError(f'line {line_no}: phrase.durs_16 يجب أن تكون قائمة بطول {n_notes}.')
+            durs_16 = [_int_value(d, f'line {line_no}: phrase duration', minimum=1) for d in exp_durs]
+        else:
+            durs_16 = base_durs
+        # adaptation effect vs mapped/source phrase
+        eff_steps = [b - a for a, b in zip(pitches, pitches[1:])] if pitches else []
+        steps_effect = _fit_effect(source_steps, eff_steps, 'manual') if (exp_steps is not None or exp_notes is not None) else None
+        durs_effect = _fit_effect(seg['durs_16'], durs_16, 'manual') if exp_durs is not None else None
+        comp = 'bank'
+        phrase_effects = []
+        if steps_effect is not None:
+            phrase_effects.append(steps_effect)
+        if durs_effect is not None:
+            phrase_effects.append(durs_effect)
+        if phrase_effects:
+            all_light = all(_is_light_adaptation(e) for e in phrase_effects)
+            all_exact = all(e.get('mode') == 'exact' for e in (steps_effect or {'mode': 'exact'},
+                                                               durs_effect or {'mode': 'exact'}))
+            comp = 'bank' if all_exact else ('bank_adapted' if all_light else 'explicit')
+        components['phrase'] = comp
+        if comp == 'explicit':
+            cards_used['phrase'] = None
+            transforms['phrase_replaced_card'] = pcard['id']
+        transforms['phrase_fit_effect'] = {
+            'steps': steps_effect, 'durs': durs_effect,
+            'light_adaptation': bool(phrase_effects) and all(_is_light_adaptation(e) for e in phrase_effects),
+        }
+        source = 'full_bank' if comp in ('bank', 'bank_adapted') else 'free'
+        p_eff = []
+        if cards_used.get('phrase'):
+            p_eff.append(f"phrase {pcard['id']} seg {seg_idx}/{len(segs) - 1} (start {transforms['mapped_start_midi']}")
+            if sm_info.get('applied'):
+                p_eff[-1] += f", scale_map {src_key}→{header_key}"
+                if sm_info.get('snapped_notes'):
+                    p_eff[-1] += f" snapped {sm_info['snapped_notes']}"
+            if comp == 'bank_adapted':
+                p_eff[-1] += ', adapted light'
+            p_eff[-1] += ')'
+        else:
+            p_eff.append(f"phrase explicit from {pcard['id']} seg {seg_idx}")
+            if transforms.get('phrase_replaced_card'):
+                p_eff.append(f"replaced card {transforms['phrase_replaced_card']}")
+        provenance = f"line {line_no}: " + '; '.join(p_eff) + f' — {source}'
+        card_meta['phrase'] = {
+            'id': pcard['id'],
+            'tier': str(pcard.get('tier', 'A')).upper(),
+            'ref': pcard.get('ref'),
+            'source_track_id': pcard.get('source_track_id'),
+            'segment': seg_idx,
+        }
+        if card_meta['phrase']['tier'] != 'A':
+            provenance += f" [tier {card_meta['phrase']['tier']}; {pcard.get('ref')}]"
     else:
         free_reason = None
         rhythm = ldoc.get('rhythm')
@@ -654,16 +841,21 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
     def _bank_derived(comp: str | None) -> bool:
         return comp in ('bank', 'bank_adapted')
 
-    bank_rhythm_share = 1.0 if _bank_derived(components.get('rhythm')) else 0.0
-    if is_free:
-        pitch_bank_notes = 0.0
+    if is_phrase:
+        derived = _bank_derived(components.get('phrase'))
+        bank_rhythm_share = 1.0 if derived else 0.0
+        bank_pitch_share = 1.0 if derived else 0.0
     else:
-        pitch_bank_notes = 0.0
-        if _bank_derived(components.get('contour')):
-            pitch_bank_notes += max(0, n_notes - cadence_covers)
-        if _bank_derived(components.get('cadence')):
-            pitch_bank_notes += cadence_covers
-    bank_pitch_share = round(pitch_bank_notes / n_notes, 4) if n_notes else 0.0
+        bank_rhythm_share = 1.0 if _bank_derived(components.get('rhythm')) else 0.0
+        if is_free:
+            pitch_bank_notes = 0.0
+        else:
+            pitch_bank_notes = 0.0
+            if _bank_derived(components.get('contour')):
+                pitch_bank_notes += max(0, n_notes - cadence_covers)
+            if _bank_derived(components.get('cadence')):
+                pitch_bank_notes += cadence_covers
+        bank_pitch_share = round(pitch_bank_notes / n_notes, 4) if n_notes else 0.0
     bank_note_share = round(bank_rhythm_share * bank_pitch_share, 4)
 
     items: list[tuple] = []
@@ -730,7 +922,7 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     for ldoc in lines_in:
         if not isinstance(ldoc, dict) or ldoc.get('free') is not None:
             continue
-        for field in ('rhythm', 'contour', 'cadence'):
+        for field in ('rhythm', 'contour', 'cadence', 'phrase'):
             obj = ldoc.get(field)
             if isinstance(obj, dict) and obj.get('card'):
                 needed.add(str(obj['card']).strip())
@@ -752,6 +944,32 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             raise PlanError(f'رقم السطر مكرر: {row["line"]}')
         seen_line_nos.add(row['line'])
         parsed_lines.append(row)
+
+    # Phrase cards are used as whole units: all segments, consecutive, in order.
+    phrase_groups: dict[str, list[tuple[int, int, int, int]]] = {}
+    for idx, row in enumerate(parsed_lines):
+        tr = row.get('transforms') or {}
+        pcid = tr.get('phrase_card')
+        if pcid:
+            phrase_groups.setdefault(str(pcid), []).append(
+                (idx, row['line'], int(tr.get('phrase_segment', 0)),
+                 int(tr.get('phrase_segments_total', 1))))
+    for pcid, items in phrase_groups.items():
+        total = items[0][3]
+        idxs = [it[0] for it in items]
+        segs_used = [it[2] for it in items]
+        if len(items) != total or sorted(segs_used) != list(range(total)):
+            raise PlanError(
+                f'بطاقة المقتطف {pcid} تحتاج كل مقاطعها ({total}) في أسطر متتالية؛ '
+                f'المستعمل: {sorted(segs_used)} على {len(items)} أسطر.')
+        if max(idxs) - min(idxs) + 1 != len(idxs) or segs_used != list(range(total)):
+            raise PlanError(
+                f'بطاقة المقتطف {pcid}: يجب استعمال المقاطع بالترتيب 0..{total - 1} '
+                f'في أسطر خطة متتالية.')
+        lines_here = [it[1] for it in items]
+        if lines_here != list(range(lines_here[0], lines_here[0] + total)):
+            raise PlanError(
+                f'بطاقة المقتطف {pcid}: أرقام الأسطر يجب أن تكون متتالية؛ وجدت {lines_here}.')
 
     # Structured motif-return provenance: generated from compiled facts so it cannot go stale.
     raw_motif = plan.get('motif_returns')
@@ -878,6 +1096,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
     full_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'full_bank')
     partial_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'partial_bank')
     free_lines = sum(1 for r in manifest_lines if r['source'] == 'free')
+    phrase_lines = sum(1 for r in manifest_lines
+                       if (r.get('components') or {}).get('phrase') in ('bank', 'bank_adapted'))
     total_ticks = int(parsed_out.get('total_ticks') or 0)
     out_bpm = parsed_out.get('bpm') or bpm
     nominal_duration_s = round((total_ticks / 8.0) * 60.0 / float(out_bpm), 2) if out_bpm else None
@@ -988,6 +1208,8 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'full_bank_line_share': full_bank_lines / n_lines if n_lines else 0.0,
             'partial_bank_line_share': partial_bank_lines / n_lines if n_lines else 0.0,
             'free_line_share': free_lines / n_lines if n_lines else 0.0,
+            'phrase_lines': phrase_lines,
+            'phrase_line_share': phrase_lines / n_lines if n_lines else 0.0,
             'bank_rhythm_share': bank_rhythm_share,
             'bank_pitch_share': bank_pitch_share,
             'bank_note_share': bank_note_share,
@@ -1032,13 +1254,15 @@ SCHEMA = {
     'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
                        'duration_prior', 'lines'],
-    'line_keys': ['line', 'section', 'lyrics', 'role', 'rhythm', 'contour', 'cadence',
-                  'melisma', 'entry_rest_16', 'free'],
+    'line_keys': ['line', 'section', 'lyrics', 'role', 'phrase', 'rhythm', 'contour',
+                  'cadence', 'melisma', 'entry_rest_16', 'free'],
+    'phrase_keys': ['card', 'segment', 'start_midi', 'scale_map', 'notes', 'steps', 'durs_16'],
     'rhythm_keys': ['card', 'template', 'durs_16', 'fit'],
     'contour_keys': ['card', 'steps', 'start_midi', 'transpose_semitones',
                      'target_mean_midi', 'fit', 'scale_map'],
     'cadence_keys': ['card', 'override_last_midi'],
     'manifest_summary_keys': ['n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+                              'phrase_lines', 'phrase_line_share',
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
                               'rest_share_estimate', 'trailing_padding_ticks_32',

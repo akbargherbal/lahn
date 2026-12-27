@@ -433,6 +433,25 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertEqual(rep2['header'].get('scale_map'), 'chromatic')
         self.assertEqual(rep2['lines'][0]['contour'][0]['scale_map']['mode'], 'chromatic')
 
+    def test_phrase_candidates_returned_with_segments(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        self.assertIn('phrase', rep['lines'][0])
+        rows = rep['lines'][0]['phrase']
+        self.assertTrue(rows)
+        r0 = rows[0]
+        self.assertEqual(r0['type'], 'phrase')
+        self.assertIn('segments', r0)
+        self.assertIn('feasible_for_line_segments', r0)
+        self.assertIn('source_key', r0)
+        self.assertIn('phrase', rep['lines'][0])
+        # summary carries phrase candidate ids
+        srep = W._summary_report(rep)
+        self.assertIn('phrase', srep['lines'][0])
+        self.assertIn('candidate_ids', srep['lines'][0]['phrase'])
+        # brief still includes phrase rows
+        brep = W._brief_report(rep)
+        self.assertIn('phrase', brep['lines'][0])
+
 
 if __name__ == '__main__':
     unittest.main()

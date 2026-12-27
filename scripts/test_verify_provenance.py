@@ -228,6 +228,29 @@ class VerifyProvenanceTest(unittest.TestCase):
                                       '--bank', str(td / 'no_bank'))
             self.assertEqual(cp_missing_bank.returncode, 2)
 
+    def test_phrase_plan_verifies_and_reports_phrase_share(self):
+        pl = {
+            'title': 'phrase verify', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'diatonic', 'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'melisma': {'positions': list(range(9, 21))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 62}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'melisma': {'positions': list(range(11, 18))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 62}},
+            ],
+        }
+        text, _man = PC.compile_plan(pl, BANK)
+        rep = V.verify(text, pl, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['summary']['phrase_lines'], 2)
+        self.assertAlmostEqual(rep['summary']['phrase_line_share'], 1.0)
+        self.assertEqual(rep['lines'][0]['components'].get('phrase'), 'bank')
+        self.assertIsNotNone(rep['lines'][0]['fit_effects']['phrase'])
+
 
 if __name__ == '__main__':
     unittest.main()

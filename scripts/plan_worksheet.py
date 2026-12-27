@@ -318,6 +318,43 @@ def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
     }
 
 
+def _phrase_row(c: dict, current_syllables: int, target_key: str,
+                used_set: set[str]) -> dict:
+    feat = c.get('features') or {}
+    segs = []
+    try:
+        raw_segs = PC._phrase_segments(c)
+    except Exception:  # noqa: BLE001
+        raw_segs = []
+    for sg in raw_segs:
+        n_syl = sum(1 for t in (sg.get('source_tokens') or []) if t != '_')
+        segs.append({
+            'segment': sg.get('idx'),
+            'n_notes': sg.get('n_notes'),
+            'n_syllables': n_syl or None,
+            'feasible_for_current_line': (sg.get('n_notes') or 0) >= current_syllables,
+        })
+    src_key = abclib.card_source_key(c, ROOT / 'refs')
+    feasible = [sg['segment'] for sg in segs if sg['feasible_for_current_line']]
+    return {
+        'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
+        'ref': c.get('ref'),
+        'score': c.get('score'),
+        'why': _short_why(c),
+        'n_lines': feat.get('n_lines') or len(segs) or None,
+        'n_notes': feat.get('n_notes'),
+        'n_syllables': feat.get('n_syllables'),
+        'source_key': src_key,
+        'target_key': target_key,
+        'segments': segs,
+        'feasible_for_line_segments': feasible,
+        'feasible_for_current_line': bool(feasible),
+        'role': feat.get('role'),
+        'energy': feat.get('energy'),
+        'already_used': c.get('id') in used_set,
+    }
+
+
 def _cadence_row(c: dict, n_notes: int, reference_last, min_midi: int,
                  max_midi: int, used_set: set[str]) -> dict:
     feat = c.get('features') or {}
@@ -432,7 +469,7 @@ def _brief_report(rep: dict) -> dict:
             'line', 'section', 'role', 'syllable_count', 'tokens_preview',
             'melisma_positions', 'n_notes', 'exact_preference',
             'cadence_preview_basis', 'preview_reference_last_pitch', 'notes')}
-        for key in ('rhythm', 'contour', 'cadence'):
+        for key in ('rhythm', 'contour', 'cadence', 'phrase'):
             row[key] = [_brief_row(r) for r in line.get(key) or []]
         out['lines'].append(row)
     return out
@@ -481,6 +518,7 @@ def _summary_report(rep: dict) -> dict:
             'rhythm': _type_summary(line.get('rhythm') or []),
             'contour': _type_summary(line.get('contour') or []),
             'cadence': _type_summary(line.get('cadence') or []),
+            'phrase': _type_summary(line.get('phrase') or []),
         })
     return {
         'version': rep.get('version'), 'tool': rep.get('tool'),
@@ -606,6 +644,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
                            n_syllables=len(p['syllables']), line_notes=p['n_notes'])
         contour_need = dict(base, type='contour', n_notes=p['n_notes'])
         cadence_need = dict(base, type='cadence')
+        phrase_need = dict(base, type='phrase', n_syllables=len(p['syllables']))
         for k in ('end_move', 'final_long', 'melisma_end'):
             if p[k] is not None:
                 cadence_need[k] = p[k]
@@ -622,6 +661,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         r_resp, r_pref, r_alt_resp = _retrieve_pref(rhythm_need)
         c_resp, c_pref, c_alt_resp = _retrieve_pref(contour_need)
         d_resp = lib.retrieve(cadence_need)
+        ph_resp = lib.retrieve(phrase_need)
         rhythm_rows = [
             _rhythm_row(c, p['n_notes'], used_set)
             for g in (r_resp.get('groups') or []) for c in (g.get('candidates') or [])
@@ -671,8 +711,12 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             _cadence_row(c, p['n_notes'], reference_last, min_midi, max_midi, used_set)
             for g in (d_resp.get('groups') or []) for c in (g.get('candidates') or [])
         ]
+        phrase_rows = [
+            _phrase_row(c, len(p['syllables']), key, used_set)
+            for g in (ph_resp.get('groups') or []) for c in (g.get('candidates') or [])
+        ]
         if not independent:
-            for row in rhythm_rows + contour_rows + cadence_rows:
+            for row in rhythm_rows + contour_rows + cadence_rows + phrase_rows:
                 cid = row.get('id')
                 if cid and cid not in accum_seen:
                     accum_seen.append(cid)
@@ -690,6 +734,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'rhythm': rhythm_rows,
             'contour': contour_rows,
             'cadence': cadence_rows,
+            'phrase': phrase_rows,
             'cadence_preview_basis': basis,
             'preview_reference_last_pitch': reference_last,
             'exact_preference': {'rhythm': r_pref, 'contour': c_pref},

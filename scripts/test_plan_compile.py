@@ -741,6 +741,84 @@ class PlanCompileTest(unittest.TestCase):
         self.assertIsNone(out)
         self.assertEqual(info['mode'], 'none')
 
+    def phrase_plan(self, durs_override=None):
+        pl = {
+            'title': 'phrase test', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'diatonic', 'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'melisma': {'positions': list(range(9, 21))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 62}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'melisma': {'positions': list(range(11, 18))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 62}},
+            ],
+        }
+        if durs_override is not None:
+            pl['lines'][0]['phrase']['durs_16'] = durs_override
+        return pl
+
+    def test_phrase_segments_compile_and_provenance(self):
+        pl = self.phrase_plan()
+        text, man = P.compile_plan(pl, BANK)
+        parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
+        self.assertTrue(parsed.get('ok'), parsed.get('errors'))
+        self.assertEqual(man['summary']['phrase_lines'], 2)
+        self.assertAlmostEqual(man['summary']['phrase_line_share'], 1.0)
+        self.assertEqual(man['summary']['full_bank_lines'], 2)
+        pcs = abclib.target_scale_pcs('D')
+        for row in man['lines']:
+            self.assertEqual(row['components'].get('phrase'), 'bank')
+            self.assertEqual(row['cards'].get('phrase'), 'ref_001:e01')
+            self.assertEqual(row['source'], 'full_bank')
+            self.assertEqual(row['bank_note_share'], 1.0)
+            self.assertTrue(all(p % 12 in pcs for p in row['pitches']))
+            self.assertTrue(row['transforms']['scale_map']['applied'])
+            self.assertIn('phrase ref_001:e01 seg', row['provenance'])
+
+        # light duration adaptation stays bank_adapted/full_bank
+        with (BANK / 'cards.jsonl').open(encoding='utf-8') as fh:
+            card = [json.loads(x) for x in fh
+                    if '"ref_001:e01"' in x and '"unit_type": "phrase"' in x][0]
+        seg0 = P._phrase_segments(card)[0]
+        durs = list(seg0['durs_16'])
+        durs[0] = durs[0] + 1
+        _, man2 = P.compile_plan(self.phrase_plan(durs_override=durs), BANK)
+        r = man2['lines'][0]
+        self.assertEqual(r['components']['phrase'], 'bank_adapted')
+        self.assertEqual(r['source'], 'full_bank')
+        self.assertTrue(r['transforms']['phrase_fit_effect']['light_adaptation'])
+
+    def test_phrase_segments_must_be_complete_and_ordered(self):
+        pl = self.phrase_plan()
+        pl['lines'] = pl['lines'][:1]
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        self.assertIn('كل مقاطعها', str(ctx.exception))
+
+        pl = self.phrase_plan()
+        pl['lines'][0]['phrase']['segment'] = 1
+        pl['lines'][0]['melisma'] = {'positions': list(range(9, 18))}
+        pl['lines'][1]['phrase']['segment'] = 0
+        pl['lines'][1]['melisma'] = {'positions': list(range(11, 21))}
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        self.assertIn('بالترتيب', str(ctx.exception))
+
+        pl = self.phrase_plan()
+        pl['lines'][0].pop('melisma')
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        self.assertIn('عدد نوتات المقطع', str(ctx.exception))
+
+        pl = self.phrase_plan()
+        pl['lines'][0]['rhythm'] = {'card': RT}
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl, BANK)
+        self.assertIn('phrase', str(ctx.exception))
+
 
 if __name__ == '__main__':
     unittest.main()
