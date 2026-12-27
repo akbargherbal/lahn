@@ -693,7 +693,51 @@ class PlanCompileTest(unittest.TestCase):
             self.assertEqual(cp_schema.returncode, 0, cp_schema.stderr)
             schema = json.loads(cp_schema.stdout)
             self.assertIn('--bpm-table', schema['cli_flags'])
+            self.assertIn('--compact', schema['cli_flags'])
             self.assertIn('rest_share_estimate', schema['manifest_summary_keys'])
+            self.assertIn('summary_keys', schema)
+
+    def test_cli_summary_compact_and_pure_stdout(self):
+        with tempfile.TemporaryDirectory(prefix='plan_summary_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            work_path = td / 'work.abc'
+            man_path = td / 'manifest.json'
+            work2 = td / 'work2.abc'
+            man2 = td / 'manifest2.json'
+            plan_path.write_text(json.dumps(base_plan(), ensure_ascii=False), encoding='utf-8')
+            cp = run_cli('--plan', str(plan_path), '--out', str(work_path),
+                         '--manifest', str(man_path), '--compact', '--bank', str(BANK))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            self.assertLessEqual(len(cp.stdout), 2048)
+            summ = json.loads(cp.stdout)
+            self.assertEqual(summ['status'], 'ok')
+            self.assertEqual(summ['warnings'], [])
+            self.assertEqual(summ['out'], str(work_path))
+            self.assertEqual(summ['manifest'], str(man_path))
+            for key in ('n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+                        'phrase_lines', 'phrase_line_share', 'bpm', 'nominal_duration_s',
+                        'total_ticks_32', 'rest_share_estimate', 'trailing_padding_share'):
+                self.assertIn(key, summ)
+            cp_plain = run_cli('--plan', str(plan_path), '--out', str(work2),
+                               '--manifest', str(man2), '--bank', str(BANK))
+            self.assertEqual(cp_plain.returncode, 0, cp_plain.stderr)
+            self.assertEqual(work_path.read_bytes(), work2.read_bytes())
+            self.assertEqual(man_path.read_bytes(), man2.read_bytes())
+            self.assertGreater(len(cp_plain.stdout), len(cp.stdout))
+            # Without --out stdout is pure work.abc; --compact is accepted.
+            cp_pure = run_cli('--plan', str(plan_path), '--compact', '--bank', str(BANK))
+            self.assertEqual(cp_pure.returncode, 0, cp_pure.stderr)
+            self.assertTrue(cp_pure.stdout.startswith('X:1'))
+            self.assertEqual(cp_pure.stdout, work_path.read_text(encoding='utf-8'))
+            # --review exposes advisory warning codes in the summary, default empty.
+            cp_rev = run_cli('--plan', str(plan_path), '--out', str(work_path),
+                             '--manifest', str(man_path), '--review',
+                             '--compact', '--bank', str(BANK))
+            self.assertEqual(cp_rev.returncode, 0, cp_rev.stderr)
+            rev_summ = json.loads(cp_rev.stdout)
+            self.assertTrue(rev_summ['warnings'])
+            self.assertEqual(work_path.read_bytes(), work2.read_bytes())
 
     def test_scale_map_diatonic_and_opt_out(self):
         # ref_037 is in Dm; mapping its contour onto D major must stay in D major.

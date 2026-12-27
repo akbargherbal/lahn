@@ -1252,7 +1252,8 @@ def _parse_bpm_table(spec: str) -> list[float]:
 SCHEMA = {
     'tool': 'scripts/plan_compile.py', 'version': 1,
     'description': 'Mechanical compiler: plan JSON -> work.abc + manifest; chooses nothing.',
-    'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--review', '--schema'],
+    'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--review',
+                  '--compact', '--schema'],
     'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
                        'duration_prior', 'lines'],
@@ -1269,10 +1270,33 @@ SCHEMA = {
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
                               'rest_share_estimate', 'trailing_padding_ticks_32',
                               'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm'],
+    'summary_keys': ['status', 'tool', 'out', 'manifest', 'n_lines', 'full_bank_lines',
+                     'partial_bank_lines', 'free_lines', 'phrase_lines', 'phrase_line_share',
+                     'bpm', 'nominal_duration_s', 'total_ticks_32', 'rest_share_estimate',
+                     'trailing_padding_share', 'warnings'],
     'warnings': ['bulk_cycle_fit', 'duration_far_from_prior', 'trailing_padding_high'],
     'review_flag': '--review restores advisory warnings; default output has warnings=[]',
+    'summary_behavior': 'when --out writes work.abc, print a short JSON summary; without --out stdout stays pure ABC',
     'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
 }
+
+
+def _short_compile_summary(manifest: dict, out_path, manifest_path) -> dict:
+    summary = manifest.get('summary') or {}
+    keys = ('n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+            'phrase_lines', 'phrase_line_share', 'bpm', 'nominal_duration_s',
+            'total_ticks_32', 'rest_share_estimate', 'trailing_padding_share')
+    out = {'status': 'ok', 'tool': 'scripts/plan_compile.py'}
+    if out_path:
+        out['out'] = str(out_path)
+    if manifest_path:
+        out['manifest'] = str(manifest_path)
+    for k in keys:
+        if k in summary:
+            out[k] = summary[k]
+    out['warnings'] = [w.get('code') if isinstance(w, dict) else str(w)
+                       for w in (manifest.get('warnings') or [])]
+    return out
 
 
 def main(argv=None) -> int:
@@ -1286,6 +1310,8 @@ def main(argv=None) -> int:
                     help='قائمة BPM مفصولة بفواصل (1–240) لحساب duration_by_bpm دون إعادة ترجمة')
     ap.add_argument('--review', action='store_true',
                     help='أضف التحذيرات الاستشارية (للمراجعة بعد الكتابة)؛ الافتراضي بلا تحذيرات')
+    ap.add_argument('--compact', action='store_true',
+                    help='ملخص JSON مضغوط عند الكتابة إلى ملفات (لا يغيّر work.abc/manifest)')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
     if args.schema:
@@ -1324,6 +1350,11 @@ def main(argv=None) -> int:
                           'current_bpm': manifest['summary'].get('bpm'),
                           'note': 'duration_s = total_ticks_32/8*60/BPM؛ لا يغيّر BPM'},
                          ensure_ascii=False), file=sys.stderr)
+    if args.out:
+        summary = _short_compile_summary(manifest, args.out, args.manifest)
+        print(json.dumps(summary, ensure_ascii=False,
+                         separators=(',', ':') if args.compact else None,
+                         indent=None if args.compact else 1))
     return 0
 
 
