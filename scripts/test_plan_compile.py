@@ -565,6 +565,51 @@ class PlanCompileTest(unittest.TestCase):
                           '--bpm-table', '0', '--bank', str(BANK))
             self.assertEqual(bad.returncode, 1)
 
+    def test_duration_far_from_prior_advisory(self):
+        plan = base_plan()
+        nominal = P.compile_plan(plan, BANK)[1]['summary']['nominal_duration_s']
+        plan['duration_prior'] = {
+            'estimate_seconds': nominal,
+            'broad_range_seconds': [max(0.1, nominal - 2), nominal + 2],
+        }
+        _text, man = P.compile_plan(plan, BANK)
+        self.assertFalse(any(w.get('code') == 'duration_far_from_prior'
+                             for w in man['warnings']))
+
+        far = base_plan()
+        far['duration_prior'] = {
+            'estimate_seconds': 150.0,
+            'broad_range_seconds': [100.0, 200.0],
+        }
+        text, man_far = P.compile_plan(far, BANK)
+        self.assertTrue(text.startswith('X:1'))
+        w = next(w for w in man_far['warnings']
+                 if w.get('code') == 'duration_far_from_prior')
+        self.assertEqual(w['severity'], 'advisory')
+        self.assertEqual(w['threshold'], [100.0, 200.0])
+        d = w['detail']
+        beats = man_far['summary']['total_ticks_32'] / 8.0
+        self.assertAlmostEqual(d['needed_beats_quarters'][0], round(100 * 96 / 60.0, 2))
+        self.assertAlmostEqual(d['suggested_bpm_range'][0], round(beats * 60.0 / 200.0, 1))
+        # Malformed/absent prior never fails the plan.
+        for bad in (None, 'x', {'broad_range_seconds': [1]},
+                    {'broad_range_seconds': ['a', 2]}, {'broad_range_seconds': [5, 1]}):
+            p2 = base_plan()
+            p2['duration_prior'] = bad
+            _t, m2 = P.compile_plan(p2, BANK)
+            self.assertFalse(any(x.get('code') == 'duration_far_from_prior'
+                                 for x in m2['warnings']))
+        with tempfile.TemporaryDirectory(prefix='plan_dur_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            plan_path = td / 'plan.json'
+            plan_path.write_text(json.dumps(far, ensure_ascii=False), encoding='utf-8')
+            cp = run_cli('--plan', str(plan_path), '--out', str(td / 'w.abc'),
+                         '--manifest', str(td / 'm.json'), '--bank', str(BANK))
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            mj = json.loads((td / 'm.json').read_text(encoding='utf-8'))
+            self.assertTrue(any(x.get('code') == 'duration_far_from_prior'
+                                for x in mj['warnings']))
+
     def test_cli_exit_codes_and_manifest(self):
         with tempfile.TemporaryDirectory(prefix='plan_cli_', dir='/tmp/opencode') as tmp:
             td = Path(tmp)

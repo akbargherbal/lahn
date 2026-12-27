@@ -855,6 +855,44 @@ def compile_plan(plan: dict, bank_dir: Path | str) -> tuple[str, dict]:
             'message': 'fit:cycle مستعمل في أكثر من نصف الأسطر لأحد المكوّنات؛ راجع كل سطر وسجّل التكييف الصريح.',
             'fit_cycle_counts': fit_cycle_counts,
         })
+    # Advisory duration-vs-prior check: only when plan carries a valid broad range.
+    duration_prior = plan.get('duration_prior')
+    prior_range = None
+    prior_estimate = None
+    if isinstance(duration_prior, dict):
+        prior_estimate = duration_prior.get('estimate_seconds')
+        br = duration_prior.get('broad_range_seconds')
+        if (isinstance(br, (list, tuple)) and len(br) == 2
+                and all(isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0 for x in br)
+                and float(br[0]) <= float(br[1])):
+            prior_range = (float(br[0]), float(br[1]))
+    if (prior_range and nominal_duration_s is not None and out_bpm
+            and (nominal_duration_s < prior_range[0] or nominal_duration_s > prior_range[1])):
+        lo, hi = prior_range
+        beats = total_ticks / 8.0
+        needed_beats = [round(lo * out_bpm / 60.0, 2), round(hi * out_bpm / 60.0, 2)]
+        suggested_bpm = [round(beats * 60.0 / hi, 1), round(beats * 60.0 / lo, 1)]
+        est_txt = f" (التقدير {prior_estimate:g} ثانية)" if isinstance(prior_estimate, (int, float)) and not isinstance(prior_estimate, bool) else ""
+        warnings.append({
+            'code': 'duration_far_from_prior', 'severity': 'advisory',
+            'message': (
+                f"المدة الاسمية {nominal_duration_s:g} ثانية خارج المدى الاسترشادي "
+                f"{lo:g}–{hi:g} ثانية{est_txt}. عند BPM {out_bpm} تحتاج "
+                f"{needed_beats[0]:g}–{needed_beats[1]:g} ضربة بدل {round(beats, 2):g}، "
+                f"أو BPM {suggested_bpm[0]:g}–{suggested_bpm[1]:g} بنفس النوتات. "
+                "تحذير استشاري: عدّل موضعيًا قبل التصدير إن أردت."
+            ),
+            'value': nominal_duration_s,
+            'threshold': [lo, hi],
+            'detail': {
+                'duration_prior_estimate_s': prior_estimate,
+                'broad_range_seconds': [lo, hi],
+                'current_bpm': out_bpm,
+                'beats_quarters': round(beats, 3),
+                'needed_beats_quarters': needed_beats,
+                'suggested_bpm_range': suggested_bpm,
+            },
+        })
     weighted_rhythm = sum(r['bank_rhythm_share'] * r['n_notes'] for r in manifest_lines)
     weighted_pitch = sum(r['bank_pitch_share'] * r['n_notes'] for r in manifest_lines)
     weighted_note = sum(r['bank_note_share'] * r['n_notes'] for r in manifest_lines)
@@ -924,7 +962,8 @@ SCHEMA = {
     'description': 'Mechanical compiler: plan JSON -> work.abc + manifest; chooses nothing.',
     'cli_flags': ['--plan', '--bank', '--out', '--manifest', '--bpm-table', '--schema'],
     'input_top_keys': ['title', 'meter', 'key', 'bpm', 'min_midi', 'max_midi',
-                       'provenance', 'motif_returns', 'plan', 'post_join_review', 'lines'],
+                       'provenance', 'motif_returns', 'plan', 'post_join_review',
+                       'duration_prior', 'lines'],
     'line_keys': ['line', 'section', 'lyrics', 'role', 'rhythm', 'contour', 'cadence',
                   'melisma', 'entry_rest_16', 'free'],
     'rhythm_keys': ['card', 'template', 'durs_16', 'fit'],
@@ -935,7 +974,7 @@ SCHEMA = {
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
                               'rest_share_estimate', 'fit_cycle_counts', 'duration_by_bpm'],
-    'warnings': ['bulk_cycle_fit'],
+    'warnings': ['bulk_cycle_fit', 'duration_far_from_prior'],
     'exit_codes': {'0': 'ok', '1': 'invalid plan/input', '2': 'unreadable input/bank'},
 }
 

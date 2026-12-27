@@ -123,13 +123,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'any': sum(1 for r in mlines if _is_cycle(r, 'rhythm') or _is_cycle(r, 'contour')),
         'n_lines': len(mlines),
     }
-    warnings: list[dict] = []
-    if fit_cycle_counts['rhythm'] > len(mlines) / 2 or fit_cycle_counts['contour'] > len(mlines) / 2:
-        warnings.append({
-            'code': 'bulk_cycle_fit', 'severity': 'advisory',
-            'message': 'fit:cycle مستعمل في أكثر من نصف الأسطر لأحد المكوّنات؛ راجع كل سطر وسجّل التكييف الصريح.',
-            'fit_cycle_counts': fit_cycle_counts,
-        })
+    warnings: list[dict] = [dict(w) for w in (manifest.get('warnings') or [])]
     summary = {
         'n_lines': n_lines,
         'verified_lines': verified,
@@ -145,6 +139,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str) -> dict:
         'bank_note_share': msum.get('bank_note_share', 0.0),
         'mean_line_bank_note_share': msum.get('mean_line_bank_note_share', 0.0),
         'rest_share_estimate': msum.get('rest_share_estimate'),
+        'nominal_duration_s': msum.get('nominal_duration_s'),
         'fit_cycle_counts': fit_cycle_counts,
     }
     plan_meta = manifest.get('plan') or {}
@@ -183,7 +178,7 @@ SCHEMA = {
     'summary_keys': ['n_lines', 'verified_lines', 'verified_share', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'bank_rhythm_share',
                      'bank_pitch_share', 'bank_note_share', 'rest_share_estimate',
-                     'fit_cycle_counts'],
+                     'nominal_duration_s', 'fit_cycle_counts'],
     'exit_codes': {'0': 'verified', '1': 'mismatch or invalid plan', '2': 'unreadable work/plan/bank'},
 }
 

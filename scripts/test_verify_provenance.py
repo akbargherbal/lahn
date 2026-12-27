@@ -86,6 +86,19 @@ class VerifyProvenanceTest(unittest.TestCase):
             self.assertEqual(cp.returncode, 0, cp.stderr)
             self.assertTrue(json.loads(cp.stdout)['pass'])
 
+    def test_duration_far_from_prior_mirrored(self):
+        plan = TP.base_plan()
+        plan['duration_prior'] = {
+            'estimate_seconds': 150.0,
+            'broad_range_seconds': [100.0, 200.0],
+        }
+        text, _man = PC.compile_plan(plan, BANK)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        codes = [w.get('code') for w in rep['warnings']]
+        self.assertIn('duration_far_from_prior', codes)
+        self.assertIn('nominal_duration_s', rep['summary'])
+
     def test_edit_note_or_provenance_fails(self):
         edited = self.text.replace('C4C4_D4C4F,4=D4|', 'C4C4_D4C4F,4=E4|', 1)
         self.assertNotEqual(edited, self.text)
