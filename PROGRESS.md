@@ -1,6 +1,6 @@
-# Progress — v0.3.1
+# Progress — v0.4.0
 
-- **Last item:** W6 release v0.3.1 (changelog, decisions, archive, tag, merge into main)
-- **Next item:** owner trials v0.3.1 from `main`; next design item is a real motif-return helper/check (out of scope here)
-- **Suite:** all 18 suites green on release commit
-- **Open questions:** none blocking; opt-in pilots from v0.3.0 remain unpromoted
+- **Last item:** W0 baseline, plan, branch `release/v0.4.0`, tag `pre-v0.4.0`
+- **Next item:** W1 require blueprint and motif briefs before worksheet
+- **Suite:** all 18 suites green at baseline commit `c143140`
+- **Open questions:** none blocking; owner approval of plan decisions in `docs/archive/PLAN-v0.4.0.md`
