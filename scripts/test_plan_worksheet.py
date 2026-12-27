@@ -347,6 +347,14 @@ class PlanWorksheetTest(unittest.TestCase):
             full = json.loads(out.read_text(encoding='utf-8'))
             self.assertEqual(len(full['lines'][0]['rhythm'][0]['preview_durs_16']),
                              full['lines'][0]['rhythm'][0]['required_len'])
+            # Summary shows candidate ids and rhythm total units in candidate order.
+            sr = summ['lines'][0]['rhythm']
+            fr = full['lines'][0]['rhythm']
+            self.assertEqual(sr['candidate_ids'], [r['id'] for r in fr])
+            self.assertEqual(sr['candidate_total_note_units_16'],
+                             [r.get('total_note_units_16') for r in fr])
+            self.assertEqual(sr['top_total_note_units_16'], fr[0].get('total_note_units_16'))
+            self.assertLess(len(cp.stdout), len(json.dumps(full, ensure_ascii=False)))
 
             # Partial rerun by --lines keeps only the requested line.
             partial = _run_cli('--input', str(inp), '--compact', '--lines', '2-2',

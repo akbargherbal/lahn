@@ -391,14 +391,22 @@ def _type_summary(rows: list[dict]) -> dict:
         return {'n': 0, 'top_id': None, 'top_mode': None, 'top_score': None,
                 'fallback_alternative_id': None}
     top = rows[0]
-    return {
+    out = {
         'n': len(rows),
         'top_id': top.get('id'),
         'top_mode': (top.get('fit') or {}).get('mode') if isinstance(top.get('fit'), dict) else None,
         'top_score': top.get('score'),
+        'candidate_ids': [r.get('id') for r in rows],
         'fallback_alternative_id': next(
             (r.get('id') for r in rows if r.get('fallback_alternative')), None),
     }
+    units = [r.get('total_note_units_16') for r in rows
+             if isinstance(r.get('total_note_units_16'), (int, float))
+             and not isinstance(r.get('total_note_units_16'), bool)]
+    if units:
+        out['top_total_note_units_16'] = units[0]
+        out['candidate_total_note_units_16'] = units
+    return out
 
 
 def _summary_report(rep: dict) -> dict:
@@ -682,6 +690,8 @@ SCHEMA = {
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence'],
     'candidate_fit_modes': ['exact', 'trim', 'tile'],
+    'summary_type_keys': ['n', 'top_id', 'top_mode', 'top_score', 'candidate_ids',
+                          'candidate_total_note_units_16', 'fallback_alternative_id'],
     'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
 }
 
