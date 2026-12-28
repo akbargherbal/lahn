@@ -1,7 +1,7 @@
 # Investigation Plan — v0.9.0 evidence base: test the v0.8.0 session hypotheses
 
 **Date:** 2026-12-28
-**Status:** approved
+**Status:** completed
 **Base:** `main` at `8bc3cf9`; version 0.8.0
 **Source:** owner discussion with Claude (`local_workspace/v080/claude_v080_discussion/critique.md`, `skill_critique.md`), two v0.8.0 session exports (`v080_dsl_01.json`, `v080_dsl_02.json`) and agent workspaces (`dsl_01`, `dsl_02`) in `local_workspace/v080/v080.zip`, following `docs/دليل-رصد-الجلسات.md`
 **One sentence:** Test the nine hypotheses of `skill_critique.md` (plus rival explanations) against the two v0.8.0 sessions with the v0.6.0-style isolated investigation, then return one evidence-backed verdict per hypothesis as the input to the v0.9.0 plan — without changing the skill, bank, or thresholds.

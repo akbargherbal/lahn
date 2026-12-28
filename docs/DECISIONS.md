@@ -80,3 +80,6 @@
 | 2026-12-27 | Clarify script boundary/bank fields/schema and shorten SKILL quick path without adding “do not read docs”, blanket script ban, or agent print cap. | accepted by owner |
 | 2026-12-27 | Defer C7–C9 single-session candidates; keep copy checking, cross-score variety, and advisory warnings outside the agent loop; do not make `full_bank`/44 coverage a target. | accepted by owner |
 | 2026-12-27 | Validate with deterministic replay and preservation tests; do not claim session token/time savings until an owner trial on another VM with the updated checklist. | accepted by owner |
+| 2026-12-28 | Test `skill_critique.md` hypotheses H1–H9 with isolated per-session groups (A/B) like v0.6.0; merge only after both; tag patterns `both`/`single`; no skill/code behavior change during the investigation. | accepted by owner |
+| 2026-12-28 | The earlier blind listening result (original preferred over copied refrain) is recorded as inconclusive due to design limits; no `repeat_of` or reuse change is started from it alone. | accepted by owner |
+| 2026-12-28 | v0.9.0 scope (line joining, phrase-card reuse, text cleanup, or alternatives) is decided only after the owner accepts the merged hypothesis verdicts. | proposed |
