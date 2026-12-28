@@ -955,6 +955,45 @@ class PlanCompileTest(unittest.TestCase):
         self.assertIn('ref_001:e01', str(ctx.exception))
         self.assertIn('الأسطر: [3]', str(ctx.exception))
 
+    def test_cadence_diatonic_mapping_and_actionable_error(self):
+        pl = base_plan()
+        pl['key'] = 'D'
+        pl['scale_map'] = 'diatonic'
+        pl['lines'] = [pl['lines'][0]]
+        pl['lines'][0]['cadence'] = {'card': 'cd:00004', 'override_last_midi': 62}
+        pl['lines'][0]['entry_rest_16'] = 0
+        text, man = P.compile_plan(pl, BANK)
+        row = man['lines'][0]
+        self.assertEqual(row['pitches'][-3:], [64, 62, 62])
+        pcs = abclib.target_scale_pcs('D')
+        self.assertTrue(all(p % 12 in pcs for p in row['pitches']))
+        self.assertTrue(row['transforms']['cadence_scale_map']['mapped'])
+        self.assertIn('scale_map D#m→D', row['provenance'])
+
+        pl_ch = json.loads(json.dumps(pl))
+        pl_ch['lines'][0]['cadence']['scale_map'] = 'chromatic'
+        _t, man_ch = P.compile_plan(pl_ch, BANK)
+        self.assertEqual(man_ch['lines'][0]['pitches'][-3:], [63, 62, 62])
+        self.assertNotIn('cadence_scale_map', man_ch['lines'][0]['transforms'])
+
+        # A-M1: missing source key and raw out-of-scale must fail loudly, not emit C natural.
+        pl_bad = json.loads(json.dumps(pl))
+        pl_bad['lines'][0]['cadence'] = {'card': 'yt_cd:00015', 'override_last_midi': 74}
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(pl_bad, BANK)
+        msg = str(ctx.exception)
+        for piece in ('yt_cd:00015', 'MIDI 72', 'خارج السلّم', 'chromatic'):
+            self.assertIn(piece, msg)
+        pl_bad['lines'][0]['cadence']['scale_map'] = 'chromatic'
+        _t, man_raw = P.compile_plan(pl_bad, BANK)
+        self.assertEqual(man_raw['lines'][0]['pitches'][-3:], [72, 74, 74])
+
+        # Missing source key but raw stays in target scale is left as is.
+        pl_ok = json.loads(json.dumps(pl))
+        pl_ok['lines'][0]['cadence'] = {'card': 'yt_cd:00013', 'override_last_midi': 74}
+        _t, man_ok = P.compile_plan(pl_ok, BANK)
+        self.assertEqual(man_ok['lines'][0]['pitches'][-3:], [76, 76, 74])
+
     def test_actionable_error_messages_and_fit_contract(self):
         # Out-of-range start_midi shows card, requested start, and legal range.
         pl = base_plan()

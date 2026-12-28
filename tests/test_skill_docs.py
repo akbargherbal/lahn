@@ -268,6 +268,10 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(skill_v090_motif=phrase):
                 self.assertIn(phrase, skill)
         self.assertIn("توثيق وقائع بعد الاختيار لا مولّدات نوتات", method)
+        for phrase in ("cadence.card", "cadence.scale_map", "تمر خطوات القفلة بتحويل السلّم"):
+            with self.subTest(skill_v090_cadence=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("تُحوَّل خطوات القفلة بدرجات السلّم", method)
 
 
 if __name__ == "__main__":

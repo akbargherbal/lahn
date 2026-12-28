@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -299,6 +300,72 @@ def _phrase_segments(card: dict) -> list[dict]:
         raise PlanError(f'مقتطف البطاقة {cid} بلا مقاطع غنائية.')
     _PHRASE_SEGMENT_CACHE[cid] = segs
     return segs
+
+
+def _scale_position(pitch: int, scale: dict) -> tuple[int, int]:
+    """Return (7*octave+degree, distance) for the nearest scale note."""
+    best = None
+    tonic = scale['tonic_pc']
+    ivs = scale['intervals']
+    for di, iv in enumerate(ivs):
+        k = round((pitch - (tonic + iv)) / 12.0)
+        p = tonic + 12 * int(k) + iv
+        cand = (abs(p - pitch), int(k) * 7 + di, p)
+        if best is None or cand < best:
+            best = cand
+    dist, degpos, _ = best
+    return degpos, dist
+
+
+def _pitch_for_degpos(degpos: int, scale: dict) -> int:
+    k, di = divmod(degpos, 7)
+    return scale['tonic_pc'] + 12 * k + scale['intervals'][di]
+
+
+def _map_cadence_pitches(src_pitches: list[int], source_key: str, target_key: str,
+                         last_p: int) -> tuple[list[int] | None, dict]:
+    src = abclib.parse_key_scale(source_key)
+    tgt = abclib.parse_key_scale(target_key)
+    info = {'mode': 'diatonic', 'source_key': source_key, 'target_key': target_key,
+            'source_ok': bool(src), 'target_ok': bool(tgt)}
+    if not src or not tgt:
+        info['mode'] = 'none'
+        return None, info
+    src_pos = []
+    for p in src_pitches:
+        dp, dist = _scale_position(int(p), src)
+        if dist != 0:
+            info['reason'] = 'source_note_outside_source_scale'
+            return None, info
+        src_pos.append(dp)
+    tgt_last, dist_last = _scale_position(int(last_p), tgt)
+    if dist_last != 0:
+        info['reason'] = 'final_pitch_outside_target_scale'
+        return None, info
+    offsets = [dp - src_pos[-1] for dp in src_pos]
+    mapped = [_pitch_for_degpos(tgt_last + off, tgt) for off in offsets]
+    info.update({'mapped': True,
+                 'degree_offsets': offsets,
+                 'mapped_pitches': mapped})
+    return mapped, info
+
+
+def _cadence_source_pitches(card: dict, steps: list) -> list[int] | None:
+    """Read the example source pitches of a cadence card when its excerpt has them."""
+    excerpt = str(card.get('excerpt') or '')
+    m = re.search(r'MIDI\s*\[([^\]]+)\]', excerpt)
+    if not m:
+        return None
+    try:
+        pitches = [int(x.strip()) for x in m.group(1).split(',')]
+    except (TypeError, ValueError):
+        return None
+    if len(pitches) != len(steps) + 1:
+        return None
+    diffs = [b - a for a, b in zip(pitches, pitches[1:])]
+    if diffs != [int(s) for s in steps]:
+        return None
+    return pitches
 
 
 def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
@@ -771,11 +838,68 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             if override is not None:
                 override = _int_value(override, f'line {line_no}: cadence.override_last_midi')
             last_p = override if override is not None else pitches[-1]
+            step_values = [_int_value(csteps[i], f'line {line_no}: cadence step')
+                           for i in range(len(csteps))]
             cpitches = [0] * k
             cpitches[-1] = last_p
             for i in range(k - 2, -1, -1):
-                cpitches[i] = cpitches[i + 1] - _int_value(
-                    csteps[i], f'line {line_no}: cadence step')
+                cpitches[i] = cpitches[i + 1] - step_values[i]
+            cadence_mode = str(cadence.get('scale_map') or header_scale_map or 'chromatic').strip().lower()
+            if cadence_mode not in ('diatonic', 'chromatic', 'none'):
+                raise PlanError(
+                    f'line {line_no}: cadence.scale_map يجب أن يكون diatonic أو chromatic.')
+            if cadence_mode == 'diatonic':
+                target_pcs = abclib.target_scale_pcs(header_key)
+                source_key = abclib.card_source_key(ccard, refs_dir)
+                cscale_info = {
+                    'mode': 'diatonic', 'source_key': source_key,
+                    'target_key': header_key, 'mapped': False,
+                    'source_ok': bool(source_key),
+                }
+                if source_key:
+                    src_pitches = _cadence_source_pitches(ccard, step_values)
+                    mapped_pitches = None
+                    if src_pitches is not None:
+                        mapped_pitches, map_info = _map_cadence_pitches(
+                            src_pitches, source_key, header_key, last_p)
+                        if mapped_pitches is not None:
+                            cpitches = list(mapped_pitches)
+                            cscale_info.update({
+                                'mapped': True,
+                                'mapped_pitches': mapped_pitches,
+                                'degree_offsets': map_info.get('degree_offsets'),
+                            })
+                        else:
+                            cscale_info['reason'] = map_info.get('reason', 'mapping_failed')
+                    else:
+                        cscale_info['reason'] = 'missing_source_pitches'
+                else:
+                    cscale_info['reason'] = 'missing_source_key'
+                bad_pcs = ([p for p in cpitches if p % 12 not in target_pcs]
+                           if target_pcs else [])
+                if bad_pcs:
+                    remedies = ('اختر بطاقة قفلة أخرى، أو اضبط override_last_midi داخل السلّم، '
+                                'أو استعمل cadence.scale_map="chromatic" (أو scale_map="chromatic") صراحةً.')
+                    if not source_key:
+                        why = 'بطاقة القفلة بلا مفتاح مصدر يمكن تحويله'
+                    elif not cscale_info.get('mapped'):
+                        if cscale_info.get('reason') == 'final_pitch_outside_target_scale':
+                            why = 'نغمة القفلة النهائية خارج سلّم الهدف'
+                        elif cscale_info.get('reason') == 'source_note_outside_source_scale':
+                            why = 'نغمات مثال القفلة ليست في مفتاح مصدرها'
+                        else:
+                            why = 'تعذّر تحويل خطوات القفلة لأن مثال نغمات المصدر غير متاح'
+                    else:
+                        why = 'نغمة القفلة النهائية/المحوّلة خارج سلّم الهدف'
+                    raise PlanError(
+                        f'line {line_no}: القفلة {ccard["id"]} بخطوات {step_values} في المفتاح '
+                        f'{header_key} تنتج نغمة خارج السلّم (MIDI {bad_pcs[0]})؛ {why}. {remedies}')
+                if cscale_info.get('mapped'):
+                    transforms['cadence_scale_map'] = cscale_info
+                    transforms['cadence_scale_map_note'] = (
+                        f", scale_map {source_key}→{header_key}")
+                else:
+                    transforms['cadence_scale_map'] = cscale_info
             pitches = pitches[:-k] + cpitches
             transforms['override_last_midi'] = override
 
@@ -831,6 +955,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             cpart = f"cadence {cards_used['cadence']}"
             if transforms['override_last_midi'] is not None:
                 cpart += f" (last {transforms['override_last_midi']})"
+            if transforms.get('cadence_scale_map_note'):
+                cpart += transforms['cadence_scale_map_note']
             parts.append(cpart)
         for comp in ('rhythm', 'contour', 'cadence'):
             cid = cards_used.get(comp)
@@ -1344,7 +1470,7 @@ SCHEMA = {
     'rhythm_keys': ['card', 'template', 'durs_16', 'fit'],
     'contour_keys': ['card', 'steps', 'start_midi', 'transpose_semitones',
                      'target_mean_midi', 'fit', 'scale_map'],
-    'cadence_keys': ['card', 'override_last_midi'],
+    'cadence_keys': ['card', 'override_last_midi', 'scale_map'],
     'manifest_summary_keys': ['n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
                               'phrase_lines', 'phrase_line_share',
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
