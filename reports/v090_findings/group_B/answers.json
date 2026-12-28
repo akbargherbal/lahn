@@ -1,0 +1,362 @@
+{
+  "Q1": {
+    "answer": "Order observed: workspace/skill listing; read docs/skill-philosophy.md, input ajam_f9cb7bf5.txt and docs/مثال-كامل.md; parsed poem.txt (44 lines); ran plan_scaffold.py and duration_prior.py; retrieved blueprint and motif briefs; inspected worksheet/assemble help and schema; read bank/README.md; wrote lines.json and ran full plan_worksheet.py; read the 577-line text summary in 3 chunks after a JSON parse failure; inspected worksheet/cards via Python; grepped docs/scripts for adaptation; patched plan.json and wrote choices.json; assembled plan_002.json; compiled/verified/gated work.abc; read work.abc; ran check.py work.abc --compare; exported and checked score.abc + score.sidecar.json; delivered. No SKILL.md read call appears. There were 3 shell exit-1 failures: seq 10 JSONDecodeError parsing a plain-text summary, seq 16 NoneType format error in a Python print, seq 21 missing bank/phrases.jsonl. All 17 skill-script trace calls exited 0.",
+    "evidence": [
+      {
+        "seq": 4,
+        "quote": "count 44"
+      },
+      {
+        "seq": 10,
+        "quote": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+      },
+      {
+        "seq": 16,
+        "quote": "TypeError: unsupported format string passed to NoneType.__format__"
+      },
+      {
+        "seq": 21,
+        "quote": "FileNotFoundError: [Errno 2] No such file or directory: '.opencode/skills/lahn/bank/phrases.jsonl'"
+      },
+      {
+        "artifact": "analysis/live_tool_trace.md",
+        "detail": "17 skill-script calls, all exit 0; plan_worksheet.py appears at calls 8 and 9 with durations 53548 ms and 51704 ms; --help/--schema are probes."
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "Final sizes: worksheet.json 334462 B, worksheet_summary.json 23311 B, manifest.json 109913 B, score.sidecar.json 82060 B, work.abc 11174 B, score.abc 2568 B, compare_work.json 16044 B."
+      }
+    ],
+    "inference": "The agent used read for docs/summary/work.abc but inspected large JSON (worksheet.json, cards.jsonl) through ad-hoc Python. The 3 failures were data-shape/path assumptions in the agent's commands, not skill-script failures.",
+    "root_cause": "agent"
+  },
+  "Q2": {
+    "answer": "Blueprint retrieval top 5: bp:ref_038 (0.766), bp:ref_041 (0.764), bp:ref_039 (0.763), bp:ref_166 (0.685), bp:ref_005 (0.639). Motif retrieval top 5: mt:01007 (0.992), mt:00812 (0.989), mt:00727 (0.886), mt:01270 (0.979), mt:03820 (0.83). Provenance chooses blueprint bp:ref_038 adapted; motif_card is ref_040:e17, a phrase card (not one of the mt candidates), with motif_return_lines [29,30,31,32] and plan_002 motif_returns for lines [5,6,7,8], [29,30,31,32], [41,42,43,44]. The worksheet was generated twice in full (seq 10 and seq 18; 53.5 s and 51.7 s) after lines.json changed; its text summary was read in 3 chunks (577 lines) and worksheet.json was inspected by Python prints, not read whole. Per-line candidate counts: phrase 3 (median 3), rhythm 4 (median 4), contour 3-4 (median 4), cadence 3 (median 3). The final plan uses 11 unique phrase cards in 12 blocks; ref_040:e17 is reused for lines 5-8 and 29-32. Stated selection reasons: avoid extreme melisma vs syllable count, tile lines with whole 2-4-segment cards, match syllable feasibility/role/energy, and rewrite target lyrics onto the card music. No inspected reasoning gives a direct reason for choosing ref_040:e17 as the motif_card.",
+    "evidence": [
+      {
+        "seq": 6,
+        "quote": "{\"type\":\"blueprint\",\"n_lines\":44,\"n_sections\":8,\"peak_position\":0.64,\"calm_position\":0.95,\"bpm\":84,\"top\":5}"
+      },
+      {
+        "seq": 6,
+        "quote": "{\"type\":\"motif\",\"n_notes\":4,\"shape\":\"rising\",\"role\":\"peak\",\"has_leap\":true,\"top\":5}"
+      },
+      {
+        "artifact": "analysis/artifact_metrics.json",
+        "detail": "retrieval_worksheet: blueprint candidates 5 with scores bp:ref_038 .766, bp:ref_041 .764, bp:ref_039 .763, bp:ref_166 .685, bp:ref_005 .639; motif 5 with mt:01007 .992, mt:00812 .989, mt:00727 .886, mt:01270 .979, mt:03820 .83; per-line candidate counts phrase 3/3, rhythm 4/4, contour 3-4, cadence 3/3."
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "Provenance: blueprint bp:ref_038 adapted; motif_card ref_040:e17; 11 unique phrase cards, 12 blocks; ref_040:e17 reused twice; all segments complete and in order; chosen cards ref_039:e35, ref_040:e17, ref_055:e13, ref_041:e43, ref_041:e46, ref_040:e33, ref_037:e17, ref_040:e35, ref_041:e41, ref_041:e20, ref_041:e80."
+      },
+      {
+        "artifact": "outputs.zip:plan_002.json",
+        "detail": "motif_returns has 3 entries with lines [5,6,7,8], [29,30,31,32], [41,42,43,44]; motif_return_lines is [29,30,31,32]."
+      },
+      {
+        "seq": 16,
+        "quote": "seg0 33 notes vs 8 syllables! That's an extreme melisma (25 extra notes on 8 syllables)"
+      },
+      {
+        "seq": 16,
+        "quote": "We want phrases closer to syllable count, e.g. n_notes 8-14 for 8-10 syllables, modest melisma."
+      },
+      {
+        "seq": 18,
+        "quote": "Need choose phrase cards to cover lines. This is like tiling 1-44 with phrase blocks of 2-4 segments, each segment assigned to consecutive lines."
+      },
+      {
+        "seq": 20,
+        "quote": "We will rewrite the lyrics with our target lines, which is allowed"
+      },
+      {
+        "seq": 19,
+        "quote": "Lines 19-28 now correct verse3."
+      },
+      {
+        "seq": 21,
+        "quote": "Notice worksheet tokens for lines 8,12,18,27,28,32,40 include a trailing `_` as an 11th/12th token because of melisma_count we set!"
+      },
+      {
+        "artifact": "analysis/live_tool_trace.md",
+        "detail": "plan_worksheet.py full runs are calls 8 and 9 (53548 ms and 51704 ms) with the same full-args pattern, no --lines."
+      }
+    ],
+    "inference": "Revising lines.json metadata between seq 10 and seq 18 caused a second full worksheet run instead of a --lines update; seq 19 notes corrected verse3 lines and seq 21 notes melisma_count trailing tokens. Root cause is the agent's metadata change and rerun choice.",
+    "root_cause": "agent"
+  },
+  "Q3": {
+    "answer": "All 44 final lines are phrase-sourced: 11 unique cards, 12 blocks, all card segments used complete and in order; ref_040:e17 is reused unchanged for lines 5-8 and 29-32. Source rhythm matches 44/44 and direction 44/44; mean exact interval match is 0.6267. scale_map diatonic applies to all 44 lines, mapping 532 notes and snapping 6 notes into D/Ajam (source key Cm only for ref_039:e35; all other 10 cards Dm). There are no explicit phrase edit keys (explicit_edit_phrase_lines=0, explicit_edit_keys=[]); plan_002 phrase objects contain only card, segment, start_midi, and choices contain only entry_rest_16, melisma, phrase. stay/change: durations and note counts/order stay, while lyrics are rewritten onto target poem lines (fixed poem words; repeats 1=3 and 2=4 remain true although their pitches/durations differ), pitches are mapped to D, per-line start/octave anchors vary, melisma positions are re-specified (116 positions in 39 lines; last-note share 0.2586, last-two 0.3707, mean relative 0.695; longest run 4 at line 10 positions 11-14), and entry_rest_16 sets 0-8 sixteenths of breath/rest per line. Trailing padding is 796 ticks/32 (share 0.2591); 33 lines have trailing rest >=12/32 and 19 lines >=24/32. Provenance calls the outro 'A3 outro ending' while line 44 starts at MIDI 57 (A3) and ends at MIDI 64 (E4). Provenance says 8 sections preserved, while score labels form 7 section rows because verse tags merge. Per-card start/entry/melisma values are detailed in QA1_questions.md.",
+    "evidence": [
+      {
+        "artifact": "analysis/artifact_metrics.json",
+        "detail": "adaptation: phrase_lines_compared 44; rhythm_identical 44/44 (1.0); direction_identical 44/44 (1.0); interval_exact_match_share_mean 0.6267; scale_map_applied_lines 44 (diatonic); mapped_notes_total 532; snapped_notes_total 6; explicit_edit_phrase_lines 0; explicit_edit_keys []; sources: unique_phrase_cards 11, phrase_blocks 12, reused ref_040:e17=2; all segments complete/in order."
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "Per-line table: source key Cm only ref_039:e35, Dm for other cards; line 44 starts 57/ends 64; melisma 116 positions in 39 lines, last-note .2586, last-two .3707, mean relative .695, bins 0.8-1.0=54, longest run 4 at line 10 [11,12,13,14]; trailing padding 796 ticks_32 share .2591; 40 lines have closing padding; repeat words 1=3 and 2=4 True but pitches/durs False; exact pitch/dur pairs include 5/29, 6/30, 7/31, 8/32."
+      },
+      {
+        "artifact": "outputs.zip:plan_002.json",
+        "detail": "phrase keys per line are only card, segment, start_midi; choices line keys are only entry_rest_16, melisma, phrase; join_lines is null; post_join_review is []; free lines 0."
+      },
+      {
+        "seq": 27,
+        "quote": "melisma positions should follow a syllable on a long note"
+      },
+      {
+        "seq": 29,
+        "quote": "That's too high for male belt (A5=880Hz) maybe not ideal; could shift down octave by choosing start_midi 57 (A3) -> first A3, max 69 A4."
+      },
+      {
+        "seq": 39,
+        "quote": "# Manually chosen phrase map, register anchor, melisma continuation positions and breath (1/16 units)."
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "Plan provenance says blueprint bp:ref_038 adapted, 8 sections preserved (Intro 2, Verse 1 2, Chorus 4, Verse 2 10, Verse 3 10, Chorus 4, Verse 4 10, Outro 2), words rewritten onto target lines, diatonic mapping, melisma redistribution, entry_rest_16 breaths, no free composition, no forced cycle fit; section table has 7 rows with verse 9-28 and verse 33-42."
+      }
+    ],
+    "inference": "Adaptation is whole-card reuse with skill-default diatonic mapping, lyric replacement, per-line register anchors, redesigned melisma positions, and entry rests; no explicit note/duration/cadence overrides were supplied. Some provenance text (outro label and section count) does not match artifact labels/notes. Root cause for the adaptation method is skill; provenance wording is agent-authored.",
+    "root_cause": "skill"
+  },
+  "Q4": {
+    "answer": "Seq 5 scaffold fixed meter 4/4, key D, scale_map diatonic, bpm 84, climax_line 27, calm_line 44, plan bounds 40-96. Reasoning gives a rationale for 84 vs 80 and D major/Ajam ('heroic and electric oud'), and builds toward peak lines 27-28, but no inspected text gives a specific rationale for calm line 44, the 40-96 plan bounds, or the final cadence/last note. Seq 29 explains octave register anchoring to avoid an A5 male belt and choose lower A3-A4 ranges. Actual artifact: global MIDI range 50-71 = 21 semitones; max-achieving lines [7,8,17,23,24,27,28,31,32,38]; declared climax line 27 contains global max true; final line 44 has 10 notes and ends on MIDI 64 (E4), matching sidecar last event 64. Seq 42-43 compare metrics show midi_min 50, midi_max 71, pitch_span 21, duration 274.29 s work / 277.14 s exported; agent made no changes to peak/calm/BPM/range/cadence after compile/check.",
+    "evidence": [
+      {
+        "seq": 5,
+        "quote": "--source poem.txt --meter 4/4 --key D --bpm 84 --climax-line 27 --calm-line 44 --out plan.json --compact"
+      },
+      {
+        "seq": 5,
+        "quote": "\"meter\":\"4/4\",\"key\":\"D\",\"scale_map\":\"diatonic\",\"bpm\":84"
+      },
+      {
+        "seq": 9,
+        "quote": "We will use 84 maybe more heroic than 80. Could choose D major/Ajam. Ajam D = D E F# G A B C# D. Good for heroic and electric oud."
+      },
+      {
+        "seq": 10,
+        "quote": "Verse 3 (21-30): 10 lines. Build to peak at 27-28, energy up to 0.9, then calm down 29-30 maybe 0.65."
+      },
+      {
+        "seq": 29,
+        "quote": "That's too high for male belt (A5=880Hz) maybe not ideal; could shift down octave by choosing start_midi 57 (A3) -> first A3, max 69 A4."
+      },
+      {
+        "artifact": "analysis/artifact_metrics.json",
+        "detail": "plan min/max 40/96; actual global_min_midi 50, global_max_midi 71, range_semitones 21; global_max_lines [7,8,17,23,24,27,28,31,32,38]; declared_climax_line 27, climax_line_contains_global_max true; declared_calm_line 44; final_line last note MIDI 64 E4, final_line_n_notes 10, sidecar last note 64 E4."
+      },
+      {
+        "seq": 43,
+        "quote": "Metrics: midi_min 50 midi_max 71, pitch_span 21"
+      },
+      {
+        "seq": 43,
+        "quote": "It's review only, not gate."
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "work duration 274.29 s; sidecar 97 bars, 532 note events; compare_work.json duration/metrics read at seq 42-43; no post-check edits to peak/calm/BPM/range/cadence."
+      }
+    ],
+    "inference": "Peak/key/BPM decisions have partial stated rationale; calm line 44, range bounds, and final cadence/last note are not explained in the inspected reasoning. The final note is E4 even though provenance calls the outro an A3 ending (line 44 starts on A3). This is descriptive, with no root-cause fault assigned.",
+    "root_cause": null
+  },
+  "Q5": {
+    "answer": "Declared constraints come from the skill, input, and the agent's own process choices. Skill: work alone without asking/waiting for listening and document assumptions in % provenance; new plans default to scale_map diatonic and peak-then-calm design order; run plan_worksheet.py once, keep summary bounded, use --lines for missing lines, briefs optional; do not write a script that chooses cards/notes or auto-generates choices/plan/melisma (small mechanical helpers allowed); do not split phrase cards; do not chase warnings/metrics or run --compare/--by-line in the work loop; Ins is rests only and instruments/choir are outside this output; maqam is soft color; final note must include gate/yue2 exit codes, duration, free-composition locations, manual_provenance_unverified if true, and must not call the melody excellent. Input: 44 verse lines in 8 tagged sections, with style prompt asking classical Arabic, melismatic/microtonal ornaments, tarab/Khaliji, symphonic metal, rhythm guitar, electric oud, call-and-response, backing vocals, choir, Ajam, heroic mood. Agent own choices: mechanical Python only for formatting/counting; modest melisma closer to syllable count; melisma on long notes/chains; lower male register anchors; intentional entry breaths; manual phrase/register/melisma/breath choices. Observed process deviations: full worksheet run twice (skill says once) and check.py --compare in the work loop (skill assigns compare to post-delivery production review).",
+    "evidence": [
+      {
+        "artifact": "skill_snapshot/SKILL.md",
+        "detail": "Line 21: no asking/waiting, assumptions in % provenance. Line 25: scaffold defaults scale_map diatonic, design_order peak then calm. Line 26: run plan_worksheet once, summary cap 24KB, --lines for missing. Line 27: phrase segments all in order; content can be adapted and documented. Line 29/work loop and line 40: no --compare/--by-line or chasing metrics; reviews belong to post-write production/ human. Line 37: no auto-choice script for cards/notes/choices/plan/melisma; mechanical helpers allowed. Line 39: don't split phrase cards. Line 49: maqam soft color. Line 50: Ins rests only, instruments/chorus outside this output; style prompt is guidance and implies no instrument notes. Line 30/240: final note includes exits/duration/free composition/manual flag and doesn't call melody excellent."
+      },
+      {
+        "artifact": "inputs/ajam_f9cb7bf5.txt",
+        "detail": "Style line asks 'classical arabic, melismatic, microtonal ornaments, belting, tarab, Khaliji, emotive expressive delivery, symphonic metal, powerful operatic performance, rhythm guitar, electric oud, epic, clear enunciation, vocal-forward mix, crisp consonants, audiophile, call and response, backing vocals, rich layered vocal harmonies, massive choir, Maqam Ajam, Major Scale (Ionian), Mood: heroic, stoic pride, fierce resolve.' Input has 44 lines in 8 tagged sections."
+      },
+      {
+        "seq": 9,
+        "quote": "Allowed: scripts to format/count, not choose automatically. We can write JSON via Python using metadata arrays I set."
+      },
+      {
+        "seq": 16,
+        "quote": "We want phrases closer to syllable count, e.g. n_notes 8-14 for 8-10 syllables, modest melisma."
+      },
+      {
+        "seq": 27,
+        "quote": "melisma positions should follow a syllable on a long note"
+      },
+      {
+        "seq": 38,
+        "quote": "We should choose entry rests intentionally:"
+      },
+      {
+        "seq": 39,
+        "quote": "# Manually chosen phrase map, register anchor, melisma continuation positions and breath (1/16 units)."
+      },
+      {
+        "seq": 42,
+        "quote": "python3 \"$SK/scripts/check.py\" work.abc --compare --compact --maqam \"Ajam\" > compare_work.json"
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "plan_worksheet.py full calls 8 and 9; check.py --compare is trace call 14 after work gate call 13; yue2_check reports Vocal notes 532 and Ins notes 0."
+      }
+    ],
+    "inference": "Main declared limits are skill/input constraints, with additional agent self-limits on melisma, register, and breaths. The agent broke two explicit process rules (full worksheet twice; --compare inside the work loop) while preserving whole-card order, fixed poem lines, no free composition, and Ins silence. Root cause for the deviations is agent.",
+    "root_cause": "agent"
+  },
+  "Q6": {
+    "answer": "Deterministic reasoning char total is 106031 across 43 assistant messages; top 5 messages hold 63.0%: seq 27=20100, seq 18=15414, seq 29=14798, seq 19=9753, seq 20=6752. A coarse grouping of messages by apparent task (estimate from commands and inspected hot excerpts; not full semantic coding) assigns 83862 chars (79.1%) to music/lyrics/cards/melisma/peak/register decisions (seqs 3,4,5,9,10,16,18,19,20,27,29,38,39), 18264 chars (17.2%) to tools/formats/schema/file inspection/debug (seqs 1,2,6,7,8,11-15,17,21-26,28,30-34,36,40,41,44), and 3905 chars (3.7%) to metrics/review/final reporting (seqs 42,43,45). Inspected examples show musical reasoning (melisma positions, phrase selection, male-belt octave), tool/schema checking (grep for post_join_review/motif_returns/choices; provenance comment format), counting/correction (section count, trailing melisma tokens, None formatting), and metrics review. reason_chars measures output text, not hidden intent, so it cannot prove unstated alternatives or listening quality.",
+    "evidence": [
+      {
+        "artifact": "analysis/session/messages.json",
+        "detail": "43 assistant messages; total reason_chars 106031; top five seq 27=20100, 18=15414, 29=14798, 19=9753, 20=6752; top-five sum 66817 = 63.0%."
+      },
+      {
+        "artifact": "analysis/session/messages.json",
+        "detail": "Coarse grouping by apparent task: decision group 13 seqs = 83862 chars (79.1%); tool/format/inspection/debug group 26 seqs = 18264 chars (17.2%); metrics/review/report seqs 42,43,45 = 3905 chars (3.7%). This grouping is an estimate from commands and hot excerpts."
+      },
+      {
+        "seq": 27,
+        "quote": "Great. Now choose melisma positions based on note durations/accents."
+      },
+      {
+        "seq": 16,
+        "quote": "seg0 33 notes vs 8 syllables! That's an extreme melisma (25 extra notes on 8 syllables)"
+      },
+      {
+        "seq": 42,
+        "quote": "line 1: phrase ref_039:e35 seg 0/3"
+      },
+      {
+        "seq": 21,
+        "quote": "Notice worksheet tokens for lines 8,12,18,27,28,32,40 include a trailing `_` as an 11th/12th token because of melisma_count we set!"
+      },
+      {
+        "seq": 43,
+        "quote": "Metrics: midi_min 50 midi_max 71, pitch_span 21"
+      }
+    ],
+    "inference": "Most visible reasoning went to hand-picking/tiling cards, register anchors, and melisma positions; tool/schema/debug work took a smaller share but produced all 3 shell failures. The task grouping is approximate, and reason_chars cannot reveal hidden reasoning.",
+    "root_cause": null
+  },
+  "Q7": {
+    "answer": "First compile/verify/gate happens at seq 40: plan_compile.py exit 0, verify_provenance.py exit 0 with verified_lines 44 and manual_provenance_unverified true, check.py work.abc --gate exit 0 accepted (work.abc 96 bars, 274.29 s). Seq 41 reads work.abc only. Seq 42 then runs check.py work.abc --compare --compact --maqam Ajam > compare_work.json after the gate and before export: status accepted, exit_code 0, n_notes 532, midi 50-71, pitch span 21; it creates compare_work.json (16044 B, mtime 2026-12-28T10:05:32Z) but does not change work.abc, plan_002.json or choices.json (mtimes 10:05:24, 10:05:21, 10:05:20). Seq 43 exports score.abc + score.sidecar.json (exit 0, mtime 10:05:38Z), yue2_check passes with no errors/warnings, and score gate exits 0 accepted yue2-native (97 bars, 277.14 s). Seq 44 lists/tails files without edits. Artifact-only copy_guard.py on work.abc reports exit 1, ok false, n_matches 14; it was not a session tool call. No music/plan/score edits occur after the first gate; only compare_work.json is added post-check.",
+    "evidence": [
+      {
+        "seq": 40,
+        "quote": "compile_exit=0"
+      },
+      {
+        "seq": 40,
+        "quote": "verify_exit=0"
+      },
+      {
+        "seq": 40,
+        "quote": "gate_exit=0"
+      },
+      {
+        "seq": 40,
+        "quote": "\"manual_provenance_unverified\":true"
+      },
+      {
+        "seq": 42,
+        "quote": "python3 \"$SK/scripts/check.py\" work.abc --compare --compact --maqam \"Ajam\" > compare_work.json"
+      },
+      {
+        "seq": 42,
+        "quote": "status \"accepted\""
+      },
+      {
+        "seq": 42,
+        "quote": "exit_code 0"
+      },
+      {
+        "seq": 43,
+        "quote": "export_exit=0"
+      },
+      {
+        "seq": 43,
+        "quote": "\"ok\":true,\"errors\":[],\"warnings\":[]"
+      },
+      {
+        "seq": 43,
+        "quote": "score_gate_exit=0"
+      },
+      {
+        "seq": 43,
+        "quote": "\"nominal_duration_seconds\":277.14285714285717"
+      },
+      {
+        "seq": 43,
+        "quote": "It's review only, not gate."
+      },
+      {
+        "artifact": "analysis/artifact_metrics.json",
+        "detail": "gates.compare_work_json exists true, 16044 bytes, mtime_utc 2026-12-28T10:05:32+00:00; gates.copy_guard exit 1, ok false, n_lines_checked 44, n_matches 14; file mtimes: plan_002 10:05:21, choices 10:05:20, work.abc 10:05:24, compare_work.json 10:05:32, score.abc and score.sidecar.json 10:05:38."
+      },
+      {
+        "artifact": "analysis/live_tool_trace.md",
+        "detail": "Trace call 13 check.py work.abc --gate; call 14 check.py work.abc --compare; call 15 yue2_export.py; call 16 yue2_check.py; call 17 check.py score.abc --gate --sidecar; all exit 0."
+      }
+    ],
+    "inference": "The agent did not edit the plan, work music, or exported score after the first gate; it did run an out-of-loop --compare and leave compare_work.json. The --compare deviation is agent-caused, while the artifact-only copy_guard failure is not a post-check edit.",
+    "root_cause": "agent"
+  },
+  "Q8": {
+    "answer": "The final message (seq 45, 904 text chars) reports: score.abc 97 bars and 277.14 s (4:37), score.sidecar.json lyrics/alignment/provenance, work.abc/plan_002.json/choices.json; verify_provenance exit 0 with 44/44 lines and manual_provenance_unverified true; work gate exit 0 accepted; yue2_export exit 0; yue2_check exit 0 ok true no errors/warnings; score gate exit 0 accepted yue2-native; composition 4/4, D Ajam, 84 BPM, all 44 lines from bank phrase cards, full chorus-card reuse at 5-8 and 29-32, no free composition, peak at lines 27-28, calm at line 44, no post_join_review edits, breaths via entry_rest_16. These stated facts match artifacts (97 bars, 277.142857 s, 44/44, manual flag, exit codes 0, 44 phrase lines, free 0, repeated lines, peak/calm, empty post_join_review). Omitted/unreported: the check.py work.abc --compare run and compare_work.json; post-hoc copy_guard exit 1 with 14 matches; the three failed shell calls and full worksheet rerun; the input style requests for instruments/choir/backing vocals/microtonal rendering are not represented in YuE2 output, which by skill convention has only Vocal notes (532) and Ins rests/0 notes (skill defines this limitation; agent did not flag it); actual 50-71 range/final E4 note and provenance-vs-artifact section label mismatch are not mentioned. The message does not call the melody excellent and notes manual provenance.",
+    "evidence": [
+      {
+        "seq": 45,
+        "quote": "`score.abc` — سكور YuE2 الأصلي، 97 مازورة، المدة النهائية **277.14 ثانية (4:37)**."
+      },
+      {
+        "seq": 45,
+        "quote": "`verify_provenance.py`: رمز خروج `0`، نجاح `44/44` سطرًا، مع `manual_provenance_unverified: true` بسبب نصوص الأصل اليدوية."
+      },
+      {
+        "seq": 45,
+        "quote": "`check.py work.abc --gate`: رمز `0`، `accepted`."
+      },
+      {
+        "seq": 45,
+        "quote": "`yue2_export.py`: رمز `0`."
+      },
+      {
+        "seq": 45,
+        "quote": "`yue2_check.py`: رمز `0`، `ok: true` بلا أخطاء أو تحذيرات."
+      },
+      {
+        "seq": 45,
+        "quote": "`check.py score.abc --gate --sidecar`: رمز `0`، `accepted` (`yue2-native`)."
+      },
+      {
+        "seq": 45,
+        "quote": "**التكوين:** 4/4، مقام D Ajam، سرعة 84 BPM. الاعتماد كله على 44 سطرًا من بطاقات `phrase` من البنك، مع إعادة كاملة لبطاقة اللازمة في الموضعين 5–8 و29–32، ولا توجد أسطر بتأليف حر."
+      },
+      {
+        "seq": 45,
+        "quote": "الذروة عند السطرين 27–28 والهدوء عند السطر 44. لم تُجرَ تعديلات `post_join_review`، والسكتات بين الجمل مضبوطة عبر `entry_rest_16`."
+      },
+      {
+        "seq": 43,
+        "quote": "\"ok\":true,\"errors\":[],\"warnings\":[]"
+      },
+      {
+        "artifact": "analysis/outputs_check.md",
+        "detail": "score.abc sidecar has 97 bars and 532 note events; nominal duration 277.142857 s; 44 phrase lines, full/partial/free 44/0/0; 11 unique phrase cards, 12 blocks; ref_040:e17 reused twice; post_join_review []; compare_work.json exists 16044 B; copy_guard exit 1 n_matches 14; sections table has 7 rows; final note E4; input style includes instruments/backing vocals/choir/microtonal."
+      },
+      {
+        "artifact": "analysis/artifact_metrics.json",
+        "detail": "global range MIDI 50-71 (21 semitones); final line MIDI 64 E4; check gates all accepted; yue2_check Vocal notes 532, Ins notes 0; copy_guard 14 matches."
+      },
+      {
+        "artifact": "skill_snapshot/SKILL.md",
+        "detail": "Ins is a silence-only voice (full-bar rests always; no instrument notes/chords); band, choir, and instruments are outside this output; style-prompt wording is general guidance and does not imply instrument notes (line 50 and inputs section). Final note must include exits, duration, free-composition locations, manual_provenance_unverified if true, and not call melody excellent (line 240)."
+      }
+    ],
+    "inference": "Delivery is accurate on every gate, exit code, duration, provenance, composition, and structure fact it states. Omissions are the out-of-loop --compare artifact, the copy_guard result, failed shell attempts, style/instrument limitation disclosure, and explanation of the E4 ending/range; skill defines the Vocal+Ins output limitation, while agent chose what to report. Root cause: agent omission.",
+    "root_cause": "agent"
+  }
+}

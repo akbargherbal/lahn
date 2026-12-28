@@ -1,0 +1,623 @@
+{
+  "schema": "v090-findings-verdicts/1",
+  "date": "2026-12-28",
+  "session_A": {
+    "group": "A",
+    "title": "v090_dsl_01",
+    "id": "ses_d43fc656affdOPwQDfpjV7GHsw"
+  },
+  "session_B": {
+    "group": "B",
+    "title": "v090_dsl_02",
+    "id": "ses_d43ea3e02ffdBJjfemzCqj5Ist"
+  },
+  "pattern_rule": "both = the observable result is present in both sessions; single = observed in one session only and may be session chance. 'both' is still two candidate sessions, not a general law. Session numbers are never averaged.",
+  "role_rule": "cause = observed mechanism directly producing the relevant behavior; contributor = partial/indirect mechanism; present only = behavior/artifact present without established causal effect on output; absent = not observed or refuted.",
+  "verdict_rule": "confirmed / refuted / partial / undetermined as defined in hypotheses_v0.9.0.md; per-session verdicts are primary and the merged verdict does not erase a session disagreement.",
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "title": "copy_guard misses diatonically transformed excerpts",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["tool"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#gates.copy_guard; #sources.per_line",
+          "seq": null,
+          "quote": "A: copy_guard exit 1, 11 near matches. 38/39 phrase lines have >=10 notes and 100% identical rhythm+direction to source, so 27 such lines (320 notes) are not flagged: lines 2,4,5,6,7,8,11,12,16,19,20,21,22,24,25,27,28,29,30,31,32,34,35,39,40,41,44.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#gates.copy_guard; #sources.per_line",
+          "seq": null,
+          "quote": "B: copy_guard exit 1, 14 near matches. 44/44 phrase lines have >=10 notes and 100% identical rhythm+direction to source, so 30 such lines (363 notes) are not flagged: lines 1,2,3,4,5,6,9,10,12,15,17,18,19,20,21,24,25,26,27,28,29,30,33,36,37,38,39,41,42,43.",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "scripts/copy_guard.py:40-105; scripts/review.py:34,80",
+          "seq": null,
+          "quote": "copy_guard's exact mode requires identical pitches+durations (>=4 notes), and near mode requires >=90% of 5-note interval/duration windows; review.py calls copy_guard and has no second interval-robust check.",
+          "group": "both"
+        }
+      ],
+      "note": "Confirmed by the exact >=10-note test in both sessions. The guard misses most phrase lines because diatonic mapping changes intervals while rhythm and direction stay at 100%; the existing review check does not catch them either. Root cause is the tool check, not agent intent."
+    },
+    {
+      "hypothesis": "H2",
+      "title": "The agent carries phrase excerpts without real musical adaptation",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill", "agent"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#adaptation",
+          "seq": null,
+          "quote": "A: 39/39 phrase lines have identical source durations (1.0) and direction (1.0); mean exact interval-share 0.6492; explicit_edit_phrase_lines=0; explicit_edit_keys=[]; diatonic scale_map on 39 lines (506 mapped notes, 7 snapped).",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#adaptation",
+          "seq": null,
+          "quote": "B: 44/44 phrase lines have identical source durations (1.0) and direction (1.0); mean exact interval-share 0.6267; explicit_edit_phrase_lines=0; explicit_edit_keys=[]; diatonic scale_map on 44 lines (532 mapped notes, 6 snapped).",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:choices.json; outputs.zip:plan_002.json",
+          "seq": null,
+          "quote": "Phrase entries contain only card, segment and start_midi (plus melisma/entry_rest_16 at line level); no durs_16, steps, notes or cadence override appears in either session.",
+          "group": "both"
+        }
+      ],
+      "note": "Both sessions exceed the >70% confirmation threshold at 100% for rhythm and direction. Actual adaptation is lyric rewriting, diatonic mapping, register choice and melisma redistribution; no explicit rhythm/note/cadence edit. This resolves the open question in skill philosophy in favor of 'lyric replacement on a phrase card did happen', without judging whether that is musically good."
+    },
+    {
+      "hypothesis": "H3",
+      "title": "One input leads the sessions to the same material",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "root_causes": ["input"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true},
+        "B": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:plan_002.json; analysis/artifact_metrics.json#retrieval_worksheet",
+          "seq": null,
+          "quote": "Selected phrase cards overlap in only ref_040:e35 = 1 of 11 unique cards each (9.09%), below the 20% refutation threshold. A blueprint bp:ref_037; B blueprint bp:ref_038. A motif choice mt:01270; B motif_card ref_040:e17.",
+          "group": "both"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#retrieval_worksheet",
+          "seq": null,
+          "quote": "Queries were not equivalent: A blueprint top=4, peak_position=0.95, calm_position=0.98; B top=5, peak_position=0.64, calm_position=0.95. Motif top=4 (A) vs top=5 (B); B alone had mt:03820 among candidates.",
+          "group": "both"
+        }
+      ],
+      "note": "Even though some candidate lists overlap (same motif mt IDs except B's extra mt:03820), the selected material is almost disjoint and the requests differ. The >50% shared-card claim is refuted; list identity for equivalent requests is not established because the queries were not equivalent."
+    },
+    {
+      "hypothesis": "H4",
+      "title": "Nothing guides the final cadence to the tonic",
+      "verdict": "confirmed",
+      "role": "contributor",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "contributor", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "contributor", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register; #sources.per_line",
+          "seq": null,
+          "quote": "A: final line 44 starts at MIDI 52 and ends on MIDI 47 (B2); no cadence field or override_last_midi; range 47-76. Delivery seq 27 does not give a tonic/cadence reason for the final B2.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register; #sources.per_line",
+          "seq": null,
+          "quote": "B: final line 44 ends on MIDI 64 (E4), sidecar final event 64 (E4); no cadence field or override_last_midi; range 50-71. B provenance calls the outro an 'A3 outro ending' although only its start is A3 (MIDI 57).",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "scripts/check.py:867-868,1091-1097",
+          "seq": null,
+          "quote": "check.py records final_pitch and a cadence_distribution list, but has no final-tonic gate or warning; the only cadence warning is an advisory same-pitch-class distribution check.",
+          "group": "both"
+        }
+      ],
+      "note": "Both scores end on a non-D pitch without a documented tonic/cadence rationale. The skill offers no final-note rule; per the hypothesis this calls for an advisory review note, not a blocking gate."
+    },
+    {
+      "hypothesis": "H5",
+      "title": "The chorus is not the melodic peak despite the request",
+      "verdict": "confirmed",
+      "role": "contributor",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["agent", "input"],
+      "groups": ["A"],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "contributor", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register",
+          "seq": null,
+          "quote": "A sections mean/max MIDI: chorus 5-8 63.04/71, chorus 29-32 63.13/71; verses 9-28 62.93/74 and 33-42 66.84/76; declared climax line 42 is the global max 76. Chorus is below the best verse in both mean (-3.71) and max (71 vs 76).",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register",
+          "seq": null,
+          "quote": "B sections mean/max MIDI: chorus 5-8 and 29-32 both 65.71/71; best verse 9-28 64.01/71, verse 1 63.55/69; chorus mean exceeds best verse by +1.70 semitones, above the +0.5 refutation threshold; max is tied at 71.",
+          "group": "B"
+        }
+      ],
+      "note": "Confirmed in A and refuted in B. A's declared climax line 42 lies in a verse section, not the chorus. Register is only one aspect of peak; density/melisma were not judged here."
+    },
+    {
+      "hypothesis": "H6",
+      "title": "The range may exceed what one singer can deliver",
+      "verdict": "confirmed",
+      "role": "contributor",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["agent", "skill"],
+      "groups": ["A"],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "contributor", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register; #sources.per_line",
+          "seq": null,
+          "quote": "A: global MIDI 47-76 = 29 semitones, outside the recommended 18-24. Lowest is final line 44 (B2, MIDI 47), highest line 42 (MIDI 76); no octave split or explanation of the 29-semitone range.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#sections_register",
+          "seq": null,
+          "quote": "B: global MIDI 50-71 = 21 semitones, inside the recommended 18-24.",
+          "group": "B"
+        }
+      ],
+      "note": "Confirmed in A and refuted in B. The range check is a recommendation, not a gate; A did not explain the 29-semitone span or split it across voices."
+    },
+    {
+      "hypothesis": "H7",
+      "title": "Closing each line with rest padding chops the melody",
+      "verdict": "undetermined",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "root_causes": ["tool", "harness"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "undetermined", "role": "present only", "confidence": "medium", "refutation_met": false},
+        "B": {"verdict": "undetermined", "role": "present only", "confidence": "medium", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#bars_rests",
+          "seq": null,
+          "quote": "A: trailing_padding_ticks_32=712, share=0.2367; 36/44 lines padded; 20 orphan tail bars at line ends; 28 lines end with >=12/32 rest and 20 with >=24/32. join_lines was not set; post_join_review=[].",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#bars_rests",
+          "seq": null,
+          "quote": "B: trailing_padding_ticks_32=796, share=0.2591; 40/44 lines padded; 19 orphan tail bars at line ends; 33 lines end with >=12/32 rest and 19 with >=24/32. join_lines was not set; post_join_review=[].",
+          "group": "B"
+        }
+      ],
+      "note": "The padding observation is present in both sessions, but the hypothesis's test is a blind listener preference for join_lines:true vs the original. No re-render/listening was performed, so the auditory claim remains undetermined; the opt-in join_lines path exists in v0.9.0 but neither agent enabled it."
+    },
+    {
+      "hypothesis": "H8",
+      "title": "Repeating the opening in the intro and first verse is literal copying",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "root_causes": [],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true},
+        "B": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#repeats; outputs.zip:plan_002.json#provenance",
+          "seq": null,
+          "quote": "A lines 1=3 and 2=4 have identical lyrics, pitches and durations; provenance states: 'phrase ref_041:e01 reused complete for intro (lines 1-2) and verse 1 (lines 3-4)'. Reuse was explicit, not unexplained copying.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#repeats; outputs.zip:plan_002.json#provenance",
+          "seq": null,
+          "quote": "B lines 1-4 differ in pitches/durations; chorus lines 5-8=29-32 are identical because ref_040:e17 is reused whole-card ('ref_040:e17 lines 5-8 and whole-card return lines 29-32'). No unexplained literal intro copy.",
+          "group": "B"
+        }
+      ],
+      "note": "Refuted in both: A's intro/verse repetition was an explicit thematic reuse, and B's intro and first verse differ. Repetition inside a score is allowed by skill philosophy; the hypothesis's 'agent did not mention a reason' condition is not met in A."
+    },
+    {
+      "hypothesis": "H9",
+      "title": "Maqam quarter-tones are unsupported and the agent does not disclose it",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill", "tool", "input"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "cause", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "docs/خطة-تصدير-YuE2-والتحقق.md:35; scripts/check.py:37-42",
+          "seq": null,
+          "quote": "Docs line 35: 'لا محاولة لتمثيل ربع التون داخل ABC: YuE2 يمثّل أنصاف التون فقط، وملاحظة المقام تبقى تحليلًا ناعمًا/بيانات وصفية.' check.py defines only four 12-TET MAQAM_SCALES: ajam, hijaz, kurd, nahawand.",
+          "group": "both"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#meta.input; outputs.zip:score.abc",
+          "seq": null,
+          "quote": "Both sessions have meta.input.mentions_microtonal=true and the input style asks for microtonal ornaments; output scale_map=diatonic and score.abc is K:D with no quarter-tone accidental syntax. Neither seq 27 (A) nor seq 45 (B) discloses the unsupported requirement.",
+          "group": "both"
+        }
+      ],
+      "note": "Confirmed in both: the output limitation is real and neither delivery message warns about it. Root cause is shared skill/tool/input contract, not only agent omission."
+    },
+    {
+      "hypothesis": "H10",
+      "title": "The contradictory phrase limit affects decisions",
+      "verdict": "partial",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "root_causes": ["skill", "tool"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "partial", "role": "present only", "confidence": "medium", "refutation_met": false},
+        "B": {"verdict": "partial", "role": "present only", "confidence": "medium", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "SKILL.md:27; scripts/retrieve.py:1282; bank/cards.jsonl; bank/cards_c.jsonl",
+          "seq": null,
+          "quote": "SKILL.md:27 says phrase cards are used 'بلا حد عددي لكل سكور'; retrieve.py:1282 says '(1–3 مقتطفات/سكور)'. '1–3' appears in 9,204 lines of bank/cards.jsonl and 5,626 lines of bank/cards_c.jsonl (usage_limit_per_score=3).",
+          "group": "both"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:plan_002.json; analysis/findings/QA1_questions.md; QA2_workflow_cost.md",
+          "seq": null,
+          "quote": "Each session used 11 unique phrase cards across 12 blocks. QA1/QA2 reasoning search found mentions of the worksheet's top-3 candidate display but no reliance on a '1–3 cards per score' cap. Behavioral effect is not established.",
+          "group": "both"
+        }
+      ],
+      "note": "Contradiction confirmed in both sessions/repo with high certainty; the effect part is not established: neither agent appears to have used the cap. Keep the owner-approved no-cap rule and clean the stale text/generator later."
+    },
+    {
+      "hypothesis": "H11",
+      "title": "Referenced files are missing from the installed package",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "install.sh:26-58; bank/README.md:13; SKILL.md:29-30,93-94; reports/v090_findings/handoff_check.md",
+          "seq": null,
+          "quote": "install.sh's runtime allowlist omits scripts/review.py, docs/الفاحص-والعتبات.md, scripts/bank.py, scripts/intake.py, bank/phrases.jsonl and bank/excerpts.jsonl while SKILL.md still references review.py and docs/الفاحص-والعتبات.md; installed bank/README.md lists phrases.jsonl.",
+          "group": "both"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v090.json msg 21 (B)",
+          "seq": 21,
+          "quote": "FileNotFoundError: [Errno 2] No such file or directory: '.opencode/skills/lahn/bank/phrases.jsonl'",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/findings/QA1_questions.md; QA3_crosscheck_open_questions.md; handoff_check.md",
+          "seq": null,
+          "quote": "A recorded no failed shell call and no missing-file read; B recovered by listing the bank after seq 21. Both packages have the same 28 runtime files in the handoff snapshot; large bank/refs data are excluded by handoff design.",
+          "group": "both"
+        }
+      ],
+      "note": "Presence/absence in the runtime snapshot is confirmed in both. One agent-visible failure occurred in B only and was recovered; no output damage observed. This is a packaging/documentation mismatch (review.py is production-line by design, but its references and bank README should not imply the installed skill contains it or phrases.jsonl)."
+    },
+    {
+      "hypothesis": "H12",
+      "title": "Instructions steer thinking toward tools and counting",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "root_causes": [],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true},
+        "B": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/session/messages.json; analysis/session/summary.json",
+          "seq": null,
+          "quote": "A: reasoning 83,476 chars over 27 assistant messages; top-5 seqs 17-21 = 64,318 chars (77.0%), centered on card/melisma/choices decisions; tool/formats/debug and counting are the smaller share.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/session/messages.json",
+          "seq": null,
+          "quote": "B: reasoning 106,031 chars over 43 assistant messages; top-5 seqs 27/18/29/19/20 = 66,817 (63.0%). Coarse grouping: music/lyrics/cards/melisma/peak/register 83,862 (79.1%); tools/formats/schema/debug 18,264 (17.2%); metrics/review/report 3,905 (3.7%).",
+          "group": "B"
+        }
+      ],
+      "note": "Refuted in both: music/selection thinking is the majority, nowhere near tools+counting >50%. The cost issue is tool calls/input size and repeated worksheet/compare work, not thought dominated by tools."
+    },
+    {
+      "hypothesis": "H13",
+      "title": "The agent ran prohibited comparisons inside its loop",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["agent"],
+      "groups": ["B"],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {"verdict": "refuted", "role": "absent", "confidence": "high", "refutation_met": true},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "sessions/session_v090.json msg 42 (B)",
+          "seq": 42,
+          "quote": "python3 \"$SK/scripts/check.py\" work.abc --compare --compact --maqam \"Ajam\" > compare_work.json",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#gates.compare_work_json; outputs_check.md#6",
+          "seq": null,
+          "quote": "B: compare_work.json exists, 16,044 bytes, mtime 2026-12-28T10:05:32Z, after work gate and before export; no plan/work/score edit followed. A: compare_work.json exists=false; no --compare/--by-line/--review command in the trace.",
+          "group": "both"
+        }
+      ],
+      "note": "Confirmed in B only: the agent created the prohibited artifact and ran one extra call after the work gate, but did not change the music or score afterward. A has no compare call or file."
+    },
+    {
+      "hypothesis": "H14",
+      "title": "The provenance record does not reflect how much adaptation actually happened",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["agent"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:plan_002.json#provenance; analysis/artifact_metrics.json#adaptation; #plan",
+          "seq": null,
+          "quote": "A provenance: 'motif mt:01270 (rising 4-note figure) — reworked at phrase openings and cadences (lines 3, 7, 23, 31, 34, 41, 43)'. Actual explicit_edit_phrase_lines=0 and motif_returns_entries=0; no evidence of motif note rework.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:plan_002.json#provenance; analysis/artifact_metrics.json#sections_register; #sources.per_line",
+          "seq": null,
+          "quote": "B provenance claims '8 sections preserved' and 'A3 outro ending', but the compiled section rows are 7 and final line 44 starts at MIDI 57 (A3) yet ends on MIDI 64 (E4). Phrase reuse claim for ref_040:e17 does match the artifact.",
+          "group": "B"
+        }
+      ],
+      "note": "Both contain provenance overclaims; factual claims and wording quality vary. No musical output effect is established, but post-write provenance reporting is inaccurate. '8 sections preserved' is weaker than A's motif claim because the input indeed has eight tagged sections even though compiled labels merge; both still fail exact artifact matching."
+    },
+    {
+      "hypothesis": "H15",
+      "title": "The gate and full check do not warn on excessive melisma",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["tool"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "scripts/check.py:297-309; thresholds.json:487,608,619,720",
+          "seq": null,
+          "quote": "check.py warns only on melisma_end_line_share (advisory) and has no consecutive melisma-run length rule. A synthetic first line with 33 notes and 32 underscores passed check.py --gate with exit 0 and no melisma warning.",
+          "group": "both"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#melisma",
+          "seq": null,
+          "quote": "A: melisma positions 139 across 36 lines; longest consecutive run 4; run histogram 1:79, 2:5, 3:6, 4:8. B: positions 116 across 39 lines; longest consecutive run 4; histogram 1:92, 2:10, 4:1.",
+          "group": "both"
+        }
+      ],
+      "note": "The code/test gap is confirmed in both snapshots. Real sessions did not contain an extreme run (max 4); the synthetic extreme passed silently, so the missing warning is a latent tool gap rather than an observed damage in these two scores."
+    },
+    {
+      "hypothesis": "H16",
+      "title": "The version key prevents quick_validate from passing",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "command",
+          "ref": "python3 /tmp/opencode/qv.py /content/lahn (Anthropic quick_validate.py, sha256 67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365)",
+          "seq": null,
+          "quote": "Unexpected key(s) in SKILL.md frontmatter: version. Allowed properties are: allowed-tools, compatibility, description, license, metadata, name (exit 1).",
+          "group": "both"
+        },
+        {
+          "kind": "code",
+          "ref": "SKILL.md frontmatter; reports/v090_findings/inputs_check.md",
+          "seq": null,
+          "quote": "Both sessions used the same v0.9.0 snapshot with SKILL.md frontmatter version: '0.9.0' (md5 a382d31f585beeb7a6397791dc29323e); the repo-level validator result applies to both snapshots.",
+          "group": "both"
+        }
+      ],
+      "note": "Confirmed at repository level for both identical snapshots. Whether the intended publishing platform requires this Anthropic validator was not established; do not change frontmatter until the owner answers that question."
+    },
+    {
+      "hypothesis": "H17",
+      "title": "docs/مثال-كامل.md omits phrase and shows rest_share_estimate 0.0 instead of actual 0.1875",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": ["skill"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false},
+        "B": {"verdict": "confirmed", "role": "present only", "confidence": "high", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "docs/مثال-كامل.md; compiled plan JSON from its example",
+          "seq": null,
+          "quote": "Compiling the example plan yields phrase_lines=0, phrase_line_share=0.0 and rest_share_estimate=0.1875; the document displays no phrase and shows rest_share_estimate 0.0.",
+          "group": "both"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/findings/QA1_questions.md (A and B)",
+          "seq": null,
+          "quote": "Both QA1 files record reading docs/مثال-كامل.md at seq 2; the document mismatch is shared at repo level and not created by either agent.",
+          "group": "both"
+        }
+      ],
+      "note": "Confirmed by deterministic recompilation. The example appears to describe an old/chromatic plan without a phrase line, but its displayed rest_share_estimate is numerically wrong for the shown plan; docs-only fix candidate."
+    },
+    {
+      "hypothesis": "H18",
+      "title": "Retrieval is heavy (about 4 seconds and 690 MB)",
+      "verdict": "partial",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "root_causes": ["tool"],
+      "groups": ["A", "B"],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {"verdict": "partial", "role": "present only", "confidence": "medium", "refutation_met": false},
+        "B": {"verdict": "partial", "role": "present only", "confidence": "medium", "refutation_met": false}
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/session/tool_calls.json; analysis/outputs_check.md; analysis/artifact_metrics.json",
+          "seq": null,
+          "quote": "Retrieval tool timings: A 8,645 ms + 5,984 ms; B 9,078 ms + 7,307 ms (two retrieval calls per session). Both are heavier than the ~4 s claim; no session memory measurement was taken.",
+          "group": "both"
+        },
+        {
+          "kind": "command",
+          "ref": "local coordinator blueprint run (same repo, exit 0)",
+          "seq": null,
+          "quote": "Wall 14.37 s, max RSS 705,724 KB (~690 MB), user+sys 9.6 s, exit 0. Memory reproduces locally but is not identical to an in-session measurement.",
+          "group": "both"
+        }
+      ],
+      "note": "Time is confirmed heavy in both sessions (and heavier than 4 s); memory ~690 MB reproduces locally but was not measured inside the sessions. Partial reproduction, not a contradiction."
+    }
+  ]
+}
