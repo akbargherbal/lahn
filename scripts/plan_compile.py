@@ -109,9 +109,30 @@ def _load_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict]:
                         break
         if len(cards) == len(card_ids):
             break
-    missing = sorted(card_ids - set(cards))
-    if missing:
-        raise PlanError('بطاقات غير موجودة في البنك: ' + '، '.join(missing))
+    return cards
+
+
+def _load_instrument_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict]:
+    if not card_ids:
+        return {}
+    path = bank_dir / 'instrument_cards.jsonl'
+    if not path.exists():
+        raise OSError(f'ملف بطاقات الآلة غير موجود: {path}')
+    cards: dict[str, dict] = {}
+    ids = sorted(card_ids)
+    with path.open(encoding='utf-8') as fh:
+        for line in fh:
+            if not line.strip() or not any(cid in line for cid in ids):
+                continue
+            try:
+                card = json.loads(line)
+            except Exception as exc:  # noqa: BLE001
+                raise PlanError(f'سطر بطاقة آلة غير صالح في {path}: {exc}') from exc
+            cid = card.get('id')
+            if cid in card_ids and cid not in cards:
+                cards[cid] = card
+                if len(cards) == len(card_ids):
+                    break
     return cards
 
 
@@ -368,6 +389,410 @@ def _cadence_source_pitches(card: dict, steps: list) -> list[int] | None:
     return pitches
 
 
+INSTRUMENT_ROLES = ('intro', 'interlude', 'outro', 'answer')
+_INSTRUMENT_ROLE_ALIASES = {
+    'intro': 'intro', 'opening': 'intro', 'مقدمة': 'intro', 'مدخل': 'intro',
+    'interlude': 'interlude', 'فاصل': 'interlude', 'فاصلة': 'interlude',
+    'outro': 'outro', 'closing': 'outro', 'خاتمة': 'outro', 'نهاية': 'outro', 'ختام': 'outro',
+    'answer': 'answer', 'fill': 'answer', 'رد': 'answer', 'ردّ': 'answer', 'جواب': 'answer',
+}
+_INSTRUMENT_CARD_CACHE: dict[str, dict] = {}
+
+
+def _norm_instrument_role(value):
+    if value is None:
+        return None
+    raw = str(value).strip().lower().replace(' ', '_').replace('-', '_')
+    if raw in _INSTRUMENT_ROLE_ALIASES:
+        return _INSTRUMENT_ROLE_ALIASES[raw]
+    raw2 = raw.replace('ال', '', 1) if raw.startswith('ال') else raw
+    return _INSTRUMENT_ROLE_ALIASES.get(raw2)
+
+
+def _instrument_card_timeline(card: dict, block_idx: int) -> dict:
+    cid = str(card.get('id') or '')
+    if cid in _INSTRUMENT_CARD_CACHE:
+        return _INSTRUMENT_CARD_CACHE[cid]
+    excerpt = card.get('excerpt')
+    if not isinstance(excerpt, str) or not excerpt.strip():
+        raise PlanError(f'instrument block {block_idx}: بطاقة الآلة {cid} بلا excerpt.')
+    try:
+        parsed = abclib.read_abc(excerpt, strict=True, require_lyrics=False)
+    except Exception as exc:  # noqa: BLE001
+        raise PlanError(f'instrument block {block_idx}: تعذّر قراءة مقتطف بطاقة الآلة {cid}: {exc}') from exc
+    if not parsed.get('ok'):
+        raise PlanError(f'instrument block {block_idx}: مقتطف بطاقة الآلة {cid} غير صالح: {parsed.get("errors")}')
+    bars = parsed.get('bars') or []
+    events = parsed.get('events') or []
+    if not bars:
+        raise PlanError(f'instrument block {block_idx}: بطاقة الآلة {cid} بلا مازورات.')
+    if not events:
+        raise PlanError(f'instrument block {block_idx}: بطاقة الآلة {cid} بلا نوتات.')
+    meters = {str(b.get('meter')) for b in bars}
+    if len(meters) != 1:
+        raise PlanError(f'instrument block {block_idx}: بطاقة الآلة {cid} تغيّر الوزن داخل الجملة ({sorted(meters)}).')
+    meter = next(iter(meters))
+    key = str(parsed.get('initial_key') or '')
+    key_names = {str(k) for _, k in (parsed.get('key_events') or [])}
+    if len(key_names) > 1:
+        raise PlanError(f'instrument block {block_idx}: بطاقة الآلة {cid} تغيّر المفتاح داخل الجملة ({sorted(key_names)}).')
+    total_ticks = int(parsed.get('total_ticks') or 0)
+    bar_ticks = abclib.meter_ticks(meter)
+    if total_ticks != len(bars) * bar_ticks:
+        raise PlanError(f'instrument block {block_idx}: طول مازورات بطاقة الآلة {cid} غير متسق.')
+    feats = card.get('features') or {}
+    if feats.get('meter') and str(feats.get('meter')) != meter:
+        raise PlanError(
+            f'instrument block {block_idx}: meter mismatch في بطاقة {cid}: '
+            f'الميزة {feats.get("meter")} والمقتطف {meter}.')
+    if feats.get('key') and str(feats.get('key')) != key:
+        raise PlanError(
+            f'instrument block {block_idx}: key mismatch في بطاقة {cid}: '
+            f'الميزة {feats.get("key")} والمقتطف {key}.')
+    if feats.get('n_bars') is not None and int(feats.get('n_bars')) != len(bars):
+        raise PlanError(
+            f'instrument block {block_idx}: عدد مازورات بطاقة {cid} في الميزة '
+            f'{feats.get("n_bars")} لا يطابق المقتطف {len(bars)}.')
+    if feats.get('n_notes') is not None and int(feats.get('n_notes')) != len(events):
+        raise PlanError(
+            f'instrument block {block_idx}: عدد نوتات بطاقة {cid} في الميزة '
+            f'{feats.get("n_notes")} لا يطابق المقتطف {len(events)}.')
+    evs = [{'start': int(e['start']), 'dur': int(e['dur']), 'midi': int(e['midi'])}
+           for e in events]
+    evs.sort(key=lambda e: (e['start'], e['midi'], e['dur']))
+    cursor = 0
+    for e in evs:
+        if e['start'] < cursor:
+            raise PlanError(f'instrument block {block_idx}: تداخل نوتات في بطاقة الآلة {cid}.')
+        cursor = e['start'] + e['dur']
+    note_ticks = sum(e['dur'] for e in evs)
+    data = {
+        'id': cid,
+        'meter': meter,
+        'key': key,
+        'n_bars': len(bars),
+        'bar_ticks': bar_ticks,
+        'total_ticks': total_ticks,
+        'events': evs,
+        'n_notes': len(evs),
+        'rest_share': round(1.0 - (note_ticks / total_ticks if total_ticks else 0.0), 4),
+    }
+    _INSTRUMENT_CARD_CACHE[cid] = data
+    return data
+
+
+def _instrument_items(events: list[dict], total_ticks: int) -> list[tuple]:
+    items: list[tuple] = []
+    cursor = 0
+    for e in sorted(events, key=lambda x: (x['start'], x['midi'], x['dur'])):
+        if e['start'] > cursor:
+            items.append(('rest', e['start'] - cursor))
+        items.append(('note', int(e['midi']), int(e['dur'])))
+        cursor = e['start'] + e['dur']
+    if cursor < total_ticks:
+        items.append(('rest', total_ticks - cursor))
+    return items
+
+
+def _parse_instrument_blocks(plan: dict, cards: dict[str, dict], *,
+                             line_order: list[int],
+                             header_key: str, meter: str,
+                             min_midi: int, max_midi: int,
+                             header_scale_map: str = 'chromatic',
+                             refs_dir: Path | None = None) -> list[dict]:
+    raw = plan.get('instrument')
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise PlanError('instrument في رأس الخطة يجب أن تكون قائمة كتل.')
+    if not raw:
+        return []
+    line_pos = {int(ln): i for i, ln in enumerate(line_order)}
+    n_lines = len(line_order)
+    blocks = []
+    seen_slots: dict[int, tuple[int, str]] = {}
+    for idx, blk in enumerate(raw):
+        if not isinstance(blk, dict):
+            raise PlanError(f'instrument[{idx}]: يجب أن يكون كائنًا.')
+        role = _norm_instrument_role(blk.get('role'))
+        if role is None:
+            raise PlanError(
+                f'instrument[{idx}]: role غير معروف: {blk.get("role")!r}. '
+                f'الأدوار: {" / ".join(INSTRUMENT_ROLES)}.')
+        has_b = 'before_line' in blk and blk.get('before_line') is not None
+        has_a = 'after_line' in blk and blk.get('after_line') is not None
+        if has_b == has_a:
+            raise PlanError(
+                f'instrument[{idx}] ({role}): يجب تحديد before_line أو after_line فقط '
+                f'ضمن الأسطر المتاحة {sorted(line_pos)}.')
+        pkey = 'before_line' if has_b else 'after_line'
+        prow = blk.get(pkey)
+        try:
+            pval = _int_value(prow, f'instrument[{idx}].{pkey}', minimum=1, maximum=n_lines)
+        except PlanError:
+            raise PlanError(
+                f'instrument[{idx}] ({role}): {pkey} يجب أن يكون من الأسطر المتاحة '
+                f'{sorted(line_pos)} (ضمن 1..{n_lines}).')
+        if pval not in line_pos:
+            raise PlanError(
+                f'instrument[{idx}] ({role}): {pkey}={pval} غير موجود في أسطر الخطة؛ '
+                f'المتاح {sorted(line_pos)}.')
+        pos_i = line_pos[pval]
+        slot = pos_i if pkey == 'before_line' else pos_i + 1
+        if slot in seen_slots:
+            other_idx, other_txt = seen_slots[slot]
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {pkey}={pval}): يتعارض مع instrument[{other_idx}] '
+                f'({other_txt}) في نفس موضع الإدراج (بعد {slot} أسطر).')
+        seen_slots[slot] = (idx, f'{pkey}={pval}')
+        placement_txt = f'{pkey} {pval}'
+        placement = {pkey: pval}
+        if 'segment' in blk:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}): بطاقة الآلة جملة كاملة؛ '
+                f'لا تُقسَّم بمقطع segment.')
+        cid_raw = blk.get('card')
+        if not isinstance(cid_raw, str) or not cid_raw.strip():
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}): card مطلوب ومعرّف بطاقة آلة صالح.')
+        cid = cid_raw.strip()
+        card = cards.get(cid)
+        if card is None:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}): بطاقة الآلة غير موجودة في البنك: {cid}')
+        if card.get('unit_type') != 'instrument_phrase':
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}): البطاقة {cid} نوعها '
+                f'{card.get("unit_type")!r} لا instrument_phrase.')
+        if 'start_midi' not in blk or blk.get('start_midi') is None:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): start_midi مطلوب؛ '
+                f'الأداة لا تختار الطبقة.')
+        start_midi = _int_value(
+            blk['start_midi'], f'instrument[{idx}]: start_midi')
+        data = _instrument_card_timeline(card, idx)
+        if data['meter'] != meter:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): meter mismatch: '
+                f'وزن البطاقة {data["meter"]} لا يساوي وزن الخطة {meter}؛ لا تحويل وزن.')
+        src_key = data['key']
+        scale_mode = str(blk.get('scale_map') or header_scale_map or 'chromatic').strip().lower()
+        if scale_mode not in ('diatonic', 'chromatic'):
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): scale_map يجب أن يكون '
+                f'diatonic أو chromatic.')
+        base_pitches = [e['midi'] for e in data['events']]
+        sm_info = {'mode': scale_mode, 'applied': False, 'source_key': src_key,
+                   'target_key': header_key, 'mapped_notes': 0, 'snapped_notes': 0}
+        if scale_mode == 'diatonic':
+            mapped, minfo = abclib.map_pitches_to_scale(base_pitches, src_key, header_key)
+            if mapped is not None:
+                k = int(round((start_midi - mapped[0]) / 12.0))
+                if k:
+                    mapped = [m + 12 * k for m in mapped]
+                    minfo['octave_align'] = k
+                base_pitches = mapped
+                sm_info.update(minfo)
+                sm_info['applied'] = True
+            else:
+                sm_info.update(minfo)
+                shift = start_midi - base_pitches[0]
+                base_pitches = [p + shift for p in base_pitches]
+        else:
+            shift = start_midi - base_pitches[0]
+            base_pitches = [p + shift for p in base_pitches]
+        sm_info['requested_start_midi'] = start_midi
+        sm_info['mapped_start_midi'] = base_pitches[0]
+        n_notes = len(base_pitches)
+        explicit_edits: list[str] = []
+        exp_notes = blk.get('notes')
+        exp_steps = blk.get('steps')
+        if exp_notes is not None and exp_steps is not None:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): لا تجمع notes وsteps.')
+        if exp_notes is not None:
+            if not isinstance(exp_notes, list) or len(exp_notes) != n_notes:
+                raise PlanError(
+                    f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): notes يجب أن تكون '
+                    f'قائمة بطول {n_notes}.')
+            pitches = [_int_value(x, f'instrument[{idx}]: notes[]') for x in exp_notes]
+            explicit_edits.append('instrument.notes')
+        elif exp_steps is not None:
+            if not isinstance(exp_steps, list) or len(exp_steps) != max(0, n_notes - 1):
+                raise PlanError(
+                    f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): steps يجب أن تكون '
+                    f'قائمة بطول {n_notes - 1}.')
+            pitches = [start_midi]
+            for st in exp_steps:
+                pitches.append(pitches[-1] + _int_value(st, f'instrument[{idx}]: steps[]'))
+            explicit_edits.append('instrument.steps')
+        else:
+            pitches = list(base_pitches)
+        comp = 'bank'
+        fit_effect = None
+        if explicit_edits:
+            base_steps = [b - a for a, b in zip(base_pitches, base_pitches[1:])]
+            eff_steps = [b - a for a, b in zip(pitches, pitches[1:])]
+            fit_effect = _fit_effect(base_steps, eff_steps, 'manual')
+            if pitches != base_pitches:
+                if _is_light_adaptation(fit_effect):
+                    comp = 'bank_adapted'
+                else:
+                    comp = 'explicit'
+        for i, p in enumerate(pitches):
+            if not (min_midi <= p <= max_midi):
+                raise PlanError(
+                    f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): النغمة {i + 1} '
+                    f'MIDI {p} خارج المدى {min_midi}–{max_midi}. عدّل start_midi أو الطبقة.')
+        events = []
+        for i, e in enumerate(data['events']):
+            events.append({'start': e['start'], 'dur': e['dur'], 'midi': int(pitches[i])})
+        items = _instrument_items(events, data['total_ticks'])
+        try:
+            bars = line_helper._render_items(items, meter, header_key)
+        except Exception as exc:  # noqa: BLE001
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): تعذّر ترتيب '
+                f'مازورات الجملة: {exc}') from exc
+        if len(bars) != data['n_bars']:
+            raise PlanError(
+                f'instrument[{idx}] ({role}, {placement_txt}, card {cid}): عدد مازورات الجملة '
+                f'المرسومة {len(bars)} لا يطابق البطاقة {data["n_bars"]}.')
+        music = '|'.join(bars) + '|'
+        tier = str(card.get('tier', 'A')).upper()
+        parts = [f'instrument {idx}: {role} {placement_txt}',
+                 f'card {cid} (tier {tier}, start {sm_info.get("mapped_start_midi")}']
+        if sm_info.get('applied'):
+            parts[-1] += f', scale_map {src_key}→{header_key}'
+            if sm_info.get('snapped_notes'):
+                parts[-1] += f' snapped {sm_info["snapped_notes"]}'
+        if comp == 'bank_adapted':
+            parts[-1] += ', adapted light'
+        elif comp == 'explicit':
+            parts[-1] += ', explicit'
+        parts[-1] += ')'
+        if tier != 'A':
+            parts[-1] += f' [tier {tier}; {card.get("ref")}]'
+        provenance = '; '.join(parts) + f' — {comp}'
+        adaptation = {
+            'role': role,
+            'placement': placement,
+            'scale_mapping': {
+                'mode': sm_info.get('mode'),
+                'applied': bool(sm_info.get('applied')),
+                'source_key': sm_info.get('source_key'),
+                'target_key': sm_info.get('target_key'),
+                'mapped_notes': int(sm_info.get('mapped_notes') or 0),
+                'snapped_notes': int(sm_info.get('snapped_notes') or 0),
+                'octave_align': int(sm_info.get('octave_align') or 0),
+            },
+            'register': {
+                'first_midi': int(pitches[0]),
+                'last_midi': int(pitches[-1]),
+                'requested_start_midi': start_midi,
+                'mapped_start_midi': sm_info.get('mapped_start_midi'),
+            },
+            'explicit_edits': list(explicit_edits),
+            'fit_effect': fit_effect,
+        }
+        blocks.append({
+            'index': idx,
+            'role': role,
+            'placement': placement,
+            'placement_text': placement_txt,
+            'slot': slot,
+            'card': cid,
+            'tier': tier,
+            'ref': card.get('ref'),
+            'source_track_id': card.get('source_track_id'),
+            'source': comp,
+            'components': {'instrument': comp},
+            'n_bars': data['n_bars'],
+            'bar_ticks_32': data['bar_ticks'],
+            'n_notes': n_notes,
+            'rest_share': data['rest_share'],
+            'pitches': pitches,
+            'music': music,
+            'bars': bars,
+            'scale_mapping': sm_info,
+            'explicit_edits': list(explicit_edits),
+            'provenance': provenance,
+            'adaptation': adaptation,
+        })
+    blocks.sort(key=lambda b: (b['slot'], b['index']))
+    return blocks
+
+
+def _instrument_manifest(blocks: list[dict]) -> dict:
+    total_notes = sum(b['n_notes'] for b in blocks)
+    def share(comp: str) -> float:
+        if not total_notes:
+            return 0.0
+        return round(sum(b['n_notes'] for b in blocks if b['source'] == comp) / total_notes, 4)
+    total_ticks = sum(b['n_bars'] * b['bar_ticks_32'] for b in blocks)
+    rest_ticks = sum((b['n_bars'] * b['bar_ticks_32']) * b['rest_share'] for b in blocks)
+    out_blocks = []
+    for b in blocks:
+        out_blocks.append({
+            'index': b['index'],
+            'role': b['role'],
+            'placement': b['placement'],
+            'slot': b['slot'],
+            'card': b['card'],
+            'tier': b['tier'],
+            'ref': b['ref'],
+            'source_track_id': b['source_track_id'],
+            'source': b['source'],
+            'components': b['components'],
+            'n_bars': b['n_bars'],
+            'bar_ticks_32': b['bar_ticks_32'],
+            'n_notes': b['n_notes'],
+            'rest_share': b['rest_share'],
+            'bank_note_share': round(1.0 if b['source'] == 'bank' else 0.0, 4),
+            'adapted_note_share': round(1.0 if b['source'] == 'bank_adapted' else 0.0, 4),
+            'explicit_note_share': round(1.0 if b['source'] == 'explicit' else 0.0, 4),
+            'pitches': b['pitches'],
+            'scale_mapping': b['scale_mapping'],
+            'explicit_edits': b['explicit_edits'],
+            'provenance': b['provenance'],
+            'adaptation': b['adaptation'],
+        })
+    return {
+        'blocks': out_blocks,
+        'summary': {
+            'n_blocks': len(blocks),
+            'n_bars': sum(b['n_bars'] for b in blocks),
+            'n_notes': total_notes,
+            'bank_blocks': sum(1 for b in blocks if b['source'] == 'bank'),
+            'bank_adapted_blocks': sum(1 for b in blocks if b['source'] == 'bank_adapted'),
+            'explicit_blocks': sum(1 for b in blocks if b['source'] == 'explicit'),
+            'bank_note_share': share('bank'),
+            'adapted_note_share': share('bank_adapted'),
+            'explicit_note_share': share('explicit'),
+            'rest_share': round(rest_ticks / total_ticks, 4) if total_ticks else 0.0,
+        },
+    }
+
+
+def _parse_two_voice_work(text: str) -> dict:
+    vocal = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
+    if not vocal.get('ok'):
+        raise PlanError('ملف العمل ثنائي الصوت غير صالح (Vocal): '
+                        + '; '.join(vocal.get('errors') or ['خطأ']))
+    ins = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+    if not ins.get('ok'):
+        raise PlanError('ملف العمل ثنائي الصوت غير صالح (Ins): '
+                        + '; '.join(ins.get('errors') or ['خطأ']))
+    if len(vocal.get('bars') or []) != len(ins.get('bars') or []):
+        raise PlanError('اختلاف عدد مازورات Vocal وIns في ملف العمل.')
+    for i, (bv, bi) in enumerate(zip(vocal['bars'], ins['bars'])):
+        if bv.get('len') != bi.get('len') or bv.get('meter') != bi.get('meter'):
+            raise PlanError(f'اختلاف وزن/طول المازورة {i + 1} بين Vocal وIns.')
+    if int(vocal.get('total_ticks') or 0) != int(ins.get('total_ticks') or 0):
+        raise PlanError('اختلاف الزمن الكلي بين Vocal وIns في ملف العمل.')
+    return {'vocal': vocal, 'ins': ins}
+
+
 def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 min_midi: int, max_midi: int,
                 header_key: str | None = None,
@@ -459,6 +884,9 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         cid = phrase.get('card')
         if not cid:
             raise PlanError(f'line {line_no}: phrase.card مطلوب.')
+        if str(cid).strip().startswith('ip:'):
+            raise PlanError(
+                f'line {line_no}: البطاقة {cid} من بنك الآلة (instrument_phrase) ولا تصلح لسطر غنائي phrase.')
         pcard = _card(cards, str(cid).strip(), 'phrase', line_no)
         seg_idx = _int_value(phrase.get('segment', 0), f'line {line_no}: phrase.segment', minimum=0)
         segs = _phrase_segments(pcard)
@@ -1184,6 +1612,13 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
     bank_dir = Path(bank_dir)
     refs_dir = bank_dir.parent / 'refs'
     cards = _load_cards(needed, bank_dir)
+    needed_instrument: set[str] = set()
+    raw_instrument = plan.get('instrument')
+    if isinstance(raw_instrument, list):
+        for blk in raw_instrument:
+            if isinstance(blk, dict) and isinstance(blk.get('card'), str) and blk['card'].strip():
+                needed_instrument.add(blk['card'].strip())
+    instrument_cards = _load_instrument_cards(needed_instrument, bank_dir) if needed_instrument else {}
 
     parsed_lines = []
     seen_line_nos = set()
@@ -1195,6 +1630,14 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
             raise PlanError(f'رقم السطر مكرر: {row["line"]}')
         seen_line_nos.add(row['line'])
         parsed_lines.append(row)
+    instrument_blocks = _parse_instrument_blocks(
+        plan, instrument_cards, line_order=[r['line'] for r in parsed_lines],
+        header_key=key, meter=meter, min_midi=min_midi, max_midi=max_midi,
+        header_scale_map=header_scale_map, refs_dir=refs_dir)
+    if instrument_blocks and join_lines:
+        raise PlanError(
+            'join_lines=true غير مدعوم مع كتل instrument: كتل الآلة تشغل مازورات كاملة '
+            'ولا تُدمج داخل مازورة غنائية مفتوحة.')
     # Render with the real meter/key after parsing (parse is meter-independent).
     join_boundaries = 0
     if join_lines:
@@ -1359,19 +1802,10 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
     for prov in generated_provenance:
         out_lines.append(f'% provenance: {prov}')
     manifest_lines = []
-    prev_section = None
-    for row in parsed_lines:
-        block_lines = []
-        if row['section'] != prev_section:
-            out_lines.append(f"% section: {row['section']}")
-            prev_section = row['section']
-        prov_line = f"% provenance: {row['provenance']}"
-        music_line = row['music']
-        w_line = 'w: ' + ' '.join(row['tokens'])
-        block_lines.extend([prov_line, music_line, w_line])
-        out_lines.extend(block_lines)
+
+    def _line_manifest_record(row: dict, music_line: str, block_lines: list[str]) -> dict:
         block_text = '\n'.join(block_lines) + '\n'
-        manifest_lines.append({
+        return {
             'line': row['line'], 'section': row['section'], 'source': row['source'],
             'components': row['components'],
             'cards': row['cards'], 'transforms': row['transforms'],
@@ -1387,9 +1821,49 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
             'durs_16': row['durs_16'],
             'music_sha256': hashlib.sha256(music_line.encode('utf-8')).hexdigest(),
             'block_sha256': hashlib.sha256(block_text.encode('utf-8')).hexdigest(),
-        })
-    text = '\n'.join(out_lines) + '\n'
-    parsed_out = line_helper._validate_abc(text)
+        }
+
+    if instrument_blocks:
+        blocks_by_slot = {b['slot']: b for b in instrument_blocks}
+        prev_section = None
+        for slot in range(len(parsed_lines) + 1):
+            if slot in blocks_by_slot:
+                b = blocks_by_slot[slot]
+                out_lines.append(f"% section: {b['role']}")
+                prev_section = b['role']
+                out_lines.append(f"% provenance: {b['provenance']}")
+                rest_block = '|'.join('Z' for _ in range(b['n_bars'])) + '|'
+                out_lines.extend(['V: Vocal', rest_block, 'V: Ins', b['music']])
+            if slot >= len(parsed_lines):
+                continue
+            row = parsed_lines[slot]
+            if row['section'] != prev_section:
+                out_lines.append(f"% section: {row['section']}")
+                prev_section = row['section']
+            prov_line = f"% provenance: {row['provenance']}"
+            music_line = row['music']
+            w_line = 'w: ' + ' '.join(row['tokens'])
+            ins_rest = '|'.join('Z' for _ in range(len(row['bars']))) + '|'
+            out_lines.extend([prov_line, 'V: Vocal', music_line, w_line, 'V: Ins', ins_rest])
+            manifest_lines.append(_line_manifest_record(
+                row, music_line, [prov_line, music_line, w_line]))
+        text = '\n'.join(out_lines) + '\n'
+        parsed_out = _parse_two_voice_work(text)['vocal']
+    else:
+        prev_section = None
+        for row in parsed_lines:
+            block_lines = []
+            if row['section'] != prev_section:
+                out_lines.append(f"% section: {row['section']}")
+                prev_section = row['section']
+            prov_line = f"% provenance: {row['provenance']}"
+            music_line = row['music']
+            w_line = 'w: ' + ' '.join(row['tokens'])
+            block_lines.extend([prov_line, music_line, w_line])
+            out_lines.extend(block_lines)
+            manifest_lines.append(_line_manifest_record(row, music_line, block_lines))
+        text = '\n'.join(out_lines) + '\n'
+        parsed_out = line_helper._validate_abc(text)
     n_lines = len(manifest_lines)
     full_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'full_bank')
     partial_bank_lines = sum(1 for r in manifest_lines if r['source'] == 'partial_bank')
@@ -1526,6 +2000,8 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
     if join_lines:
         manifest['plan']['join_lines'] = True
         manifest['summary']['joined_line_boundaries'] = join_boundaries
+    if instrument_blocks:
+        manifest['instrument'] = _instrument_manifest(instrument_blocks)
     return text, manifest
 
 
@@ -1555,7 +2031,9 @@ SCHEMA = {
                   '--compact', '--schema'],
     'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
-                       'duration_prior', 'join_lines', 'lines'],
+                       'duration_prior', 'join_lines', 'instrument', 'lines'],
+    'instrument_keys': ['role', 'before_line', 'after_line', 'card', 'start_midi',
+                        'scale_map', 'notes', 'steps'],
     'line_keys': ['line', 'section', 'lyrics', 'role', 'phrase', 'rhythm', 'contour',
                   'cadence', 'melisma', 'entry_rest_16', 'free'],
     'phrase_keys': ['card', 'segment', 'start_midi', 'scale_map', 'notes', 'steps', 'durs_16'],
@@ -1573,7 +2051,8 @@ SCHEMA = {
     'summary_keys': ['status', 'tool', 'out', 'manifest', 'n_lines', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'phrase_lines', 'phrase_line_share',
                      'bpm', 'nominal_duration_s', 'total_ticks_32', 'rest_share_estimate',
-                     'trailing_padding_share', 'warnings'],
+                     'trailing_padding_share', 'instrument_blocks', 'instrument_bars',
+                     'instrument_notes', 'warnings'],
     'warnings': ['bulk_cycle_fit', 'duration_far_from_prior', 'trailing_padding_high'],
     'review_flag': '--review restores advisory warnings; default output has warnings=[]',
     'summary_behavior': 'when --out writes work.abc, print a short JSON summary; without --out stdout stays pure ABC',
@@ -1598,6 +2077,11 @@ def _short_compile_summary(manifest: dict, out_path, manifest_path) -> dict:
             out[k] = summary[k]
     out['warnings'] = [w.get('code') if isinstance(w, dict) else str(w)
                        for w in (manifest.get('warnings') or [])]
+    inst = manifest.get('instrument')
+    if isinstance(inst, dict) and isinstance(inst.get('summary'), dict):
+        out['instrument_blocks'] = inst['summary'].get('n_blocks')
+        out['instrument_bars'] = inst['summary'].get('n_bars')
+        out['instrument_notes'] = inst['summary'].get('n_notes')
     return out
 
 

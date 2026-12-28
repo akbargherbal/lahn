@@ -177,5 +177,52 @@ class PlanAssembleTest(unittest.TestCase):
             self.assertIn(piece, msg)
 
 
+    def test_instrument_header_is_copied_validated_and_actionable(self):
+        ch = _choices()
+        ch['instrument'] = [
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 62},
+            {'role': 'outro', 'after_line': 2, 'card': 'ip:ref_001:023', 'start_midi': 62},
+        ]
+        plan, meta = A.assemble_plan(_base(), ch, BANK)
+        self.assertEqual(len(plan['instrument']), 2)
+        self.assertTrue(meta['complete'])
+        text, man = PC.compile_plan(plan, BANK)
+        self.assertIn('V: Ins', text)
+        self.assertEqual([b['role'] for b in man['instrument']['blocks']], ['intro', 'outro'])
+        self.assertEqual(plan['instrument'][0]['card'], 'ip:ref_001:001')
+        # no instrument in choices -> absent from assembled plan
+        plan_plain, _ = A.assemble_plan(_base(), _choices(), BANK)
+        self.assertNotIn('instrument', plan_plain)
+        # partial assembly still validates the instrument blocks it copied
+        part_ch = {'lines': [_choices()['lines'][0]],
+                   'instrument': ch['instrument'][:1]}
+        partial, pmeta = A.assemble_plan(_base(), part_ch, BANK, lines_filter={1})
+        self.assertFalse(pmeta['complete'])
+        self.assertEqual(len(partial['instrument']), 1)
+        # actionable errors name block index, role/placement/card and available lines
+        good = {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 62}
+        cases = [
+            ([{'role': 'banana', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 62}],
+             ('instrument[0]', 'role')),
+            ([dict(good, card='ip:nope:1')], ('instrument[0]', 'ip:nope:1')),
+            ([dict(good, before_line=9)], ('instrument[0]', 'before_line', 'المتاح')),
+            ([{'role': 'intro', 'before_line': 1, 'after_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 62}],
+             ('instrument[0]', 'before_line أو after_line')),
+            ([{'role': 'intro', 'after_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 62},
+              {'role': 'interlude', 'before_line': 2, 'card': 'ip:ref_001:014', 'start_midi': 62}],
+             ('يتعارض', 'instrument[0]', 'instrument[1]')),
+            ([dict(good, card='ip:ref_002:001')], ('meter mismatch', '2/4', '4/4')),
+            ([dict(good, start_midi=5)], ('instrument[0]', 'خارج المدى')),
+        ]
+        for blocks, pieces in cases:
+            bad = _choices()
+            bad['instrument'] = blocks
+            with self.assertRaises(A.AssembleError, msg=str(blocks)) as ctx:
+                A.assemble_plan(_base(), bad, BANK)
+            msg = str(ctx.exception)
+            for piece in pieces:
+                self.assertIn(piece, msg, f'{piece!r} missing from {msg!r}')
+
+
 if __name__ == '__main__':
     unittest.main()

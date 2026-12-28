@@ -47,7 +47,7 @@ MUSICAL_FIELDS = ('phrase', 'rhythm', 'contour', 'cadence', 'free',
                   'melisma', 'entry_rest_16', 'start_rest_16')
 HEADER_FIELDS = ('key', 'scale_map', 'bpm', 'meter', 'title', 'provenance',
                  'motif_returns', 'plan', 'post_join_review', 'design_order',
-                 'min_midi', 'max_midi', 'duration_prior', 'join_lines')
+                 'min_midi', 'max_midi', 'duration_prior', 'join_lines', 'instrument')
 
 
 class AssembleError(ValueError):
@@ -223,8 +223,16 @@ def assemble_plan(base_plan: dict, choices: dict, bank_dir: Path | str, *,
             obj = ln.get(field)
             if isinstance(obj, dict) and obj.get('card'):
                 needed.add(str(obj['card']).strip())
+    needed_instrument: set[str] = set()
+    raw_instrument = plan.get('instrument')
+    if isinstance(raw_instrument, list):
+        for blk in raw_instrument:
+            if isinstance(blk, dict) and isinstance(blk.get('card'), str) and blk['card'].strip():
+                needed_instrument.add(blk['card'].strip())
     try:
         cards = PC._load_cards(needed, bank_dir)
+        instrument_cards = (PC._load_instrument_cards(needed_instrument, bank_dir)
+                            if needed_instrument else {})
     except PC.PlanError as exc:
         raise AssembleError(str(exc)) from exc
     except OSError as exc:
@@ -233,6 +241,22 @@ def assemble_plan(base_plan: dict, choices: dict, bank_dir: Path | str, *,
     scale_default = plan.get('scale_map') or 'chromatic'
     min_midi = plan.get('min_midi', 40)
     max_midi = plan.get('max_midi', 96)
+    instrument_present = isinstance(raw_instrument, list) and bool(raw_instrument)
+    if raw_instrument is not None and not isinstance(raw_instrument, list):
+        raise AssembleError('instrument في الخطة يجب أن تكون قائمة كتل.')
+    if instrument_present:
+        line_order = []
+        for idx, ln in enumerate(plan['lines']):
+            if isinstance(ln, dict):
+                line_order.append(int(ln.get('line', idx + 1)))
+        try:
+            PC._parse_instrument_blocks(
+                plan, instrument_cards, line_order=line_order,
+                header_key=key, meter=str(plan.get('meter') or '4/4').replace(' ', ''),
+                min_midi=int(min_midi), max_midi=int(max_midi),
+                header_scale_map=str(scale_default), refs_dir=refs_dir)
+        except PC.PlanError as exc:
+            raise AssembleError(str(exc)) from exc
     # validate updated lines only (partial assemble may leave placeholders)
     for idx, ln in enumerate(plan['lines']):
         lno = int(ln.get('line', idx + 1))
@@ -278,7 +302,10 @@ SCHEMA = {
     'description': 'Merge explicit agent choices into a numbered plan; validates cards/fields, chooses nothing.',
     'cli_flags': ['--plan', '--choices', '--out', '--bank', '--lines', '--compact', '--schema'],
     'choices_keys': ['lines', 'provenance', 'motif_returns', 'plan', 'post_join_review',
-                     'key', 'scale_map', 'bpm', 'meter', 'design_order', 'join_lines'],
+                     'key', 'scale_map', 'bpm', 'meter', 'design_order', 'join_lines',
+                     'instrument'],
+    'instrument_keys': ['role', 'before_line', 'after_line', 'card', 'start_midi',
+                        'scale_map', 'notes', 'steps'],
     'line_keys': ['line', 'phrase', 'rhythm', 'contour', 'cadence', 'free',
                   'melisma', 'entry_rest_16', 'start_rest_16'],
     'fit_values': ['strict', 'cycle'],

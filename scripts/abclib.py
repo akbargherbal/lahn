@@ -619,6 +619,9 @@ def read_abc(text: str, voice: str | None = None, strict: bool = True,
             continue
         # ---- معلومات (fields) ----
         if s.startswith('w:'):
+            # عند قراءة صوت غير صوت الغناء (مثل Ins) لا تُقرأ كلمات أصوات أخرى.
+            if voice is not None and voice != 'Vocal':
+                continue
             toks = s[2:].strip().split()
             if toks:
                 w_raw.append({'tokens': toks, 'line': last_line_no})

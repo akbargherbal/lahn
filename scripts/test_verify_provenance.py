@@ -383,5 +383,60 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['score_provenance']['manual_count'], 1)
 
 
+    def test_instrument_blocks_verify_bar_alignment_and_tamper(self):
+        plain = TP.base_plan()
+        plain_rep = V.verify(PC.compile_plan(plain, BANK)[0], plain, BANK)
+        self.assertNotIn('instrument', plain_rep)
+        plan = TP.base_plan()
+        plan['scale_map'] = 'diatonic'
+        plan['instrument'] = [
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60},
+            {'role': 'interlude', 'after_line': 1, 'card': 'ip:ref_001:014',
+             'start_midi': 60, 'scale_map': 'chromatic'},
+            {'role': 'outro', 'after_line': 3, 'card': 'ip:ref_001:023', 'start_midi': 60},
+        ]
+        text, man = PC.compile_plan(plan, BANK)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['status'], 'ok')
+        self.assertEqual(rep['issues'], [])
+        self.assertIn('instrument', rep)
+        inst = rep['instrument']
+        self.assertEqual(inst['n_blocks'], 3)
+        self.assertEqual(inst['verified_blocks'], 3)
+        self.assertEqual(inst['verified_share'], 1.0)
+        self.assertTrue(inst['bar_alignment'])
+        self.assertEqual(inst['n_bars'], man['instrument']['summary']['n_bars'])
+        self.assertEqual(inst['n_notes'], man['instrument']['summary']['n_notes'])
+        self.assertEqual(inst['bank_note_share'], 1.0)
+        self.assertTrue(all(b['verified'] for b in inst['blocks']))
+        self.assertTrue(all(r['verified'] for r in rep['lines']))
+        # vocal summary fields stay unchanged compared with the instrument-free plan
+        for k in ('n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+                  'bank_note_share', 'bank_rhythm_share', 'bank_pitch_share'):
+            self.assertEqual(rep['summary'][k], plain_rep['summary'][k], k)
+        # brief includes the instrument summary
+        brep = V._brief_report(rep)
+        self.assertIn('instrument', brep)
+        self.assertEqual(brep['instrument']['verified_blocks'], 3)
+        # tamper a provenance string only: block mismatch but bars still aligned
+        bad_prov = text.replace('% provenance: instrument 1:',
+                                '% provenance: instrument 1: tampered', 1)
+        rep_p = V.verify(bad_prov, plan, BANK)
+        self.assertFalse(rep_p['pass'])
+        self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
+                            for i in rep_p['issues']))
+        self.assertTrue(rep_p['instrument']['bar_alignment'])
+        # tamper Vocal rest block of an instrument block: bar alignment fails
+        old_block = 'V: Vocal\nZ|Z|Z|Z|\nV: Ins'
+        self.assertIn(old_block, text)
+        bad_bars = text.replace(old_block, 'V: Vocal\nZ|Z|Z|\nV: Ins', 1)
+        rep_b = V.verify(bad_bars, plan, BANK)
+        self.assertFalse(rep_b['pass'])
+        self.assertFalse(rep_b['instrument']['bar_alignment'])
+        self.assertTrue(any(i.get('code') == 'instrument_bar_alignment'
+                            for i in rep_b['issues']))
+
+
 if __name__ == '__main__':
     unittest.main()

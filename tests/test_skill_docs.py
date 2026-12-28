@@ -435,7 +435,7 @@ class SkillDocsTest(unittest.TestCase):
         self.assertNotIn("شرط التنويع: لا يسيطر قالب واحد", method)
         self.assertIn("التكرار داخل السكور مطلوب", method)
         retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
-        self.assertIn("71/71", retrieval)
+        self.assertIn("80/80", retrieval)
         for phrase in ("يمكن إعادة استعمال البطاقة نفسها كاملة", "في كل استعمال"):
             with self.subTest(skill_v090_phrase_reuse=phrase):
                 self.assertIn(phrase, skill)

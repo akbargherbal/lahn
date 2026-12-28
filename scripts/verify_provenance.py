@@ -64,9 +64,241 @@ def _parse_blocks(text: str) -> list[dict]:
     return blocks
 
 
+_TWO_VOICE_PROV_RE = re.compile(r'^% provenance: (?:line (\d+)|instrument (\d+)):')
+
+
+def _parse_two_voice_blocks(text: str) -> list[dict]:
+    """Parse blocks of the two-voice authoring work file (Vocal + Ins)."""
+    lines = text.splitlines()
+    blocks: list[dict] = []
+    section = None
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if s.startswith('% section:'):
+            section = s.split(':', 1)[1].strip()
+            i += 1
+            continue
+        m = _TWO_VOICE_PROV_RE.match(s)
+        if not m:
+            i += 1
+            continue
+        line_no = int(m.group(1)) if m.group(1) else None
+        inst_no = int(m.group(2)) if m.group(2) else None
+        kind = 'line' if line_no is not None else 'instrument'
+        number = line_no if line_no is not None else inst_no
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        vocal_tag = lines[j].strip() if j < len(lines) else ''
+        j += 1
+        vocal = lines[j].strip() if j < len(lines) else ''
+        j += 1
+        wline = ''
+        if j < len(lines) and lines[j].strip().startswith('w:'):
+            wline = lines[j].strip()
+            j += 1
+        ins_tag = lines[j].strip() if j < len(lines) else ''
+        j += 1
+        ins = lines[j].strip() if j < len(lines) else ''
+        j += 1
+        raw = '\n'.join([s, vocal_tag, vocal] + ([wline] if wline else []) + [ins_tag, ins]) + '\n'
+        blocks.append({
+            'kind': kind, 'number': number, 'section': section,
+            'provenance': s, 'vocal_tag': vocal_tag, 'vocal': vocal,
+            'w': wline, 'ins_tag': ins_tag, 'ins': ins,
+            'sha256': hashlib.sha256(raw.encode('utf-8')).hexdigest(),
+        })
+        i = j
+    return blocks
+
+
+def _verify_two_voice(work_text: str, exp_text: str, manifest: dict) -> dict:
+    exp_blocks = _parse_two_voice_blocks(exp_text)
+    act_blocks = _parse_two_voice_blocks(work_text)
+    issues: list[dict] = []
+    act_map = {(b['kind'], b['number']): b for b in act_blocks}
+    if len(act_blocks) != len(exp_blocks):
+        issues.append({'code': 'extra_blocks' if len(act_blocks) > len(exp_blocks) else 'missing_blocks',
+                       'expected': len(exp_blocks), 'actual': len(act_blocks)})
+    mlines = manifest.get('lines') or []
+    line_by_no = {int(r.get('line')): r for r in mlines}
+    lines_report: list[dict] = []
+    verified = 0
+    exp_line_blocks = [b for b in exp_blocks if b['kind'] == 'line']
+    for idx, exp in enumerate(exp_line_blocks):
+        mline = line_by_no.get(exp['number'], mlines[idx] if idx < len(mlines) else {})
+        act = act_map.get(('line', exp['number']))
+        fields = []
+        if act is None:
+            fields = ['missing_block']
+        else:
+            for field in ('section', 'provenance', 'vocal', 'w', 'ins'):
+                if act.get(field) != exp.get(field):
+                    fields.append(field)
+        ok = not fields
+        if ok:
+            verified += 1
+        else:
+            issues.append({'line': exp['number'], 'code': 'line_mismatch', 'fields': fields})
+        transforms = mline.get('transforms') or {}
+        lines_report.append({
+            'line': mline.get('line', exp['number']),
+            'section': mline.get('section'),
+            'source': mline.get('source'),
+            'components': mline.get('components'),
+            'cards': mline.get('cards'),
+            'fit_effects': {
+                'rhythm': transforms.get('rhythm_fit_effect'),
+                'contour': transforms.get('contour_fit_effect'),
+                'phrase': transforms.get('phrase_fit_effect'),
+            },
+            'entry_rest': transforms.get('entry_rest'),
+            'bank_rhythm_share': mline.get('bank_rhythm_share'),
+            'bank_pitch_share': mline.get('bank_pitch_share'),
+            'bank_note_share': mline.get('bank_note_share'),
+            'verified': ok,
+            'provenance': mline.get('provenance'),
+            'adaptation': mline.get('adaptation'),
+        })
+    inst_manifest = manifest.get('instrument') or {}
+    inst_blocks_m = inst_manifest.get('blocks') or []
+    inst_by_no = {int(b.get('index')): b for b in inst_blocks_m}
+    exp_inst_blocks = [b for b in exp_blocks if b['kind'] == 'instrument']
+    inst_report_blocks = []
+    inst_verified = 0
+    for exp in exp_inst_blocks:
+        mb = inst_by_no.get(exp['number'], {})
+        act = act_map.get(('instrument', exp['number']))
+        fields = []
+        if act is None:
+            fields = ['missing_block']
+        else:
+            for field in ('section', 'provenance', 'vocal', 'w', 'ins'):
+                if act.get(field) != exp.get(field):
+                    fields.append(field)
+        ok = not fields
+        if ok:
+            inst_verified += 1
+        else:
+            issues.append({'instrument': exp['number'], 'code': 'instrument_block_mismatch',
+                           'fields': fields})
+        inst_report_blocks.append({
+            'index': mb.get('index', exp['number']),
+            'role': mb.get('role'),
+            'placement': mb.get('placement'),
+            'card': mb.get('card'),
+            'tier': mb.get('tier'),
+            'source': mb.get('source'),
+            'n_bars': mb.get('n_bars'),
+            'n_notes': mb.get('n_notes'),
+            'rest_share': mb.get('rest_share'),
+            'verified': ok,
+            'fields': fields,
+        })
+    # Verify bar-by-bar alignment of Vocal and Ins directly.
+    bar_alignment = False
+    bar_error = None
+    try:
+        pv = abclib.read_abc(work_text, voice='Vocal', strict=True, require_lyrics=True)
+        pi = abclib.read_abc(work_text, voice='Ins', strict=True, require_lyrics=False)
+        if pv.get('ok') and pi.get('ok'):
+            bv, bi = pv.get('bars') or [], pi.get('bars') or []
+            if len(bv) == len(bi) and pv.get('total_ticks') == pi.get('total_ticks') \
+                    and all(a.get('len') == b.get('len') and a.get('meter') == b.get('meter')
+                            for a, b in zip(bv, bi)):
+                bar_alignment = True
+            else:
+                bar_error = 'bar count/meter/ticks differ between Vocal and Ins'
+        else:
+            bar_error = '; '.join((pv.get('errors') or []) + (pi.get('errors') or []))[:200]
+    except Exception as exc:  # noqa: BLE001
+        bar_error = f'{type(exc).__name__}: {exc}'
+    if not bar_alignment:
+        issues.append({'code': 'instrument_bar_alignment', 'message': bar_error})
+    if act_blocks and len(act_blocks) == len(exp_blocks) and work_text != exp_text and not issues:
+        issues.append({'code': 'work_text_mismatch',
+                       'message': 'الملف يختلف عن ناتج ترجمة الخطة (ترويسة أو سطور إضافية).'})
+    elif work_text != exp_text and not issues:
+        issues.append({'code': 'work_text_mismatch',
+                       'message': 'الملف يختلف عن ناتج ترجمة الخطة (ترويسة أو سطور إضافية).'})
+    n_lines = len(exp_line_blocks)
+    msum = manifest['summary']
+    def _is_cycle(row: dict, kind: str) -> bool:
+        tr = row.get('transforms') or {}
+        eff = tr.get(f'{kind}_fit_effect') or {}
+        return eff.get('mode') == 'cycle' or tr.get(f'{kind}_fit') == 'cycle'
+    fit_cycle_counts = {
+        'rhythm': sum(1 for r in mlines if _is_cycle(r, 'rhythm')),
+        'contour': sum(1 for r in mlines if _is_cycle(r, 'contour')),
+        'any': sum(1 for r in mlines if _is_cycle(r, 'rhythm') or _is_cycle(r, 'contour')),
+        'n_lines': len(mlines),
+    }
+    warnings: list[dict] = [dict(w) for w in (manifest.get('warnings') or [])]
+    summary = {
+        'n_lines': n_lines,
+        'verified_lines': verified,
+        'verified_share': (verified / n_lines) if n_lines else 0.0,
+        'full_bank_lines': msum.get('full_bank_lines', 0),
+        'partial_bank_lines': msum.get('partial_bank_lines', 0),
+        'free_lines': msum.get('free_lines', 0),
+        'full_bank_line_share': msum.get('full_bank_line_share', 0.0),
+        'partial_bank_line_share': msum.get('partial_bank_line_share', 0.0),
+        'free_line_share': msum.get('free_line_share', 0.0),
+        'phrase_lines': msum.get('phrase_lines', 0),
+        'phrase_line_share': msum.get('phrase_line_share', 0.0),
+        'bank_rhythm_share': msum.get('bank_rhythm_share', 0.0),
+        'bank_pitch_share': msum.get('bank_pitch_share', 0.0),
+        'bank_note_share': msum.get('bank_note_share', 0.0),
+        'mean_line_bank_note_share': msum.get('mean_line_bank_note_share', 0.0),
+        'rest_share_estimate': msum.get('rest_share_estimate'),
+        'trailing_padding_ticks_32': msum.get('trailing_padding_ticks_32'),
+        'trailing_padding_share': msum.get('trailing_padding_share'),
+        'nominal_duration_s': msum.get('nominal_duration_s'),
+        'fit_cycle_counts': fit_cycle_counts,
+    }
+    plan_meta = manifest.get('plan') or {}
+    manual_prov = plan_meta.get('provenance') or []
+    generated_prov = plan_meta.get('provenance_generated') or []
+    manual_unverified = bool(plan_meta.get('provenance_manual_unverified'))
+    inst_summary = inst_manifest.get('summary') or {}
+    ok_all = (not issues) and verified == n_lines and n_lines > 0 \
+        and inst_verified == len(exp_inst_blocks) and bar_alignment
+    return {
+        'version': 1,
+        'checker': 'scripts/verify_provenance.py',
+        'status': 'ok' if ok_all else 'mismatch',
+        'pass': ok_all,
+        'summary': summary,
+        'manual_provenance_unverified': manual_unverified,
+        'score_provenance': {
+            'manual_count': len(manual_prov),
+            'generated_count': len(generated_prov),
+            'manual_unverified': manual_unverified,
+        },
+        'instrument': {
+            'n_blocks': len(exp_inst_blocks),
+            'verified_blocks': inst_verified,
+            'verified_share': (inst_verified / len(exp_inst_blocks)) if exp_inst_blocks else 0.0,
+            'bar_alignment': bar_alignment,
+            'n_bars': inst_summary.get('n_bars'),
+            'n_notes': inst_summary.get('n_notes'),
+            'bank_note_share': inst_summary.get('bank_note_share'),
+            'adapted_note_share': inst_summary.get('adapted_note_share'),
+            'explicit_note_share': inst_summary.get('explicit_note_share'),
+            'blocks': inst_report_blocks,
+        },
+        'issues': issues,
+        'warnings': warnings,
+        'lines': lines_report,
+    }
+
+
 def verify(work_text: str, plan: dict, bank_dir: Path | str, *,
            include_review: bool = False) -> dict:
     exp_text, manifest = PC.compile_plan(plan, bank_dir, include_review=include_review)
+    if manifest.get('instrument'):
+        return _verify_two_voice(work_text, exp_text, manifest)
     exp_blocks = _parse_blocks(exp_text)
     act_blocks = _parse_blocks(work_text)
     issues: list[dict] = []
@@ -182,7 +414,8 @@ SCHEMA = {
                          'warnings', 'lines'],
     'brief_keys': ['brief', 'version', 'checker', 'status', 'pass', 'verified_lines',
                    'n_lines', 'verified_share', 'issues', 'issues_count',
-                   'manual_provenance_unverified', 'fit_cycle_counts', 'warnings'],
+                   'manual_provenance_unverified', 'fit_cycle_counts', 'warnings',
+                   'instrument'],
     'summary_keys': ['n_lines', 'verified_lines', 'verified_share', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'phrase_lines', 'phrase_line_share',
                      'bank_rhythm_share',
@@ -213,6 +446,8 @@ def _brief_report(rep: dict) -> dict:
     }
     if 'error' in rep:
         out['error'] = rep.get('error')
+    if 'instrument' in rep:
+        out['instrument'] = rep.get('instrument')
     return out
 
 

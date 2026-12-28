@@ -994,6 +994,160 @@ class PlanCompileTest(unittest.TestCase):
         _t, man_ok = P.compile_plan(pl_ok, BANK)
         self.assertEqual(man_ok['lines'][0]['pitches'][-3:], [76, 76, 74])
 
+    def test_instrument_absent_keeps_single_voice_byte_identical(self):
+        base_text, base_man = P.compile_plan(base_plan(), BANK)
+        empty = base_plan()
+        empty['instrument'] = []
+        text2, man2 = P.compile_plan(empty, BANK)
+        self.assertEqual(text2, base_text)
+        self.assertEqual(man2, base_man)
+        self.assertNotIn('instrument', base_man)
+        self.assertNotIn('V: Ins', base_text)
+        self.assertNotIn('V: Vocal', base_text)
+
+    def test_instrument_blocks_compile_to_aligned_two_voices(self):
+        plain = base_plan()
+        base_text, base_man = P.compile_plan(plain, BANK)
+        p = base_plan()
+        p['instrument'] = [
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60},
+            {'role': 'interlude', 'after_line': 1, 'card': 'ip:ref_001:014',
+             'start_midi': 60, 'scale_map': 'chromatic'},
+            {'role': 'outro', 'after_line': 3, 'card': 'ip:ref_001:023', 'start_midi': 60},
+        ]
+        text, man = P.compile_plan(p, BANK)
+        self.assertIn('V: Ins', text)
+        self.assertIn('V: Vocal', text)
+        self.assertIn('% section: intro', text)
+        self.assertIn('% section: interlude', text)
+        self.assertIn('% section: outro', text)
+        self.assertIn('% provenance: instrument 0: intro before_line 1', text)
+        vocal = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
+        ins = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+        self.assertTrue(vocal['ok'], vocal['errors'])
+        self.assertTrue(ins['ok'], ins['errors'])
+        self.assertEqual(len(vocal['bars']), len(ins['bars']))
+        self.assertEqual(vocal['total_ticks'], ins['total_ticks'])
+        self.assertEqual(vocal['n_notes'], sum(r['n_notes'] for r in base_man['lines']))
+        # vocal line manifest and vocal shares stay untouched; instrument counted separately
+        self.assertEqual(man['lines'], base_man['lines'])
+        for k in ('n_lines', 'full_bank_lines', 'partial_bank_lines', 'free_lines',
+                  'full_bank_line_share', 'partial_bank_line_share', 'free_line_share',
+                  'phrase_lines', 'phrase_line_share', 'bank_rhythm_share',
+                  'bank_pitch_share', 'bank_note_share', 'mean_line_bank_note_share'):
+            self.assertEqual(man['summary'][k], base_man['summary'][k], k)
+        inst = man['instrument']
+        self.assertEqual(inst['summary']['n_blocks'], 3)
+        self.assertEqual(inst['summary']['bank_blocks'], 3)
+        self.assertEqual(inst['summary']['n_notes'], ins['n_notes'])
+        self.assertEqual(inst['summary']['n_bars'], 11)
+        self.assertEqual([b['role'] for b in inst['blocks']], ['intro', 'interlude', 'outro'])
+        self.assertEqual([b['placement'] for b in inst['blocks']],
+                         [{'before_line': 1}, {'after_line': 1}, {'after_line': 3}])
+        self.assertEqual([b['card'] for b in inst['blocks']],
+                         ['ip:ref_001:001', 'ip:ref_001:014', 'ip:ref_001:023'])
+        self.assertTrue(all(b['source'] == 'bank' for b in inst['blocks']))
+        self.assertTrue(all(b['tier'] == 'A' for b in inst['blocks']))
+        self.assertTrue(all(b['n_bars'] in (1, 2, 3, 4) for b in inst['blocks']))
+        self.assertTrue(all(0.0 <= b['rest_share'] <= 1.0 for b in inst['blocks']))
+        # vocal bar count grows by instrument bars; instrument notes are not in vocal shares
+        self.assertEqual(len(vocal['bars']), len(abclib.read_abc(base_text, strict=True, require_lyrics=True)['bars']) + 11)
+
+    def test_instrument_scale_mapping_chromatic_and_explicit_edits(self):
+        card_id = 'ip:ref_001:001'
+        p_d = base_plan()
+        p_d['scale_map'] = 'diatonic'
+        p_d['instrument'] = [{'role': 'intro', 'before_line': 1, 'card': card_id,
+                              'start_midi': 60, 'scale_map': 'diatonic'}]
+        p_c = base_plan()
+        p_c['scale_map'] = 'chromatic'
+        p_c['instrument'] = [{'role': 'intro', 'before_line': 1, 'card': card_id,
+                              'start_midi': 60, 'scale_map': 'chromatic'}]
+        _td, md = P.compile_plan(p_d, BANK)
+        _tc, mc = P.compile_plan(p_c, BANK)
+        bd = md['instrument']['blocks'][0]
+        bc = mc['instrument']['blocks'][0]
+        self.assertTrue(bd['scale_mapping']['applied'])
+        self.assertFalse(bc['scale_mapping']['applied'])
+        self.assertEqual(bc['pitches'][0], 60)
+        target_pcs = abclib.target_scale_pcs('Bb')
+        self.assertTrue(all(p % 12 in target_pcs for p in bd['pitches']))
+        self.assertNotEqual(bd['pitches'], bc['pitches'])
+        # explicit notes: light adaptation vs explicit replacement
+        base_pitches = list(bc['pitches'])
+        light = list(base_pitches)
+        light[0] = light[0] + 1
+        p_l = json.loads(json.dumps(p_c))
+        p_l['instrument'][0]['notes'] = light
+        _tl, ml = P.compile_plan(p_l, BANK)
+        bl = ml['instrument']['blocks'][0]
+        self.assertEqual(bl['source'], 'bank_adapted')
+        self.assertEqual(bl['components'], {'instrument': 'bank_adapted'})
+        self.assertIn('instrument.notes', bl['explicit_edits'])
+        self.assertEqual(ml['instrument']['summary']['adapted_note_share'], 1.0)
+        self.assertEqual(ml['instrument']['summary']['bank_note_share'], 0.0)
+        heavy = [p + 1 for p in base_pitches]
+        p_e = json.loads(json.dumps(p_c))
+        p_e['instrument'][0]['notes'] = heavy
+        _te, me = P.compile_plan(p_e, BANK)
+        be = me['instrument']['blocks'][0]
+        self.assertEqual(be['source'], 'explicit')
+        self.assertEqual(be['components'], {'instrument': 'explicit'})
+        self.assertEqual(me['instrument']['summary']['explicit_note_share'], 1.0)
+        # explicit steps path is accepted and recorded
+        steps = [b - a for a, b in zip(base_pitches, base_pitches[1:])]
+        p_s = json.loads(json.dumps(p_c))
+        p_s['instrument'][0]['steps'] = steps
+        _ts, ms = P.compile_plan(p_s, BANK)
+        self.assertEqual(ms['instrument']['blocks'][0]['source'], 'bank')
+        self.assertIn('instrument.steps', ms['instrument']['blocks'][0]['explicit_edits'])
+
+    def test_instrument_validation_errors_are_actionable(self):
+        good = {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60}
+        cases = [
+            ([{'role': 'banana', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60}],
+             ('instrument[0]', 'role', 'intro')),
+            ([{'role': 'intro', 'before_line': 1, 'after_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60}],
+             ('instrument[0]', 'before_line أو after_line')),
+            ([dict(good, before_line=0)], ('instrument[0]', 'before_line', 'المتاح')),
+            ([dict(good, before_line=9)], ('instrument[0]', 'before_line', 'المتاح')),
+            ([{'role': 'intro', 'after_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60},
+              {'role': 'interlude', 'before_line': 2, 'card': 'ip:ref_001:014', 'start_midi': 60}],
+             ('يتعارض', 'instrument[0]', 'instrument[1]')),
+            ([dict(good, card='ip:missing:1')], ('instrument[0]', 'ip:missing:1')),
+            ([dict(good, card='ref_001:e01')], ('instrument[0]', 'ref_001:e01')),
+            ([dict(good, card='ip:ref_002:001')], ('meter mismatch', '2/4', '4/4')),
+            ([{'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001'}],
+             ('instrument[0]', 'start_midi')),
+            ([dict(good, start_midi=5)], ('instrument[0]', 'خارج المدى')),
+            ([dict(good, scale_map='weird')], ('instrument[0]', 'scale_map')),
+            ([dict(good, notes=[60, 62])], ('instrument[0]', 'notes', '16')),
+            ([dict(good, segment=0)], ('instrument[0]', 'segment')),
+        ]
+        for blocks, pieces in cases:
+            p = base_plan()
+            p['instrument'] = blocks
+            with self.assertRaises(P.PlanError, msg=str(blocks)) as ctx:
+                P.compile_plan(p, BANK)
+            msg = str(ctx.exception)
+            for piece in pieces:
+                self.assertIn(piece, msg, f'{piece!r} missing from {msg!r}')
+        # join_lines cannot combine with instrument blocks (whole-bar blocks)
+        p = base_plan()
+        p['join_lines'] = True
+        p['instrument'] = [good]
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(p, BANK)
+        self.assertIn('join_lines', str(ctx.exception))
+        # no card mixing: instrument card in a vocal line
+        p = base_plan()
+        p['lines'][2]['free'] = None
+        p['lines'][2]['phrase'] = {'card': 'ip:ref_001:001', 'segment': 0, 'start_midi': 60}
+        p['lines'] = p['lines'][2:3]
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(p, BANK)
+        self.assertIn('بنك الآلة', str(ctx.exception))
+
     def test_actionable_error_messages_and_fit_contract(self):
         # Out-of-range start_midi shows card, requested start, and legal range.
         pl = base_plan()
