@@ -12,3 +12,5 @@ data/yt_abc/
 data/lyrics.db
 data/yt500/tracks.jsonl
 data/yt500/intake_c_report.json
+# installed copy of the lahn skill for users (project dev skills stay tracked)
+.opencode/skills/lahn/
