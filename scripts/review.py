@@ -159,7 +159,9 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
         'copy_guard': copy_rep,
         'plan_review': plan_review,
         'ledger': ledger_entry,
-        'advisory_codes': [w.get('code') for w in (work_rep.get('warnings') or [])],
+        'advisory_codes': ([w.get('code') for w in (work_rep.get('warnings') or [])]
+                           + (['copy_guard_scale_robust']
+                              if (copy_rep.get('scale_robust_matches') or []) else [])),
     }
     return out
 

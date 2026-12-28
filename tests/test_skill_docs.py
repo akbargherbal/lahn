@@ -151,6 +151,14 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(export_w4_phrase=phrase):
                 self.assertIn(phrase, export)
 
+    def test_scale_robust_copy_guard_docs(self):
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["scale_robust_matches", "scale_robust_count",
+                       "scale_degree_plus_duration", "min_scale_notes",
+                       "copy_guard_scale_robust", "0 إنذار كاذب", "--fail-on-copy"]:
+            with self.subTest(checker_phrase=phrase):
+                self.assertIn(phrase, checker)
+
     def test_truthful_provenance_docs(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         for phrase in ["% provenance manual (unverified):", "explicit_edits",
