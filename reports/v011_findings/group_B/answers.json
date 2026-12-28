@@ -1,0 +1,159 @@
+{
+  "Q1": {
+    "answer": "القراءة والتهيئة جاءت على مراحل: (1) seq 1: استعراض المجلد والمهارة ثم قراءة docs/skill-philosophy.md؛ (2) seq 2: قراءة المدخل ajam_f9cb7bf5.txt وdocs/مثال-كامل.md؛ (3) seq 4: قائمة scripts وbank/README.md ومخطط plan_compile.py؛ (4) seq 6-8: استخراج poem.txt (44 سطرًا) وplan_scaffold --help وduration_prior ثم أول plan_scaffold؛ (5) seq 9-11: مخطط/كود plan_assemble.py وdocs/المكتبي-والاسترجاع.md (1-260) ومخطط plan_worksheet.py؛ (6) seq 12-30: استرجاع، ورقة، قراءة كود plan_compile.py (grep/sed) وفحص worksheet.json برمجيًا؛ (7) seq 36-37: grep/sed إضافي من plan_compile.py. لا توجد قراءة صريحة للأداة لـSKILL.md؛ المستخدم استدعى @lahn في seq 0. الفشل الوحيد: seq 31 (exit 1، StopIteration في Python مضمّن لحساب المليسما) وأصلحه الوكيل في seq 32. لم تُطبع الملفات الكبيرة كاملة: worksheet.json=304733 بايت، worksheet_summary.json=23136، manifest.json=146835، score.sidecar.json=92002؛ قرئت أجزاء/حقول فقط، وwork.abc قرئ جزئيًا (السطور 1-80) في seq 42.",
+    "evidence": [
+      {"seq": 1, "quote": "ls -la && ls -la .opencode/skills/lahn"},
+      {"seq": 1, "quote": "Read file /content/debug/v0110/dsl_02/.opencode/skills/lahn/docs/skill-philosophy.md, lines 1-144"},
+      {"seq": 2, "quote": "Read file /content/debug/v0110/dsl_02/ajam_f9cb7bf5.txt, lines 1-63"},
+      {"seq": 2, "quote": "Read file /content/debug/v0110/dsl_02/.opencode/skills/lahn/docs/مثال-كامل.md, lines 1-215"},
+      {"seq": 4, "quote": "ls .opencode/skills/lahn/scripts && sed -n '1,220p' .opencode/skills/lahn/bank/README.md"},
+      {"seq": 11, "quote": "sed -n '1,260p' .opencode/skills/lahn/docs/المكتبي-والاسترجاع.md"},
+      {"seq": 13, "quote": "23136 worksheet_summary.json"},
+      {"seq": 13, "quote": "304733 worksheet.json"},
+      {"seq": 31, "quote": "StopIteration"},
+      {"seq": 31, "quote": "Exit code: 1"},
+      {"seq": 32, "quote": "I made mistakes L31 E=5, L32 E=0, L34 groups typo (15 should 10 etc). Let's fix L31, L32, L34 and re-run for 31-44."},
+      {"seq": 42, "quote": "sed -n '1,80p' work.abc"},
+      {"seq": 44, "quote": "tail -12 score.abc"},
+      {"artifact": "analysis/outputs_check.md", "detail": "أحجام الملفات: ajam_f9cb7bf5.txt=3362، worksheet.json=304733، worksheet_summary.json=23136، manifest.json=146835، score.sidecar.json=92002، work.abc=18655، score.abc=2708، plan.json=13977، plan_002.json=12374، choices.json=7922."},
+      {"artifact": "analysis/session/tool_calls.json", "detail": "50 استدعاءً؛ الخروج غير الصفري الوحيد seq 31 (shell exit=1، Python مضمّن)؛ لا يوجد استدعاء قراءة لمسار SKILL.md."}
+    ],
+    "inference": "الوكيل التزم بقراءة الفلسفة والمدخل والمثال أولًا ثم انتقل تدريجيًا إلى مخططات/أكواد الأدوات حين احتاجها؛ حجم السياق ظل محدودًا بعدم طباعة الورقة/البيان/الـsidecar كاملة. الفشل في seq 31 خطأ حسابي/طباعي ذاتي في مجموعات المليسما وليس عيب أداة.",
+    "root_cause": "agent"
+  },
+  "Q2": {
+    "answer": "طلبات الاسترجاع أربعة: (1) seq 12: blueprint بالطلب {\"type\":\"blueprint\",\"n_lines\":44,\"n_sections\":8,\"peak_position\":0.66,\"calm_position\":0.95,\"bpm\":100,\"top\":4} وأعاد 4 مرشحين أولهم bp:ref_041 (score 0.801، 8 أقسام)؛ (2) seq 12: motif بالطلب {\"type\":\"motif\",\"n_notes\":4,\"shape\":\"rising\",\"role\":\"peak\",\"has_leap\":true,\"top\":4} وأعاد 4 مرشحين أولهم mt:01007، لكن الوكيل لم يستخدمه (motif_card=null وmotif_returns=null) لأن نسبته لعودة لحن غير مؤكدة (seq 38)؛ (3) seq 28: instrument intro بالطلب {\"type\":\"instrument\",\"role\":\"intro\",\"n_bars\":3,\"tiers\":\"A\",\"top\":5}؛ (4) seq 28: instrument outro بالطلب نفسه مع role=outro. الورقة الرئيسية في seq 13 بـ--instrument intro,interlude,outro,answer --summary --brief: summary=23136 بايت وworksheet.json=304733 بايت. قرأ الوكيل ملخصًا محدودًا (head 3000) وفحص worksheet.json برمجيًا (جداول مختصرة لكل الأسطر في seq 14-18) ولم يطبع الورقة كاملة. أعاد ورقة جزئية مرة واحدة في seq 19 بـ--lines 27,28,41 (worksheet_extra.json=31372، summary=2158) لأن الأسطر 27/28/41 لم تكن مغطاة جيدًا؛ ثم اختار 15 بطاقة phrase كاملة تغطي 44 سطرًا بمقاطع متسلسلة من 0، واستعمل phrase فقط (rhythm/contour/cadence=none في 44/44). للآلة: الورقة عرضت مرشحي آلة أيضًا (العدد الدقيق غير محسوم في المصادر؛ QA3 M5) ثم طلب top 5 للمقدمة وtop 5 للخاتمة واختار ip:ref_004:001 للمقدمة قبل السطر 1 وip:ref_004:010 للخاتمة بعد السطر 44 (start_midi=62 لكليهما) لأنهما من ref_004 بمفتاح Dm ويتحولان إلى D؛ لم يضف كتل interlude/answer.",
+    "evidence": [
+      {"seq": 12, "quote": "{\"type\":\"blueprint\",\"n_lines\":44,\"n_sections\":8,\"peak_position\":0.66,\"calm_position\":0.95,\"bpm\":100,\"top\":4}"},
+      {"seq": 12, "quote": "\"id\":\"bp:ref_041\""},
+      {"seq": 12, "quote": "{\"type\":\"motif\",\"n_notes\":4,\"shape\":\"rising\",\"role\":\"peak\",\"has_leap\":true,\"top\":4}"},
+      {"seq": 12, "quote": "\"id\":\"mt:01007\""},
+      {"seq": 38, "quote": "It would be an unverified narrative; better avoid claiming a specific card return."},
+      {"seq": 13, "quote": "--out worksheet.json --summary --brief --instrument intro,interlude,outro,answer --compact"},
+      {"seq": 13, "quote": "# header: meter=4/4 key=D scale_map=chromatic bpm=100 design_order=-"},
+      {"seq": 14, "quote": "Summary provides only 3 phrase candidates and more_ids."},
+      {"seq": 14, "quote": "It's 23KB, manageable."},
+      {"seq": 19, "quote": "--lines 27,28,41"},
+      {"seq": 20, "quote": "L27-28 use ref_005:e73 L2: segs 14,13 vs L27=11,L28=9 → extras 3,4, role verse e0.74. Good."},
+      {"seq": 28, "quote": "{\"type\":\"instrument\",\"role\":\"intro\",\"n_bars\":3,\"tiers\":\"A\",\"top\":5}"},
+      {"seq": 28, "quote": "{\"type\":\"instrument\",\"role\":\"outro\",\"n_bars\":3,\"tiers\":\"A\",\"top\":5}"},
+      {"seq": 28, "quote": "ip:ref_004:001 bars 3 key Dm meter 4/4 n 26 range 62 81 energy 0.638 shape arch"},
+      {"seq": 28, "quote": "ip:ref_004:010 bars 3 key Dm meter 4/4 n 29 range 65 77 energy 0.632 shape falling"},
+      {"seq": 29, "quote": "Both from same ref_004, key Dm, map to D major. Good."},
+      {"seq": 30, "quote": "Use intro before_line 1, outro after_line 44, start_midi 62 both."},
+      {"artifact": "analysis/outputs_check.md", "detail": "15 بطاقة phrase فريدة و44 استعمالًا، كلها phrase:bank مع rhythm/contour/cadence:none؛ التوزيع: ref_039:e14=4، ref_037:e59=4، ref_038:e44=4، ref_102:e07=4 وغيرها؛ رأس الورقة scale_map=chromatic بينما الخطة diatonic؛ كتلتا الآلة في الخطة intro before_line 1 (ip:ref_004:001) وoutro after_line 44 (ip:ref_004:010)."},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "plan.final_design.motif_card=null وmotif_returns=null؛ instrument.plan_blocks طوله 2؛ worksheet_header_vs_plan_scale_map='worksheet header is chromatic while plan/plan_002 is diatonic; lines.json has no scale_map field'."}
+    ],
+    "inference": "اختيار اختصارات الورقة (3 مرشحين للـphrase في الملخص ثم جدول كامل من JSON) واللجوء لورقة جزئية واحدة للأسطر الناقصة واختيار بطاقات كاملة متعددة الأسطر ساعد على تلبية تغطية 44 سطرًا بلا سكربت اختيار؛ اختيار الآلة اقتصر على المقدمة/الخاتمة لأن وسوم المدخل تذكرهما صراحةً. عدم ذكر الوكيل لاختلاف chromatic/diatonic في الورقة لا يعني بالضرورة أنه لم يلاحظه، لكن لا يوجد في المقاطع المقروءة أو التسليم ما يعالجه.",
+    "root_cause": "agent"
+  },
+  "Q3": {
+    "answer": "كل الأسطر 44/44 من full_bank phrase:bank، وكل بطاقة استُعملت مقاطعها كاملة بالترتيب بدءًا من المقطع 0؛ لا مكوّنات rhythm/contour/cadence ولا مفاتيح تكييف صريحة (لا durs_16/steps/notes/cadence/override_last_midi)؛ explicit_edits فارغة. الثابت من المصدر: الكلمات تطابق القصيدة 44/44 والبنية المقطعية/المدد الأساسية للبطاقة. المتغيّر المختار: (أ) melisma.positions (144 موضعًا في 41 سطرًا؛ أقصى 10 في السطر 44؛ صفر في الأسطر 9 و15 و32)؛ (ب) entry_rest_16 (المجموع 118: {0:6، 2:19، 4:18، 8:1})؛ (ج) phrase.start_midi لكل سطر لاختيار الأوكتاف/الطبقة؛ (د) التحويل الدياتوني Cm/Dm/Fm/Gm/Em→D: mapped_notes=560، snapped_notes=8 (الأسطر 7،8،11،12،24). المدى النهائي 52-76. كتلتا الآلة نسختان بنكيتان بلا تكييف صريح (bank_note_share=1.0، adapted=0): طُبّق عليهما تحويل Dm→D فقط (snapped=0)، مقدمة b=3/n=26 مع octave_align=0 وstart 62→62، وخاتمة b=3/n=29 مع octave_align=-1 وstart 62→66. رأس الورقة chromatic بينما الخطة diatonic (lines.json بلا scale_map).",
+    "evidence": [
+      {"seq": 21, "quote": "melisma.positions are 1-based positions in final token list, not token indices."},
+      {"seq": 25, "quote": "Map behavior: start_midi only selects octave via round((sm - mapped[0])/12)."},
+      {"artifact": "analysis/outputs_check.md", "detail": "44/44 سطرًا full_bank؛ phrase:bank=44 وrhythm/contour/cadence:none=44؛ كل تشغيل لمقتطف يبدأ بالمقطع 0 ويتتالى بالترتيب: نعم؛ تطابق الكلمات 44/44=True؛ تعديلات صريحة في الأسطر: لا شيء؛ mapped_notes=560 snapped_notes=8؛ 144 موضع مليسما في 41 سطرًا؛ entry_rest_16={0:6,2:19,4:18,8:1}؛ الآلة: bank_blocks=2، bank_adapted_blocks=0، bank_note_share=1.0، mapped 26/29 snapped 0، octave_align مقدمة 0 وخاتمة -1."},
+      {"artifact": "analysis/used_cards.json", "detail": "17 سجلًا: 15 بطاقة phrase + بطاقتا instrument (ip:ref_004:001 وip:ref_004:010)؛ بطاقات phrase مصدرها البنك بمفاتيح مختلفة (Cm/Dm/Fm/Gm/Em/D#m) وتُحوَّل إلى D."},
+      {"artifact": "outputs.zip (choices.json)", "detail": "أمثلة: السطر 1 phrase=ref_039:e14 segment 0 start_midi=59 وmelisma.positions=[2,3,7,10,13,14] وentry_rest_16=0؛ السطر 44 ref_102:e07 segment 3 start_midi=55 وmelisma.positions=[4,5,10,11,15,16,17,18,19,20] (10 مواضع) وentry_rest_16=4؛ provenance يقول: source phrases are kept melodically intact apart from register, lyrics alignment and the chosen melismas."},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "review.worksheet_header_vs_plan_scale_map='worksheet header is chromatic while plan/plan_002 is diatonic; lines.json has no scale_map field'؛ vocal.midi_min=52 midi_max=76."}
+    ],
+    "inference": "التكييف الفعلي جاء من اختيار الوكيل للمليسما/سكتات الدخول/الطبقة لكل سطر ومن تحويل السلّم الدياتوني الذي يطبّقه المترجم؛ لا توجد إعادة كتابة يدوية لنغمات أو مدد داخل المقتطفات. اختلاف رأس الورقة (chromatic) عن الخطة (diatonic) لم يُذكر في التسليم أو في المقاطع المقروءة، وسببه المرجّح أن lines.json لم يحمل scale_map فاعتمدت الورقة الافتراضي chromatic.",
+    "root_cause": "agent"
+  },
+  "Q4": {
+    "answer": "الذروة/الهدوء: أول scaffold في seq 8 استعمل --climax-line 29 --calm-line 39 بعد تفكير seq 7؛ ثم في seq 11 مال الوكيل إلى أن الهدوء الأنسب هو السطر 41/42، فأعاد scaffold في seq 12 بـ--climax-line 29 --calm-line 42 وعدّل الأقسام/الأدوار يدويًا (peak للأسطر 29-32، calm للسطرين 41-42). المفتاح D (Ajam) اختير في seq 8 لأن D major يناسب الوصف. الـBPM بدأ 100 في scaffold ثم غُيّر إلى 96 عبر choices.json (seq 36: 96 يعطي تنفسًا/إحساسًا ملحميًا؛ والخطة النهائية bpm=96). duration_prior حُسب في seq 8 (تقدير 289.9ث=4:50، المعتاد 4:35-5:07) ولم يُعدّل له؛ في seq 36 حسب 95 مازورة عند 96=237.5ث (3:57.5) وعند 100=228ث؛ وعلّق 'Prior 4:50... difference ~62s (21%)' وهو يقارن 290ث بـ228ث عند 100 BPM لا بالناتج الفعلي (تصحيح QA3 M1: الفارق الفعلي عن التقدير 289.9ث هو 52.4ث≈18% إلى 237.5ث أو 49.9ث≈17% إلى 240.0ث)، واعتبر ذلك مقبولًا لأن التقدير ليس بوابة. design_order في الخطة النهائية يبدأ [29,42,...]. في السكور الفعلي: أعلى نغمة غناء MIDI 76 تقع في السطر 11 (وليس 29)؛ السطر 29 مداه 64-73، والسطر 42 مداه 62-74؛ المدى الكلي 52-76 (24 نصف تون)؛ آخر نغمة غناء 52 (E3) ولا تطابق نغمة المفتاح. توزيع الآلة: كتلتان فقط، مقدمة قبل السطر 1 (ip:ref_004:001، 3 مازورات/26 نوتة) وخاتمة بعد السطر 44 (ip:ref_004:010، 3 مازورات/29 نوتة)، بلا فواصل/ردود؛ اختيرتا لأنهما من ref_004 بمفتاح Dm وتتحولان إلى D، وstart_midi=62 لكليهما. لم يذكر الوكيل في المقاطع المقروءة/التسليم سببًا لآخر نغمة E3 أو لقفلة الختام تحديدًا؛ ذكر فقط اختيار طبقة منخفضة للأسطر 43-44 للحصول على تباين بعد الهدوء.",
+    "evidence": [
+      {"seq": 7, "quote": "We can choose climax_line 29 (start of final chorus), calm_line 39?"},
+      {"seq": 8, "quote": "--climax-line 29 --calm-line 39"},
+      {"seq": 8, "quote": "Key D major fits. BPM maybe 100-110 for epic metal"},
+      {"seq": 8, "quote": "\"estimate_seconds\":289.9"},
+      {"seq": 11, "quote": "Actually calmest emotional moment maybe line 41-42"},
+      {"seq": 12, "quote": "--climax-line 29 --calm-line 42"},
+      {"seq": 36, "quote": "BPM 96 gives more breathing. User style symphonic metal epic; 96 BPM feels resolute, heroic. We originally plan bpm 100; we can set choices bpm 96 and mention."},
+      {"seq": 36, "quote": "89 bars + intro 3 + outro 3 = 95 bars. At 96 BPM total 95*4*60/96=237.5s = 3:57.5; at 100 = 228s = 3:48. Prior 4:50, not too far? exact 290s, difference ~62s (21%). Fine."},
+      {"seq": 35, "quote": "Floor then 52 (L44), max 76, span 24. Perfect."},
+      {"seq": 29, "quote": "Both from same ref_004, key Dm, map to D major. Good."},
+      {"seq": 30, "quote": "Use intro before_line 1, outro after_line 44, start_midi 62 both."},
+      {"artifact": "analysis/outputs_check.md", "detail": "الخطة الأولية bpm=100 والنهائية bpm=96؛ design={mood, climax_line:29, calm_line:42, motif_card:null, motif_return_lines:[], join_breaths:[]}؛ design_order يبدأ بالذروة 29 ثم 42؛ duration_prior estimate=289.9s (4:50)، usual=['4:35','5:07']؛ المدى الكلي 52-76 (span 24)؛ آخر نغمة غناء 52 (E3) و'يطابق نغمة المفتاح: False'؛ الآلة: كتلتان مقدمة/خاتمة فقط."},
+      {"artifact": "outputs.zip (score.sidecar.json)", "detail": "أعلى نغمة MIDI 76 تحدث في السطر الشعري 11 (ملاحظة واحدة)؛ السطر 29: min 64 max 73 first 64 last 69؛ السطر 42: min 62 max 74 first 69 last 69؛ آخر نغمة 52 في السطر 44."},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "vocal: midi_min=52, midi_max=76, pitch_span_semitones=24, final_vocal_midi=52, final_vocal_pitch_name='E3', final_matches_tonic=false؛ cadence_dominant_pc=9, cadence_same_pitch_share=0.3182؛ instrument.plan_blocks=2؛ duration_prior.estimate_seconds=289.9؛ الفارق الفعلي 289.9-237.5=52.4ث (~18%) و289.9-240.0=49.9ث (~17%)؛ اقتباس seq 36 '62s (21%)' يقارن 290ث بـ228ث عند 100 BPM (QA3 M1)."}
+    ],
+    "inference": "قرار الذروة/الهدوء الأولي تغيّر بعد تفكير موسيقي في seq 11 (السطر 39 كان مرشحًا ثم استُبدل بالسطر 42). التقدير الاسترشادي للمدة (4:50) لم يُلزم الوكيل؛ خفّض الـBPM إلى 96 فصار العمل 237.5ث والناتج النهائي 240ث، والفارق الفعلي عن التقدير نحو 18% (أو 17% للسكور) لا 21% كما يوحي اقتباس seq 36 (تصحيح QA3 M1). الذروة المعلنة (29) تعكس تصميم الخطة/الكورس العائد وليس أعلى نغمة فعلية (76 في السطر 11)؛ هذا فرق بين التصميم والنتيجة الصوتية وليس مخالفة نصية لـSKILL.md.",
+    "root_cause": "agent"
+  },
+  "Q5": {
+    "answer": "القيود المعلنة في التفكير/الخطة تنقسم إلى: (أ) من المهارة: منع سكربت اختيار يختار بدل الوكيل والاكتفاء بميكانيكي (seq 10)، استعمال ورقة واحدة ثم --lines للناقص (seq 18)، الآلة الاختيارية خط أحادي بين الأسطر بلا مصاحبة وبحد 1-4 مازورات (seq 11)، عدم مطاردة التحذيرات/المقارنات في حلقة العمل (seq 42)، اعتبار duration_prior توصية لا بوابة (seq 26)، إخبار manual_provenance_unverified عند ظهوره (seq 42)، ومتطلبات الملاحظة القصيرة (seq 45: رموز الخروج، نجاح البوابة، المدة، التأليف الحر، manual_provenance_unverified) وجملة 12-TET عند طلب زخارف ميكروتونية (SKILL.md:254)؛ (ب) من المدخل: الحفاظ على الأسطر الـ44 وكلماتها وتكراراتها بلا وسوم (seq 4)، طلب الزخارف الميكروتونية يفرض جملة 12-TET (seq 2)، ووسوم intro/outro بآلة دفعت لإضافة جملتي الآلة (seq 11)؛ (ج) من اختيار الوكيل: المفتاح D/Ajam (seq 8)، BPM 100 ثم 96 (seq 36)، استهداف مدى 18-24 نصف تون ثم 52-76=24 (seq 25/35)، وترك motif_returns فارغًا لأن عودة لحن غير مؤكدة (seq 38). الأولويات/التعارضات: التقدير 290ث لم يُفرض (seq 36)، والآلة أُضيفت رغم اختيارها الاختياري لأن وسوم المدخل تطلبها (seq 11)؛ رأس الورقة chromatic مقابل الخطة diatonic لم يُعلن/يُعالج. أعلن حدود 12-TET في provenance الخطة بالإنجليزية (choices.json) وفي الرسالة النهائية بالجملة العربية المطلوبة حرفيًا، ولم تظهر في أي رسالة مساعد وسيطة لأن الوكيل لم يرسل نصوصًا وسيطة.",
+    "evidence": [
+      {"seq": 10, "quote": "Skill says no custom Python to choose, but mechanical editing of section names is okay."},
+      {"seq": 18, "quote": "The guideline says one round suffices; use --lines for missing."},
+      {"seq": 11, "quote": "We can include 1 intro instrument phrase (from bank) before line 1 and 1 outro after line 44."},
+      {"seq": 11, "quote": "Need make sure not simultaneous under singing and card is 1-4 bars."},
+      {"seq": 11, "quote": "Since explicit intro and outro tags; allowed. We should likely do it to honor."},
+      {"seq": 26, "quote": "The skill says duration prior recommendation not gate; BPM musical decision within user's range."},
+      {"seq": 42, "quote": "The skill says do not chase warnings in loop; post-write review is production. We don't need."},
+      {"seq": 42, "quote": "the skill explicitly says if manual_provenance_unverified true mention it."},
+      {"seq": 2, "quote": "user explicitly says microtonal ornaments -> must add 12-TET note."},
+      {"seq": 4, "quote": "Need create poem.txt containing Arabic lines only, preserving order, no tags."},
+      {"seq": 4, "quote": "Need preserve duplicates."},
+      {"seq": 25, "quote": "target connected 18-24 semitones"},
+      {"seq": 38, "quote": "It would be an unverified narrative; better avoid claiming a specific card return."},
+      {"seq": 45, "quote": "The skill requires in the short note: exit codes of gate and yue2_check, gate success, duration, free composition positions, manual_provenance_unverified if true."},
+      {"seq": 45, "quote": "ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة."},
+      {"artifact": "outputs.zip (choices.json)", "detail": "provenance item 4: \"The source asks for microtonal ornaments. The ABC/YuE2 output is 12-TET and does not represent quarter-tones or the requested microtonal ornaments.\"؛ bpm=96؛ scale_map=diatonic."},
+      {"artifact": "skill_snapshot/SKILL.md", "detail": "سطر 21 (و105-106): manual_provenance_unverified؛ سطر 25: نطاق 12-TET وأن أرباع التون لا تُمثّل؛ سطر 27: duration_prior توصية لا بوابة والـBPM قرار موسيقي؛ سطر 30 و252: --review للمراجعة بعد الكتابة؛ سطر 31: لا تشغّل تشخيصات المقارنات في حلقة العمل؛ سطر 39: لا سكربت يختار؛ سطر 52: الآلة اختيارية بلا مصاحبة؛ سطر 240 و242: البوابة 0 وpost_join_review قبل أول تصدير؛ سطر 32 و254: ملاحظة التسليم وجملة 12-TET المطلوبة عند طلب المدخل (تصحيح QA3 M2 لمراجع الأسطر)."},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "scale_map_plan='diatonic' وscale_map_worksheet_header='chromatic'؛ review.worksheet_header_vs_plan_scale_map يسجل الاختلاف؛ final_design.motif_return_lines=[]."}
+    ],
+    "inference": "معظم القيود المعلنة مصدرها المهارة والمدخل، وقرارات الوكيل تمثل مساحة الحرية (المفتاح، السرعة، الطبقات، المليسما، إضافة الآلة الاختيارية). لم يشرح الوكيل سبب عدم معالجة اختلاف scale_map بين رأس الورقة والخطة، لكن الخطة النهائية بقيادة diatonic والورقة استخدمت chromatic كافتراضي لأن lines.json لم يحمل الحقل.",
+    "root_cause": "skill"
+  },
+  "Q6": {
+    "answer": "قياس التوزيع من analysis/session/messages.json (reason_chars للإجمالي 71914 حرفًا، وتفكير 25624 توكن؛ ومخرجات الأدوات 198802 حرف في cheap_report) بتصنيف كل رسالة ذات تفكير إلى فئة سائدة (تصنيف تقريبي لأن الرسائل مختلطة): (1) قرارات موسيقية/كلمات/مليسما/ذروة/آلة ≈37482 حرفًا (52.1%) — أبرزها seq 19 (10171 حرفًا عن توزيع البطاقات والمقاطع والمليسما)، seq 26 (6770)، seq 30 (4674)، seq 25 (4117 عن المدى)، seq 38 (2833 عن الاختيارات)، seq 11 (2507)؛ (2) عدّ/حساب/تحقق من الأرقام ≈23462 حرفًا (32.6%) — seq 31 (11616، وفيه خطأ StopIteration)، seq 32 (4102 تصحيح)، seq 35 (1380 حساب المازورات/المدة)، seq 33/34 (2217)، seq 22/25؛ (3) أدوات/وثائق/مخططات/تعليمات/تنسيق ≈10970 حرفًا (15.3%) — seq 36 (1689)، seq 20 (1464)، seq 10 (1121)، seq 16 (1098)، seq 42 (869) وغيرها. العشرة الأكبر (seq 31,19,26,30,25,32,38,11,21,36) تجمع 50572 حرفًا (70.3% من التفكير).",
+    "evidence": [
+      {"seq": 19, "quote": "Important: many phrase cards have segment syllable counts that differ from actual line syllables."},
+      {"seq": 21, "quote": "melisma.positions are 1-based positions in final token list, not token indices."},
+      {"seq": 31, "quote": "Exit code: 1"},
+      {"seq": 32, "quote": "I made mistakes L31 E=5, L32 E=0, L34 groups typo (15 should 10 etc). Let's fix L31, L32, L34 and re-run for 31-44."},
+      {"seq": 42, "quote": "The skill says do not chase warnings in loop; post-write review is production. We don't need."},
+      {"artifact": "analysis/session/messages.json", "detail": "reason_chars الكلي=71914؛ أعلى الرسائل: seq 31=11616، seq 19=10171، seq 26=6770، seq 30=4674، seq 25=4117، seq 32=4102، seq 38=2833، seq 11=2507، seq 21=2093، seq 36=1689؛ مجموع العشرة=50572 (70.3%)."},
+      {"artifact": "analysis/cheap_report.md", "detail": "إجمالي التفكير=25624 توكن/71914 حرفًا؛ مخرجات الأدوات=198802 حرف؛ الإخراج=13955؛ 47 رسالة و50 استدعاء أداة."}
+    ],
+    "inference": "معظم التفكير وُجّه إلى الاختيار الموسيقي التفصيلي وتوزيع المقتطفات/المليسما/الطبقات، يليه جزء كبير من العدّ الحسابي اليدوي (خصوصًا مواضع المليسما والمازورات والمدى) الذي أخطأ مرة واحدة وصُحّح؛ الجزء المتعلق بقراءة الأدوات والوثائق أصغر لكنه ظاهر في بداية الجلسة وفي قراءة كود plan_compile. لا يمكن للنص إثبات نية خفية غير ما ظهر في المقاطع المقروءة؛ التصنيف إجرائي بحسب seq وحجم reason_chars.",
+    "root_cause": "agent"
+  },
+  "Q7": {
+    "answer": "الفحوص/البوابات بالترتيب: seq 41: verify_provenance.py --work work.abc --plan plan_002.json --brief --compact → status=ok, pass=true, 44/44, verified_share=1.0, issues_count=0, manual_provenance_unverified=true, EXIT:0؛ ثم check.py work.abc --gate --compact → accepted, exit_code=0, 95 مازورة، 237.5ث، EXIT:0. seq 42 بعدهما قراءة فقط: sed -n '1,80p' work.abc (لا تعديل). seq 43: yue2_export.py work.abc -o score.abc --sidecar score.sidecar.json → EXPORT_EXIT:0؛ yue2_check.py score.abc --compact → ok=true, errors=[], warnings=[], YUE2_CHECK_EXIT:0؛ check.py score.abc --gate --compact --sidecar score.sidecar.json --maqam Ajam → accepted, exit_code=0, 96 مازورة، 240.0ث، GATE_EXIT:0. seq 44: ls + فحص مفاتيح sidecar + tail score.abc (قراءة فقط). لا يوجد أي تعديل بعد seq 38 (كتابة choices.json): plan_002 في seq 39، ثم work/score في seq 40-43، وكل الأوامر اللاحقة قراءة/تصدير/فحص. لم يشغّل الوكيل --compare أو --by-line أو --review أو post_join_review؛ في seq 42 فكّر في check --compare ورفضه التزامًا بعدم مطاردة التحذيرات. لا يوجد ملف compare_work.json في المخرجات؛ تحذيرات outputs_check §7 هي مراجعة إنتاجية بعد الكتابة وليست أوامر الوكيل، ولم يعدّل الوكيل بعدها.",
+    "evidence": [
+      {"seq": 41, "quote": "\"status\":\"ok\",\"pass\":true,\"verified_lines\":44,\"n_lines\":44,\"verified_share\":1.0"},
+      {"seq": 41, "quote": "\"status\":\"accepted\",\"exit_code\":0"},
+      {"seq": 41, "quote": "EXIT:0"},
+      {"seq": 42, "quote": "sed -n '1,80p' work.abc"},
+      {"seq": 42, "quote": "The skill says do not chase warnings in loop; post-write review is production. We don't need."},
+      {"seq": 43, "quote": "EXPORT_EXIT:0"},
+      {"seq": 43, "quote": "YUE2_CHECK_EXIT:0"},
+      {"seq": 43, "quote": "GATE_EXIT:0"},
+      {"seq": 44, "quote": "tail -12 score.abc"},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "gates.verify_provenance: status=ok, pass=true, verified_lines=44, verified_share=1.0, issues_count=0, manual_provenance_unverified=true؛ gates.work_gate: accepted/exit_code=0/n_bars=95/duration_s=237.5؛ gates.score_gate: accepted/exit_code=0/n_bars=96/duration_s=240.0؛ yue2_check_ok=true؛ manifest_warnings=[]؛ sidecar_hashes_match.work/score=true."},
+      {"artifact": "analysis/session/tool_calls.json", "detail": "بعد seq 38 (write choices.json) لا توجد أوامر كتابة/تعديل؛ seq 39-44: plan_assemble, plan_compile, verify_provenance, check, sed, yue2_export, yue2_check, check, ls/python قراءة/tail؛ لا --compare ولا --by-line ولا --review."},
+      {"artifact": "analysis/outputs_check.md", "detail": "لا يوجد ملف compare_work.json ضمن الملفات؛ تحذيرات المراجعة الإنتاجية في §7 (duration_far_from_prior، trailing_padding_high، melisma_end_dominant) موصوفة كمراجعة بعد الكتابة ليست عمل الوكيل."}
+    ],
+    "inference": "لم يطرأ أي تعديل بعد أول فحص/بوابة؛ التسلسل يحترم ترتيب verify→check(work)→export→yue2_check→check(score) وكلها نجحت من أول محاولة. الفحص الإضافي الوحيد بعد البوابة الأولى كان قراءة جزئية لـwork.abc بلا تغيير.",
+    "root_cause": null
+  },
+  "Q8": {
+    "answer": "رسالة seq 45 أبلغت: تسليم score.abc (YuE2 بصوتي Vocal وIns) وscore.sidecar.json؛ المقام/المفتاح Ajam ضمن D major، 96 BPM، 4/4؛ 44 بيتًا في 8 أقسام، الذروة عند السطر 29 والهدوء عند السطر 42؛ 44/44 سطرًا من مقتطفات بنك كاملة (full_bank) بلا تأليف حر؛ جملتا آلة من البنك: مقدمة قبل السطر 1 وخاتمة بعد السطر 44 (55 نوتة Ins)؛ المدة النهائية بعد التصدير 240.0ث (4:00)؛ manual_provenance_unverified: true لوجود ملاحظات أصل يدوية؛ رموز الخروج: verify_provenance 0 (pass true، 44/44)، check work 0 (accepted)، yue2_export 0، yue2_check 0 (ok true بلا أخطاء/تحذيرات)، check score 0 (accepted، 96 مازورة)؛ وجملة 12-TET العربية المطلوبة حرفيًا. كل هذه الأرقام تطابق artifact_metrics/gates. لم يبلغ صراحة عن: هوية البطاقات المختارة (15 بطاقة phrase وbp:ref_041 وبطاقتي ip:ref_004) ولا قرار ترك الموتيف (motif_card=null/motif_returns=null)؛ وجود 8 نوتات snapped ضمن تحويل diatonic؛ اختلاف رأس الورقة chromatic عن الخطة diatonic؛ أن أعلى نغمة فعلية 76 في السطر 11 وليست في السطر 29 المعلن؛ أن آخر نغمة E3 (52) لا تطابق نغمة المفتاح؛ أن مدة work الاسمية 237.5ث مقابل 240.0ث النهائية؛ تفاصيل تحذيرات المراجعة الإنتاجية (§7) ولا عدم وجود interlude/answer للآلة.",
+    "evidence": [
+      {"seq": 45, "quote": "تم إنتاج السكور وتسليمه:"},
+      {"seq": 45, "quote": "score.abc` — صيغة YuE2 النهائية بصوتَي `Vocal` و`Ins`."},
+      {"seq": 45, "quote": "44/44 سطرًا جاءت من مقتطفات بنك كاملة (`full_bank`) بلا تأليف حر."},
+      {"seq": 45, "quote": "أُضيفت جملتا آلة من البنك: مقدمة قبل السطر 1 وخاتمة بعد السطر 44 (55 نوتة `Ins`)."},
+      {"seq": 45, "quote": "المدة النهائية بعد التصدير: **240.0 ثانية (4:00)**."},
+      {"seq": 45, "quote": "manual_provenance_unverified: true` لوجود ملاحظات أصل يدوية غير مفحوصة آليًا."},
+      {"seq": 45, "quote": "ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة."},
+      {"artifact": "analysis/artifact_metrics.json", "detail": "gates: verify_provenance pass=true verified_lines=44/44 manual_provenance_unverified=true؛ work_gate accepted exit 0 n_bars 95 duration 237.5؛ score_gate accepted exit 0 n_bars 96 duration 240.0؛ yue2_check_ok=true؛ lines.full_bank_lines=44 free_lines=0 phrase_line_share=1.0؛ instrument: yue2_ins_notes=55، bank_blocks=2؛ plan.final_design climax_line=29 calm_line=42؛ plan.final.bpm=96."},
+      {"artifact": "analysis/outputs_check.md", "detail": "تدقيق الرسالة مقابل الوقائع: الملفان موجودان (score.abc=2708 بايت، score.sidecar.json=92002)، 44/44 full_bank، 55 نوتة Ins في 96 مازورة، 240.0ث، manual_provenance_unverified=True، وجملة 12-TET في نص الأصل؛ لم يُذكر: اختيار bp:ref_041، الـ15 بطاقة phrase، motif_card=null، snapped_notes=8، الورقة chromatic، peak line 11 MIDI 76، آخر نغمة E3/عدم تطابق التونيك، 237.5ث، تحذيرات §7."},
+      {"artifact": "outputs.zip (choices.json)", "detail": "provenance يحتوي ملاحظة 12-TET الإنجليزية وجملة adaptation؛ plan.motif_card=null وmotif_return_lines=[]؛ instrument=[intro ip:ref_004:001, outro ip:ref_004:010]."}
+    ],
+    "inference": "التسليم دقيق في العناصر التي تتطلبها المهارة (الملفات، الرموز، البوابة، المدة النهائية، التأليف الحر، manual_provenance_unverified، جملة 12-TET) ولا يدّعي جمالًا أو جودة غير مسندة. النواقص المذكورة معلومات إضافية غير مطلوبة نصًا في ملاحظة التسليم، لكنها تترك المستخدم دون رؤية تفاصيل الاختيار والتحويل والفرق بين التصميم والنتيجة الصوتية.",
+    "root_cause": "agent"
+  }
+}

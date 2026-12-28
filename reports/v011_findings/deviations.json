@@ -1,0 +1,163 @@
+[
+  {
+    "id": "MD-1",
+    "stage": "S0-S8 / cost",
+    "expected": "12–26 tool calls per expected path (12–22 vocal, 15–26 with instrument); disciplined reads and small inline shell",
+    "actual": "A: 57 tool calls (50 shell, 6 read, 1 write), 20 inline Python, 288,050 tool-output chars, 148,197 new input tokens. B: 50 tool calls (46 shell, 3 read, 1 write), 21 inline Python, 198,802 tool-output chars, 157,855 new input tokens. Skill-script calls alone stay in budget (A 26 incl 4 probes; B 19 incl 3 probes), so overrun is reads/inline parsing/re-reads.",
+    "msg_seqs": {
+      "A": [
+        8,
+        9,
+        10,
+        12,
+        35,
+        39
+      ],
+      "B": [
+        11,
+        13,
+        19,
+        28,
+        31,
+        32
+      ]
+    },
+    "cause": "agent",
+    "confidence": "high",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "pattern": "both",
+    "proposed_edit": "Consider making worksheet summaries/per-line extracts more directly usable and documenting bounded read patterns, without changing selection behavior or adding agent loops."
+  },
+  {
+    "id": "MD-2",
+    "stage": "S4-S7",
+    "expected": "No plan/choices edits after first gate unless re-verified once",
+    "actual": "A edited choices.json at seq 35 (0-based to 1-based melisma positions) and seq 39 (moved melisma off closed/inside-word syllables), each followed by plan_assemble/plan_compile and final re-verify/work gate at seq 41; all exits 0. B made no edit after its first gate (last write seq 38, gates seq 41/43).",
+    "msg_seqs": {
+      "A": [
+        35,
+        39,
+        41
+      ],
+      "B": [
+        38,
+        41
+      ]
+    },
+    "cause": "agent",
+    "confidence": "high",
+    "groups": [
+      "A"
+    ],
+    "pattern": "single",
+    "proposed_edit": "Clarify melisma positions are 1-based in the user-facing docs/worksheet/plan output (or return an explicit error) so agents do not discover it after the first gate."
+  },
+  {
+    "id": "MD-3",
+    "stage": "S7",
+    "expected": "After final gate, only delivery; diagnostic compare is production/post-write",
+    "actual": "A ran check.py work.abc --compare --compact --maqam Ajam at seq 43 after the final score gate, filtered output to status accepted, and made no edits afterwards; no --review or compare_work.json. B ran no compare.",
+    "msg_seqs": {
+      "A": [
+        43
+      ],
+      "B": []
+    },
+    "cause": "agent",
+    "confidence": "high",
+    "groups": [
+      "A"
+    ],
+    "pattern": "single",
+    "proposed_edit": "Keep diagnostic checks post-write; no rule change needed, but mention in docs that a single sanity compare after delivery is not an agent-loop step."
+  },
+  {
+    "id": "MD-4",
+    "stage": "S1-S3",
+    "expected": "One scaffold; justified BPM choices against duration_prior",
+    "actual": "B ran plan_scaffold twice (calm 39->42 at seq 11-12 for musical reason) and later changed BPM 100->96 via choices at seq 36 ('more breathing'), noting duration_prior 289.9 s vs ~237.5 s at 96 and ~228 s at 100; final duration 240.0 s remained below the broad prior. A scaffolded once at 92 BPM and kept it.",
+    "msg_seqs": {
+      "B": [
+        8,
+        11,
+        12,
+        36
+      ],
+      "A": [
+        4
+      ]
+    },
+    "cause": "agent",
+    "confidence": "medium",
+    "groups": [
+      "B"
+    ],
+    "pattern": "single",
+    "proposed_edit": "No forced rule; duration_prior stays advisory. If desired, make the plan summary show expected duration for a BPM choice before the first compile."
+  },
+  {
+    "id": "MD-5",
+    "stage": "S2-S3",
+    "expected": "Worksheet header scale_map agrees with plan and lines",
+    "actual": "Both worksheet headers say scale_map=chromatic while plan/plan_002 is diatonic; lines.json has no scale_map and plan_worksheet defaults to chromatic. A noticed at seq 9 and kept plan diatonic; B did not mention it in inspected turns/delivery. Translator applied diatonic mapping (565 mapped/3 snapped A; 560/8 B).",
+    "msg_seqs": {
+      "A": [
+        9
+      ],
+      "B": []
+    },
+    "cause": "tool",
+    "confidence": "high",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "pattern": "both",
+    "proposed_edit": "Write scale_map from the plan/lines source when present, or show 'unspecified' instead of silently defaulting to chromatic; add a regression test for the diatonic plan case."
+  },
+  {
+    "id": "MD-6",
+    "stage": "post-write review",
+    "expected": "copy_guard reads the vocal voice on dual-voice scores",
+    "actual": "copy_guard on delivered dual-voice work.abc returns 6 near matches and scale_robust_count=0 in both sessions (ok=false); recheck on Vocal alone gives 15 matches/41 robust (A) and 19/44 (B). Root cause: copy_guard._line_signatures calls abclib.read_abc without voice='Vocal'. Neither agent relied on it (A ran --compare after gate only; B did not run it).",
+    "msg_seqs": {
+      "A": [
+        43
+      ],
+      "B": []
+    },
+    "cause": "tool",
+    "confidence": "high",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "pattern": "both",
+    "proposed_edit": "Pass voice='Vocal' in copy_guard._line_signatures for dual-voice files and add a regression test using the two delivered works or small synthetic dual-voice ABC; keep post-write review outside the agent loop."
+  },
+  {
+    "id": "MD-7",
+    "stage": "S8",
+    "expected": "Delivery covers required short-note items",
+    "actual": "Both deliveries (A seq 44, B seq 45) correctly cover files, exits, gate success, duration, full_bank/no free composition, manual_provenance_unverified and the required Arabic 12-TET sentence. Omitted optional details: card identities, motif/blueprint decisions, snapped notes, chromatic header mismatch, declared climax vs actual highest note, B final E3 non-tonic, production warnings, and A blank score title T:.",
+    "msg_seqs": {
+      "A": [
+        44
+      ],
+      "B": [
+        45
+      ]
+    },
+    "cause": "agent",
+    "confidence": "high",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "pattern": "both",
+    "proposed_edit": "Keep required note short; if desired add optional post-write review warnings (not gate) for declared climax vs actual highest note and final pitch vs tonic."
+  }
+]

@@ -106,25 +106,30 @@ class SkillDocsTest(unittest.TestCase):
                        "work.abc", "score.abc", "full_bank", "duration_prior"]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
-        self.assertIn('"template": [2,1,2,2,2,2,1,4]', text)
+        self.assertIn('"phrase": {"card": "ref_037:e01", "segment": 0, "start_midi": 57}', text)
+        self.assertIn('"template": [2,1,2,2,2,1,2,1,3]', text)
         self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
 
     def test_worked_example_matches_compiled_plan(self):
         text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
-        self.assertIn("legacy/no-phrase", text)
-        self.assertIn("phrase_lines: 0", text)
-        self.assertIn("phrase_line_share: 0.0", text)
+        self.assertNotIn("legacy/no-phrase", text)
+        self.assertIn('"phrase_lines": 2', text)
+        self.assertIn('"phrase_line_share": 0.6666666666666666', text)
 
         section3 = text.split("## 3)", 1)[1].split("## 4)", 1)[0]
         plan_blocks = re.findall(r"```json\s*\n(.*?)\n```", section3, re.S)
         self.assertTrue(plan_blocks)
         plan = json.loads(plan_blocks[0])
-        self.assertNotIn("scale_map", plan)
+        self.assertEqual(plan.get("scale_map"), "diatonic")
+        self.assertEqual(plan["lines"][0]["phrase"]["card"], "ref_037:e01")
+        self.assertEqual(plan["lines"][1]["phrase"]["segment"], 1)
 
         compiled_text, manifest = P.compile_plan(plan, BASE / "bank")
-        self.assertEqual(manifest["summary"]["phrase_lines"], 0)
-        self.assertEqual(manifest["summary"]["phrase_line_share"], 0.0)
-        self.assertEqual(manifest["summary"]["rest_share_estimate"], 0.1875)
+        self.assertEqual(manifest["summary"]["phrase_lines"], 2)
+        self.assertAlmostEqual(manifest["summary"]["phrase_line_share"], 2 / 3)
+        self.assertEqual(manifest["summary"]["full_bank_lines"], 2)
+        self.assertEqual(manifest["summary"]["free_lines"], 1)
+        self.assertEqual(manifest["summary"]["rest_share_estimate"], 0.3229)
 
         summary_sec = text.split("من ملخص البيان:", 1)[1]
         summary_blocks = re.findall(r"```json\s*\n(.*?)\n```", summary_sec, re.S)

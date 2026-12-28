@@ -1,0 +1,565 @@
+{
+  "schema": "v0110-findings-verdicts/1",
+  "date": "2026-12-28",
+  "session_A": {
+    "group": "A",
+    "title": "v0110_dsl_01",
+    "id": "ses_d42197884ffdhW4eo52KjSTp30"
+  },
+  "session_B": {
+    "group": "B",
+    "title": "v0110_dsl_02",
+    "id": "ses_d42124774ffdfsHcvFNgIiLG5z"
+  },
+  "pattern_rule": "both = the observable result is present in both sessions; single = observed in one session only and may be session chance. 'both' is still two candidate sessions, not a general law. Session numbers are never averaged.",
+  "role_rule": "cause = observed mechanism directly producing the relevant behavior; contributor = partial/indirect mechanism; present only = behavior/artifact present without established causal effect on output; absent = not observed or refuted.",
+  "verdict_rule": "confirmed / refuted / partial / undetermined as defined in hypotheses_v0.11.0.md; per-session verdicts are primary and the merged verdict does not erase a session disagreement.",
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "title": "Worksheet header says scale_map=chromatic while the plan is diatonic; agents did not notice or treat it as a warning",
+      "verdict": "partial",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "root_causes": [
+        "tool",
+        "skill"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "partial",
+          "role": "present only",
+          "confidence": "medium",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "A seq 9",
+          "seq": 9,
+          "quote": "Summary says header scale_map=chromatic? Input didn't specify scale map, worksheet default chromatic maybe. But plan uses diatonic. Fine.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "A/B final reports Q2-Q3; B read turns",
+          "seq": null,
+          "quote": "B never mentions the chromatic header in the inspected turns or delivery; its final plan uses diatonic. A noticed the header and consciously kept the plan's diatonic mapping without reporting the mismatch as a warning.",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.*.worksheet_anomaly; lines.json has no scale_map",
+          "seq": null,
+          "quote": "Both worksheet headers say scale_map=chromatic while plan/plan_002 says diatonic; lines.json lacks scale_map and plan_worksheet defaults to chromatic.",
+          "group": "both"
+        }
+      ],
+      "note": "The mismatch exists in both sessions and the translator applied diatonic mapping (snapped 3/8). A noticed it and dismissed it as non-blocking; B's awareness is not shown in readable turns. It is a tool/skill labeling issue, not a translation failure in either session."
+    },
+    {
+      "hypothesis": "H2",
+      "title": "The two-voice copy_guard bug did not affect the agents' decisions because neither relied on its report",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "tool",
+        "agent"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.*.review.copy_guard_two_voice",
+          "seq": null,
+          "quote": "On delivered dual-voice work.abc both sessions show n_near_matches=6 and scale_robust_count=0 with ok=false; Vocal-only recheck gives 15 matches/41 robust (A) and 19/44 (B).",
+          "group": "both"
+        },
+        {
+          "kind": "session",
+          "ref": "A seq 43",
+          "seq": 43,
+          "quote": "We can do a single compare for sanity, not chase.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "A/B QA2-Q3",
+          "seq": null,
+          "quote": "A ran check.py work.abc --compare only after the final score gate and filtered output to status accepted; B never ran --compare or --review; neither used copy_guard output in selection or delivery.",
+          "group": "both"
+        }
+      ],
+      "note": "The bug is confirmed in both, but it did not drive decisions. Fix belongs to post-write tooling, not to the agent loop."
+    },
+    {
+      "hypothesis": "H3",
+      "title": "Repeated assemble/compile/verify cycles in A came from agent edits, not gate errors (all exits 0)",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "agent"
+      ],
+      "groups": [
+        "A"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "not_applicable",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": false,
+          "note": "Hypothesis targets dsl_01 cycles only; B had no such cycles."
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "A seq 29, 31, 35, 39, 41",
+          "seq": 35,
+          "quote": "Ah positions are 1-based note indices where underscore goes. Our computed positions were 0-based indexes.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "A seq 35/39 and trace",
+          "seq": 39,
+          "quote": "Moved melisma positions off closed/inside-word syllables at seq 39 (13 lines); each edit was followed by plan_assemble and plan_compile, then verify_provenance and work gate at seq 41. All recorded exits are 0.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "A analysis/live_tool_trace.md and final_report.md",
+          "seq": null,
+          "quote": "plan_assemble.py 4 and plan_compile.py 4 include probes; real reruns follow actual choices.json edits; no failed tool call exists in the trace.",
+          "group": "A"
+        }
+      ],
+      "note": "Cycles were caused by the agent's own 0-based/1-based melisma error and subsequent prosody edit, with re-verification after each change; no hidden gate failure."
+    },
+    {
+      "hypothesis": "H4",
+      "title": "A's post-gate check.py --compare was purely diagnostic and changed nothing afterwards",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "agent"
+      ],
+      "groups": [
+        "A"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "not_applicable",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": false,
+          "note": "B did not run --compare."
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "A seq 43",
+          "seq": 43,
+          "quote": "The skill says full review is production after delivery, not agent loop. We can do a single compare for sanity, not chase.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "A tool_calls seq 39-44",
+          "seq": 43,
+          "quote": "Last choices.json edit is seq 39; after seq 41 gate and seq 42 export, seq 43 runs --compare with output filtered to {\"status\": \"accepted\"}; no follow-up edit or review.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "A outputs.zip (no compare_work.json); A final_report Q7",
+          "seq": null,
+          "quote": "No --review, --by-line, or compare_work.json appears; nothing was edited after seq 39.",
+          "group": "A"
+        }
+      ],
+      "note": "Path-shape deviation after the final gate, with no effect on delivered artifacts."
+    },
+    {
+      "hypothesis": "H5",
+      "title": "B re-ran plan_scaffold (calm 39->42) then lowered BPM 100->96 in response to duration_prior/duration",
+      "verdict": "partial",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "root_causes": [
+        "agent"
+      ],
+      "groups": [
+        "B"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "B": {
+          "verdict": "partial",
+          "role": "present only",
+          "confidence": "medium",
+          "refutation_met": false
+        },
+        "A": {
+          "verdict": "not_applicable",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": false,
+          "note": "Hypothesis targets dsl_02 only."
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "B seq 11-12",
+          "seq": 11,
+          "quote": "Actually calmest emotional moment maybe line 41-42",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "B seq 36",
+          "seq": 36,
+          "quote": "BPM 96 gives more breathing... We originally plan bpm 100; we can set choices bpm 96 and mention.",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "B artifact_metrics plan/choices/gates; QA3 M1",
+          "seq": 36,
+          "quote": "Duration prior 289.9 s vs final 237.5/240.0 s; seq 36 comment 'exact 290s, difference ~62s (21%)' compares 290 s with 228 s at 100 BPM; actual gaps are about 18% (work) and 17% (score).",
+          "group": "B"
+        }
+      ],
+      "note": "The calm change (39->42) has a stated musical reason, not duration. BPM 100->96 was discussed alongside duration_prior and final duration, but the stated rationale was breathing/epic feel and duration_prior is explicitly advisory; the final duration still fell below the broad prior. Partial only."
+    },
+    {
+      "hypothesis": "H6",
+      "title": "Both delivery messages mention successful files/duration, the required 12-TET sentence, and manual_provenance_unverified",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "skill",
+        "agent"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "A seq 44",
+          "seq": 44,
+          "quote": "ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "B seq 45",
+          "seq": 45,
+          "quote": "ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة.",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.*.gates/plan",
+          "seq": 44,
+          "quote": "Both deliveries report score.abc and score.sidecar.json, all gate exits 0, 253.04 s at 92 BPM (A) and 240.0 s at 96 BPM (B), 44/44 full_bank, manual_provenance_unverified: true; figures match artifacts.",
+          "group": "both"
+        }
+      ],
+      "note": "Checked against artifacts; no false claims found in either final message. Omitted details are optional design/production facts."
+    },
+    {
+      "hypothesis": "H7",
+      "title": "Neither agent put the full worksheet, manifest, or sidecar into context; they read summaries or selective fields",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "agent",
+        "skill"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "A/B cheap_report and outputs_check file sizes",
+          "seq": null,
+          "quote": "worksheet.json 336,161 B (A) / 304,733 B (B); manifest.json 150,097 / 146,835 B; sidecar 92,421 / 92,002 B; neither session prints them whole.",
+          "group": "both"
+        },
+        {
+          "kind": "session",
+          "ref": "A seq 9-10, 43",
+          "seq": 9,
+          "quote": "A reads worksheet_summary.json fully (26,292 chars) and queries worksheet.json programmatically; manifest is never read whole; only selected sidecar fields are printed at seq 43.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "B seq 13-20, 42, 44",
+          "seq": null,
+          "quote": "B reads head of summary (3,000 chars) plus programmatic per-line tables and one --lines partial worksheet; largest single tool output is 20,159 chars at seq 11.",
+          "group": "B"
+        }
+      ],
+      "note": "Confirmed for both. A's repeated programmatic worksheet loads (10 across seq 8-20) are a cost issue, not a full-context dump."
+    },
+    {
+      "hypothesis": "H8",
+      "title": "Instrument blocks were chosen from the input's explicit intro/outro tags and stayed optional bank copies without accompaniment",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "input",
+        "skill",
+        "agent"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "session",
+          "ref": "A seq 19",
+          "seq": 19,
+          "quote": "Need not overdo. Intro/outro from explicit tags sufficient.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "B seq 11",
+          "seq": 11,
+          "quote": "Since explicit intro and outro tags; allowed. We should likely do it to honor.",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.*.instrument",
+          "seq": null,
+          "quote": "Both use exactly intro ip:ref_004:001 and one outro bank block (A ip:ref_115:016; B ip:ref_004:010); 2/2 verified, bank_note_share=1.0, no chords or accompaniment.",
+          "group": "both"
+        }
+      ],
+      "note": "Aligned with input tags and optional instrument rule; no distribution beyond intro/outro."
+    },
+    {
+      "hypothesis": "H9",
+      "title": "Advisory warnings were not chased: duration/trailing padding/melisma/downbeats stayed without a rebuild to zero them",
+      "verdict": "confirmed",
+      "role": "present only",
+      "confidence": "high",
+      "refutation_met": false,
+      "root_causes": [
+        "agent"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "present only",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.dsl_01.review",
+          "seq": null,
+          "quote": "plan_warnings: duration_far_from_prior (250.43 vs 262.8-328.8), trailing_padding_high (0.1667); score_warnings include line_starts_downbeat_share 0.8636, run 13, melisma_end_dominant 0.7727, trailing_padding_high 0.1649.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "reports/v011_findings/artifact_metrics.json#sessions.dsl_02.review",
+          "seq": null,
+          "quote": "plan_warnings: duration_far_from_prior (237.5 vs 262.8-328.8), trailing_padding_high (0.1855); score_warnings include melisma_end_dominant 0.75 and trailing_padding_high 0.1836.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "A/B Q7; B seq 42",
+          "seq": 42,
+          "quote": "The skill says do not chase warnings in loop; post-write review is production. We don't need.",
+          "group": "B"
+        }
+      ],
+      "note": "Confirmed as compliance with the non-chasing rule. A's post-gate melisma edits were prosody/1-based fixes, not warning-zeroing; final warnings remained."
+    },
+    {
+      "hypothesis": "H10",
+      "title": "No comprehensive custom agent scripts in either session; reads/writes and inline shell were small",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "root_causes": [
+        "agent"
+      ],
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": true
+        },
+        "B": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": true
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "A/B cheap_report section 4; tool_calls.json",
+          "seq": null,
+          "quote": "A used 20 inline Python heredocs and B used 21; total tool calls 57 (A) and 50 (B), well above the 12-26 expected range.",
+          "group": "both"
+        },
+        {
+          "kind": "session",
+          "ref": "A QA2 D4; A seq 35/39",
+          "seq": 35,
+          "quote": "20 inline Python calls used for selection/adaptation, including custom melisma/choices edits and re-assemble/compile logic; not merely small mechanical reads.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "B final_report Q6-Q7",
+          "seq": null,
+          "quote": "B used 21 inline Python calls for worksheet parsing and melisma/bar calculations, though no single comprehensive build script was saved.",
+          "group": "B"
+        }
+      ],
+      "note": "Refuted because inline Python volume and custom logic were substantial in both sessions, even though no single saved build script existed. Root cause agent."
+    }
+  ]
+}
