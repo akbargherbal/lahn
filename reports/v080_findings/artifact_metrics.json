@@ -1,0 +1,1563 @@
+{
+ "A": {
+  "meta": {
+   "session": "A",
+   "session_dir": "local_workspace/v080/extracted/dsl_01",
+   "work_dir": "local_workspace/v080/extracted/dsl_01/work",
+   "input_sha256": "43aa2f43d30259e9548fa5059bac26e18269fce8926849440630b158ae1401b9",
+   "score_exists": true,
+   "source_files": [
+    "plan.json",
+    "plan_002.json",
+    "choices.json",
+    "manifest.json",
+    "work.abc",
+    "score.abc",
+    "sidecar"
+   ]
+  },
+  "summary": {
+   "bpm": 100.0,
+   "key": "D",
+   "meter": "4/4",
+   "n_lines": 44,
+   "nominal_duration_s": 232.8,
+   "total_ticks_32": 3104,
+   "rest_share_estimate": 0.3087,
+   "manifest_warnings": [],
+   "phrase_line_share": 0.9090909090909091,
+   "trailing_padding_share": 0.2339,
+   "fit_cycle_counts": {
+    "rhythm": 0,
+    "contour": 0,
+    "any": 0,
+    "n_lines": 44
+   }
+  },
+  "H1": {
+   "phrase_lines": 40,
+   "non_phrase_lines": [
+    8,
+    26,
+    29,
+    30
+   ],
+   "free_lines": 0,
+   "phrase_blocks": 15,
+   "unique_phrase_cards": 15,
+   "reused_cards": {},
+   "all_blocks": [
+    {
+     "card": "ref_038:e02",
+     "lines": [
+      1,
+      2
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_144:e20",
+     "lines": [
+      3,
+      4
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_038:e19",
+     "lines": [
+      5,
+      6,
+      7
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_012:e61",
+     "lines": [
+      9,
+      10
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_005:e51",
+     "lines": [
+      11,
+      12,
+      13
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_041:e48",
+     "lines": [
+      14,
+      15
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_092:e43",
+     "lines": [
+      16,
+      17,
+      18
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_037:e19",
+     "lines": [
+      19,
+      20,
+      21
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_039:e47",
+     "lines": [
+      22,
+      23,
+      24,
+      25
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_006:e53",
+     "lines": [
+      27,
+      28
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_150:e71",
+     "lines": [
+      31,
+      32
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_040:e33",
+     "lines": [
+      33,
+      34
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_037:e17",
+     "lines": [
+      35,
+      36,
+      37,
+      38
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_037:e20",
+     "lines": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_041:e87",
+     "lines": [
+      43,
+      44
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    }
+   ],
+   "chorus_pairs": [
+    {
+     "lines": [
+      5,
+      29
+     ],
+     "notes": [
+      12,
+      9
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      6,
+      30
+     ],
+     "notes": [
+      12,
+      9
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      7,
+      31
+     ],
+     "notes": [
+      14,
+      14
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      8,
+      32
+     ],
+     "notes": [
+      10,
+      13
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    }
+   ],
+   "chorus_sections_identical": false
+  },
+  "H2": {
+   "blueprint_declared": true,
+   "motif_card": "phrase-derived 5-note descent E–E–D–C♯–B (64-64-62-61-59)",
+   "declared_return_lines": [
+    5,
+    15,
+    19,
+    35,
+    36,
+    39,
+    44
+   ],
+   "manifest_motif_returns_entries": 1,
+   "motif_matches": [
+    {
+     "line": 5,
+     "match": true
+    },
+    {
+     "line": 15,
+     "match": true
+    },
+    {
+     "line": 19,
+     "match": true
+    },
+    {
+     "line": 35,
+     "match": true
+    },
+    {
+     "line": 36,
+     "match": true
+    },
+    {
+     "line": 39,
+     "match": true
+    },
+    {
+     "line": 44,
+     "match": true
+    }
+   ],
+   "all_lines_matching_motif_pattern": [
+    5,
+    15,
+    19,
+    35,
+    36,
+    39,
+    44
+   ],
+   "return_lines_all_match": true,
+   "explicit_phrase_edit_lines": []
+  },
+  "H3": {
+   "scaffold_line_keys": [
+    "contour",
+    "line",
+    "lyrics",
+    "melisma",
+    "rhythm",
+    "role",
+    "section"
+   ],
+   "scaffold_slots": {
+    "rhythm": 44,
+    "contour": 44,
+    "melisma_slot": 44
+   },
+   "scaffold_has_phrase_slot": false,
+   "final_line_sources": {
+    "phrase": 40,
+    "parts": 4
+   },
+   "phrase_line_share": 0.9090909090909091,
+   "phrase_lines": 40
+  },
+  "H4": {
+   "repeated_interval_runs": [
+    {
+     "window_len": 8,
+     "windows": 555,
+     "repeated": 62
+    },
+    {
+     "window_len": 12,
+     "windows": 551,
+     "repeated": 53
+    }
+   ],
+   "manifest_warnings": [],
+   "motif_returns_durations_note": {
+    "matched": 7,
+    "distinct_duration_patterns": 5,
+    "same_as_first": 1
+   },
+   "review": {
+    "advisory_codes": [
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "melisma_end_dominant",
+     "trailing_padding_high"
+    ],
+    "work_status": "accepted",
+    "work_exit": 0,
+    "work_warning_codes": [
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "melisma_end_dominant",
+     "trailing_padding_high"
+    ],
+    "work_metrics": {
+     "n_notes": 563,
+     "n_bars": 97,
+     "n_lines": 44,
+     "midi_min": 50,
+     "midi_max": 76,
+     "range_semitones": 14.0,
+     "downbeat_line_starts": 0.4091,
+     "melisma_end_line_share": 0.7955
+    },
+    "copy_guard_matches": 21,
+    "plan_review_warning_codes": [
+     "duration_far_from_prior",
+     "trailing_padding_high"
+    ]
+   }
+  },
+  "H5": {
+   "trailing_padding_share": 0.2339,
+   "trailing_padding_ticks_32": 726,
+   "sum_line_padding_units_16": 363,
+   "lines_with_padding": 38,
+   "total_bars": 97,
+   "orphan_tail_bars": 16,
+   "orphan_at_line_end": 16,
+   "orphan_mid_line": 0,
+   "orphan_lines": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    19,
+    20,
+    23,
+    34,
+    37,
+    38,
+    39,
+    40,
+    42,
+    44
+   ],
+   "orphan_detail": [
+    {
+     "line": 5,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 22
+    },
+    {
+     "line": 6,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 7,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 8,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 10,
+     "bar_index": 3,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 20
+    },
+    {
+     "line": 11,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 26
+    },
+    {
+     "line": 19,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 20
+    },
+    {
+     "line": 20,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 24
+    },
+    {
+     "line": 23,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 34,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 24
+    },
+    {
+     "line": 37,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 24
+    },
+    {
+     "line": 38,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 39,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 40,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 42,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 44,
+     "bar_index": 5,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 30
+    }
+   ],
+   "cross_line_ties": 0
+  },
+  "H6": {
+   "melisma_total": 147,
+   "lines_with_melisma": 35,
+   "last_note_share": 0.2381,
+   "last_two_notes_share": 0.3605,
+   "mean_relative_position": 0.655,
+   "relative_quartiles": [
+    0.375,
+    0.714,
+    0.938
+   ],
+   "bins": {
+    "0.0-0.2": 16,
+    "0.2-0.4": 22,
+    "0.4-0.6": 21,
+    "0.6-0.8": 21,
+    "0.8-1.0": 67
+   }
+  },
+  "H7": {
+   "tool_trace": {
+    "n_calls": 14,
+    "by_script": {
+     "plan_scaffold.py": 1,
+     "retrieve.py": 2,
+     "plan_worksheet.py": 1,
+     "plan_assemble.py": 3,
+     "plan_compile.py": 2,
+     "verify_provenance.py": 2,
+     "check.py": 2,
+     "yue2_export.py": 1
+    },
+    "nonzero_exits": [
+     {
+      "script": "plan_assemble.py",
+      "exit": 1,
+      "args": "--plan work/plan.json --choices work/choices.json --out work/plan_002.json --compact"
+     }
+    ],
+    "review_py_calls": 0,
+    "full_check_calls": 0
+   },
+   "review_run_by_agent": false,
+   "full_check_run_by_agent": false,
+   "post_join_review": []
+  },
+  "H8": {
+   "score_ins": {
+    "bars": 98,
+    "rest_bars": 98,
+    "notes": 0
+   },
+   "refs_ins": {
+    "refs_total": 177,
+    "refs_with_ins_notes": 0
+   },
+   "skill_root_has_refs": true
+  },
+  "H9": {
+   "sections": [
+    {
+     "n": 28,
+     "mean": 59.25,
+     "min": 55,
+     "max": 64,
+     "median": 59.0,
+     "section": "intro",
+     "first_line": 1,
+     "last_line": 2
+    },
+    {
+     "n": 31,
+     "mean": 59.94,
+     "min": 54,
+     "max": 66,
+     "median": 61,
+     "section": "verse",
+     "first_line": 3,
+     "last_line": 4
+    },
+    {
+     "n": 48,
+     "mean": 68.12,
+     "min": 59,
+     "max": 76,
+     "median": 67.0,
+     "section": "chorus",
+     "first_line": 5,
+     "last_line": 8
+    },
+    {
+     "n": 254,
+     "mean": 64.72,
+     "min": 50,
+     "max": 73,
+     "median": 66.0,
+     "section": "verse",
+     "first_line": 9,
+     "last_line": 28
+    },
+    {
+     "n": 45,
+     "mean": 67.93,
+     "min": 61,
+     "max": 76,
+     "median": 69,
+     "section": "chorus",
+     "first_line": 29,
+     "last_line": 32
+    },
+    {
+     "n": 125,
+     "mean": 65.74,
+     "min": 57,
+     "max": 71,
+     "median": 66,
+     "section": "verse",
+     "first_line": 33,
+     "last_line": 42
+    },
+    {
+     "n": 32,
+     "mean": 62.22,
+     "min": 57,
+     "max": 67,
+     "median": 62.0,
+     "section": "outro",
+     "first_line": 43,
+     "last_line": 44
+    }
+   ],
+   "declared_climax_line": 27,
+   "declared_calm_line": 44,
+   "global_max_midi": 76,
+   "global_max_lines": [
+    8,
+    30
+   ],
+   "global_max_sections": [
+    "chorus"
+   ],
+   "chorus_max": 76,
+   "verse_max": 73,
+   "intro_mean": 59.25,
+   "outro_mean": 62.22,
+   "climax_line_contains_global_max": false
+  },
+  "R2": {
+   "style_prompt_instrument_words": [
+    "guitar",
+    "oud",
+    "rhythm",
+    "choir",
+    "backing vocals"
+   ],
+   "poem_sections": [
+    "Intro | single clean guitar | close-mic'd, plate reverb, short decay",
+    "Verse 1 | powerful resonant vocals | muted rhythmic guitars and steady bass",
+    "Chorus | triumphant soaring vocals | full orchestral build and guitar swell — Ajam",
+    "Verse 2",
+    "Verse 3",
+    "Chorus",
+    "Verse 4",
+    "Outro | deep male vocals | clean electric guitar"
+   ],
+   "intro_lines": [
+    1,
+    2
+   ],
+   "intro_bars": 4,
+   "first_line_entry_rest_16": 8,
+   "first_vocal_onset_seconds": 1.2
+  },
+  "R3": {
+   "chosen_card_count": 15,
+   "used_cards_resolved": 15,
+   "mean_n_lines": 2.667,
+   "mean_n_notes": 35.0,
+   "mean_n_melisma": 8.667,
+   "mean_range_semitones": 8.66,
+   "mean_leap_gt4_share": 0.056,
+   "worksheet_phrase_candidates_refrain": [
+    {
+     "line": 5,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 6,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 7,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 8,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 29,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 30,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 31,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 32,
+     "phrase_candidates": 3
+    }
+   ],
+   "memorable_requires_listening": true
+  },
+  "R4": {
+   "phrase_line_share": 0.9090909090909091,
+   "phrase_lines": 40,
+   "full_bank_lines": 44,
+   "partial_bank_lines": 0,
+   "free_lines": 0,
+   "bank_note_share": 1.0
+  }
+ },
+ "B": {
+  "meta": {
+   "session": "B",
+   "session_dir": "local_workspace/v080/extracted/dsl_02",
+   "work_dir": "local_workspace/v080/extracted/dsl_02",
+   "input_sha256": "43aa2f43d30259e9548fa5059bac26e18269fce8926849440630b158ae1401b9",
+   "score_exists": true,
+   "source_files": [
+    "plan.json",
+    "plan_002.json",
+    "choices.json",
+    "manifest.json",
+    "work.abc",
+    "score.abc",
+    "sidecar"
+   ]
+  },
+  "summary": {
+   "bpm": 88.0,
+   "key": "F",
+   "meter": "4/4",
+   "n_lines": 44,
+   "nominal_duration_s": 272.73,
+   "total_ticks_32": 3200,
+   "rest_share_estimate": 0.2818,
+   "manifest_warnings": [],
+   "phrase_line_share": 1.0,
+   "trailing_padding_share": 0.2263,
+   "fit_cycle_counts": {
+    "rhythm": 0,
+    "contour": 0,
+    "any": 0,
+    "n_lines": 44
+   }
+  },
+  "H1": {
+   "phrase_lines": 44,
+   "non_phrase_lines": [],
+   "free_lines": 0,
+   "phrase_blocks": 16,
+   "unique_phrase_cards": 16,
+   "reused_cards": {},
+   "all_blocks": [
+    {
+     "card": "ref_041:e01",
+     "lines": [
+      1,
+      2
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_039:e18",
+     "lines": [
+      3,
+      4
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_150:e67",
+     "lines": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_101:e48",
+     "lines": [
+      9,
+      10,
+      11
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_041:e47",
+     "lines": [
+      12,
+      13,
+      14,
+      15
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_037:e67",
+     "lines": [
+      16,
+      17,
+      18
+     ],
+     "segments": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "card": "ref_041:e20",
+     "lines": [
+      19,
+      20,
+      21,
+      22
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_005:e70",
+     "lines": [
+      23,
+      24,
+      25,
+      26
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_011:e49",
+     "lines": [
+      27,
+      28
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_145:e17",
+     "lines": [
+      29,
+      30
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_038:e62",
+     "lines": [
+      31,
+      32
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_037:e18",
+     "lines": [
+      33,
+      34
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_039:e38",
+     "lines": [
+      35,
+      36,
+      37,
+      38
+     ],
+     "segments": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "card": "ref_037:e72",
+     "lines": [
+      39,
+      40
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_039:e42",
+     "lines": [
+      41,
+      42
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    },
+    {
+     "card": "ref_039:e87",
+     "lines": [
+      43,
+      44
+     ],
+     "segments": [
+      0,
+      1
+     ]
+    }
+   ],
+   "chorus_pairs": [
+    {
+     "lines": [
+      5,
+      29
+     ],
+     "notes": [
+      15,
+      14
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      6,
+      30
+     ],
+     "notes": [
+      13,
+      15
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      7,
+      31
+     ],
+     "notes": [
+      14,
+      12
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    },
+    {
+     "lines": [
+      8,
+      32
+     ],
+     "notes": [
+      13,
+      13
+     ],
+     "identical_pitches": false,
+     "identical_rhythm": false
+    }
+   ],
+   "chorus_sections_identical": false
+  },
+  "H2": {
+   "blueprint_declared": true,
+   "motif_card": "mt:00727",
+   "declared_return_lines": [
+    1,
+    16,
+    22,
+    38,
+    42
+   ],
+   "manifest_motif_returns_entries": 0,
+   "motif_matches": [
+    {
+     "line": 1,
+     "match": true
+    },
+    {
+     "line": 16,
+     "match": true
+    },
+    {
+     "line": 22,
+     "match": true
+    },
+    {
+     "line": 38,
+     "match": true
+    },
+    {
+     "line": 42,
+     "match": true
+    }
+   ],
+   "all_lines_matching_motif_pattern": [
+    1,
+    16,
+    22,
+    38,
+    42
+   ],
+   "return_lines_all_match": true,
+   "explicit_phrase_edit_lines": []
+  },
+  "H3": {
+   "scaffold_line_keys": [
+    "contour",
+    "line",
+    "lyrics",
+    "melisma",
+    "rhythm",
+    "role",
+    "section"
+   ],
+   "scaffold_slots": {
+    "rhythm": 44,
+    "contour": 44,
+    "melisma_slot": 44
+   },
+   "scaffold_has_phrase_slot": false,
+   "final_line_sources": {
+    "phrase": 44
+   },
+   "phrase_line_share": 1.0,
+   "phrase_lines": 44
+  },
+  "H4": {
+   "repeated_interval_runs": [
+    {
+     "window_len": 8,
+     "windows": 559,
+     "repeated": 20
+    },
+    {
+     "window_len": 12,
+     "windows": 555,
+     "repeated": 12
+    }
+   ],
+   "manifest_warnings": [],
+   "motif_returns_durations_note": {
+    "matched": 5,
+    "distinct_duration_patterns": 3,
+    "same_as_first": 2
+   },
+   "review": {
+    "advisory_codes": [
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "trailing_padding_high"
+    ],
+    "work_status": "accepted",
+    "work_exit": 0,
+    "work_warning_codes": [
+     "line_starts_downbeat_share",
+     "line_starts_downbeat_run",
+     "trailing_padding_high"
+    ],
+    "work_metrics": {
+     "n_notes": 567,
+     "n_bars": 100,
+     "n_lines": 44,
+     "midi_min": 60,
+     "midi_max": 81,
+     "range_semitones": 15.0,
+     "downbeat_line_starts": 0.6364,
+     "melisma_end_line_share": 0.3864
+    },
+    "copy_guard_matches": 13,
+    "plan_review_warning_codes": [
+     "trailing_padding_high"
+    ]
+   }
+  },
+  "H5": {
+   "trailing_padding_share": 0.2263,
+   "trailing_padding_ticks_32": 724,
+   "sum_line_padding_units_16": 362,
+   "lines_with_padding": 39,
+   "total_bars": 100,
+   "orphan_tail_bars": 16,
+   "orphan_at_line_end": 16,
+   "orphan_mid_line": 0,
+   "orphan_lines": [
+    1,
+    2,
+    5,
+    17,
+    18,
+    19,
+    25,
+    26,
+    27,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    40
+   ],
+   "orphan_detail": [
+    {
+     "line": 1,
+     "bar_index": 6,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 26
+    },
+    {
+     "line": 2,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 5,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 30
+    },
+    {
+     "line": 17,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 18,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 26
+    },
+    {
+     "line": 19,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 24
+    },
+    {
+     "line": 25,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 26,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 18
+    },
+    {
+     "line": 27,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 20
+    },
+    {
+     "line": 31,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 32,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 26
+    },
+    {
+     "line": 33,
+     "bar_index": 2,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 20
+    },
+    {
+     "line": 34,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 36,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 2,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 37,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 28
+    },
+    {
+     "line": 40,
+     "bar_index": 1,
+     "is_last_bar": true,
+     "notes": 1,
+     "trailing_rest_ticks_32": 30
+    }
+   ],
+   "cross_line_ties": 0
+  },
+  "H6": {
+   "melisma_total": 151,
+   "lines_with_melisma": 42,
+   "last_note_share": 0.1126,
+   "last_two_notes_share": 0.1656,
+   "mean_relative_position": 0.567,
+   "relative_quartiles": [
+    0.333,
+    0.583,
+    0.8
+   ],
+   "bins": {
+    "0.0-0.2": 19,
+    "0.2-0.4": 28,
+    "0.4-0.6": 31,
+    "0.6-0.8": 32,
+    "0.8-1.0": 41
+   }
+  },
+  "H7": {
+   "tool_trace": {
+    "n_calls": 15,
+    "by_script": {
+     "plan_scaffold.py": 1,
+     "retrieve.py": 2,
+     "plan_worksheet.py": 4,
+     "plan_assemble.py": 2,
+     "plan_compile.py": 1,
+     "verify_provenance.py": 1,
+     "check.py": 2,
+     "yue2_export.py": 1,
+     "yue2_check.py": 1
+    },
+    "nonzero_exits": [],
+    "review_py_calls": 0,
+    "full_check_calls": 0
+   },
+   "review_run_by_agent": false,
+   "full_check_run_by_agent": false,
+   "post_join_review": []
+  },
+  "H8": {
+   "score_ins": {
+    "bars": 101,
+    "rest_bars": 101,
+    "notes": 0
+   },
+   "refs_ins": {
+    "refs_total": 177,
+    "refs_with_ins_notes": 0
+   },
+   "skill_root_has_refs": true
+  },
+  "H9": {
+   "sections": [
+    {
+     "n": 44,
+     "mean": 64.11,
+     "min": 60,
+     "max": 69,
+     "median": 64.0,
+     "section": "intro",
+     "first_line": 1,
+     "last_line": 2
+    },
+    {
+     "n": 27,
+     "mean": 68.44,
+     "min": 62,
+     "max": 76,
+     "median": 69,
+     "section": "verse",
+     "first_line": 3,
+     "last_line": 4
+    },
+    {
+     "n": 55,
+     "mean": 70.85,
+     "min": 64,
+     "max": 79,
+     "median": 70,
+     "section": "chorus",
+     "first_line": 5,
+     "last_line": 8
+    },
+    {
+     "n": 247,
+     "mean": 70.6,
+     "min": 60,
+     "max": 81,
+     "median": 70,
+     "section": "verse",
+     "first_line": 9,
+     "last_line": 28
+    },
+    {
+     "n": 54,
+     "mean": 74.35,
+     "min": 62,
+     "max": 81,
+     "median": 76.0,
+     "section": "chorus",
+     "first_line": 29,
+     "last_line": 32
+    },
+    {
+     "n": 118,
+     "mean": 68.58,
+     "min": 60,
+     "max": 74,
+     "median": 69.0,
+     "section": "verse",
+     "first_line": 33,
+     "last_line": 42
+    },
+    {
+     "n": 22,
+     "mean": 68.41,
+     "min": 64,
+     "max": 74,
+     "median": 68.0,
+     "section": "outro",
+     "first_line": 43,
+     "last_line": 44
+    }
+   ],
+   "declared_climax_line": 31,
+   "declared_calm_line": 1,
+   "global_max_midi": 81,
+   "global_max_lines": [
+    22,
+    25,
+    27,
+    30,
+    31
+   ],
+   "global_max_sections": [
+    "chorus",
+    "verse"
+   ],
+   "chorus_max": 81,
+   "verse_max": 81,
+   "intro_mean": 64.11,
+   "outro_mean": 68.41,
+   "climax_line_contains_global_max": true
+  },
+  "R2": {
+   "style_prompt_instrument_words": [
+    "guitar",
+    "oud",
+    "rhythm",
+    "choir",
+    "backing vocals"
+   ],
+   "poem_sections": [
+    "Intro | single clean guitar | close-mic'd, plate reverb, short decay",
+    "Verse 1 | powerful resonant vocals | muted rhythmic guitars and steady bass",
+    "Chorus | triumphant soaring vocals | full orchestral build and guitar swell — Ajam",
+    "Verse 2",
+    "Verse 3",
+    "Chorus",
+    "Verse 4",
+    "Outro | deep male vocals | clean electric guitar"
+   ],
+   "intro_lines": [
+    1,
+    2
+   ],
+   "intro_bars": 10,
+   "first_line_entry_rest_16": 0,
+   "first_vocal_onset_seconds": 0.0
+  },
+  "R3": {
+   "chosen_card_count": 16,
+   "used_cards_resolved": 16,
+   "mean_n_lines": 2.75,
+   "mean_n_notes": 35.438,
+   "mean_n_melisma": 7.75,
+   "mean_range_semitones": 9.825,
+   "mean_leap_gt4_share": 0.064,
+   "worksheet_phrase_candidates_refrain": [
+    {
+     "line": 5,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 6,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 7,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 8,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 29,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 30,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 31,
+     "phrase_candidates": 3
+    },
+    {
+     "line": 32,
+     "phrase_candidates": 3
+    }
+   ],
+   "memorable_requires_listening": true
+  },
+  "R4": {
+   "phrase_line_share": 1.0,
+   "phrase_lines": 44,
+   "full_bank_lines": 44,
+   "partial_bank_lines": 0,
+   "free_lines": 0,
+   "bank_note_share": 1.0
+  }
+ }
+}
