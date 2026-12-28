@@ -609,10 +609,16 @@ def measure_session(label: str, session_dir: Path, skill_root: Path, used_cards_
 
 def render_markdown(results):
     labels = list(results.keys())
+    if len(labels) == 1:
+        title = '# فحص المخرجات — جلسة v0.8.0 (بلا قراءة جلسة)'
+        source = '**مصدر الأرقام:** `tools/artifact_checks.py` على مخرجات هذه الجلسة فقط؛ `artifact_metrics.json` هو الأصل الرقمي. لم يُقرأ نص الجلسة ولا التفكير.'
+    else:
+        title = '# فحص المخرجات — جلستا v0.8.0 (بلا قراءة جلسة)'
+        source = '**مصدر الأرقام:** `tools/artifact_checks.py` على مخرجات `dsl_01` (A) و`dsl_02` (B)؛ `artifact_metrics.json` هو الأصل الرقمي. لم يُقرأ نص الجلسة ولا التفكير.'
     lines = [
-        '# فحص المخرجات — جلستا v0.8.0 (بلا قراءة جلسة)',
+        title,
         '',
-        '**مصدر الأرقام:** `tools/artifact_checks.py` على مخرجات `dsl_01` (A) و`dsl_02` (B)؛ `artifact_metrics.json` هو الأصل الرقمي. لم يُقرأ نص الجلسة ولا التفكير.',
+        source,
         '',
         '## جدول موجز',
         '',
