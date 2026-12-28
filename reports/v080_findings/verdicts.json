@@ -1,0 +1,873 @@
+{
+  "schema": "merged group schema (hypothesis, verdict, role, confidence, refutation_met, evidence, note) plus groups, pattern, group_verdicts",
+  "date": "2026-12-28",
+  "session_A": "ses_d46d31b2affdgGdEyLibaNW6cy",
+  "session_B": "ses_d46bd0f3effejy8P1EHqX7wgkn",
+  "pattern_rule": "both = supporting/refuting verdict appears in both sessions; single = one session only (candidate, may be coincidence); numbers are never averaged across sessions.",
+  "role_rule": "A code/text mechanism present but not causal in a session is present only, never cause.",
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "contributor",
+          "confidence": "medium",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:983-1008",
+          "seq": null,
+          "quote": "phrase_groups validates len(items)==total and sorted(segs_used)==required; raises PlanError: بطاقة المقتطف ... تحتاج كل مقاطعها ... في أسطر متتالية",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H1",
+          "seq": null,
+          "quote": "phrase_blocks=15, unique_phrase_cards=15, reused_cards={}, phrase_lines=40; all chorus pairs identical_pitches=false and identical_rhythm=false; chorus_sections_identical=false",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 28-29",
+          "seq": 29,
+          "quote": "So we cannot reuse phrase card for repeated chorus. We need use different cards for second chorus (lines 29-32)",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 29",
+          "seq": 29,
+          "quote": "needs all its segments [0,1,2] in consecutive lines; used [0,0,1,1,2,2] on 6 lines",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H1",
+          "seq": null,
+          "quote": "phrase_blocks=16; unique_phrase_cards=16; reused_cards={}; chorus_sections_identical=false; all 4 chorus pairs identical_pitches=false, identical_rhythm=false",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:981-1008",
+          "seq": null,
+          "quote": "phrase_groups groups all uses by phrase_card; if len(items) != total or sorted(segs_used) != required, or not consecutive/ordered, raise PlanError",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "Use same phrase for second chorus lines 29-32? Repeating the same chorus melody is desirable! But the second chorus is climax; we can reuse ref_150:e67? The rule says repetition within score desired, chorus returns.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 33,
+          "quote": "Wait we switched chorus2 to ref_145:e17 + ref_038:e62, so no shared phrase.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: both sessions block returning a phrase card in code; A hit PlanError on a reuse attempt and switched cards, B considered reuse then used unique cards. Inference: direct cause in A, structural contributor in B; return of the primary unit is mechanically blocked."
+    },
+    {
+      "hypothesis": "H2",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "contributor",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:1010-1055",
+          "seq": null,
+          "quote": "Structured motif-return provenance: generated from compiled facts so it cannot go stale; validates motif_returns lines/facts only, no note binding",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H2",
+          "seq": null,
+          "quote": "declared_return_lines=[5,15,19,35,36,39,44]; return_lines_all_match=true; manifest_motif_returns_entries=1; explicit_phrase_edit_lines=[]",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 48",
+          "seq": 48,
+          "quote": "the plan had `motif_card: null`. Since motif brief mt:01007 was chosen but not actually used for a note-level return, I should either record a genuine motif return or leave it out honestly.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 50",
+          "seq": 50,
+          "quote": "but motif_returns is empty! That's a false claim.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 51-56,61-62",
+          "seq": 56,
+          "quote": "Now update choices.json:",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H2",
+          "seq": null,
+          "quote": "blueprint_declared=true; motif_card=mt:00727; declared_return_lines=[1,16,22,38,42]; return_lines_all_match=true; all_lines_matching= same list; manifest_motif_returns_entries=0; explicit_phrase_edit_lines=[]",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:238",
+          "seq": null,
+          "quote": "المترجم يسجّل الكتلة والمراجعة في الأصل والبيان ولا يغيّر الموسيقى بنفسه.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 33,
+          "quote": "Our chosen phrases already have motifs. We could designate one motif card and plan returns. But must ensure its return actually appears in notes. The skill says plan motif_return_lines and ensure return appears. The plan `plan.motif_card` is metadata",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 34,
+          "quote": "This is a nice rising-then-hold motif, returns in lines 1, 16, 22, 38, 42. We can set plan.motif_card \"mt:00727\", motif_return_lines [1,16,22,38,42]",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: in both sessions motif/return metadata was declared after line notes existed or recorded from existing notes; manifest motif_returns entries 1 (A) and 0 (B). Inference: song-level fields document facts and do not drive note choices; root cause in B and contributor in A."
+    },
+    {
+      "hypothesis": "H3",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": true
+        },
+        "B": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "high",
+          "refutation_met": true
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H3",
+          "seq": null,
+          "quote": "scaffold_has_phrase_slot=false; scaffold_slots rhythm=44, contour=44, melisma_slot=44; final_line_sources={phrase:40, parts:4}; phrase_line_share=0.9090909090909091",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 9",
+          "seq": 9,
+          "quote": "Phrase cards cover 2-4 lines consecutive, which could reduce decisions.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 11",
+          "seq": 11,
+          "quote": "Important: all segments of phrase must be used in consecutive lines.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H3",
+          "seq": null,
+          "quote": "scaffold_line_keys=[contour,line,lyrics,melisma,rhythm,role,section]; scaffold_has_phrase_slot=false; scaffold_slots rhythm=44, contour=44, melisma_slot=44; final_line_sources={phrase:44}; phrase_line_share=1.0",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_scaffold.py:121-123",
+          "seq": null,
+          "quote": "'rhythm': {'card': None}, 'contour': {'card': None, 'start_midi': None}, 'melisma': {'positions': []}",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "We have many phrase candidates. Key challenge: use full phrase cards sequentially for each group.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: scaffold has no phrase slot in either session, yet final phrase line share is 0.9091 (A) and 1.0 (B); both agents worked from worksheet phrase candidates. Inference: scaffold did not steer either session away from the primary unit; refutation met in both."
+    },
+    {
+      "hypothesis": "H4",
+      "verdict": "undetermined",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "groups": [
+        "B"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "medium",
+          "refutation_met": true
+        },
+        "B": {
+          "verdict": "undetermined",
+          "role": "present only",
+          "confidence": "medium",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H4",
+          "seq": null,
+          "quote": "repeated interval runs 8/12: 62/555, 53/551; motif returns 7 matched, 5 distinct duration patterns, 1 same as first; manifest_warnings=[]; full_check_calls=0; copy_guard_matches=21",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H4.review",
+          "seq": null,
+          "quote": "advisory_codes=[line_starts_downbeat_share, line_starts_downbeat_run, melisma_end_dominant, trailing_padding_high]",
+          "group": "A"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:130; skill_snapshot/scripts/check.py:470/685",
+          "seq": null,
+          "quote": "SKILL.md: لا تعده حرفيًا بنفس المدد; check.py warning code motif_repeat_unchanged",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 55",
+          "seq": 55,
+          "quote": "Rhythmic variation: L5 durs 2,2,2,2,2; L15 2,2,2,1,2; L19 1,2,1,2,1; L36 1,2,1,2,1; L39 same; L44 durs 2,2,1,1,12.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 61",
+          "seq": 61,
+          "quote": "Let me edit choices.json top block and line 8 cadence, and add motif_returns and post_join_review.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H4",
+          "seq": null,
+          "quote": "repeated runs 8-window=20/559, 12-window=12/555; manifest_warnings=[]; motif return distinct_duration_patterns=3, same_as_first=2; review advisory=[line_starts_downbeat_share,line_starts_downbeat_run,trailing_padding_high]; copy_guard_matches=13",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip!manifest.json lines 38,42",
+          "seq": null,
+          "quote": "lines 38 and 42 both have music_sha256=31bd55a1cbd68d1ae274d88ab4235cd1219074bc7e870a891fbd2d90fff81188",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:130",
+          "seq": null,
+          "quote": "لا تعده حرفيًا بنفس المدد.",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/check.py:470",
+          "seq": null,
+          "quote": "warning code 'motif_repeat_unchanged' is emitted by the full check for unchanged 4- or 5-note MIDI+duration motifs.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "Alternatively choose another 4-line hook for the second chorus to vary.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 25,
+          "quote": "Reuse ref_150:e67 for chorus2, same hook melody, at higher register.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: A refuted/absent (variation described post-compile; edits were line-8 cadence and metadata; full check not run); B undetermined/present only (discussed varying chorus but never cited the same-duration rule; full check not run). Inference: no session shows anti-sameness instructions caused deliberate variation of returns; mechanism present only in B."
+    },
+    {
+      "hypothesis": "H5",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/line_helper.py:101-165; skill_snapshot/scripts/plan_compile.py:973",
+          "seq": null,
+          "quote": "if cur_len > 0: remaining = bar_ticks - cur_len; add_rest(remaining); flush() — called once per line in plan_compile",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H5",
+          "seq": null,
+          "quote": "trailing_padding_share=0.2339; trailing_padding_ticks_32=726; lines_with_padding=38; orphan_tail_bars=16; orphan_at_line_end=16; orphan_mid_line=0; cross_line_ties=0",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 38",
+          "seq": 38,
+          "quote": "with trailing padding 23% and final duration maybe 264s (4:24). Prior estimate 4:50. Rest share 30.9%. Gate accepted.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H5",
+          "seq": null,
+          "quote": "trailing_padding_share=0.2263 (724 ticks); lines_with_padding=39/44; orphan_tail_bars=16; orphan_at_line_end=16; orphan_mid_line=0; cross_line_ties=0; each orphan bar has 1-2 notes and 18-30 ticks trailing rest",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/line_helper.py:162-164",
+          "seq": null,
+          "quote": "remaining = bar_ticks - cur_len; add_rest(remaining); flush()",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 28,
+          "quote": "Durations total per line may not align to bars; compiler pads with rests/trailing? It wraps lines in bars and pads.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: code pads every partial final bar per line; A has trailing padding 0.2339 and B 0.2263, with 16/16 orphan tail bars at line ends, 0 mid-line, 0 cross-line ties in both. Inference: per-line whole-bar closure directly creates line-end dead tails in both sessions."
+    },
+    {
+      "hypothesis": "H6",
+      "verdict": "confirmed",
+      "role": "contributor",
+      "confidence": "medium",
+      "refutation_met": false,
+      "groups": [
+        "A"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "contributor",
+          "confidence": "medium",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "medium",
+          "refutation_met": true
+        }
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:145,149",
+          "seq": null,
+          "quote": "melisma example positions [9, 10, 11, 12]; عدد نوتات المقطع ثابت؛ اضبط melisma.positions حتى يساوي عدد المقاطع + عدد المليسما",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H6",
+          "seq": null,
+          "quote": "melisma_total=147; lines_with_melisma=35; last_note_share=0.2381; last_two_notes_share=0.3605; mean_relative_position=0.655; quartiles=[0.375,0.714,0.938]; bin 0.8-1.0=67/147",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H6.work_metrics",
+          "seq": null,
+          "quote": "melisma_end_line_share=0.7955; review advisory code melisma_end_dominant",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 24",
+          "seq": 24,
+          "quote": "if we place underscores at the end, the final syllable is spread across final several notes, including the long note. That's natural.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 23",
+          "seq": 23,
+          "quote": "So reusing original melisma positions per segment is musically ideal and defensible: \"preserved source melisma placement, re-syllabified to new words.\"",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H6",
+          "seq": null,
+          "quote": "melisma_total=151; lines_with_melisma=42; last_note_share=0.1126; last_two_notes_share=0.1656; mean_relative_position=0.567; quartiles=[0.333,0.583,0.8]; bins 19/28/31/32/41",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:145,182",
+          "seq": null,
+          "quote": "line 145 example positions [9,10,11,12]; line 182: وزّع المليسما داخليًا حين يناسب المعنى. لا تجعل كل النوتات الزائدة في آخر الشطر.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 23,
+          "quote": "skill warns \"لا تجعل كل النوتات الزائدة في آخر الشطر\" (don't put all extra notes at line end). Here it's the tail, but not every line. We can vary.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: A confirmed/contributor (last-two-note share 0.3605, bin 0.8-1.0 = 67/147, melisma_end_dominant; line-end habit/source positions); B refuted/absent (last-two 0.1656, mean relative 0.567; agent applied the distribution warning). Inference: single-session contributor only; not a cause shared by both."
+    },
+    {
+      "hypothesis": "H7",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "medium",
+      "refutation_met": false,
+      "groups": [
+        "B"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "medium",
+          "refutation_met": true
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H7",
+          "seq": null,
+          "quote": "review_py_calls=0; full_check_calls=0; review_run_by_agent=false; full_check_run_by_agent=false; post_join_review=[]",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 38",
+          "seq": 38,
+          "quote": "Need inspect work.abc for quality, range, etc. Let's read it.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 60",
+          "seq": 60,
+          "quote": "Only real bad is L8 pos 8 = 72 (C natural). Fix line 8 cadence.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H7",
+          "seq": null,
+          "quote": "tool_trace n_calls=15; review_py_calls=0; full_check_calls=0; review_run_by_agent=false; full_check_run_by_agent=false; post_join_review=[]",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:221",
+          "seq": null,
+          "quote": "`--gate` لا يعرض تحذيرات الرتابة ولا `--compare` ولا ملاحظة المقام؛ هذه تُقرأ في المراجعة الكاملة بعد الكتابة (`review.py` لخط الإنتاج/الإنسان)",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 43,
+          "quote": "Let me quickly verify score.abc has lyrics aligned, V/Ins, Z|.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: A refuted/absent (read full work.abc seq 38 and fixed one out-of-scale note; still no review/full-check/compare); B confirmed/cause (0 review/full-check calls, only structural head/tail peek seq 43, no post-compile edits). Inference: no whole-song musical read in B; A met only the narrow read+local-fix refutation; gate/review split stays deliberate."
+    },
+    {
+      "hypothesis": "H8",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "group_verdicts": {
+        "A": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:50",
+          "seq": null,
+          "quote": "Ins صوت سكتات فقط; exporter writes full-bar rests only; no instrumental notes or chords; band/choir/instrument arrangement is outside this output",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H8",
+          "seq": null,
+          "quote": "score_ins bars=98, rest_bars=98, notes=0; refs_total=177, refs_with_ins_notes=0",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip:work/choices.json provenance",
+          "seq": null,
+          "quote": "rhythm guitar / electric oud / choir / symphonic-metal arrangement belongs to the style and is not written into the vocal line; Ins is rests only",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 67 final text",
+          "seq": 67,
+          "quote": "صوت `Ins` سكتات فقط، ولم تُكتب ترتيبات الآلات (قيثارة/عود/كورال) في خط الغناء.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H8",
+          "seq": null,
+          "quote": "score_ins: bars=101, rest_bars=101, notes=0; refs_total=177, refs_with_ins_notes=0",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#R2",
+          "seq": null,
+          "quote": "style_prompt_instrument_words=[guitar,oud,rhythm,choir,backing vocals]; poem_sections include single clean guitar and clean electric guitar",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:50",
+          "seq": null,
+          "quote": "**`Ins` صوت سكتات فقط.** المصدّر يكتبه سكتات كاملة فقط دائمًا",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/docs/خطة-تصدير-YuE2-والتحقق.md:32",
+          "seq": null,
+          "quote": "لا إلزام بمحتوى لحني لصوت `Ins`: الحد الأدنى المتوافق هو سكتات كاملة (`Z|...`) تغطي نفس مازورات `Vocal`. إضافة لحن آلي لاحقًا اختيارية.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 43,
+          "quote": "Let me quickly verify score.abc has lyrics aligned, V/Ins, Z|.",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: SKILL.md mandates rests-only Ins; both scores have Ins 0 notes (98/98 bars A; 101/101 bars B) and 0/177 refs have Ins notes; instrument words in style prompt treated as style. Inference: silent Ins is skill-level compliance, not agent failure; Ins melody/intro is a separate owner decision."
+    },
+    {
+      "hypothesis": "H9",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "medium",
+      "refutation_met": false,
+      "groups": [
+        "B"
+      ],
+      "pattern": "single",
+      "group_verdicts": {
+        "A": {
+          "verdict": "refuted",
+          "role": "absent",
+          "confidence": "medium",
+          "refutation_met": true
+        },
+        "B": {
+          "verdict": "confirmed",
+          "role": "cause",
+          "confidence": "high",
+          "refutation_met": false
+        }
+      },
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H9",
+          "seq": null,
+          "quote": "section means: intro 59.25, verse3-4 59.94, chorus5-8 68.12, verse9-28 64.72, chorus29-32 67.93, verse33-42 65.74, outro 62.22; chorus_max=76 vs verse_max=73",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H9",
+          "seq": null,
+          "quote": "declared_climax_line=27; global_max_midi=76 at lines [8,30]; climax_line_contains_global_max=false; declared_calm_line=44",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 15",
+          "seq": 15,
+          "quote": "Let's aim start_midi: verse 62-64, chorus 65-69, climax 69-72, intro 57-60, outro 55-60.",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 20",
+          "seq": 20,
+          "quote": "We should decide a consistent register plan:",
+          "group": "A"
+        },
+        {
+          "kind": "session",
+          "ref": "msg 27",
+          "seq": 27,
+          "quote": "Maybe climactic line should be 27? In our design, the highest note is E5 at line 8/32; line 27 climax phrase is high B4 ending. We set --climax-line 27 per dramatic content, but line 32 may be highest. Fine, metadata.",
+          "group": "A"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H9",
+          "seq": null,
+          "quote": "section means/max: intro 64.11/69; verse3-4 68.44/76; chorus5-8 70.85/79; verse9-28 70.6/81; chorus29-32 74.35/81; verse33-42 68.58/74; outro 68.41/74; global max 81 at lines [22,25,27,30,31] in verse+chorus; chorus_max=81; verse_max=81",
+          "group": "B"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip!choices.json",
+          "seq": null,
+          "quote": "start_midi values are one per line (44 entries, 62-72), e.g. line 9=62, lines 19-22=72/65/69/72, lines 29-32=72/69/69/69",
+          "group": "B"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:408-410",
+          "seq": null,
+          "quote": "phrase.start_midi مطلوب؛ الأداة لا تختر الطبقة.",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 3,
+          "quote": "the second chorus (29-32) is a natural peak",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 26,
+          "quote": "We need ensure line 9 etc. start_midi values form good arcs. Let's choose final start_midi table:",
+          "group": "B"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 26,
+          "quote": "That yields chorus2 climax line31 at A5 (81), global max 81, min 60 = 21 semitones. Beautiful!",
+          "group": "B"
+        }
+      ],
+      "note": "Observation: A refuted/absent (planned section registers seq 15/20; chorus max 76 vs verse max 73; declared climax 27 is a conscious metadata choice); B confirmed/cause (per-line start_midi table seq 26; chorus max = verse max = 81; global max 81 spans verse and chorus lines). Inference: single-session per-line register cause in B; no numeric note rules."
+    }
+  ],
+  "rivals": [
+    {
+      "rival": "R1",
+      "verdict": "undetermined",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "confidence": "low",
+      "note": "Model tendency is a plausible competing explanation in both (A plausible contributor; B undetermined competing explanation) but cannot be separated from skill wording/task structure in either trace; root cause agent/model vs skill confounded."
+    },
+    {
+      "rival": "R2",
+      "verdict": "refuted",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "confidence": "medium",
+      "note": "Style prompt instrument words did not cause silent Ins in either session (skill rests-only rule + 0/177 refs with Ins notes). Intro lengths differ (A 4 bars/1.2s from input 2 Intro lines+calm card; B 10 bars/0.0s from sung calm card seq 22); poem tags not shown as cause of intro length."
+    },
+    {
+      "rival": "R3",
+      "verdict": "undetermined",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "confidence": "low",
+      "note": "Memorability/hook quality requires listening; both sessions offered 3 phrase candidates per refrain line and chose hook/verse cards; no auditioning performed, left open."
+    },
+    {
+      "rival": "R4",
+      "verdict": "refuted",
+      "groups": [
+        "A",
+        "B"
+      ],
+      "pattern": "both",
+      "confidence": "high",
+      "note": "Agents did not ignore cards or write explicit notes: A phrase line share 0.9091 + 4 bank parts, 0 free lines, bank_note_share 1.0; B phrase line share 1.0, 0 free lines, bank_note_share 1.0; explicit phrase edits 0 in both."
+    }
+  ],
+  "missed_causes": [
+    {
+      "id": "A-M1",
+      "session": "A",
+      "cause": "Cadence-card semitone steps bypass scale mapping (tool/skill): plan_compile.py:752-779 subtracts csteps directly; seq 59 C natural in D major, fixed by swapping cadence card seq 61, bad_count 0 seq 64."
+    },
+    {
+      "id": "A-M2",
+      "session": "A",
+      "cause": "Hand-authored per-line energy/shape metadata drove worksheet lookup (agent): seq 9 wrote work/lines.json before plan_worksheet.py."
+    },
+    {
+      "id": "A-M3",
+      "session": "A",
+      "cause": "Chorus material split across verse-role card, bank parts, and hook card (agent with H1 interaction): lines 5-7 ref_038:e19 verse role, line 8 parts, lines 29-30 parts, 31-32 ref_150:e71 hook."
+    },
+    {
+      "id": "A-M4",
+      "session": "A",
+      "cause": "Mid-review context compaction (harness; effect uncertain): peak 169,313 tokens seq 46, auto-compaction seq 47; only temporal relation to late rework."
+    },
+    {
+      "id": "B-M1",
+      "session": "B",
+      "cause": "Worksheet top-3 shortlist plus manual bank lookup outside it (tool + agent): seq 25/26; 45 calls, 22 inline Python, 5 worksheet calls, 207,337 tool-output chars."
+    },
+    {
+      "id": "B-M2",
+      "session": "B",
+      "cause": "Tonic-cadence priority swapped outro phrase (agent permitted choice): seq 27/28 chose ref_039:e87 for lines 43-44 vs ref_039:e42 lines 41-42."
+    },
+    {
+      "id": "B-M3",
+      "session": "B",
+      "cause": "Block-packing/section-boundary heuristic kept repeated sections on new cards (agent + skill granularity): seq 10/25; 16 blocks/16 unique cards; believed duplicate cards allowed, never attempted."
+    },
+    {
+      "id": "B-M4",
+      "session": "B",
+      "cause": "Unresolved duration arithmetic before delivery (agent/model + advisory tool): seq 29/41; compiled nominal 272.73s vs delivered 275.45s; no effect on notes established."
+    }
+  ]
+}
