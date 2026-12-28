@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.11.0 — 2026-12-28
+
+Optional instrumental line from the bank, closing the open `Ins` issue without changing the default vocal workflow. The v0.6.0 checkpoint, vocal bank, `refs/`, thresholds, warnings, post-write review separation, and default exported score/sidecar remain unchanged. No simultaneous accompaniment, chords, multi-instrument arrangement, free instrumental composition, mandatory instrument, or new instrumental thresholds.
+
+### Instrument bank from tiers A and C (W1)
+- New repository-only `scripts/instrument_bank.py` extracts complete 1–4 bar `Ins` phrases from tier A (`data/177_abc_lyrics_dataset_enriched.pkl`, 177 tracks, 28,959 source notes) and tier C (`data/yt_abc/shard-*.json`, 491 parsed tracks, 126,159 sounding notes after tie merging; 127,839 metadata tokens), validates every excerpt with `abclib.read_abc(strict=True, require_lyrics=False)`, deduplicates exact repetitions while keeping sources, and writes `bank/instrument_cards.jsonl` (8,837 cards: 2,468 A, 6,369 C), repo-only `bank/instrument_phrases.jsonl`, and `bank/instrument_bank_report.json`.
+- Cards carry role guidance (`intro`/`interlude`/`outro`/`answer`), features, adaptation handles, source/tier provenance, and a self-contained ABC excerpt with no `w:`/chords. Tracked audition sample in `reports/v011_instrument_sample.md`. `bank/README.md` documents schema and installed/repo boundary.
+
+### Opt-in retrieval and worksheet (W2)
+- `scripts/retrieve.py` accepts need type `instrument` (roles intro/interlude/outro/answer, optional `n_bars`/`max_bars`/`key`/`meter`/`register`/`energy`, `tiers` A/C), backed by lazy loading of `bank/instrument_cards.jsonl` only when an instrument need or `ip:` used/seen id appears; vocal responses and default bank loading are unchanged. Invalid role/tier returns exit 2.
+- `scripts/plan_worksheet.py --instrument <roles>` appends a separate compact `instrument` candidates section to the worksheet and summaries; without the flag output is unchanged. It chooses nothing.
+- Docs and tool notes describe the optional trigger (explicit request or clear section tags) and that general style words remain mood/energy only.
+
+### Optional plan blocks, compiler, and provenance (W3)
+- New optional top-level plan/choices field `instrument`: complete `instrument_phrase` cards placed between lyric lines via one of `before_line`/`after_line` (1..n_lines), valid roles, non-conflicting slots, `start_midi` required, same diatonic/chromatic scale mapping and explicit `notes`/`steps` handling as vocal phrases (`bank_adapted`/`explicit`), meter mismatch rejected, `join_lines` rejected together with instrument. `plan_assemble.py` copies and validates the field; `plan_scaffold.py` output is unchanged.
+- `plan_compile.py` emits byte-identical single-voice `work.abc`/`manifest.json` when `instrument` is absent or empty. When present it writes two-voice authoring work (`V: Vocal`/`V: Ins`, bar-aligned, final rests in both voices) and a separate `manifest.instrument` section (blocks + summary, bank/adapted/explicit shares); vocal line fields/shares and `full_bank`/`partial_bank` accounting do not include instrument notes.
+- `verify_provenance.py` verifies instrument blocks, placements, provenance, and Vocal/Ins bar alignment, adding an `instrument` report section only when present.
+
+### Export, structural gate, and review information (W4)
+- `yue2_export.py` reads optional `V: Ins` notes, compiles them with the same duration/accidental logic as Vocal, keeps combined group boundaries aligned, adds a final `Z|` bar in both voices when missing, and writes truthful sidecar fields (`ins_notes_added: true`, `ins_strategy`, `ins_summary`); no-instrument output/sidecar remain byte-identical to v0.10.0.
+- `check.py` work mode parses `Vocal` as before and structurally validates optional `V: Ins` (parse/tokens, chords `ins_chord`, bar count/metrics alignment, final rest `ins_final_bar_not_Z`); native mode keeps `yue2_check`/`yue2_abc` structural truth for both voices and vocal metrics/warnings unchanged. `--gate` remains compact with no new warnings.
+- `review.py` adds an informational `instrument` block (counts, rest share, range, source summary from plan/provenance) only when instrument data exists; no warning codes, threshold, or exit-code change; `--fail-on-copy` unchanged.
+
+### Skill/docs/install boundary (W5)
+- `SKILL.md` replaces the rests-only rule with the accepted optional monophonic bank line rule (rests valid, no chords/simultaneous accompaniment/arrangement, style words advisory, no quota/penalty), adds the `instrument` plan snippet and trigger/tool wording.
+- Export/checker/method/retriever/worked-example docs updated; open issue marked resolved; `install.sh` ships `bank/instrument_cards.jsonl` while build script/detailed JSON/report stay repository-only. Tests assert no stale rests-only contradiction and installed copy runs instrument retrieve/worksheet.
+
+### Validation and tests (W6)
+- `reports/v011_validation.md` records byte-identical default replay against `pre-v0.11.0` (work, manifest, score, sidecar, check reports) and A/C two-voice fixtures passing provenance, `check.py --gate`, `yue2_check`, and review info-only checks.
+- `tests`: **50 OK**; `scripts` unittest: **150 OK** (1 skipped); standalone `test_retrieve`: **80/80 + 25/25 CLI PASS**; `test_yue2`: **61/61 PASS**; `test_check`: **PASS**.
+
 ## v0.10.0 — 2026-12-28
 
 Truth and post-write checking from the v0.9.0 investigation (sessions A/B and the owner-approved plan). Generated reports, the worked example, and the installed package now state only what was compiled and what the tools can represent. The v0.6.0 checkpoint, thresholds, structural gate, export contract, manual choice, and post-write review separation remain unchanged; no new musical rules, gate changes, final-tonic gate, quarter-tone engine, beauty claims, or session-savings claims. The large bank-card text migration is intentional (W7); other bank fields, order, ids, features, and scores are unchanged.

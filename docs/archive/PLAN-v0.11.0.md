@@ -1,7 +1,7 @@
 # Implementation Plan — v0.11.0: optional instrumental line from the bank
 
 **Date:** 2026-12-28
-**Status:** approved
+**Status:** released
 **Base:** `main` at `b9d8b1f`; version 0.10.0
 **Source:** `docs/مشكلة-مفتوحة-Ins-الآلة.md`, owner decisions on 2026-12-28 (optional `Ins` from A and C, independent blocks first, bank-only), and the measured corpus checks below
 > **Approved by the owner on 2026-12-28** to implement and push. The file name and tag use `v0.11.0` as the working name.
