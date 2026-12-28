@@ -18,7 +18,7 @@ description: تلحين الشعر العربي وكتابته بصيغة ABC م
 
 تكتب أولًا **ملف عمل داخلي** (`work.abc`) فيه `w:` وتعليقات الأصل، وتتحقق منه، ثم تصدّره حتميًا. لا تسلّم `work.abc` على أنه المخرج النهائي.
 
-تعمل وحدك من البداية إلى النهاية: لا تسأل عن تفضيل ولا تنتظر سماعًا. كل ما تحتاج إلى افتراضه اكتبه في تعليق `% provenance:` داخل ملف العمل. **المادة الأساسية مقتطف لحني كامل (`phrase`) من البنك؛ القوالب والكنتور والقفلات قطع غيار للروابط والختام.**
+تعمل وحدك من البداية إلى النهاية: لا تسأل عن تفضيل ولا تنتظر سماعًا. كل ما تحتاج إلى افتراضه سجّله في خطة JSON (`provenance`/`motif_returns`)؛ المترجم يكتب `% provenance:` لكل سطر من العمليات المطبَّقة فعلًا. النص اليدوي في `provenance` مسموح لكنه يبقى غير مفحوص (`manual_provenance_unverified`). **المادة الأساسية مقتطف لحني كامل (`phrase`) من البنك؛ القوالب والكنتور والقفلات قطع غيار للروابط والختام.**
 
 ## المسار السريع (سكور واحد)
 
@@ -88,8 +88,8 @@ python3 "$SKILL/scripts/tool_trace.py" strip
   - **مقتطف كامل (الأساس):** `phrase: {card, segment, start_midi, scale_map?, durs_16?/steps?/notes?}`. المقاطع من 0..n-1 تُستعمل كلها بالترتيب في أسطر متتالية في كل استعمال، ويمكن إعادة البطاقة نفسها كاملة في موضع لاحق؛ عدد نوتات المقطع يجب أن يطابق المقاطع + `melisma.positions`. النغمات/المدد من بطاقة المقتطف تُحوَّل بالسلّم الافتراضي ثم تُطبَّق، والتعديلات الصريحة تُقارن بالبطاقة وتسجّل `bank_adapted`/`explicit`.
   - **قطع غيار:** `rhythm.card`/`rhythm.template`/`rhythm.durs_16` و`contour.card`/`contour.steps` مع `start_midi` و`scale_map?` و`cadence.card` مع `override_last_midi` و`scale_map?` و`melisma.positions` (على قائمة النوتات النهائية) و`entry_rest_16`. في `scale_map: "diatonic"` تمر خطوات القفلة بتحويل السلّم مثل الكنتور وتُبقي نغمة النهاية المختارة؛ إن تعذّر التحويل أو نتجت نغمة خارج السلّم رفض المترجم برسالة تذكر البطاقة والبديل، و`cadence.scale_map: "chromatic"` (أو رأس الخطة) يعيد الخطوات الخام صراحةً.
   - **تأليف حر للرابط:** `free: {notes: [{midi, dur_16}], reason}`.
-  إن لم تذكر `entry_rest_16` يأخذ المترجم أول سكتة من بطاقة الإيقاع ثم فراغ الكنتور (`لا يوجد حقل منفصل لبطاقة النَّفَس`). الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تبني `w:` وتقسم المازورات وتكتب `% provenance:` من الوقائع + بيان JSON. لكل سطر `source` إما `full_bank` أو `partial_bank` أو `free` مع `components` وأثر الملاءمة، وحصص `bank_rhythm_share`/`bank_pitch_share`/`bank_note_share` (و`phrase_line_share` للمقتطفات). الملخص يحمل `rest_share_estimate` و`trailing_padding_ticks_32`/`trailing_padding_share` و`fit_cycle_counts` و`nominal_duration_s`. البيان الافتراضي `warnings: []`؛ `--review` يضيف التحذيرات الاستشارية (`bulk_cycle_fit`، `duration_far_from_prior`، `trailing_padding_high`) للمراجعة بعد الكتابة فقط. `--bpm-table 76,88,104` يضيف `duration_by_bpm` بلا تغيير الـBPM. في رأس الخطة `provenance` و`motif_returns` (مثل `[{"lines":[32,42]}]`).
-- **مدقق الأصل** `verify_provenance.py`: يعيد ترجمة الخطة حتميًا ويقارن كل كتلة سطر (القسم، الأصل، الموسيقى، `w:`) بالمخرج، ويعيد `verified_share` والنِسب وحصص البنك وتفصيل المكوّنات وأثر الملاءمة (`rhythm`/`contour`/`phrase`) وسطر `entry_rest`، ويعلّم `manual_provenance_unverified` (نص الأصل اليدوي غير مفحوص آليًا). `--brief` كائن مسطح (`status`، `pass`، `verified_lines`، `n_lines`، `verified_share`، `issues`، `issues_count`، `manual_provenance_unverified`، `fit_cycle_counts`، `warnings`). الافتراضي بلا تحذيرات استشارية؛ `--review` يضيفها. رمز 0 = مطابق، 1 = عدم تطابق، 2 = غير مقروء. الأدوات المتاحة تقبل `--schema`.
+  إن لم تذكر `entry_rest_16` يأخذ المترجم أول سكتة من بطاقة الإيقاع ثم فراغ الكنتور (`لا يوجد حقل منفصل لبطاقة النَّفَس`). الأداة لا تختار بطاقة ولا لحنًا ولا `_`؛ تبني `w:` وتقسم المازورات وتكتب `% provenance:` من الوقائع + بيان JSON. لكل سطر يسجّل المترجم `adaptation` في البيان ويجمله في `% provenance:`: الكلمات/المقاطع، المليسما، سكتة الدخول، تحويل السلّم (المصدر→الهدف، المحوّلة/المنضبطة)، الطبقة/الإزاحة/الإزاحة الصريحة، والتعديلات الصريحة (`explicit_edits`). لا يكتب ادعاء عودة موتيف أو عدد أقسام أو نهاية سطر من نص حر؛ سطور الموتيف تأتي من `motif_returns` فقط. لكل سطر `source` إما `full_bank` أو `partial_bank` أو `free` مع `components` وأثر الملاءمة، وحصص `bank_rhythm_share`/`bank_pitch_share`/`bank_note_share` (و`phrase_line_share` للمقتطفات). الملخص يحمل `rest_share_estimate` و`trailing_padding_ticks_32`/`trailing_padding_share` و`fit_cycle_counts` و`nominal_duration_s`. البيان الافتراضي `warnings: []`؛ `--review` يضيف التحذيرات الاستشارية (`bulk_cycle_fit`، `duration_far_from_prior`، `trailing_padding_high`) للمراجعة بعد الكتابة فقط. `--bpm-table 76,88,104` يضيف `duration_by_bpm` بلا تغيير الـBPM. في رأس الخطة `provenance` (نص يدوي مسموح لكنه غير مفحوص ويُطبع بوسم `% provenance manual (unverified):`) و`motif_returns` (مثل `[{"lines":[32,42]}]`؛ يولّد سطور أصل من الوقائع المترجمة).
+- **مدقق الأصل** `verify_provenance.py`: يعيد ترجمة الخطة حتميًا ويقارن كل كتلة سطر (القسم، الأصل، الموسيقى، `w:`) بالمخرج، ويعيد `verified_share` والنِسب وحصص البنك وتفصيل المكوّنات وأثر الملاءمة (`rhythm`/`contour`/`phrase`) وسطر `entry_rest` و`adaptation` لكل سطر، ويعلّم `manual_provenance_unverified` (نص الأصل اليدوي غير مفحوص آليًا ولا يُقدَّم كواقع مولّد). `--brief` كائن مسطح (`status`، `pass`، `verified_lines`، `n_lines`، `verified_share`، `issues`، `issues_count`، `manual_provenance_unverified`، `fit_cycle_counts`، `warnings`). الافتراضي بلا تحذيرات استشارية؛ `--review` يضيفها. رمز 0 = مطابق، 1 = عدم تطابق، 2 = غير مقروء. الأدوات المتاحة تقبل `--schema`.
 - **بوابة الفاحص** `check.py`: `--gate` للوكيل (أخطاء مانعة ورمز خروج فقط، بلا تحذيرات/مقارنات/ملاحظة مقام)؛ الفحص الكامل `--by-line` و`--compare` والتحذيرات (`warnings`) و`maqam_note` للتشخيص بعد الكتابة عبر `review.py`/خط الإنتاج، و`--compare` تقرير استرشادي بلا بوابة (أقسام، متوسط طبقة الذروة، افتتاحيات، موتيف، قفلات، مدة، مدى `pitch_span_semitones`/`range_semitones`، نبر). `docs/الفاحص-والعتبات.md` مرجع التعريفات والعتبات.
 - **المراجعة وفحص النسخ (خط الإنتاج، بعد الكتابة):** `review.py --work work.abc --score score.abc --sidecar score.sidecar.json --plan plan.json --out review.json` يجمع الفحص الكامل والتحذيرات والمقارنات وحارس النسخ على `work.abc` (بأرقام أسطر 1-based) وتسجيل السجل المحلي اختياريًا. ليس ضمن حلقة الوكيل ولا تُستخدم للتصفير؛ و`usage_log.py`/`--ledger` لتنويع السكورات بين المهام في خط الإنتاج.
 - **مساعد السطر** `line_helper.py`: `syllabify --text`، و`format-line --spec` (حقولها: `meter`, `key`, `section`, `provenance`, `start_rest_16`, `notes: [{midi, dur_16}]`, `tokens`)، و`adapt-phrase --card-id <id> --spec` (حقولها: `tokens`, `semitones`, `target_mean`, `key`, `first_midi`, `last_midi`, `note_edits`, `section`, `provenance`). لا يختار لحنًا ولا إيقاعًا ولا موضع `_`.
@@ -115,10 +115,10 @@ python3 "$SKILL/scripts/tool_trace.py" strip
 {"type":"blueprint","n_lines":28,"n_sections":6,"peak_position":0.72,"calm_position":0.2,"bpm":90,"top":4}
 ```
 
-اختر الأقرب لمعنى القصيدة وكيّفه: دور لكل بيت، ذروة واحدة، أهدأ لحظة، مواضع النَّفَس. إن لم يرجع المكتبي شيئًا مناسبًا فارسم القوس بنفسك. سجّل اختيارك وتكييفك في `provenance` داخل الخطة قبل الترجمة:
+اختر الأقرب لمعنى القصيدة وكيّفه: دور لكل بيت، ذروة واحدة، أهدأ لحظة، مواضع النَّفَس. إن لم يرجع المكتبي شيئًا مناسبًا فارسم القوس بنفسك. يمكنك تدوين ملاحظة يدوية اختيارية في `provenance` داخل الخطة قبل الترجمة (تبقى غير مفحوصة ولا تُقدَّم كواقع مولّد):
 
-```
-% provenance: blueprint bp:ref_110 (A) — adapted: 6 sections over 28 lines, peak at line 21
+```json
+"provenance": ["blueprint bp:ref_110 (A) — adapted: 6 sections over 28 lines, peak at line 21"]
 ```
 
 ### 2. اختر موتيفًا أو اثنين وخطّط عودتهما
@@ -127,7 +127,7 @@ python3 "$SKILL/scripts/tool_trace.py" strip
 {"type":"motif","n_notes":4,"shape":"rising","role":"peak","has_leap":true,"used":["bp:ref_110"]}
 ```
 
-اختر موتيفًا (2–5 نوتات) أو اشتقّ منه. خطّط أين يعود في الأقسام الأخرى، وما المتغيّر في كل عودة: نقطة الدخول، أو الطبقة/المدى، أو الخاتمة. لا تعده حرفيًا بنفس المدد. اجعل عودته تظهر في النوتات فعلًا لا في نص الأصل فقط، وسجّل الخطة في `provenance`/`motif_returns`. **`motif_returns` و`provenance` توثيق وقائع بعد الاختيار فقط:** لا يولّدان نوتات ولا يربطان سطرًا بسطر سابق؛ العودة الحقيقية تحتاج إعادة استعمال بطاقة `phrase` كاملة (بعد السماح بإعادة الاستعمال) أو نوتات مختارة تعيد الموتيف فعلًا، وهي اختيارية بلا إلزام ولا فحص يعدّ العائدات.
+اختر موتيفًا (2–5 نوتات) أو اشتقّ منه. خطّط أين يعود في الأقسام الأخرى، وما المتغيّر في كل عودة: نقطة الدخول، أو الطبقة/المدى، أو الخاتمة. لا تعده حرفيًا بنفس المدد. اجعل عودته تظهر في النوتات فعلًا لا في نص الأصل فقط، وسجّل الخطة في `motif_returns` (تولّد سطور الأصل من الوقائع المترجمة) و`provenance` إن أردت ملاحظة يدوية. **`motif_returns` و`provenance` توثيق وقائع بعد الاختيار فقط:** لا يولّدان نوتات ولا يربطان سطرًا بسطر سابق؛ العودة الحقيقية تحتاج إعادة استعمال بطاقة `phrase` كاملة (بعد السماح بإعادة الاستعمال) أو نوتات مختارة تعيد الموتيف فعلًا، وهي اختيارية بلا إلزام ولا فحص يعدّ العائدات.
 
 ### 3. ابنِ الأسطر: المقتطف الكامل أولًا، ثم الذروة والهدوء
 
@@ -187,7 +187,7 @@ python3 "$SKILL/scripts/tool_trace.py" strip
 
 ```
 % section: verse
-% provenance: line 5: rhythm rt:00889 + contour ct:ref_140:L32 (A) — adapted: register +2, cadence down
+% provenance: line 5: rhythm rt:00889; contour ct:ref_140:L32 (start 62) — full_bank; adaptation: lyrics 7s/8n; melisma 1; entry_rest 2 (explicit); scale_map D→D mapped 8 snapped 0; register first 62 last 62 transpose +2; explicit_edits none
 z2 D2 D2 A4 A2 A4 | A3 B3 A2 G4 G2 F2 | G6 F2 E4 z4 |
 w: وَ مُ حَلْ لِ مُنْ يَسْ عَوْ نَ تَحْ تَ لِ وَا ئِ هِمْ
 ```

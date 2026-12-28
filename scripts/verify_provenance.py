@@ -108,6 +108,7 @@ def verify(work_text: str, plan: dict, bank_dir: Path | str, *,
             'bank_note_share': mline.get('bank_note_share'),
             'verified': ok,
             'provenance': mline.get('provenance'),
+            'adaptation': mline.get('adaptation'),
         })
     if len(act_blocks) > len(exp_blocks):
         issues.append({'code': 'extra_blocks', 'count': len(act_blocks) - len(exp_blocks)})

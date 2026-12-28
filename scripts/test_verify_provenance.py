@@ -247,13 +247,140 @@ class VerifyProvenanceTest(unittest.TestCase):
                  'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 62}},
             ],
         }
-        text, _man = PC.compile_plan(pl, BANK)
+        pl['lines'][0]['entry_rest_16'] = 2
+        text, man = PC.compile_plan(pl, BANK)
         rep = V.verify(text, pl, BANK)
         self.assertTrue(rep['pass'], rep['issues'])
+        self.assertFalse(rep['manual_provenance_unverified'])
+        self.assertEqual(man['plan']['provenance_generated'], [])
         self.assertEqual(rep['summary']['phrase_lines'], 2)
         self.assertAlmostEqual(rep['summary']['phrase_line_share'], 1.0)
         self.assertEqual(rep['lines'][0]['components'].get('phrase'), 'bank')
         self.assertIsNotNone(rep['lines'][0]['fit_effects']['phrase'])
+        self.assertEqual(rep['lines'][0]['adaptation']['entry_rest_16'], 2)
+        self.assertEqual(rep['lines'][0]['adaptation']['entry_rest_source'], 'explicit')
+        self.assertIn('first 57', man['lines'][0]['provenance'])
+        self.assertIn('last 61', man['lines'][0]['provenance'])
+        self.assertIn('explicit_edits none', man['lines'][0]['provenance'])
+
+
+    def test_adaptation_categories_and_manual_marker(self):
+        plan = {
+            'title': 'provenance control', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'diatonic', 'bpm': 80,
+            'provenance': ['blueprint bp:ref_037 — adapted manually'],
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'melisma': {'positions': list(range(9, 21))},
+                 'entry_rest_16': 2,
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 62}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'melisma': {'positions': list(range(11, 18))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 62}},
+            ],
+        }
+        text, man = PC.compile_plan(plan, BANK)
+        line = man['lines'][0]
+        adapt = line['adaptation']
+        self.assertEqual(adapt['lyrics'], {'syllables': 8, 'notes': 20})
+        self.assertEqual(adapt['melisma']['positions'], 12)
+        self.assertEqual(adapt['entry_rest_16'], 2)
+        self.assertEqual(adapt['entry_rest_source'], 'explicit')
+        self.assertTrue(adapt['scale_mapping']['applied'])
+        self.assertEqual(adapt['scale_mapping']['source_key'], 'Fm')
+        self.assertEqual(adapt['scale_mapping']['target_key'], 'D')
+        self.assertEqual(adapt['scale_mapping']['mapped_notes'], 20)
+        self.assertIsInstance(adapt['scale_mapping']['snapped_notes'], int)
+        self.assertEqual(adapt['explicit_edits'], [])
+        self.assertIn('adaptation: lyrics 8s/20n', line['provenance'])
+        self.assertIn('scale_map Fm→D', line['provenance'])
+        self.assertIn('scale_map Fm→D', text)
+        self.assertIn('% provenance manual (unverified): blueprint bp:ref_037', text)
+        self.assertEqual(man['plan']['provenance_generated'], [])
+        self.assertTrue(man['plan']['provenance_manual_unverified'])
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertTrue(rep['manual_provenance_unverified'])
+        self.assertEqual(rep['score_provenance']['manual_count'], 1)
+        self.assertEqual(rep['score_provenance']['generated_count'], 0)
+        self.assertEqual(rep['lines'][0]['adaptation'], adapt)
+
+    def test_overclaim_a_motif_rework_is_manual_not_generated(self):
+        plan = {
+            'title': 'A overclaim', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'diatonic', 'bpm': 80,
+            'provenance': [
+                'motif mt:01270 (rising 4-note figure) — reworked at phrase openings '
+                'and cadences (lines 3, 7, 23, 31, 34, 41, 43)'
+            ],
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'melisma': {'positions': list(range(9, 21))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 62}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'melisma': {'positions': list(range(11, 18))},
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 62}},
+            ],
+        }
+        text, man = PC.compile_plan(plan, BANK)
+        self.assertEqual(man['plan']['provenance_generated'], [])
+        self.assertIn('phrase ref_001:e01 seg 0/1', man['lines'][0]['provenance'])
+        self.assertEqual(man['lines'][0]['adaptation']['explicit_edits'], [])
+        self.assertNotIn('% provenance: motif mt:01270', text)
+        self.assertIn('% provenance manual (unverified): motif mt:01270', text)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertTrue(rep['manual_provenance_unverified'])
+        self.assertEqual(rep['score_provenance']['manual_count'], 1)
+        self.assertEqual(rep['score_provenance']['generated_count'], 0)
+        self.assertTrue(any('phrase ref_001:e01' in (r['provenance'] or '')
+                            for r in rep['lines']))
+
+    def test_overclaim_b_line_end_and_sections_are_not_generated(self):
+        free = {
+            'reason': 'link',
+            'notes': [
+                {'midi': 65, 'dur_16': 2}, {'midi': 67, 'dur_16': 2},
+                {'midi': 65, 'dur_16': 4}, {'midi': 63, 'dur_16': 2},
+                {'midi': 62, 'dur_16': 2}, {'midi': 60, 'dur_16': 4},
+                {'midi': 62, 'dur_16': 2}, {'midi': 65, 'dur_16': 2},
+                {'midi': 64, 'dur_16': 4},
+            ],
+        }
+        sections = ['intro', 'verse', 'chorus', 'verse', 'chorus', 'verse', 'outro']
+        plan = {
+            'title': 'B overclaim', 'meter': '4/4', 'key': 'D', 'bpm': 84,
+            'provenance': ['blueprint bp:ref_038 — adapted; 8 sections preserved; A3 outro ending'],
+            'motif_returns': [{'lines': [7]}],
+            'lines': [
+                {'line': i + 1, 'section': sec, 'lyrics': 'لَيْسَ الْجَمَالُ بِمِئْزَرٍ',
+                 'free': json.loads(json.dumps(free))}
+                for i, sec in enumerate(sections)
+            ],
+        }
+        plan['lines'][-1]['free']['notes'][-1]['midi'] = 64
+        text, man = PC.compile_plan(plan, BANK)
+        self.assertEqual(len(man['lines']), 7)
+        self.assertEqual(man['lines'][-1]['pitches'][-1], 64)
+        self.assertEqual(man['lines'][-1]['adaptation']['register']['last_midi'], 64)
+        self.assertIn('last 64', man['lines'][-1]['provenance'])
+        gen = '\n'.join(man['plan']['provenance_generated'])
+        self.assertIn('motif returns [7]', gen)
+        self.assertIn('line 7 start=65 end=64', gen)
+        self.assertNotIn('A3 outro', gen)
+        self.assertNotIn('8 sections', gen)
+        self.assertNotIn('8 sections preserved; A3 outro ending', gen)
+        self.assertIn('% provenance manual (unverified):', text)
+        self.assertTrue(man['plan']['provenance_manual_unverified'])
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertTrue(rep['manual_provenance_unverified'])
+        self.assertEqual(rep['score_provenance']['generated_count'], 1)
+        self.assertEqual(rep['score_provenance']['manual_count'], 1)
 
 
 if __name__ == '__main__':

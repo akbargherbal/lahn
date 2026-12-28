@@ -151,6 +151,24 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(export_w4_phrase=phrase):
                 self.assertIn(phrase, export)
 
+    def test_truthful_provenance_docs(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ["% provenance manual (unverified):", "explicit_edits",
+                       "adaptation", "motif_returns", "manual_provenance_unverified"]:
+            with self.subTest(skill_phrase=phrase):
+                self.assertIn(phrase, skill)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ["% provenance manual (unverified):", "explicit_edits",
+                       "adaptation", "motif_returns", "manual_provenance_unverified",
+                       "score_provenance"]:
+            with self.subTest(method_phrase=phrase):
+                self.assertIn(phrase, method)
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["% provenance manual (unverified):", "explicit_edits",
+                       "adaptation", "manual_provenance_unverified", "score_provenance"]:
+            with self.subTest(checker_phrase=phrase):
+                self.assertIn(phrase, checker)
+
     def test_v060_philosophy_terms(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         for phrase in ["phrase", "segments", "scale_map", "diatonic", "plan_assemble.py",

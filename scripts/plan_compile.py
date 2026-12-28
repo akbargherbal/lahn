@@ -418,6 +418,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
     }
 
     card_meta = {}
+    explicit_edits: list[str] = []
     start_midi = None
     source_kind = 'free'
     source_card_id = None
@@ -446,6 +447,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             durs_16.append(_int_value(note['dur_16'], f'line {line_no}: free.notes[{ni}].dur_16', minimum=1))
         source = 'free'
         components = {'rhythm': 'none', 'contour': 'none', 'cadence': 'none'}
+        explicit_edits.append('free.notes')
         provenance = f'line {line_no}: free — reason: {reason}'
         free_reason = reason
         entry_rest_16 = 0
@@ -527,10 +529,12 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         exp_steps = phrase.get('steps')
         exp_durs = phrase.get('durs_16', phrase.get('template'))
         if exp_notes is not None:
+            explicit_edits.append('phrase.notes')
             if not isinstance(exp_notes, list) or len(exp_notes) != n_notes:
                 raise PlanError(f'line {line_no}: phrase.notes يجب أن تكون قائمة بطول {n_notes}.')
             pitches = [_int_value(x, f'line {line_no}: phrase.notes[]') for x in exp_notes]
         elif exp_steps is not None:
+            explicit_edits.append('phrase.steps')
             if not isinstance(exp_steps, list) or len(exp_steps) != n_notes - 1:
                 raise PlanError(f'line {line_no}: phrase.steps يجب أن تكون قائمة بطول {n_notes - 1}.')
             steps = [_int_value(x, f'line {line_no}: phrase.steps[]') for x in exp_steps]
@@ -540,6 +544,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         else:
             pitches = base_pitches
         if exp_durs is not None:
+            explicit_edits.append('phrase.durs_16')
             if not isinstance(exp_durs, list) or len(exp_durs) != n_notes:
                 raise PlanError(f'line {line_no}: phrase.durs_16 يجب أن تكون قائمة بطول {n_notes}.')
             durs_16 = [_int_value(d, f'line {line_no}: phrase duration', minimum=1) for d in exp_durs]
@@ -631,6 +636,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 card_durs = None
         explicit_durs = rhythm.get('durs_16', rhythm.get('template'))
         if explicit_durs is not None:
+            explicit_edits.append('rhythm.durs_16' if 'durs_16' in rhythm else 'rhythm.template')
             if not isinstance(explicit_durs, list) or not explicit_durs:
                 raise PlanError(f'line {line_no}: rhythm.durs_16/template قائمة غير فارغة مطلوبة.')
             if len(explicit_durs) != n_notes:
@@ -674,6 +680,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
             else:
                 raise PlanError(f'line {line_no}: rhythm.card مطلوب أو rhythm.template/durs_16 صريحة.')
         transforms['rhythm_fit_effect'] = rhythm_effect
+        if rhythm_fit == 'cycle' and components.get('rhythm') == 'bank_adapted':
+            explicit_edits.append('rhythm.fit:cycle')
 
         # Contour (steps in semitones)
         source_kind = 'contour'
@@ -699,6 +707,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         explicit_steps = contour.get('steps')
         required_steps = max(0, n_notes - 1)
         if explicit_steps is not None:
+            explicit_edits.append('contour.steps')
             if not isinstance(explicit_steps, list):
                 raise PlanError(f'line {line_no}: contour.steps يجب أن تكون قائمة.')
             if len(explicit_steps) != required_steps:
@@ -744,6 +753,8 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                 components['contour'] = 'explicit'
                 contour_effect = _fit_effect(steps, steps, 'manual')
         transforms['contour_fit_effect'] = contour_effect
+        if contour_fit == 'cycle' and components.get('contour') == 'bank_adapted':
+            explicit_edits.append('contour.fit:cycle')
         scale_mode = str(contour.get('scale_map') or header_scale_map or 'chromatic').strip().lower()
         if scale_mode not in ('diatonic', 'chromatic', 'none'):
             raise PlanError(f'line {line_no}: contour.scale_map يجب أن يكون diatonic أو chromatic.')
@@ -836,6 +847,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
                     f'line {line_no}: القفلة {ccard["id"]} تحتاج {k} نوتات والسطر {n_notes}.')
             override = cadence.get('override_last_midi')
             if override is not None:
+                explicit_edits.append('cadence.override_last_midi')
                 override = _int_value(override, f'line {line_no}: cadence.override_last_midi')
             last_p = override if override is not None else pitches[-1]
             step_values = [_int_value(csteps[i], f'line {line_no}: cadence step')
@@ -1016,6 +1028,84 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         bank_pitch_share = round(pitch_bank_notes / n_notes, 4) if n_notes else 0.0
     bank_note_share = round(bank_rhythm_share * bank_pitch_share, 4)
 
+    sm = transforms.get('scale_map') if isinstance(transforms.get('scale_map'), dict) else {}
+    if sm.get('applied'):
+        scale_fact = {
+            'mode': sm.get('mode'),
+            'applied': True,
+            'source_key': sm.get('source_key'),
+            'target_key': sm.get('target_key'),
+            'mapped_notes': int(sm.get('mapped_notes') or 0),
+            'snapped_notes': int(sm.get('snapped_notes') or 0),
+            'octave_align': int(sm.get('octave_align') or 0),
+        }
+    else:
+        scale_fact = {
+            'mode': sm.get('mode') or 'none',
+            'applied': False,
+            'source_key': sm.get('source_key'),
+            'target_key': sm.get('target_key'),
+            'mapped_notes': 0,
+            'snapped_notes': 0,
+            'octave_align': 0,
+        }
+    cad_sm = transforms.get('cadence_scale_map')
+    cadence_scale_fact = None
+    if isinstance(cad_sm, dict) and cad_sm.get('mapped'):
+        cadence_scale_fact = {
+            'mode': cad_sm.get('mode'),
+            'source_key': cad_sm.get('source_key'),
+            'target_key': cad_sm.get('target_key'),
+            'mapped': True,
+        }
+    entry_info = transforms.get('entry_rest') if isinstance(transforms.get('entry_rest'), dict) else {}
+    adaptation = {
+        'lyrics': {'syllables': len(syllables), 'notes': n_notes},
+        'melisma': {'positions': len(melisma_positions)},
+        'entry_rest_16': int(entry_rest_16),
+        'entry_rest_source': entry_info.get('source', 'none'),
+        'scale_mapping': scale_fact,
+        'cadence_scale_mapping': cadence_scale_fact,
+        'register': {
+            'first_midi': int(pitches[0]),
+            'last_midi': int(pitches[-1]),
+            'requested_start_midi': sm.get('requested_start_midi'),
+            'mapped_start_midi': transforms.get('mapped_start_midi'),
+            'octave_shift': int(transforms.get('octave_shift') or 0),
+            'transpose_semitones': int(transforms.get('transpose_semitones') or 0),
+            'target_mean_midi': transforms.get('target_mean_midi'),
+        },
+        'explicit_edits': list(explicit_edits),
+        'free_reason': free_reason,
+    }
+    adapt_parts = [
+        f"lyrics {adaptation['lyrics']['syllables']}s/{adaptation['lyrics']['notes']}n",
+        f"melisma {adaptation['melisma']['positions']}",
+        f"entry_rest {adaptation['entry_rest_16']} ({adaptation['entry_rest_source']})",
+    ]
+    if scale_fact['applied']:
+        adapt_parts.append(
+            f"scale_map {scale_fact['source_key']}→{scale_fact['target_key']} "
+            f"mapped {scale_fact['mapped_notes']} snapped {scale_fact['snapped_notes']}")
+    else:
+        adapt_parts.append(f"scale_map {scale_fact['mode']} (not applied)")
+    if cadence_scale_fact:
+        adapt_parts.append(
+            f"cadence_scale_map {cadence_scale_fact['source_key']}→{cadence_scale_fact['target_key']}")
+    reg = adaptation['register']
+    reg_bits = [f"first {reg['first_midi']}", f"last {reg['last_midi']}"]
+    if reg.get('requested_start_midi') is not None and reg['requested_start_midi'] != reg['first_midi']:
+        reg_bits.append(f"requested {reg['requested_start_midi']}")
+    if reg['octave_shift']:
+        reg_bits.append(f"octave {reg['octave_shift']:+d}")
+    if reg['transpose_semitones']:
+        reg_bits.append(f"transpose {reg['transpose_semitones']:+d}")
+    if reg['target_mean_midi'] is not None:
+        reg_bits.append(f"target_mean {reg['target_mean_midi']:g}")
+    adapt_parts.append('register ' + ' '.join(reg_bits))
+    adapt_parts.append('explicit_edits ' + (', '.join(explicit_edits) if explicit_edits else 'none'))
+    provenance += '; adaptation: ' + '; '.join(adapt_parts)
+
     items: list[tuple] = []
     if entry_rest_16:
         items.append(('rest', entry_rest_16 * 2))
@@ -1026,6 +1116,7 @@ def _parse_line(ldoc: dict, idx: int, cards: dict[str, dict], *,
         'components': components,
         'cards': cards_used, 'transforms': transforms,
         'free_reason': free_reason, 'provenance': provenance,
+        'adaptation': adaptation,
         'card_meta': card_meta,
         'bank_rhythm_share': round(bank_rhythm_share, 4),
         'bank_pitch_share': bank_pitch_share,
@@ -1264,7 +1355,7 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         'X:1', f'T:{title}', f'M:{meter}', 'L:1/32', f'Q:1/4={bpm}', f'K:{key}',
     ]
     for prov in score_provenance:
-        out_lines.append(f'% provenance: {prov}')
+        out_lines.append(f'% provenance manual (unverified): {prov}')
     for prov in generated_provenance:
         out_lines.append(f'% provenance: {prov}')
     manifest_lines = []
@@ -1287,6 +1378,7 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
             'card_meta': row.get('card_meta') or {},
             'free_reason': row['free_reason'],
             'provenance': row['provenance'],
+            'adaptation': row.get('adaptation'),
             'bank_rhythm_share': row['bank_rhythm_share'],
             'bank_pitch_share': row['bank_pitch_share'],
             'bank_note_share': row['bank_note_share'],

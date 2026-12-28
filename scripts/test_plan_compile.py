@@ -75,7 +75,7 @@ class PlanCompileTest(unittest.TestCase):
         text, man = P.compile_plan(base_plan(), BANK)
         parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
         self.assertTrue(parsed.get('ok'), parsed.get('errors'))
-        self.assertIn('% provenance: blueprint bp:ref_037', text)
+        self.assertIn('% provenance manual (unverified): blueprint bp:ref_037', text)
         self.assertEqual(man['plan']['provenance'][1], 'motif mt:01007 returns')
         self.assertEqual([r['line'] for r in man['lines']], [1, 2, 3])
         self.assertEqual(man['summary']['n_lines'], 3)
