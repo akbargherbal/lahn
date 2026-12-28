@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -6,6 +7,10 @@ import unittest
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE / "scripts"))
+
+import plan_compile as P  # noqa: E402
+import verify_provenance as V  # noqa: E402
 
 
 class SkillDocsTest(unittest.TestCase):
@@ -100,6 +105,41 @@ class SkillDocsTest(unittest.TestCase):
                 self.assertIn(phrase, text)
         self.assertIn('"template": [2,1,2,2,2,2,1,4]', text)
         self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
+
+    def test_worked_example_matches_compiled_plan(self):
+        text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        self.assertIn("legacy/no-phrase", text)
+        self.assertIn("phrase_lines: 0", text)
+        self.assertIn("phrase_line_share: 0.0", text)
+
+        section3 = text.split("## 3)", 1)[1].split("## 4)", 1)[0]
+        plan_blocks = re.findall(r"```json\s*\n(.*?)\n```", section3, re.S)
+        self.assertTrue(plan_blocks)
+        plan = json.loads(plan_blocks[0])
+        self.assertNotIn("scale_map", plan)
+
+        compiled_text, manifest = P.compile_plan(plan, BASE / "bank")
+        self.assertEqual(manifest["summary"]["phrase_lines"], 0)
+        self.assertEqual(manifest["summary"]["phrase_line_share"], 0.0)
+        self.assertEqual(manifest["summary"]["rest_share_estimate"], 0.1875)
+
+        summary_sec = text.split("من ملخص البيان:", 1)[1]
+        summary_blocks = re.findall(r"```json\s*\n(.*?)\n```", summary_sec, re.S)
+        self.assertTrue(summary_blocks)
+        self.assertEqual(json.loads(summary_blocks[0]), manifest["summary"])
+
+        brief_sec = text.split("ناتج `--brief --compact`:", 1)[1]
+        brief_blocks = re.findall(r"```json\s*\n(.*?)\n```", brief_sec, re.S)
+        self.assertTrue(brief_blocks)
+        actual_verify = V.verify(compiled_text, plan, BASE / "bank")
+        self.assertTrue(actual_verify["pass"], actual_verify["issues"])
+        self.assertEqual(json.loads(brief_blocks[0]),
+                         V._brief_report(actual_verify))
+
+        abc_sec = text.split("`work.abc` الناتج:", 1)[1]
+        abc_blocks = re.findall(r"```\n(.*?)\n```", abc_sec, re.S)
+        self.assertTrue(abc_blocks)
+        self.assertEqual(abc_blocks[0] + "\n", compiled_text)
 
     def test_v031_clarity_terms(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
