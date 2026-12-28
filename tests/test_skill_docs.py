@@ -263,6 +263,11 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(skill_v090_join=phrase):
                 self.assertIn(phrase, skill)
         self.assertIn("ضمّ الأسطر داخل المازورة", method)
+        for phrase in ("توثيق وقائع بعد الاختيار فقط", "لا يولّدان نوتات",
+                       "اللازمة تعود عند إعادة استعمال المقتطف أو نوتاته"):
+            with self.subTest(skill_v090_motif=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("توثيق وقائع بعد الاختيار لا مولّدات نوتات", method)
 
 
 if __name__ == "__main__":
