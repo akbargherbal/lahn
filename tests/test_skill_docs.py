@@ -272,6 +272,14 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(skill_v090_cadence=phrase):
                 self.assertIn(phrase, skill)
         self.assertIn("تُحوَّل خطوات القفلة بدرجات السلّم", method)
+        for phrase in ("`--schema`/`--help` تُعلَّم probe", "رسالة خطأ مختصرة",
+                       "السكربتات الأساسية التي لم تظهر"):
+            with self.subTest(skill_v090_trace=phrase):
+                self.assertIn(phrase, skill)
+        guide = (BASE / "docs" / "دليل-رصد-الجلسات.md").read_text(encoding="utf-8")
+        for phrase in ("جذر مجلد تشغيل الجلسة", "not_seen", "probe"):
+            with self.subTest(guide_v090_trace=phrase):
+                self.assertIn(phrase, guide)
 
 
 if __name__ == "__main__":
