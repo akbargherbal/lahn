@@ -1,0 +1,316 @@
+{
+  "hypotheses": [
+    {
+      "hypothesis": "H1",
+      "verdict": "confirmed",
+      "role": "contributor",
+      "confidence": "medium",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H1",
+          "seq": null,
+          "quote": "phrase_blocks=16; unique_phrase_cards=16; reused_cards={}; chorus_sections_identical=false; all 4 chorus pairs identical_pitches=false, identical_rhythm=false"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:981-1008",
+          "seq": null,
+          "quote": "phrase_groups groups all uses by phrase_card; if len(items) != total or sorted(segs_used) != required, or not consecutive/ordered, raise PlanError"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "Use same phrase for second chorus lines 29-32? Repeating the same chorus melody is desirable! But the second chorus is climax; we can reuse ref_150:e67? The rule says repetition within score desired, chorus returns."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 33,
+          "quote": "Wait we switched chorus2 to ref_145:e17 + ref_038:e62, so no shared phrase."
+        }
+      ],
+      "note": "Observation: code forbids duplicate/incomplete phrase-card use; the score has 16 unique cards and no identical chorus pairs; the trace shows intent to repeat the chorus and consideration of reusing ref_150:e67, with no PlanError occurring. Inference: the restriction makes card return impossible and contributes to the missing refrain, but the agent also switched for register/climax reasons, so it is not the sole demonstrated cause."
+    },
+    {
+      "hypothesis": "H2",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H2",
+          "seq": null,
+          "quote": "blueprint_declared=true; motif_card=mt:00727; declared_return_lines=[1,16,22,38,42]; return_lines_all_match=true; all_lines_matching= same list; manifest_motif_returns_entries=0; explicit_phrase_edit_lines=[]"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:238",
+          "seq": null,
+          "quote": "المترجم يسجّل الكتلة والمراجعة في الأصل والبيان ولا يغيّر الموسيقى بنفسه."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 33,
+          "quote": "Our chosen phrases already have motifs. We could designate one motif card and plan returns. But must ensure its return actually appears in notes. The skill says plan motif_return_lines and ensure return appears. The plan `plan.motif_card` is metadata"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 34,
+          "quote": "This is a nice rising-then-hold motif, returns in lines 1, 16, 22, 38, 42. We can set plan.motif_card \"mt:00727\", motif_return_lines [1,16,22,38,42]"
+        }
+      ],
+      "note": "Observation: the motif and its five return lines were declared after phrase cards were chosen and match only a 4-note pattern already present in those lines; structured manifest motif_returns is empty and there are no explicit phrase edits. Inference: song-level fields record intent/metadata without binding lines to prior melodies, so the return did not shape note choices."
+    },
+    {
+      "hypothesis": "H3",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "high",
+      "refutation_met": true,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H3",
+          "seq": null,
+          "quote": "scaffold_line_keys=[contour,line,lyrics,melisma,rhythm,role,section]; scaffold_has_phrase_slot=false; scaffold_slots rhythm=44, contour=44, melisma_slot=44; final_line_sources={phrase:44}; phrase_line_share=1.0"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_scaffold.py:121-123",
+          "seq": null,
+          "quote": "'rhythm': {'card': None}, 'contour': {'card': None, 'start_midi': None}, 'melisma': {'positions': []}"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "We have many phrase candidates. Key challenge: use full phrase cards sequentially for each group."
+        }
+      ],
+      "note": "Observation: the scaffold has rhythm/contour/melisma slots and no phrase slot, yet 44/44 final lines use phrase cards (share 1.0) and the trace works from phrase candidates. Inference: the scaffold did not steer this session away from the primary unit; the hypothesis is refuted for this score."
+    },
+    {
+      "hypothesis": "H4",
+      "verdict": "undetermined",
+      "role": "present only",
+      "confidence": "medium",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H4",
+          "seq": null,
+          "quote": "repeated runs 8-window=20/559, 12-window=12/555; manifest_warnings=[]; motif return distinct_duration_patterns=3, same_as_first=2; review advisory=[line_starts_downbeat_share,line_starts_downbeat_run,trailing_padding_high]; copy_guard_matches=13"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip!manifest.json lines 38,42",
+          "seq": null,
+          "quote": "lines 38 and 42 both have music_sha256=31bd55a1cbd68d1ae274d88ab4235cd1219074bc7e870a891fbd2d90fff81188"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:130",
+          "seq": null,
+          "quote": "لا تعده حرفيًا بنفس المدد."
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/check.py:470",
+          "seq": null,
+          "quote": "warning code 'motif_repeat_unchanged' is emitted by the full check for unchanged 4- or 5-note MIDI+duration motifs."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 10,
+          "quote": "Alternatively choose another 4-line hook for the second chorus to vary."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 25,
+          "quote": "Reuse ref_150:e67 for chorus2, same hook melody, at higher register."
+        }
+      ],
+      "note": "Observation: literal repeated runs are low, manifest has no warnings, two motif returns share the first duration pattern, lines 38/42 have identical music hashes, and the full review/warning check was never run; the inspected trace discusses varying the second chorus and raising register but does not cite the same-duration/sameness instruction. Inference: the anti-sameness mechanism exists in text/code but this session does not show it causing the variation, so the verdict is undetermined and present only."
+    },
+    {
+      "hypothesis": "H5",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H5",
+          "seq": null,
+          "quote": "trailing_padding_share=0.2263 (724 ticks); lines_with_padding=39/44; orphan_tail_bars=16; orphan_at_line_end=16; orphan_mid_line=0; cross_line_ties=0; each orphan bar has 1-2 notes and 18-30 ticks trailing rest"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/line_helper.py:162-164",
+          "seq": null,
+          "quote": "remaining = bar_ticks - cur_len; add_rest(remaining); flush()"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 28,
+          "quote": "Durations total per line may not align to bars; compiler pads with rests/trailing? It wraps lines in bars and pads."
+        }
+      ],
+      "note": "Observation: line_helper pads each partial bar to a full bar and compile calls it per line; the score has 22.63% trailing padding and all 16 orphan tail bars occur at line ends with no cross-line ties; the agent knew the compiler pads. Inference: whole-bar line closure mechanically causes the line-end dead tails and orphan bars."
+    },
+    {
+      "hypothesis": "H6",
+      "verdict": "refuted",
+      "role": "absent",
+      "confidence": "medium",
+      "refutation_met": true,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H6",
+          "seq": null,
+          "quote": "melisma_total=151; lines_with_melisma=42; last_note_share=0.1126; last_two_notes_share=0.1656; mean_relative_position=0.567; quartiles=[0.333,0.583,0.8]; bins 19/28/31/32/41"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:145,182",
+          "seq": null,
+          "quote": "line 145 example positions [9,10,11,12]; line 182: وزّع المليسما داخليًا حين يناسب المعنى. لا تجعل كل النوتات الزائدة في آخر الشطر."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 23,
+          "quote": "skill warns \"لا تجعل كل النوتات الزائدة في آخر الشطر\" (don't put all extra notes at line end). Here it's the tail, but not every line. We can vary."
+        }
+      ],
+      "note": "Observation: melisma positions span the line (mean 0.567, quartiles 0.333-0.8) with only 11.26% at the last note and 16.56% in the last two, not concentration at line ends; the trace explicitly applies the distribution warning despite the end-run example. Inference: fixed note counts plus the example did not push extensions to line ends in this session; mild back-loading is not endpoint concentration."
+    },
+    {
+      "hypothesis": "H7",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H7",
+          "seq": null,
+          "quote": "tool_trace n_calls=15; review_py_calls=0; full_check_calls=0; review_run_by_agent=false; full_check_run_by_agent=false; post_join_review=[]"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:221",
+          "seq": null,
+          "quote": "`--gate` لا يعرض تحذيرات الرتابة ولا `--compare` ولا ملاحظة المقام؛ هذه تُقرأ في المراجعة الكاملة بعد الكتابة (`review.py` لخط الإنتاج/الإنسان)"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 43,
+          "quote": "Let me quickly verify score.abc has lyrics aligned, V/Ins, Z|."
+        }
+      ],
+      "note": "Observation: the agent ran only structural gates and peeked at score head/tail after export, with zero review/full-check calls; no whole-score read or post-compile edits appear in the inspected trace. Inference: no whole-song musical read or revision happened before delivery, consistent with the deliberate after-delivery review design."
+    },
+    {
+      "hypothesis": "H8",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H8",
+          "seq": null,
+          "quote": "score_ins: bars=101, rest_bars=101, notes=0; refs_total=177, refs_with_ins_notes=0"
+        },
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#R2",
+          "seq": null,
+          "quote": "style_prompt_instrument_words=[guitar,oud,rhythm,choir,backing vocals]; poem_sections include single clean guitar and clean electric guitar"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/SKILL.md:50",
+          "seq": null,
+          "quote": "**`Ins` صوت سكتات فقط.** المصدّر يكتبه سكتات كاملة فقط دائمًا"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/docs/خطة-تصدير-YuE2-والتحقق.md:32",
+          "seq": null,
+          "quote": "لا إلزام بمحتوى لحني لصوت `Ins`: الحد الأدنى المتوافق هو سكتات كاملة (`Z|...`) تغطي نفس مازورات `Vocal`. إضافة لحن آلي لاحقًا اختيارية."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 43,
+          "quote": "Let me quickly verify score.abc has lyrics aligned, V/Ins, Z|."
+        }
+      ],
+      "note": "Observation: all 101 Ins bars are rests, no reference has Ins notes, the style prompt mentions guitar/oud, and the skill mandates rests-only Ins while the export doc calls later instrumental melody optional; no mention of composing instrumental notes was found in the inspected hot turns. Inference: the silent instrument is compliance with the skill/format rule and bank, not agent failure or an agent-level decision."
+    },
+    {
+      "hypothesis": "H9",
+      "verdict": "confirmed",
+      "role": "cause",
+      "confidence": "high",
+      "refutation_met": false,
+      "evidence": [
+        {
+          "kind": "artifact",
+          "ref": "analysis/artifact_metrics.json#H9",
+          "seq": null,
+          "quote": "section means/max: intro 64.11/69; verse3-4 68.44/76; chorus5-8 70.85/79; verse9-28 70.6/81; chorus29-32 74.35/81; verse33-42 68.58/74; outro 68.41/74; global max 81 at lines [22,25,27,30,31] in verse+chorus; chorus_max=81; verse_max=81"
+        },
+        {
+          "kind": "artifact",
+          "ref": "outputs.zip!choices.json",
+          "seq": null,
+          "quote": "start_midi values are one per line (44 entries, 62-72), e.g. line 9=62, lines 19-22=72/65/69/72, lines 29-32=72/69/69/69"
+        },
+        {
+          "kind": "code",
+          "ref": "skill_snapshot/scripts/plan_compile.py:408-410",
+          "seq": null,
+          "quote": "phrase.start_midi مطلوب؛ الأداة لا تختر الطبقة."
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 3,
+          "quote": "the second chorus (29-32) is a natural peak"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 26,
+          "quote": "We need ensure line 9 etc. start_midi values form good arcs. Let's choose final start_midi table:"
+        },
+        {
+          "kind": "session",
+          "ref": "sessions/session_v080.json",
+          "seq": 26,
+          "quote": "That yields chorus2 climax line31 at A5 (81), global max 81, min 60 = 21 semitones. Beautiful!"
+        }
+      ],
+      "note": "Observation: section registers overlap and verse and chorus share the ceiling 81 (lines 22/25/27 in verse and 30/31 in chorus); start_midi is assigned per line from phrase contours and the trace chooses a line-by-line table, though declaring line 31 as climax and reasoning about section energy. Inference: per-line register choice causes the verse to match the chorus ceiling despite the single climax intent, so section registers are not consistently separated."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "hypothesis": "H1",
+    "verdict": "confirmed",
+    "role": "cause",
+    "confidence": "high",
+    "refutation_met": false,
+    "evidence": [
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/scripts/plan_compile.py:983-1008",
+        "seq": null,
+        "quote": "phrase_groups validates len(items)==total and sorted(segs_used)==required; raises PlanError: بطاقة المقتطف ... تحتاج كل مقاطعها ... في أسطر متتالية"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H1",
+        "seq": null,
+        "quote": "phrase_blocks=15, unique_phrase_cards=15, reused_cards={}, phrase_lines=40; all chorus pairs identical_pitches=false and identical_rhythm=false; chorus_sections_identical=false"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 28-29",
+        "seq": 29,
+        "quote": "So we cannot reuse phrase card for repeated chorus. We need use different cards for second chorus (lines 29-32)"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 29",
+        "seq": 29,
+        "quote": "needs all its segments [0,1,2] in consecutive lines; used [0,0,1,1,2,2] on 6 lines"
+      }
+    ],
+    "note": "Observation: plan_assemble exited 1 on ref_038:e19 reuse and the agent switched to ref_150:e71 plus single-line parts. Inference: the phrase-card rule directly blocked reusing the chorus unit, so the second chorus cannot return the first chorus melody."
+  },
+  {
+    "hypothesis": "H2",
+    "verdict": "confirmed",
+    "role": "contributor",
+    "confidence": "high",
+    "refutation_met": false,
+    "evidence": [
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/scripts/plan_compile.py:1010-1055",
+        "seq": null,
+        "quote": "Structured motif-return provenance: generated from compiled facts so it cannot go stale; validates motif_returns lines/facts only, no note binding"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H2",
+        "seq": null,
+        "quote": "declared_return_lines=[5,15,19,35,36,39,44]; return_lines_all_match=true; manifest_motif_returns_entries=1; explicit_phrase_edit_lines=[]"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 48",
+        "seq": 48,
+        "quote": "the plan had `motif_card: null`. Since motif brief mt:01007 was chosen but not actually used for a note-level return, I should either record a genuine motif return or leave it out honestly."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 50",
+        "seq": 50,
+        "quote": "but motif_returns is empty! That's a false claim."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 51-56,61-62",
+        "seq": 56,
+        "quote": "Now update choices.json:"
+      }
+    ],
+    "note": "Observation: motif_card was null after compilation; the agent searched the manifest, chose the existing 5-note descent E-E-D-C#-B, and recorded provenance/motif_returns afterward. Inference: song-level fields document intent but did not drive notes; this contributor did not block the return directly (H1 did)."
+  },
+  {
+    "hypothesis": "H3",
+    "verdict": "refuted",
+    "role": "absent",
+    "confidence": "high",
+    "refutation_met": true,
+    "evidence": [
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H3",
+        "seq": null,
+        "quote": "scaffold_has_phrase_slot=false; scaffold_slots rhythm=44, contour=44, melisma_slot=44; final_line_sources={phrase:40, parts:4}; phrase_line_share=0.9090909090909091"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 9",
+        "seq": 9,
+        "quote": "Phrase cards cover 2-4 lines consecutive, which could reduce decisions."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 11",
+        "seq": 11,
+        "quote": "Important: all segments of phrase must be used in consecutive lines."
+      }
+    ],
+    "note": "Observation: scaffold lacked a phrase slot, yet 40/44 lines use phrase cards. Inference: the agent worked from phrase candidates and the scaffold did not steer it away from the primary unit; refutation condition (mostly phrase lines) is met."
+  },
+  {
+    "hypothesis": "H4",
+    "verdict": "refuted",
+    "role": "absent",
+    "confidence": "medium",
+    "refutation_met": true,
+    "evidence": [
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H4",
+        "seq": null,
+        "quote": "repeated interval runs 8/12: 62/555, 53/551; motif returns 7 matched, 5 distinct duration patterns, 1 same as first; manifest_warnings=[]; full_check_calls=0; copy_guard_matches=21"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H4.review",
+        "seq": null,
+        "quote": "advisory_codes=[line_starts_downbeat_share, line_starts_downbeat_run, melisma_end_dominant, trailing_padding_high]"
+      },
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/SKILL.md:130; skill_snapshot/scripts/check.py:470/685",
+        "seq": null,
+        "quote": "SKILL.md: لا تعده حرفيًا بنفس المدد; check.py warning code motif_repeat_unchanged"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 55",
+        "seq": 55,
+        "quote": "Rhythmic variation: L5 durs 2,2,2,2,2; L15 2,2,2,1,2; L19 1,2,1,2,1; L36 1,2,1,2,1; L39 same; L44 durs 2,2,1,1,12."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 61",
+        "seq": 61,
+        "quote": "Let me edit choices.json top block and line 8 cadence, and add motif_returns and post_join_review."
+      }
+    ],
+    "note": "Observation: variation was described from already-compiled notes; edits were line 8 cadence and metadata, and full check/review was not run. Inference: no evidence that anti-sameness instructions caused deliberate variation of returns; refutation condition met."
+  },
+  {
+    "hypothesis": "H5",
+    "verdict": "confirmed",
+    "role": "cause",
+    "confidence": "high",
+    "refutation_met": false,
+    "evidence": [
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/scripts/line_helper.py:101-165; skill_snapshot/scripts/plan_compile.py:973",
+        "seq": null,
+        "quote": "if cur_len > 0: remaining = bar_ticks - cur_len; add_rest(remaining); flush() — called once per line in plan_compile"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H5",
+        "seq": null,
+        "quote": "trailing_padding_share=0.2339; trailing_padding_ticks_32=726; lines_with_padding=38; orphan_tail_bars=16; orphan_at_line_end=16; orphan_mid_line=0; cross_line_ties=0"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 38",
+        "seq": 38,
+        "quote": "with trailing padding 23% and final duration maybe 264s (4:24). Prior estimate 4:50. Rest share 30.9%. Gate accepted."
+      }
+    ],
+    "note": "Observation: all 16 orphan tail bars are at line ends and padding is 23.39% of ticks; agent saw the padding and accepted the gate. Inference: per-line full-bar rendering directly causes the line-end dead tails."
+  },
+  {
+    "hypothesis": "H6",
+    "verdict": "confirmed",
+    "role": "contributor",
+    "confidence": "medium",
+    "refutation_met": false,
+    "evidence": [
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/SKILL.md:145,149",
+        "seq": null,
+        "quote": "melisma example positions [9, 10, 11, 12]; عدد نوتات المقطع ثابت؛ اضبط melisma.positions حتى يساوي عدد المقاطع + عدد المليسما"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H6",
+        "seq": null,
+        "quote": "melisma_total=147; lines_with_melisma=35; last_note_share=0.2381; last_two_notes_share=0.3605; mean_relative_position=0.655; quartiles=[0.375,0.714,0.938]; bin 0.8-1.0=67/147"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H6.work_metrics",
+        "seq": null,
+        "quote": "melisma_end_line_share=0.7955; review advisory code melisma_end_dominant"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 24",
+        "seq": 24,
+        "quote": "if we place underscores at the end, the final syllable is spread across final several notes, including the long note. That's natural."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 23",
+        "seq": 23,
+        "quote": "So reusing original melisma positions per segment is musically ideal and defensible: \"preserved source melisma placement, re-syllabified to new words.\""
+      }
+    ],
+    "note": "Observation: melisma is concentrated in the final fifth of lines and the agent chose line ends often while preserving source melisma positions. Inference: fixed note counts plus end-placement habit/source positions contributed; the agent did not explicitly cite the SKILL example as the driver."
+  },
+  {
+    "hypothesis": "H7",
+    "verdict": "refuted",
+    "role": "absent",
+    "confidence": "medium",
+    "refutation_met": true,
+    "evidence": [
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H7",
+        "seq": null,
+        "quote": "review_py_calls=0; full_check_calls=0; review_run_by_agent=false; full_check_run_by_agent=false; post_join_review=[]"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 38",
+        "seq": 38,
+        "quote": "Need inspect work.abc for quality, range, etc. Let's read it."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 60",
+        "seq": 60,
+        "quote": "Only real bad is L8 pos 8 = 72 (C natural). Fix line 8 cadence."
+      }
+    ],
+    "note": "Observation: agent read the full assembled work.abc (seq 38 cat 9,151 chars; seq 48-49 again; seq 51 scanned all manifest lines) and fixed one out-of-scale note at line 8. Inference: narrow refutation condition is met, though no review.py/full check/--compare or broad section-level musical revision occurred."
+  },
+  {
+    "hypothesis": "H8",
+    "verdict": "confirmed",
+    "role": "cause",
+    "confidence": "high",
+    "refutation_met": false,
+    "evidence": [
+      {
+        "kind": "code",
+        "ref": "skill_snapshot/SKILL.md:50",
+        "seq": null,
+        "quote": "Ins صوت سكتات فقط; exporter writes full-bar rests only; no instrumental notes or chords; band/choir/instrument arrangement is outside this output"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H8",
+        "seq": null,
+        "quote": "score_ins bars=98, rest_bars=98, notes=0; refs_total=177, refs_with_ins_notes=0"
+      },
+      {
+        "kind": "artifact",
+        "ref": "outputs.zip:work/choices.json provenance",
+        "seq": null,
+        "quote": "rhythm guitar / electric oud / choir / symphonic-metal arrangement belongs to the style and is not written into the vocal line; Ins is rests only"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 67 final text",
+        "seq": 67,
+        "quote": "صوت `Ins` سكتات فقط، ولم تُكتب ترتيبات الآلات (قيثارة/عود/كورال) في خط الغناء."
+      }
+    ],
+    "note": "Observation: Ins is 98/98 rest bars, 0 notes, and 0/177 refs have Ins notes; agent treated instrument words as style. Inference: silent Ins is skill-level compliance, not agent failure; Ins melody/intro is a separate owner decision."
+  },
+  {
+    "hypothesis": "H9",
+    "verdict": "refuted",
+    "role": "absent",
+    "confidence": "medium",
+    "refutation_met": true,
+    "evidence": [
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H9",
+        "seq": null,
+        "quote": "section means: intro 59.25, verse3-4 59.94, chorus5-8 68.12, verse9-28 64.72, chorus29-32 67.93, verse33-42 65.74, outro 62.22; chorus_max=76 vs verse_max=73"
+      },
+      {
+        "kind": "artifact",
+        "ref": "analysis/artifact_metrics.json#H9",
+        "seq": null,
+        "quote": "declared_climax_line=27; global_max_midi=76 at lines [8,30]; climax_line_contains_global_max=false; declared_calm_line=44"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 15",
+        "seq": 15,
+        "quote": "Let's aim start_midi: verse 62-64, chorus 65-69, climax 69-72, intro 57-60, outro 55-60."
+      },
+      {
+        "kind": "session",
+        "ref": "msg 20",
+        "seq": 20,
+        "quote": "We should decide a consistent register plan:"
+      },
+      {
+        "kind": "session",
+        "ref": "msg 27",
+        "seq": 27,
+        "quote": "Maybe climactic line should be 27? In our design, the highest note is E5 at line 8/32; line 27 climax phrase is high B4 ending. We set --climax-line 27 per dramatic content, but line 32 may be highest. Fine, metadata."
+      }
+    ],
+    "note": "Observation: agent planned registers by section and the score follows that pattern; declared climax line 27 misses the global max at lines 8/30 by conscious narrative choice. Inference: refutation condition (consistent section-register reasoning) is met, though start_midi remains stored per line."
+  }
+]

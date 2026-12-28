@@ -1,6 +1,6 @@
 # Progress — v0.9.0 investigation (v0.8.0 sessions)
 
-- **Last item:** W4: isolated handoff packages built and tested (`reports/v080_handoff_A.zip`, `reports/v080_handoff_B.zip`, coordinator `reports/v080_handoff.zip`).
-- **Next item:** W5: isolated group investigations A and B on the other machine (external; subagents managed there), then return findings for W6 merge.
+- **Last item:** W5: isolated group investigations A and B completed on the other machine and returned findings copied untouched into `reports/v080_findings/group_A/` and `group_B/`.
+- **Next item:** W6: merge findings into `final_report.md`, `verdicts.json`, `v090_candidates.md`, `open_questions.md`, `README.md`.
 - **Suite:** `python3 -m unittest discover -s tests -p 'test_*.py'` = 38 tests OK.
-- **Open questions:** see `reports/v080_findings/hypotheses_v0.9.0.md`; v0.9.0 implementation waits for owner approval of merged verdicts.
+- **Open questions:** see `reports/v080_findings/open_questions.md`; v0.9.0 implementation waits for owner acceptance of merged verdicts.
