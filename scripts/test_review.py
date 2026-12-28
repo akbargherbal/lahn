@@ -136,6 +136,40 @@ class GateAndReviewTest(unittest.TestCase):
             self.assertTrue(all(isinstance(m.get('line'), int) and m['line'] >= 1
                                 for m in rep['copy_guard']['matches']))
 
+    def test_review_copy_guard_matches_vocal_in_dual_voice(self):
+        base = {
+            'title': 'dual review', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'chromatic', 'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 60},
+                 'melisma': {'positions': list(range(9, 21))}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 60},
+                 'melisma': {'positions': list(range(11, 18))}},
+            ],
+        }
+        dual = dict(base, instrument=[
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_004:001', 'start_midi': 62},
+        ])
+        vocal_text, _ = P.compile_plan(base, BANK)
+        dual_text, _ = P.compile_plan(dual, BANK)
+        with tempfile.TemporaryDirectory(prefix='review_dual_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            vocal_work = td / 'vocal.abc'
+            dual_work = td / 'dual.abc'
+            vocal_work.write_text(vocal_text, encoding='utf-8')
+            dual_work.write_text(dual_text, encoding='utf-8')
+            rep_vocal = RV.review(vocal_work)
+            rep_dual = RV.review(dual_work)
+            self.assertEqual(rep_dual['copy_guard']['matches'],
+                             rep_vocal['copy_guard']['matches'])
+            self.assertEqual(rep_dual['copy_guard']['scale_robust_matches'],
+                             rep_vocal['copy_guard']['scale_robust_matches'])
+            self.assertTrue(rep_dual['copy_guard']['matches'])
+
     def test_advisory_final_cadence_a_b_tonic_and_gate_isolation(self):
         cases = {
             'A_B2_in_D': ('B,,', 'D', 47, 2, False),

@@ -73,6 +73,33 @@ def _lines_to_abc(lines, title='fixture'):
 
 
 class CopyGuardTest(unittest.TestCase):
+    def test_dual_voice_reads_vocal_only_like_single_voice(self):
+        base = {
+            'title': 'dual guard', 'meter': '4/4', 'key': 'D',
+            'scale_map': 'chromatic', 'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 60},
+                 'melisma': {'positions': list(range(9, 21))}},
+                {'line': 2, 'section': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا',
+                 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 60},
+                 'melisma': {'positions': list(range(11, 18))}},
+            ],
+        }
+        dual = dict(base, instrument=[
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_004:001', 'start_midi': 62},
+        ])
+        vocal_text, _ = P.compile_plan(base, ROOT / 'bank')
+        dual_text, _ = P.compile_plan(dual, ROOT / 'bank')
+        rep_vocal = G.guard_text(vocal_text)
+        rep_dual = G.guard_text(dual_text)
+        self.assertEqual(rep_dual['n_lines_checked'], 2)
+        self.assertEqual(rep_dual['matches'], rep_vocal['matches'])
+        self.assertEqual(rep_dual['scale_robust_matches'], rep_vocal['scale_robust_matches'])
+        self.assertGreater(len(rep_vocal['matches']), 0)
+
     def test_exact_reference_lines_flagged(self):
         text = (ROOT / 'refs' / 'ref_001.abc').read_text(encoding='utf-8')
         rep = G.guard_text(text)

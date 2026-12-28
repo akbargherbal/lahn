@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -73,7 +74,10 @@ def _relative_scale_degrees(midis: list[int], key: str | None) -> tuple[int, ...
 
 
 def _line_signatures(text: str) -> list[dict]:
-    parsed = abclib.read_abc(text, strict=False)
+    # On dual-voice files (V: Vocal + V: Ins), read only the vocal voice so
+    # instrument events cannot shift lyric-group slices.
+    voice = 'Vocal' if re.search(r'(?m)^V:\s*Vocal\b', text) else None
+    parsed = abclib.read_abc(text, voice=voice, strict=False)
     events = parsed.get('events') or []
     groups = parsed.get('lyric_groups') or []
     key_events = parsed.get('key_events') or []
