@@ -1,7 +1,7 @@
 # Implementation Plan — v0.10.0 (working name): truthful provenance, post-write checks, and clear limits
 
 **Date:** 2026-12-28
-**Status:** approved
+**Status:** released
 **Base:** `main` at `6d2d17b`; version 0.9.0
 **Source:** `reports/v090_findings/final_report.md`, `reports/v090_findings/v100_candidates.md`, `reports/v090_findings/verdicts.json`, `reports/v090_findings/open_questions.md`, the independent group reports, and owner approval on 2026-12-28
 **One sentence:** Make the generated reports, worked example, and installed package tell the truth about what was compiled and what the tools can represent, with post-write advisories only and no new composing rules or gate changes.
@@ -271,16 +271,16 @@ W0 is baseline and branch. The last workstream releases and merges into `main`. 
 
 ## 8. Definition of done
 
-- [ ] W0: owner approved scope/version; branch `release/<version>`, baseline tag `pre-<version>`, plan/archive/`PROGRESS.md` pushed.
-- [ ] W1: generated provenance states only compiled operations; manual provenance stays allowed and flagged; A/B overclaim fixtures and control tests pass.
-- [ ] W2: scale-robust comparator catches A 27/38 and B 30/44 regression lines as advisory; false positives measured; existing `ok`/exit/`--fail-on-copy`/gate behavior unchanged; post-write only.
-- [ ] W3: 12-TET/semitone/YuE2 limit and conditional delivery-note sentence are documented; quarter-tone requests remain accepted; tests green.
-- [ ] W4: post-write review shows final pitch vs tonic and plan cadence context for B2/E4 fixtures; no gate or exit-code change.
-- [ ] W5: worked example compiles and matches all displayed metrics; no-phrase plan is labeled legacy or replaced by a real phrase line.
-- [ ] W6: fresh install ships `review.py` and checker doc, labels build-only files, runs smoke test, and has no missing referenced paths.
-- [ ] W7: `1–3` cap wording removed from retriever/generator/phrase cards; bank valid; retrieval ranking/features unchanged; migration verified.
-- [ ] W8: `reports/v010_validation.md` records deterministic replay, A/B evidence side by side, false-positive counts, and limits; full `tests` and `scripts` suites green; no raw sessions committed.
-- [ ] W9: all changed docs reread; version/changelog/decision rows/README/docs index updated; plan status released; `release/<version>` merged into `main`; `main` and release tag point at release commit and are pushed; `PROGRESS.md` current.
+- [x] W0: owner approved scope/version; branch `release/<version>`, baseline tag `pre-<version>`, plan/archive/`PROGRESS.md` pushed.
+- [x] W1: generated provenance states only compiled operations; manual provenance stays allowed and flagged; A/B overclaim fixtures and control tests pass.
+- [x] W2: scale-robust comparator catches A 27/38 and B 30/44 regression lines as advisory; false positives measured; existing `ok`/exit/`--fail-on-copy`/gate behavior unchanged; post-write only.
+- [x] W3: 12-TET/semitone/YuE2 limit and conditional delivery-note sentence are documented; quarter-tone requests remain accepted; tests green.
+- [x] W4: post-write review shows final pitch vs tonic and plan cadence context for B2/E4 fixtures; no gate or exit-code change.
+- [x] W5: worked example compiles and matches all displayed metrics; no-phrase plan is labeled legacy or replaced by a real phrase line.
+- [x] W6: fresh install ships `review.py` and checker doc, labels build-only files, runs smoke test, and has no missing referenced paths.
+- [x] W7: `1–3` cap wording removed from retriever/generator/phrase cards; bank valid; retrieval ranking/features unchanged; migration verified.
+- [x] W8: `reports/v010_validation.md` records deterministic replay, A/B evidence side by side, false-positive counts, and limits; full `tests` and `scripts` suites green; no raw sessions committed.
+- [x] W9: all changed docs reread; version/changelog/decision rows/README/docs index updated; plan status released; `release/<version>` merged into `main`; `main` and release tag point at release commit and are pushed; `PROGRESS.md` current.
 
 ## 9. Decision rows
 

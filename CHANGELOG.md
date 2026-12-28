@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.10.0 — 2026-12-28
+
+Truth and post-write checking from the v0.9.0 investigation (sessions A/B and the owner-approved plan). Generated reports, the worked example, and the installed package now state only what was compiled and what the tools can represent. The v0.6.0 checkpoint, thresholds, structural gate, export contract, manual choice, and post-write review separation remain unchanged; no new musical rules, gate changes, final-tonic gate, quarter-tone engine, beauty claims, or session-savings claims. The large bank-card text migration is intentional (W7); other bank fields, order, ids, features, and scores are unchanged.
+
+### Truthful provenance (W1)
+- `scripts/plan_compile.py`: `% provenance:` is written from compiled operations only; each line's `adaptation` (lyrics/segments, melisma, entry rest, scale map, register/transpose, explicit edits) is recorded in the manifest and summarized in provenance; motif/return/ending claims come only from compiled facts and `motif_returns`. Manual `provenance` stays allowed, is printed as `% provenance manual (unverified):`, and is flagged `manual_provenance_unverified`. No forced musical edits.
+- `scripts/verify_provenance.py`: preserves exit codes 0/1/2 and surfaces per-line `adaptation` and `manual_provenance_unverified`; docs and tests align.
+
+### Scale-robust copy advisory (W2)
+- `scripts/copy_guard.py`, `scripts/review.py`: adds a separate advisory `scale_robust_matches` list with `scale_robust_count` and thresholds `min_scale_notes: 10` / `scale_match_mode: scale_degree_plus_duration`. Existing exact/near `matches`, `ok`, exit codes 0/1/2, `--fail-on-copy`, and `check.py --gate` are unchanged; matches are post-write only. Sanitized A/B regression fixture plus 81 composed false-positive controls (0 matches).
+
+### Quarter-tone scope and conditional disclosure (W3)
+- `SKILL.md` and docs state the 12-TET/semitone/YuE2 limit and that the four `check.py` maqam scales are approximations, not quarter-tone support. A request with quarter-tone/microtonal wording adds one conditional delivery-note sentence and is never blocked; tests prove compile/export/gate still pass.
+
+### Advisory final-cadence note (W4)
+- `scripts/check.py`, `scripts/review.py`: `--compare` adds `final_cadence` (final pitch/pitch class vs key tonic, remains advisory); `review.py --plan` adds `cadence_context` showing whether the last line records a cadence choice. No gate, transposition, exit-code change, or inside-loop target.
+
+### Worked example truth (W5)
+- `docs/مثال-كامل.md`: embedded plan output matches `plan_compile`; the example is labeled legacy/no-phrase (`phrase_lines: 0`, `phrase_line_share: 0.0`) and `rest_share_estimate` is corrected to `0.1875`; a docs test extracts and compiles it.
+
+### Installed package boundary (W6)
+- `install.sh`: ships `scripts/review.py` and `docs/الفاحص-والعتبات.md`; `scripts/bank.py`, `scripts/intake.py`, `bank/phrases.jsonl`, and `bank/excerpts.jsonl` stay repository-only and are labeled as such in installed docs (`bank/README.md`, checker/retriever/philosophy docs). `review.py --work` can run with `--schema` and compiled-plan fixtures. Fresh-install smoke test scans installed references and runs `review.py` outside the repo.
+
+### Stale phrase-cap cleanup (W7)
+- Removes stale `1–3` phrase-cap text from `scripts/retrieve.py`, `scripts/bank.py`, and all 9,204 + 5,626 affected phrase cards in `bank/cards.jsonl`/`bank/cards_c.jsonl` (only the adaptation handle and embedded phrase comment changed; `usage_limit_per_score` remains compatibility metadata only). Retrieval candidate ids, scores, and order are unchanged; migration checksums/counts are in the validation report.
+
+### Validation and tests (W8)
+- `reports/v010_validation.md`: deterministic replay of saved v0.9.0 A/B plans (compiled music/export/gate preserved; provenance metadata changed as intended), A/B advisories side by side, false-positive counts, W3–W7 checks, migration checksums/ranking identity, and explicit limits (two sessions, no listening, no beauty/savings claim, delivery-note compliance not yet tested); no raw sessions or generated score artifacts committed.
+- `tests`: **48 OK**; `scripts`: **129 OK** (1 skipped); retrieve script: **71/71 + 25 CLI PASS**.
+
 ## v0.9.0 — 2026-12-28
 
 Evidence-backed fixes from the v0.8.0 investigation (H1/H2/H5 confirmed in both sessions; A-M1 cadence scale bug) plus the owner-requested local trace housekeeping. The v0.6.0 checkpoint, bank data, thresholds, gates, export contract, and manual choice remain unchanged; no mandatory refrain/motif, no numeric critique rules, no return-counting check.
