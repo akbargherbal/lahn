@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "generator": "scripts/instrument_bank.py",
+  "source": {
+    "pkl": "/content/lahn/data/177_abc_lyrics_dataset_enriched.pkl",
+    "shards": "/content/lahn/data/yt_abc",
+    "tier_c": {
+      "shard_files": 25,
+      "tracks_seen": 495,
+      "tracks_with_abc": 491,
+      "skipped_no_abc": 4,
+      "notes_ins_metadata_total": 127839,
+      "notes_definition": "source_notes counts sounding Ins notes after merging tied tokens; notes_ins_metadata_total is the shard metadata token count before tie merging"
+    }
+  },
+  "tier_a": {
+    "tracks_seen": 177,
+    "tracks_ok": 177,
+    "tracks_bad": [],
+    "source_notes": 28959,
+    "source_bars": 22610,
+    "candidates": 2589,
+    "rejections": {}
+  },
+  "tier_c": {
+    "tracks_seen": 491,
+    "tracks_ok": 490,
+    "tracks_bad": [],
+    "source_notes": 126159,
+    "source_bars": 75025,
+    "candidates": 6907,
+    "rejections": {
+      "no_ins_notes": 1
+    }
+  },
+  "dedupe": {
+    "unique_cards": 8837,
+    "duplicate_groups": 525,
+    "grouped_occurrences": 1184,
+    "deduped_away": 659
+  },
+  "cards": 8837,
+  "by_tier": {
+    "A": 2468,
+    "C": 6369
+  },
+  "by_role": {
+    "intro": 1924,
+    "answer": 3221,
+    "interlude": 2790,
+    "outro": 902
+  },
+  "by_tier_role": {
+    "A:intro": 243,
+    "A:answer": 1707,
+    "A:interlude": 419,
+    "A:outro": 99,
+    "C:interlude": 2371,
+    "C:answer": 1514,
+    "C:outro": 803,
+    "C:intro": 1681
+  },
+  "by_bars": {
+    "4": 3899,
+    "3": 2824,
+    "1": 850,
+    "2": 1264
+  },
+  "by_tier_bars": {
+    "A:4": 481,
+    "A:3": 474,
+    "A:1": 548,
+    "A:2": 965,
+    "C:4": 3418,
+    "C:3": 2350,
+    "C:2": 299,
+    "C:1": 302
+  },
+  "sample_ids": [
+    "ip:ref_001:001",
+    "ip:ref_001:014",
+    "ip:ref_001:023",
+    "ip:ref_001:004",
+    "ip:ref_001:007",
+    "ip:ref_002:001",
+    "ip:yt_-IqPTB_4SI0:001",
+    "ip:yt_-G3G_Ey3ypg:001",
+    "ip:yt_-G3G_Ey3ypg:007",
+    "ip:yt_-G3G_Ey3ypg:004",
+    "ip:yt_-VHdg12ndjM:007",
+    "ip:yt_-G3G_Ey3ypg:005"
+  ],
+  "validation": {
+    "all_cards_validated": true,
+    "rules": "abclib.read_abc(strict=True, require_lyrics=False); no chords; no w:; full bars; exact event comparison"
+  }
+}
