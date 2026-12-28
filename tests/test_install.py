@@ -38,6 +38,7 @@ FORBIDDEN = [
     'scripts/test_retrieve.py', 'scripts/test_check.py', 'scripts/phase4b_compose.py',
     'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
+    'scripts/lines_pilot.py', 'scripts/test_lines_pilot.py',
     'scripts/test_yue2.py', 'scripts/test_plan_compile.py', 'scripts/test_verify_provenance.py',
     'scripts/test_plan_worksheet.py', 'scripts/test_plan_scaffold.py',
     'docs/data-tiers.md', 'docs/data-inventory.md',
@@ -148,7 +149,8 @@ class InstallTests(unittest.TestCase):
                     'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl',
                     'bank/instrument_phrases.jsonl', 'bank/instrument_bank_report.json',
                     'scripts/instrument_bank.py', 'scripts/test_instrument_bank.py',
-                    'refs/excerpts.jsonl', 'scripts/bank.py', 'scripts/intake.py'):
+                    'refs/excerpts.jsonl', 'scripts/bank.py', 'scripts/intake.py',
+                    'scripts/lines_pilot.py'):
             self.assertNotIn(rel, listed)
         self.assertFalse((BASE / '.opencode' / 'skills' / SKILL_ID).exists())
 

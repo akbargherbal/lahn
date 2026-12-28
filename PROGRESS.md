@@ -1,7 +1,7 @@
 # Progress — v0.12.0 implementation
 
-- **Last item:** W0: baseline, approved v0.12 plan, branch `release/v0.12.0`.
-- **Next item:** W1: remove `scripts/lines_pilot.py` from skill and repository.
-- **Suite:** `tests` 50 OK; `scripts` 150 OK (1 skipped) at v0.11.0 record; rerun at W0.
-- **Open questions:** none blocking; plan `docs/PLAN-v0.12.0.md` approved by owner on 2026-12-28.
+- **Last item:** W1: removed `scripts/lines_pilot.py` and its test from skill and repository.
+- **Next item:** W2: repair `refs/README.md`, stale doc status lines, and clarify 1-based melisma positions.
+- **Suite:** `tests/test_install.py` 10 OK; `tests` 50 OK baseline; `scripts` 150 OK (1 skipped) at v0.11.0 record.
+- **Open questions:** none blocking.
 - **Plan:** `docs/PLAN-v0.12.0.md`.
