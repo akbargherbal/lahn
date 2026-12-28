@@ -1,6 +1,6 @@
-# Progress — v0.8.0
+# Progress — v0.9.0 investigation (v0.8.0 sessions)
 
-- **Last item:** W7: release v0.8.0 — changelog, decisions, docs index/README status, SKILL version 0.8.0, plan archived as released.
-- **Next item:** owner trial on another VM with updated checklist; evaluate C7–C9 only if evidence repeats; keep v0.6.0 checkpoint.
-- **Suite:** `tests` 30 OK; `scripts` 114 OK; retrieve script 71/71 + 25 CLI PASS; replay in `reports/v080_validation.md`.
-- **Open questions:** C7–C9 deferred (`single`), no session token/time claim before the trial.
+- **Last item:** W0: baseline branch, approved investigation plan committed.
+- **Next item:** W1: freeze inputs, version check, expected path, and hypothesis test matrix.
+- **Suite:** `python3 -m unittest discover -s tests -p 'test_*.py'` = 30 tests OK.
+- **Open questions:** versions/snapshot match to confirm in W1; v0.9.0 implementation waits for owner approval of the merged hypothesis verdicts.
