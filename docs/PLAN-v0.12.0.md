@@ -1,9 +1,10 @@
 # Implementation Plan — v0.12.0: remove skill rot and fix the v0.11 truth defects
 
 **Date:** 2026-12-28
-**Status:** draft
+**Status:** approved
 **Base:** `main` at `2a8beee`; version 0.11.0
 **Source:** `reports/v011_skill_audit.md`, `reports/v011_findings/final_report.md`, `reports/v011_findings/v012_candidates.md`, and the owner request on 2026-12-28
+> **Approved by the owner on 2026-12-28** to implement and push. The file name and tag use `v0.12.0` as the working name.
 **One sentence:** Remove dead/rotten installed content and fix the two truthful-tool defects found by v0.11 monitoring (`copy_guard` on two-voice files and the worksheet `scale_map` header), without adding any composing rule or changing the v0.6.0 checkpoint behavior.
 
 ## 0. In plain words
