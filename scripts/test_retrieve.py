@@ -870,6 +870,76 @@ def main(argv=None) -> int:
     add('cli_all', all(t['pass'] for t in cli_tests), n=len(cli_tests))
 
     # ------------------------------------------------------------------
+    # 8) بطاقات الآلة (instrument_phrase) — تحميل عند الطلب واسترجاع اختياري
+    # ------------------------------------------------------------------
+    fresh = R.Bank(bank_dir, thresholds_doc=T, split='all')
+    lib_fresh = R.Librarian(fresh)
+    r_vocal = lib_fresh.retrieve(BASE_QUERIES['phrase'])
+    add('instrument_not_loaded_for_vocal_default',
+        fresh._instrument_loaded is False and 'instrument_phrase' not in fresh.by_type,
+        loaded=fresh._instrument_loaded, types=list(fresh.by_type.keys()))
+    r_inst = lib_fresh.retrieve({'type': 'instrument', 'role': 'intro', 'tiers': 'A', 'top': 4})
+    g_inst = (r_inst.get('groups') or [{}])[0]
+    cs_inst = g_inst.get('candidates') or []
+    add('instrument_lazy_loaded_on_request',
+        fresh._instrument_loaded is True
+        and len(fresh.by_type.get('instrument_phrase', [])) > 0
+        and r_inst.get('status') == 'ok'
+        and g_inst.get('unit_type') == 'instrument_phrase'
+        and 3 <= len(cs_inst) <= 4,
+        n=len(cs_inst), n_eligible=g_inst.get('n_eligible'),
+        types=list(fresh.by_type.keys()))
+    add('instrument_cards_schema_and_role_tier',
+        bool(cs_inst)
+        and all(all(k in c for k in REQUIRED_CARD_KEYS) for c in cs_inst)
+        and all(c['tier'] == 'A' and c['features'].get('role') == 'intro' for c in cs_inst)
+        and all(c['why'] and c['adjust'] and c['adaptation_handles'] for c in cs_inst)
+        and all('w:' not in (c.get('excerpt') or '') and '"' not in (c.get('excerpt') or '')
+                for c in cs_inst),
+        ids=[c['id'] for c in cs_inst])
+    r_inst_c = lib_fresh.retrieve({'type': 'instrument', 'role': 'outro', 'tiers': 'C', 'top': 3})
+    cs_inst_c = (r_inst_c.get('groups') or [{}])[0].get('candidates') or []
+    add('instrument_tiers_c_filter',
+        bool(cs_inst_c) and all(str(c['tier']).upper() == 'C' for c in cs_inst_c),
+        ids=[c['id'] for c in cs_inst_c])
+    r_inst_len = lib_fresh.retrieve({'type': 'instrument', 'role': 'interlude', 'n_bars': 2,
+                                 'max_bars': 2, 'top': 3})
+    cs_inst_len = (r_inst_len.get('groups') or [{}])[0].get('candidates') or []
+    add('instrument_n_bars_filter',
+        bool(cs_inst_len) and all(c['features'].get('n_bars') == 2 for c in cs_inst_len),
+        ids=[c['id'] for c in cs_inst_len])
+    r_inst_feat = lib_fresh.retrieve({'type': 'instrument', 'role': 'intro', 'key': 'Cm',
+                                  'register': 'mid', 'energy': 0.5, 'tiers': 'A'})
+    add('instrument_optional_feature_fields',
+        r_inst_feat.get('status') == 'ok'
+        and (r_inst_feat.get('groups') or [{}])[0].get('unit_type') == 'instrument_phrase',
+        q=(r_inst_feat.get('query') or {}))
+    brief_inst = R.brief_report(r_inst)
+    b_cards = [c for g in brief_inst.get('groups') or [] for c in g.get('candidates') or []]
+    add('instrument_brief_preview_and_summary',
+        bool(b_cards) and all(c.get('preview') and c.get('summary', {}).get('role') == 'intro'
+                              for c in b_cards),
+        preview=(b_cards[0].get('preview') if b_cards else None))
+    bad_role_rc, bad_role_j, _, _ = _run_cli(
+        ['--need', '{"type":"instrument","role":"banana"}', '--compact'])
+    bad_tier_rc, bad_tier_j, _, _ = _run_cli(
+        ['--need', '{"type":"instrument","role":"intro","tiers":"B"}', '--compact'])
+    ok_inst_rc, ok_inst_j, _, _ = _run_cli(
+        ['--need', '{"type":"instrument","role":"intro","top":3}', '--brief', '--compact'])
+    add('instrument_cli_valid_and_errors',
+        bad_role_rc == 2 and (bad_role_j or {}).get('error', {}).get('code') == 'invalid_need'
+        and bad_tier_rc == 2 and (bad_tier_j or {}).get('error', {}).get('code') == 'invalid_need'
+        and ok_inst_rc == 0 and (ok_inst_j or {}).get('status') == 'ok'
+        and (ok_inst_j or {}).get('groups', [{}])[0].get('unit_type') == 'instrument_phrase',
+        bad_role_rc=bad_role_rc, bad_tier_rc=bad_tier_rc, ok_rc=ok_inst_rc)
+    # الرد الغنائي في البنك الجديد لا يتغير بعد تحميل بطاقات الآلة (عدا ملاحظة عدد المراجع)
+    r_vocal2 = lib_fresh.retrieve(BASE_QUERIES['phrase'])
+    add('instrument_does_not_change_vocal_response',
+        json.dumps(_strip_notes(r_vocal), ensure_ascii=False, sort_keys=True)
+        == json.dumps(_strip_notes(r_vocal2), ensure_ascii=False, sort_keys=True),
+        n1=r_vocal.get('n_candidates'), n2=r_vocal2.get('n_candidates'))
+
+    # ------------------------------------------------------------------
     # التقرير
     # ------------------------------------------------------------------
     cats = Counter()

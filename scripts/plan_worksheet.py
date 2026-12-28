@@ -539,6 +539,22 @@ def _summary_report(rep: dict) -> dict:
     header = rep.get('header') or {}
     if 'design_order' in header:
         out['design_order'] = header.get('design_order')
+    inst = rep.get('instrument')
+    if isinstance(inst, dict):
+        groups = []
+        for g in inst.get('groups') or []:
+            cands = g.get('candidates') or []
+            groups.append({
+                'role': g.get('role'),
+                'n': len(cands),
+                'candidate_ids': [c.get('id') for c in cands],
+            })
+        out['instrument'] = {
+            'roles': inst.get('roles') or [],
+            'n_candidates': inst.get('n_candidates', 0),
+            'groups': groups,
+            'notes': inst.get('notes') or [],
+        }
     return out
 
 
@@ -691,6 +707,24 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     out.append(_choice_candidate_line(kind, row, bank, preview_limit))
                 if rest:
                     out.append('   + ' + ','.join(str(r.get('id')) for r in rest))
+        inst = rep.get('instrument')
+        if isinstance(inst, dict):
+            out.append(
+                f"# instrument (opt-in) roles={_fmt_value(inst.get('roles'))} "
+                f"n={_fmt_value(inst.get('n_candidates'))}"
+            )
+            out.append('# I<role> count; fields: id tier bars meter key n range shape entry score')
+            for g in inst.get('groups') or []:
+                cands = g.get('candidates') or []
+                out.append(f"I {_fmt_value(g.get('role'))} {len(cands)}")
+                for row in cands:
+                    out.append(
+                        f"    - {_fmt_value(row.get('id'))} {_fmt_value(row.get('tier'))} "
+                        f"bars={_fmt_value(row.get('n_bars'))} {_fmt_value(row.get('meter'))} "
+                        f"key={_fmt_value(row.get('key'))} n={_fmt_value(row.get('n_notes'))} "
+                        f"rg={_fmt_value(row.get('range_semitones'))} sh={_fmt_value(row.get('shape'))} "
+                        f"en={_fmt_value(row.get('entry'))} sc={_fmt_value(row.get('score'))}"
+                    )
         return '\n'.join(out) + '\n'
 
     for limit in _CHOICE_PREVIEW_LIMITS:
@@ -698,6 +732,96 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
         if len(text) <= max_chars:
             return text
     return build(0)
+
+
+def _parse_instrument_roles(spec) -> list[str]:
+    if spec is None:
+        return []
+    text = str(spec).strip()
+    if not text:
+        raise WorksheetError('--instrument يتطلب أدوارًا: intro/interlude/outro/answer')
+    out: list[str] = []
+    for part in text.split(','):
+        tok = part.strip()
+        if not tok:
+            continue
+        role = R.norm_instrument_role(tok)
+        if role is None:
+            raise WorksheetError(
+                f'دور آلة غير معروف: {tok!r}. الأدوار: {", ".join(R.INSTRUMENT_ROLES)}')
+        if role not in out:
+            out.append(role)
+    if not out:
+        raise WorksheetError('--instrument يتطلب أدوارًا: intro/interlude/outro/answer')
+    return out
+
+
+def _instrument_row(c: dict) -> dict:
+    feat = c.get('features') or {}
+    excerpt = ' '.join(str(c.get('excerpt') or '').split())
+    preview = excerpt[:180] + ('...' if len(excerpt) > 180 else '')
+    return {
+        'id': c.get('id'),
+        'type': c.get('unit_type'),
+        'tier': c.get('tier'),
+        'role': feat.get('role'),
+        'n_bars': feat.get('n_bars'),
+        'meter': feat.get('meter'),
+        'key': feat.get('key'),
+        'bpm': feat.get('bpm'),
+        'n_notes': feat.get('n_notes'),
+        'start_midi': feat.get('start_midi'),
+        'end_midi': feat.get('end_midi'),
+        'min_midi': feat.get('min_midi'),
+        'max_midi': feat.get('max_midi'),
+        'mean_midi': feat.get('mean_midi'),
+        'range_semitones': feat.get('range_semitones'),
+        'shape': feat.get('shape'),
+        'entry': feat.get('entry'),
+        'rest_share': feat.get('rest_share'),
+        'energy': feat.get('energy'),
+        'score': c.get('score'),
+        'fit_score': c.get('fit_score'),
+        'why': _short_why(c),
+        'adjust': list(c.get('adjust') or [])[:2],
+        'adaptation_handles': list(c.get('adaptation_handles') or [])[:3],
+        'excerpt_preview': preview,
+    }
+
+
+def _instrument_section(bank: R.Bank, roles: list[str], top_override=None,
+                        tiers=None, used=None) -> dict:
+    """قسم خيارات الآلة الاختياري (لا يختار بطاقة)."""
+    lib = R.Librarian(bank)
+    groups = []
+    total = 0
+    for role in roles:
+        need = {'type': 'instrument', 'role': role}
+        if tiers:
+            need['tiers'] = tiers
+        if used:
+            need['used'] = list(used)
+        try:
+            resp = lib.retrieve(need, top_override=top_override)
+        except R.NeedError as exc:
+            raise WorksheetError(str(exc)) from exc
+        g = (resp.get('groups') or [{}])[0]
+        rows = [_instrument_row(c) for c in (g.get('candidates') or [])]
+        entry = {'role': role, 'n_candidates': len(rows), 'candidates': rows}
+        if g.get('note'):
+            entry['note'] = g['note']
+        groups.append(entry)
+        total += len(rows)
+    return {
+        'roles': list(roles),
+        'n_candidates': total,
+        'groups': groups,
+        'notes': [
+            'هذا القسم خيارات آلة اختيارية فقط؛ الورقة لا تختار بطاقة ولا موضعًا.',
+            'الآلة خط أحادي بين الأسطر (مقدمة/فاصل/خاتمة/ردّ)؛ لا مصاحبة متزامنة ولا كوردات ولا إلزام.',
+            'استعمل بطاقة كاملة، وإن لم تحتج الآلة فالسكتات الكاملة خيار صحيح.',
+        ],
+    }
 
 
 def _parse_lines_spec(spec: str) -> list[int]:
@@ -741,7 +865,8 @@ def _line_number_of(ldoc, idx: int) -> int:
 
 def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
                   independent: bool = False, brief_info: dict | None = None,
-                  lines_filter: list[int] | None = None) -> dict:
+                  lines_filter: list[int] | None = None,
+                  instrument_roles: list[str] | None = None) -> dict:
     if not isinstance(doc, dict):
         raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
     meter = str(doc.get('meter') or '4/4').replace(' ', '')
@@ -929,7 +1054,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             ],
         })
 
-    return {
+    rep = {
         'version': VERSION,
         'tool': 'scripts/plan_worksheet.py',
         'status': 'ok',
@@ -946,6 +1071,11 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'n_lines': len(out_lines),
         'lines': out_lines,
     }
+    if instrument_roles:
+        rep['instrument'] = _instrument_section(
+            bank, list(instrument_roles), top_override=top_override,
+            tiers=doc.get('tiers'), used=header_used)
+    return rep
 
 
 def _read_input(path: str) -> dict:
@@ -967,14 +1097,16 @@ SCHEMA = {
     'description': 'Read-only line options worksheet; chooses no card, pitch, or melisma.',
     'cli_flags': ['--input', '--blueprint-brief', '--motif-brief', '--allow-missing-briefs',
                   '--lines', '--summary', '--brief', '--out', '--compact', '--top', '--tiers',
-                  '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema'],
+                  '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema',
+                  '--instrument'],
     'input_header_keys': ['meter', 'key', 'bpm', 'min_midi', 'max_midi', 'exact_len',
                           'used', 'tiers', 'default_section', 'briefs'],
     'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
                         'target_last_midi', 'melisma', 'melisma_count', 'used', 'top',
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
     'briefs_keys': ['blueprint', 'motif'],
-    'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary'],
+    'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary',
+                        'instrument'],
     'briefs_optional': True,
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence', 'phrase'],
@@ -1025,6 +1157,9 @@ def main(argv=None) -> int:
                          'يحمل حقول الاختيار، و--out يكتب الورقة الكاملة')
     ap.add_argument('--lines', default=None,
                     help='فلتر أرقام الأسطر المطلوبة مثل 5,9 أو 5-9 لإعادة جزئية')
+    ap.add_argument('--instrument', default=None,
+                    help='أدوار الآلة الاختيارية المطلوبة (قائمة بفواصل: intro,interlude,outro,answer)؛ '
+                         'يضيف قسم instrument منفصلًا للخيارات فقط')
     ap.add_argument('--schema', action='store_true', help='اطبع مخططًا مختصرًا للمدخلات والخيارات')
     args = ap.parse_args(argv)
 
@@ -1082,10 +1217,13 @@ def main(argv=None) -> int:
         tdoc = R.load_thresholds(args.thresholds)
         if tdoc is None:
             raise OSError(f'thresholds غير متاح: {args.thresholds}')
+        instrument_roles = (_parse_instrument_roles(args.instrument)
+                            if args.instrument is not None else None)
         bank = R.Bank(args.bank, thresholds_doc=tdoc, split='all')
         rep = run_worksheet(doc, bank, top_override=top_override,
                             independent=args.independent, brief_info=brief_info,
-                            lines_filter=lines_filter)
+                            lines_filter=lines_filter,
+                            instrument_roles=instrument_roles)
         full_rep = rep
         if args.brief and not args.summary:
             rep = _brief_report(rep)

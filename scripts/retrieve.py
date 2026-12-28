@@ -65,7 +65,7 @@ ROOT = HERE.parent
 import tool_trace  # noqa: E402
 VERSION = 1
 
-UNIT_TYPES = ('blueprint', 'rhythm_template', 'contour', 'phrase', 'motif', 'cadence', 'melisma', 'breath')
+UNIT_TYPES = ('blueprint', 'rhythm_template', 'contour', 'phrase', 'motif', 'cadence', 'melisma', 'breath', 'instrument_phrase')
 TOP_MIN, TOP_MAX, TOP_DEFAULT = 3, 5, 4
 POOL_TOP_MIN, POOL_TOP_MAX = 6, 12
 PHRASE_LIMIT_PER_SCORE = None  # v0.6.0: phrase cards are the main unit; no per-score cap
@@ -80,6 +80,7 @@ ALLOWED_TIERS = {
     'cadence': {'A', 'B', 'C'},
     'melisma': {'A', 'B', 'C'},
     'breath': {'A', 'B'},
+    'instrument_phrase': {'A', 'C'},
 }
 
 # احتياطي فقط إن لم يوجد thresholds.json؛ القيم الرسمية من الملف.
@@ -105,6 +106,9 @@ TYPE_ALIASES = {
     'cadence': 'cadence', 'قفلة': 'cadence', 'قفله': 'cadence',
     'melisma': 'melisma', 'مليسما': 'melisma', 'زخرفة': 'melisma', 'مليسما_غنائية': 'melisma',
     'breath': 'breath', 'نفس': 'breath', 'نَفَس': 'breath', 'تنفس': 'breath', 'فجوة': 'breath',
+    'instrument': 'instrument', 'instrument_phrase': 'instrument', 'instrumental': 'instrument',
+    'آلة': 'instrument', 'الة': 'instrument', 'خط_آلة': 'instrument', 'جملة_آلية': 'instrument',
+    'موسيقى': 'instrument', 'instrument_phrase_card': 'instrument',
     'repair': 'repair', 'إصلاح': 'repair', 'اصلاح': 'repair', 'fix': 'repair',
     'batch': 'batch', 'دفعة': 'batch', 'batch_lines': 'batch',
 }
@@ -137,6 +141,39 @@ ROLE_FAMILIES = {
     'bridge': {'bridge', 'build', 'verse', 'interlude'},
     'interlude': {'interlude', 'calm', 'opening', 'bridge'},
 }
+
+INSTRUMENT_ROLES = ('intro', 'interlude', 'outro', 'answer')
+INSTRUMENT_ROLE_ALIASES = {
+    'intro': 'intro', 'opening': 'intro', 'مقدمة': 'intro', 'مدخل': 'intro', 'افتتاحية': 'intro',
+    'interlude': 'interlude', 'فاصل': 'interlude', 'فاصلة': 'interlude', 'جسر': 'interlude',
+    'outro': 'outro', 'closing': 'outro', 'خاتمة': 'outro', 'نهاية': 'outro', 'ختام': 'outro',
+    'answer': 'answer', 'fill': 'answer', 'رد': 'answer', 'ردّ': 'answer', 'جواب': 'answer',
+    'رد_قصير': 'answer', 'ملء': 'answer',
+}
+INSTRUMENT_ROLE_AR = {'intro': 'مقدمة', 'interlude': 'فاصل', 'outro': 'خاتمة', 'answer': 'ردّ'}
+
+
+def norm_instrument_role(value):
+    if value is None:
+        return None
+    s = str(value).strip().lower().replace(' ', '_').replace('-', '_')
+    if s in INSTRUMENT_ROLE_ALIASES:
+        return INSTRUMENT_ROLE_ALIASES[s]
+    s2 = s.replace('ال', '', 1) if s.startswith('ال') else s
+    return INSTRUMENT_ROLE_ALIASES.get(s2)
+
+
+def norm_register(value):
+    if value is None:
+        return None
+    s = str(value).strip().lower().replace(' ', '_').replace('-', '_')
+    aliases = {
+        'low': 'low', 'bass': 'low', 'منخفض': 'low', 'منخفضة': 'low', 'قرار': 'low',
+        'mid': 'mid', 'middle': 'mid', 'medium': 'mid', 'متوسط': 'mid', 'متوسطة': 'mid', 'وسط': 'mid',
+        'high': 'high', 'treble': 'high', 'مرتفع': 'high', 'مرتفعة': 'high', 'جواب': 'high',
+    }
+    return aliases.get(s)
+
 
 SHAPE_ALIASES = {
     'arch': 'arch', 'قوس': 'arch', 'صعود_وهبوط': 'arch', 'up_then_down': 'arch',
@@ -231,6 +268,10 @@ FEATURE_KEYS = {
                 'net_contour', 'shape', 'example_syllables', 'example_roles'],
     'breath': ['category', 'next_entry', 'count', 'n_refs', 'gap_beats_median', 'gap_beats_q25',
                'gap_beats_q75', 'gap_beats_min', 'gap_beats_max'],
+    'instrument_phrase': ['role', 'n_bars', 'meter', 'key', 'bpm', 'n_notes', 'start_midi',
+                          'end_midi', 'min_midi', 'max_midi', 'mean_midi', 'range_semitones',
+                          'net_contour', 'shape', 'rest_share', 'entry', 'entry_offset_ticks',
+                          'energy', 'tier'],
 }
 
 
@@ -383,7 +424,7 @@ def _norm_need_type(v):
     s2 = s.replace('ال', '', 1) if s.startswith('ال') else s
     if s2 in TYPE_ALIASES:
         return TYPE_ALIASES[s2]
-    raise NeedError(f'نوع طلب غير معروف: {v!r}. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair/batch')
+    raise NeedError(f'نوع طلب غير معروف: {v!r}. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/instrument/repair/batch')
 
 
 def _norm_used(need) -> list[str]:
@@ -692,12 +733,15 @@ class Bank:
         self.blueprint_sections: dict[str, list[dict]] = {}
         self.tier_counts: Counter = Counter()
         self._pattern_cache: dict[str, str] = {}
+        self._instrument_loaded = False
+        self._allowed_refs = None
 
         allowed_refs = None
         if split == 'build':
             if not self.thresholds_doc or 'split' not in self.thresholds_doc:
                 raise NeedError("split=build يحتاج thresholds.json كاملًا لمعرفة مجموعة البناء.")
             allowed_refs = set(self.thresholds_doc['split']['build_refs'])
+        self._allowed_refs = allowed_refs
 
         bp_file = self.bank_dir / 'blueprints.jsonl'
         cards_file = self.bank_dir / 'cards.jsonl'
@@ -799,6 +843,31 @@ class Bank:
             except Exception:  # noqa: BLE001 - cache is optional
                 pass
 
+    def ensure_instrument_cards(self) -> None:
+        """تحميل بطاقات الآلة عند الطلب فقط (ملف اختياري في البنك)."""
+        if self._instrument_loaded:
+            return
+        self._instrument_loaded = True
+        path = self.bank_dir / 'instrument_cards.jsonl'
+        if not path.exists():
+            return
+        with path.open(encoding='utf-8') as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                c = json.loads(line)
+                if c.get('unit_type') != 'instrument_phrase':
+                    continue
+                tier = str(c.get('tier', 'A')).upper()
+                if self._allowed_refs is not None and tier != 'C' \
+                        and c.get('ref') not in self._allowed_refs:
+                    continue
+                if c.get('id') in self.by_id:
+                    continue
+                self.by_id[c['id']] = c
+                self.by_type['instrument_phrase'].append(c)
+                self.tier_counts[tier] += 1
+
     def pattern_for(self, card: dict) -> str:
         """نمط طويل/قصير تقريبي من نص البطاقة (كاش لكل بطاقة)."""
         cid = card.get('id')
@@ -859,7 +928,17 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
     n['_top_clamped'] = clamped
     n['_top_orig'] = top_override if top_override is not None else n.get('top')
 
-    n['role'] = _norm_role(n.get('role'))
+    raw_role = n.get('role')
+    if n['type'] == 'instrument':
+        if raw_role is not None and str(raw_role).strip():
+            r = norm_instrument_role(raw_role)
+            if r is None:
+                raise NeedError(f"دور الآلة غير معروف: {raw_role!r}. الأدوار: intro/interlude/outro/answer")
+            n['role'] = r
+        else:
+            n['role'] = None
+    else:
+        n['role'] = _norm_role(raw_role)
     n['end_role'] = _norm_role(n.get('end_role'))
     n['shape'] = _norm_shape(n.get('shape') or n.get('direction') or n.get('contour_shape'))
     n['entry'] = _norm_entry(n.get('entry'))
@@ -949,6 +1028,35 @@ def normalize_need(need: dict, top_override=None, top_max=TOP_MAX) -> dict:
             raise NeedError('exact_len مع rhythm_template يحتاج line_notes (عدد نوتات الشطر).')
         if n['type'] == 'contour' and n.get('n_notes') is None:
             raise NeedError('exact_len مع contour يحتاج n_notes.')
+    if n['type'] == 'instrument':
+        for k in ('n_bars', 'max_bars'):
+            if n.get(k) is not None:
+                v = _int(n.get(k))
+                if v is None or v < 1 or v > 4:
+                    raise NeedError(f'{k} لطلب instrument يجب أن يكون عددًا صحيحًا بين 1 و4.')
+                n[k] = v
+        if n.get('n_bars') is not None and n.get('max_bars') is not None \
+                and n['n_bars'] > n['max_bars']:
+            raise NeedError('n_bars يجب أن يكون <= max_bars.')
+        if n.get('key') is not None:
+            k = str(n.get('key')).strip()
+            if k:
+                n['key'] = k
+            else:
+                n.pop('key', None)
+        if n.get('register') is not None:
+            reg = norm_register(n.get('register'))
+            if reg is None:
+                raise NeedError(f"register غير معروف: {n.get('register')!r}. استخدم low/mid/high.")
+            n['register'] = reg
+        if n.get('meter') is not None:
+            m = str(n.get('meter')).strip().replace(' ', '')
+            if m:
+                n['meter'] = m
+            else:
+                n.pop('meter', None)
+        if n.get('tiers') and any(t not in ('A', 'C') for t in n['tiers']):
+            raise NeedError('tiers لطلب instrument يجب أن تكون A أو C فقط.')
     # warnings للإصلاح
     if n['type'] == 'repair':
         raw = n.get('warnings')
@@ -1101,6 +1209,63 @@ class Scorer:
         else:
             adj.append("أعد ترتيب النوتات/السكتات داخل القالب، وأضف أو أزل ربطًا حسب موضع الشطر.")
         return acc.score(), acc.why(), adj[:4], tuple(tmpl)
+
+    # ---- جملة آلية ----
+    def instrument_phrase(self, c, need):
+        f = c.get('features') or {}
+        acc = _Acc()
+        adj = []
+        # مرجع ثابت بلا ترتيب جمالي خفي: كل بطاقة كاملة تبدأ بنفس الوزن قليلًا
+        acc.add(0.05, 1.0, 'جملة آلية كاملة المازورات من البنك', 'جملة آلية كاملة')
+        role = need.get('role')
+        if role:
+            a = f.get('role')
+            sim = 1.0 if a == role else 0.10
+            acc.add(0.34, sim,
+                    f"الدور {INSTRUMENT_ROLE_AR.get(a, a)} مطابق للمطلوب {INSTRUMENT_ROLE_AR.get(role, role)}",
+                    f"الدور {INSTRUMENT_ROLE_AR.get(a, a)} والمطلوب {INSTRUMENT_ROLE_AR.get(role, role)}")
+            if sim < 0.7:
+                adj.append(f"اختر جملة بدور {INSTRUMENT_ROLE_AR.get(role, role)} أو أعد توظيف الجملة في موضع آخر.")
+        if need.get('key'):
+            want = str(need['key']).strip().lower()
+            have = str(f.get('key') or '').strip().lower()
+            sim = 1.0 if have == want else (0.45 if have.rstrip('m') == want.rstrip('m') else 0.15)
+            acc.add(0.22, sim, f'المفتاح {f.get("key")} مطابق', f'المفتاح {f.get("key")} والمطلوب {need["key"]}')
+            if sim < 0.7:
+                adj.append(f"بدّل مفتاح الجملة من {f.get('key')} إلى ~{need['key']} مع حفظ المازورات والمدد.")
+        if need.get('meter'):
+            want = str(need['meter'])
+            have = str(f.get('meter') or '')
+            sim = 1.0 if have == want else 0.2
+            acc.add(0.16, sim, f'الوزن {have} مطابق', f'الوزن {have} والمطلوب {want}')
+            if sim < 0.7:
+                adj.append(f'أعد تقسيم الجملة من وزن {have} إلى {want} أو اختر وزنًا مطابقًا.')
+        if need.get('register'):
+            reg = need['register']
+            mean = _num(f.get('mean_midi'))
+            if mean is not None:
+                if reg == 'low':
+                    sim = _clamp01((72.0 - mean) / 12.0)
+                elif reg == 'mid':
+                    sim = _clamp01(1.0 - abs(mean - 64.0) / 12.0)
+                else:
+                    sim = _clamp01((mean - 60.0) / 12.0)
+                acc.add(0.14, sim,
+                        f"الطبقة {int(round(mean))} MIDI تناسب نطاق {reg}",
+                        f"متوسط الطبقة {int(round(mean))} MIDI والمطلوب نطاق {reg}")
+                if sim < 0.62:
+                    adj.append('انقل الجملة أوكتافًا/طبقة لتناسب النطاق المطلوب.')
+        if need.get('energy') is not None:
+            a = _num(f.get('energy'))
+            sim = _abssim(a, need['energy'], 0.35)
+            acc.add(0.12, sim, f"الطاقة {a:.2f} قريبة من {need['energy']:.2f}",
+                    f"الطاقة {a:.2f} والمطلوب {need['energy']:.2f}")
+            if sim < 0.62:
+                adj.append(f'ارفع/اخفض طبقة الجملة لتقترب من الطاقة ~{need["energy"]:.2f}.')
+        if not adj:
+            adj.append('استعمل الجملة وحدةً كاملة في موضع بين الأسطر (مقدمة/فاصل/خاتمة/ردّ) وكيّف طبقتها إن لزم.')
+        div_key = (f.get('role'), f.get('n_bars'), f.get('key'), f.get('shape'))
+        return acc.score(), acc.why(), adj[:4], div_key
 
     # ---- كنتور سطر ----
     def contour(self, c, need):
@@ -1701,6 +1866,11 @@ class Librarian:
             return False
         if unit_type == 'breath' and need.get('positive_gap_only') and _norm_category(f.get('category')) == 'legato':
             return False
+        if unit_type == 'instrument_phrase':
+            if need.get('n_bars') is not None and _int(f.get('n_bars')) != need['n_bars']:
+                return False
+            if need.get('max_bars') is not None and (_int(f.get('n_bars')) or 0) > need['max_bars']:
+                return False
         return True
 
     def _score_card(self, c, unit_type, need):
@@ -1834,6 +2004,8 @@ class Librarian:
         return selected
 
     def group(self, unit_type: str, need: dict, top: int, used_info: dict, query_index: int = 0) -> dict:
+        if unit_type == 'instrument_phrase':
+            self.bank.ensure_instrument_cards()
         used_ids = used_info.get('card_ids') or {x.get('id') for x in used_info['cards']}
         group = {
             'unit_type': unit_type,
@@ -1963,7 +2135,7 @@ class Librarian:
         why = list(p['_why'])[:4]
         # أضف المصدر/الطبقة في سبب واحد قصير إن لم يكن موجودًا
         tier = str(c.get('tier', 'A')).upper()
-        return {
+        out = {
             'id': c.get('id'),
             'unit_type': unit_type,
             'tier': tier,
@@ -1982,6 +2154,27 @@ class Librarian:
             'reuse_flags': list(p['_flags']),
             'reuse_penalty': round(p['_penalty'], 3),
         }
+        if unit_type == 'instrument_phrase':
+            out['video_id'] = c.get('video_id')
+            out['sources'] = c.get('sources')
+        return out
+
+    def _need_uses_instrument(self, n: dict) -> bool:
+        if n.get('type') == 'instrument':
+            return True
+        if n.get('type') == 'batch':
+            for item in n.get('needs') or []:
+                if isinstance(item, dict):
+                    try:
+                        if _norm_need_type(item.get('type') or 'line') == 'instrument':
+                            return True
+                    except NeedError:
+                        pass
+        for key in ('used', 'seen'):
+            for x in n.get(key) or []:
+                if str(x).startswith('ip:'):
+                    return True
+        return False
 
     def retrieve(self, need: dict, top_override=None, top_max=TOP_MAX) -> dict:
         n = normalize_need(need, top_override=top_override, top_max=top_max)
@@ -1989,6 +2182,8 @@ class Librarian:
         if split != self.bank.split:
             raise NeedError(f'البنك محمّل على split={self.bank.split} والطلب split={split}.')
         top = n['top']
+        if self._need_uses_instrument(n):
+            self.bank.ensure_instrument_cards()
         used_info = self.bank.used_info(n['used'])
         n['_seen_info'] = self.bank.used_info(n.get('seen') or [])
         used_cnt = len(used_info['phrase_ids'])
@@ -2053,6 +2248,10 @@ class Librarian:
                 result_groups.append(g)
             if 'phrase' in extras:
                 notes.append('المقتطف وحدة أساسية ضمن طلب السطر؛ كيّفه وأعد صياغة كلماته.')
+        elif req == 'instrument':
+            g = self.group('instrument_phrase', n, top, used_info)
+            result_groups.append(g)
+            notes.append('بطاقات الآلة خط أحادي اختياري بين الأسطر (مقدمة/فاصل/خاتمة/ردّ)؛ لا مصاحبة متزامنة ولا إلزام، والسكتات تبقى خيارًا صحيحًا.')
         else:
             g = self.group(req, n, top, used_info)
             result_groups.append(g)
@@ -2181,7 +2380,8 @@ class Librarian:
                   repair_quotas: dict | None = None) -> dict:
         req = n['type']
         notes = list(notes)
-        n_refs_avail = len({c.get('ref') for c in self.bank.by_id.values() if c.get('ref')})
+        n_refs_avail = len({c.get('ref') for c in self.bank.by_id.values()
+                            if c.get('ref') and c.get('unit_type') != 'instrument_phrase'})
         if n['split'] == 'all':
             notes.append(f'الاسترجاع من كل المراجع المتاحة في البنك ({n_refs_avail} مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build.')
         if req == 'repair':
@@ -2198,6 +2398,10 @@ class Librarian:
         }
         if req == 'line':
             q['include'] = n.get('include') or []
+        if req == 'instrument':
+            for k in ('n_bars', 'max_bars', 'key', 'register', 'meter', 'tiers'):
+                if n.get(k) is not None:
+                    q[k] = n[k]
         if req == 'repair':
             q['warning_codes'] = n.get('warning_codes') or []
             q['locations'] = n.get('locations') or []
@@ -2358,6 +2562,8 @@ BRIEF_SUMMARY_KEYS = {
     'cadence': ('n_notes', 'steps', 'durs16', 'end_move', 'shape'),
     'melisma': ('n_notes', 'steps', 'durs16', 'position', 'shape'),
     'breath': ('category', 'gap_beats_median', 'next_entry'),
+    'instrument_phrase': ('role', 'n_bars', 'meter', 'key', 'bpm', 'n_notes', 'range_semitones',
+                          'shape', 'entry', 'rest_share', 'energy', 'tier'),
 }
 
 
@@ -2377,7 +2583,7 @@ def _brief_candidate(c: dict) -> dict:
         'id': c.get('id'), 'type': c.get('unit_type'), 'score': c.get('score'),
         'why': why, 'handle': handle, 'summary': summary,
     }
-    if c.get('unit_type') in ('phrase', 'blueprint') and c.get('excerpt'):
+    if c.get('unit_type') in ('phrase', 'blueprint', 'instrument_phrase') and c.get('excerpt'):
         prev = ' '.join(str(c['excerpt']).split())
         row['preview'] = prev[:180] + ('...' if len(prev) > 180 else '')
     return row
@@ -2401,8 +2607,8 @@ def brief_report(rep: dict) -> dict:
     q = rep.get('query') or {}
     if q:
         keep_q = {}
-        for k in ('type', 'role', 'n_syllables', 'top', 'split',
-                  'used_count', 'used_phrase_count', 'seen_count', 'tiers'):
+        for k in ('type', 'role', 'n_syllables', 'n_bars', 'max_bars', 'key', 'register',
+                  'meter', 'top', 'split', 'used_count', 'used_phrase_count', 'seen_count', 'tiers'):
             if k in q and q.get(k) is not None:
                 keep_q[k] = q[k]
         if keep_q:

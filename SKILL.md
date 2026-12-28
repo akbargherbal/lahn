@@ -48,6 +48,7 @@ description: تلحين الشعر العربي وكتابته بصيغة ABC م
 - **الأبيات العربية هي النص الثابت.** تبقى كما وردت: الكلمات نفسها، ونفس العدد، ونفس الترتيب والموضع. لا تضف سطرًا عربيًا ولا تحذفه ولا تعيد ترتيبه ولا تستبدله. الأسطر العربية المكررة في المدخل تبقى كذلك في مواضعها.
 - **الوسوم المربعة بالإنجليزية إرشادية فقط.** مثل `[Intro | ...]` و`[Verse 1 | ...]` و`[Chorus | ... — Ajam]` و`[Outro | ...]`. يجوز لك الأخذ بها أو دمجها أو تغييرها أو تجاهلها. وسم `Verse 2` مثلًا لا يمنعك من منحه مزاجًا أو حركة مختلفة؛ المهم أن تبقى أبياته العربية كما هي في مكانها.
 - **وصف الأسلوب (style prompt) و`{MOOD}` إرشاد عام.** قد يحمل البرومبت تعارضًا بين أنواع أو أساليب؛ لا تحاول إرضاء كل كلمة فيه. اختر اتجاهًا عامًا واضحًا والتزم به. لا يترتب على وصف الأسلوب نوتات آلات.
+- **الآلة الاختيارية (إرشاد):** إن طلب المدخل صراحةً مقدمة أو فاصلًا أو خاتمة أو ردًّا آليًا، أو حمل وسم قسم/فاصلة واضحًا، يجوز لك عرض خيارات جمل آلية كاملة من المكتبي (`type: "instrument"`) أو من الورقة (`plan_worksheet.py --instrument intro,interlude,outro,answer`). عرض الخيارات لا يختار شيئًا؛ وصف الأسلوب العام يبقى مزاجًا وطاقة فقط ولا ينشئ نوتات، ولا توجد حصة أو عقوبة على ترك الآلة.
 - **`{MAQAM}` لون ناعم فقط.** لا ترفض بطاقة أو سكورًا لأجله، ولا تسأل المكتبي عنه (الفهرس بالمزايا لا بالمقام). تحويل `scale_map` الدياتوني يحافظ على نغمات خطتك في سلّمها التقريبي؛ الخروج الباقي ملاحظة ناعمة لا تمنع القبول.
 - **`Ins` صوت سكتات فقط.** المصدّر يكتبه سكتات كاملة فقط دائمًا (`سكتات كاملة فقط`)، ولا نوتات آليّة ولا كوردات فيه. ترتيب الفرقة أو الكورال أو الآلات خارج هذا المخرج.
 - **التقطيع:** `abclib.syllabify` للكلمة الواحدة، و`abclib.syllabify_tokens` للسطر/النص (تعيد رموز مقاطع بلا فراغات جاهزة لـ`w:`)، أو أمر `line_helper.py syllabify`.
@@ -66,10 +67,12 @@ python3 "$SKILL/scripts/retrieve.py" --need '<JSON>' --compact --brief
 python3 "$SKILL/scripts/retrieve.py" --need '<blueprint JSON>' --brief --out blueprint_brief.json
 python3 "$SKILL/scripts/retrieve.py" --need '<motif JSON>' --brief --out motif_brief.json
 python3 "$SKILL/scripts/retrieve.py" --needs-file needs.jsonl --compact --brief
+python3 "$SKILL/scripts/retrieve.py" --need '{"type":"instrument","role":"intro","tiers":"A,C"}' --brief --compact
 python3 "$SKILL/scripts/duration_prior.py" --source poem.txt --compact
 python3 "$SKILL/scripts/plan_scaffold.py" --source poem.txt --meter 4/4 --key D --bpm 80 --climax-line 30 --calm-line 44 --out plan.json
 python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --summary --brief --compact
 python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --summary --brief --lines 5,9 --compact
+python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --summary --brief --instrument intro,interlude,outro,answer --compact
 python3 "$SKILL/scripts/plan_assemble.py" --plan plan.json --choices choices.json --out plan_002.json
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json --compact
 python3 "$SKILL/scripts/plan_compile.py" --plan plan.json --out work.abc --manifest manifest.json --bpm-table 76,88,104 --compact
@@ -84,6 +87,7 @@ python3 "$SKILL/scripts/tool_trace.py" strip
 
 - **مثال كامل صغير** (ثلاثة أسطر من القصيدة إلى التصدير مع الخطة و`work.abc` والفحص): `docs/مثال-كامل.md`.
 - **المكتبي** (`docs/المكتبي-والاسترجاع.md`): يرجع 3–5 بطاقات لكل سؤال مع `why` و`adjust` و`adaptation_handles`. أضف `--brief` لقائمة مختصرة، و`--needs-file` لعدة حاجات بتحميل بنك واحد، و`--pool-top 6–12` مع `--brief` عند الحاجة. `exact_len` مع `line_notes` (إيقاع) أو `n_notes` (كنتور) يرجع المطابق طولًا فقط. طبقة C تُستعمل بنفس الدورة عبر `--tiers`/`tiers`؛ أدوات الإصلاح المحلي ما تزال متاحة في المكتبي، لكن لا تطارد أرقام التحذيرات.
+- **خيارات الآلة الاختيارية** (`type: "instrument"` أو `plan_worksheet.py --instrument intro,interlude,outro,answer`): ترجع 3–5 جمل آلية كاملة `instrument_phrase` (1–4 مازورات) مع `role` (`intro`/`interlude`/`outro`/`answer`) و`n_bars`/`key`/`register`/`energy` اختيارية وفلتر `tiers` بين A وC؛ بطاقاتها تُحمَّل من `bank/instrument_cards.jsonl` عند طلبها فقط، ولا تتغير نتائج الطلبات الغنائية. الورقة تضيف قسم `instrument` منفصلًا للخيارات فقط ولا تختار بطاقة ولا موضعًا، وإن لم تُطلب الآلة فالسكتات الكاملة تبقى خيارًا صحيحًا.
 - **هيكل الخطة وورقة الخيارات** (`docs/منهج-التكييف-والبنك.md`): `plan_scaffold.py` يبني `plan.json` من القصيدة مع `scale_map: "diatonic"` و`design_order` (الذروة ثم الهدوء ثم الباقي) و`plan.climax_line`/`plan.calm_line` إن مُرّرا، و`duration_prior` استرشاديًا، ولا يختار شيئًا. `plan_worksheet.py` للقراءة فقط، والموجزات **اختيارية** (تُسجَّل إن مُرّرت ولا تمنع التشغيل): يعرض مرشحي `phrase` (المقاطع/الأجزاء والملاءمة) ومرشحي الإيقاع/الكنتور/القفلة، مع `tokens` و`weights` (`syllable_weights`) التقريبية، و`exact_preference: {rhythm, contour}`، والبديل `fallback_alternative`، و`legal_start_range`/`end_pitch_range`، و`scale_map`/`mapped_preview_steps`/`outside_target_scale_estimate`. `--lines 5,9` أو `5-9` لأسطر محددة؛ `--summary --brief` يطبع ملخص اختيار مهيكلًا محدود الحجم (سقف 24KB) بحقول الاختيار ومعاينات قصيرة ومعرّفات بقية المرشحين، و`--out` يكتب الورقة الكاملة كما هي. لا تختار الأداة شيئًا.
 - **كتابة الخطة** `plan_assemble.py`: يأخذ خطة الهيكل و`choices.json` (اختياراتك اليدوية لكل سطر: `phrase` أو `rhythm`+`contour`+`cadence` أو `free`، مع `melisma` و`entry_rest_16`) ويتحقق ويطبّقها ذرّيًا. يقبل `--lines 30,44` لتثبيت الذروة/الهدوء أولًا، ويرفض أي سطر بلا مصدر مختار أو أي بطاقة غير معروفة. لا يختار ولا يملأ قيمًا ناقصة ولا يغيّر الأبيات.
 - **مترجم الخطة** `plan_compile.py`: أداة ميكانيكية لكتابة `work.abc` من خطة JSON. لكل سطر `line` و`section` و`lyrics` ثم مصدره:

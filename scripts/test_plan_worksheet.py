@@ -463,6 +463,71 @@ class PlanWorksheetTest(unittest.TestCase):
         srep = W._summary_report(rep)
         self.assertEqual(srep.get('design_order'), [2, 1])
 
+    def test_instrument_section_is_opt_in_and_compact(self):
+        base = W.run_worksheet(base_doc(), self.bank)
+        self.assertNotIn('instrument', base)
+        rep = W.run_worksheet(base_doc(), self.bank, instrument_roles=['intro', 'outro'])
+        self.assertIn('instrument', rep)
+        # خطوط الغناء لم تتغير بإضافة قسم الآلة
+        self.assertEqual(json.dumps(base['lines'], ensure_ascii=False, sort_keys=True),
+                         json.dumps(rep['lines'], ensure_ascii=False, sort_keys=True))
+        inst = rep['instrument']
+        self.assertEqual(inst['roles'], ['intro', 'outro'])
+        self.assertGreater(inst['n_candidates'], 0)
+        self.assertEqual({g['role'] for g in inst['groups']}, {'intro', 'outro'})
+        for g in inst['groups']:
+            self.assertTrue(g['candidates'])
+            for c in g['candidates']:
+                self.assertEqual(c['type'], 'instrument_phrase')
+                self.assertEqual(c['role'], g['role'])
+                self.assertIn(c['tier'], ('A', 'C'))
+                self.assertIsNotNone(c['excerpt_preview'])
+                self.assertNotIn('chosen', c)
+        # فلتر الطبقة C يعمل عبر نفس المكتبي
+        rep_c = W.run_worksheet(dict(base_doc(), tiers='C'), self.bank,
+                                instrument_roles=['intro'])
+        self.assertTrue(all(c['tier'] == 'C'
+                            for g in rep_c['instrument']['groups']
+                            for c in g['candidates']))
+        srep = W._summary_report(rep)
+        self.assertIn('instrument', srep)
+        self.assertEqual(srep['instrument']['n_candidates'], inst['n_candidates'])
+        self.assertIn('# instrument (opt-in)', W._choice_summary_report(rep, self.bank))
+
+    def test_instrument_cli_opt_in_and_bad_role(self):
+        with tempfile.TemporaryDirectory() as td:
+            inp = Path(td) / 'in.json'
+            inp.write_text(json.dumps(base_doc(), ensure_ascii=False), encoding='utf-8')
+            r_plain = _run_cli('--input', str(inp), '--allow-missing-briefs', '--compact')
+            self.assertEqual(r_plain.returncode, 0)
+            plain = json.loads(r_plain.stdout)
+            self.assertNotIn('instrument', plain)
+            self.assertNotIn('"instrument"', r_plain.stdout)
+            r_inst = _run_cli('--input', str(inp), '--allow-missing-briefs', '--compact',
+                              '--instrument', 'intro,interlude')
+            self.assertEqual(r_inst.returncode, 0, r_inst.stderr)
+            with_inst = json.loads(r_inst.stdout)
+            self.assertIn('instrument', with_inst)
+            self.assertEqual(with_inst['instrument']['roles'], ['intro', 'interlude'])
+            self.assertEqual(json.dumps(plain['lines'], ensure_ascii=False, sort_keys=True),
+                             json.dumps(with_inst['lines'], ensure_ascii=False, sort_keys=True))
+            r_sum = _run_cli('--input', str(inp), '--allow-missing-briefs',
+                             '--instrument', 'intro', '--summary', '--brief')
+            self.assertEqual(r_sum.returncode, 0, r_sum.stderr)
+            self.assertIn('# instrument (opt-in)', r_sum.stdout)
+            self.assertIn('I intro', r_sum.stdout)
+            r_bad = _run_cli('--input', str(inp), '--allow-missing-briefs',
+                             '--instrument', 'banana')
+            self.assertEqual(r_bad.returncode, 1)
+            self.assertIn('invalid_input', r_bad.stdout)
+            r_bad_tier = _run_cli('--input', str(inp), '--allow-missing-briefs',
+                                  '--instrument', 'intro', '--tiers', 'B')
+            self.assertEqual(r_bad_tier.returncode, 1)
+            self.assertIn('invalid_input', r_bad_tier.stdout)
+            r_schema = _run_cli('--schema')
+            self.assertEqual(r_schema.returncode, 0)
+            self.assertIn('--instrument', json.loads(r_schema.stdout)['cli_flags'])
+
     def test_choice_summary_bounded_and_keeps_candidate_ids(self):
         rep = W.run_worksheet(base_doc(), self.bank)
         with tempfile.TemporaryDirectory(prefix='worksheet_choice_', dir='/tmp/opencode') as tmp:

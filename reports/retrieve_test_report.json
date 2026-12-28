@@ -1,8 +1,8 @@
 {
  "version": 1,
  "generator": "scripts/test_retrieve.py",
- "bank": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/bank",
- "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
+ "bank": "/content/lahn/bank",
+ "thresholds": "/content/lahn/thresholds.json",
  "summary": {
   "n_cards": 92631,
   "unit_counts": {
@@ -18,7 +18,7 @@
   "n_refs": 668,
   "n_build_refs": 148,
   "n_cards_build": 86207,
-  "n_tests": 59
+  "n_tests": 80
  },
  "tests": [
   {
@@ -115,7 +115,7 @@
    "name": "retrieve_phrase_schema",
    "pass": true,
    "n": 4,
-   "n_eligible": 14830
+   "n_eligible": 9304
   },
   {
    "name": "retrieve_phrase_diversity",
@@ -172,13 +172,31 @@
    "n": 4
   },
   {
-   "name": "retrieve_phrase_budget_field",
+   "name": "retrieve_phrase_no_budget_cap",
    "pass": true,
-   "budget": {
-    "limit": 3,
-    "used": 0,
-    "remaining": 3
-   }
+   "budget": null,
+   "no_cap_text": true,
+   "new_handle": true
+  },
+  {
+   "name": "phrase_default_excludes_broken_C",
+   "pass": true,
+   "ids": [
+    "ref_143:e18",
+    "ref_149:e52",
+    "ref_012:e61",
+    "ref_145:e24"
+   ]
+  },
+  {
+   "name": "phrase_explicit_C_includes_all",
+   "pass": true,
+   "ids": [
+    "yt_ph:01573",
+    "yt_ph:01895",
+    "yt_ph:00026",
+    "yt_ph:05596"
+   ]
   },
   {
    "name": "near_match_not_exact",
@@ -187,8 +205,35 @@
    "fit": 0.728,
    "adjust": [
     "أعد توزيع 12 مقطعًا على 2 أسطر من لحمة المقتطف (24 مقطعًا) بدل نسخ توزيعه.",
-    "غيّر الطبقة/المفتاح والكلمات لتناسب شطرك، ولا تستعمل المقتطف حرفيًا (1–3 مقتطفات/سكور)."
+    "غيّر الطبقة/المفتاح والكلمات لتناسب شطرك، ولا تستعمل المقتطف حرفيًا؛ المقتطف وحدة كاملة بلا حد لكل سكور، والنسخ يُفحص بعد الكتابة."
    ]
+  },
+  {
+   "name": "exact_len_rhythm_only_matches",
+   "pass": true,
+   "n": 5,
+   "lengths": [
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "name": "exact_len_contour_only_matches",
+   "pass": true,
+   "n": 4,
+   "lengths": [
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "name": "exact_len_needs_line_notes",
+   "pass": true
   },
   {
    "name": "line_combined_rhythm_contour",
@@ -367,6 +412,22 @@
    ]
   },
   {
+   "name": "used_list_large_result_and_cache",
+   "pass": true,
+   "elapsed_s": 0.151,
+   "used": 1200
+  },
+  {
+   "name": "used_list_large_flags_card_used",
+   "pass": true,
+   "card": "rt:00889",
+   "penalty": 1.0,
+   "flags": [
+    "card_used",
+    "template_used"
+   ]
+  },
+  {
    "name": "penalty_used_template",
    "pass": true,
    "avoided": [
@@ -436,37 +497,29 @@
    ]
   },
   {
-   "name": "phrase_cap_full",
+   "name": "phrase_no_cap_after_three_used",
    "pass": true,
-   "budget": {
-    "limit": 3,
-    "used": 3,
-    "remaining": 0
-   },
-   "note": "بلغ السكور حد المقتطفات (3/3). لا تُرجع بطاقات مقتطف؛ استخدم rhythm_template/contour/motif بدلًا منها."
+   "n": 4,
+   "note": "المقتطف وحدة أساسية: كيّفه وأعد كتابة كلماته بأمانة، والنسخ يُفحص بعد الكتابة."
   },
   {
-   "name": "phrase_cap_one_used",
+   "name": "phrase_one_used_still_returns",
    "pass": true,
-   "budget": {
-    "limit": 3,
-    "used": 1,
-    "remaining": 2
-   },
-   "note": "المتبقي للسكور مقتطفان — اختر منهما بما يكفي (الحد 3) ولا تستعملهما حرفيًا."
+   "n": 4,
+   "note": "المقتطف وحدة أساسية: كيّفه وأعد كتابة كلماته بأمانة، والنسخ يُفحص بعد الكتابة."
   },
   {
-   "name": "line_respects_phrase_cap",
+   "name": "line_includes_phrase_without_cap",
    "pass": true,
    "groups": [
     "rhythm_template",
     "contour",
+    "phrase",
     "motif"
    ],
    "n": 4,
    "notes": [
-    "طلب السطر تضمّن مقتطفًا لكن حد المقتطفات الثلاثة مكتمل؛ استُبدل بالقالب/الكنتور.",
-    "حد المقتطفات مكتمل (3/3)؛ لا مقتطفات في هذا الطلب.",
+    "المقتطف وحدة أساسية ضمن طلب السطر؛ كيّفه وأعد صياغة كلماته.",
     "الاسترجاع من كل المراجع المتاحة في البنك (668 مرجعًا؛ A افتراضيًا)؛ للاختبار المحجوز استخدم split=build."
    ]
   },
@@ -550,6 +603,28 @@
    }
   },
   {
+   "name": "poetry_search_five_diverse_for_most_lines",
+   "pass": true,
+   "full5": 20,
+   "n": 20
+  },
+  {
+   "name": "poetry_search_candidates_distinct",
+   "pass": true
+  },
+  {
+   "name": "poetry_search_unranked_no_numeric_score",
+   "pass": true
+  },
+  {
+   "name": "poetry_search_has_reason",
+   "pass": true
+  },
+  {
+   "name": "poetry_search_default_leaves_scores",
+   "pass": true
+  },
+  {
    "name": "repair_map_covers_18_codes",
    "pass": true,
    "codes": [
@@ -628,6 +703,8 @@
     "n_syllables": null,
     "n_notes": null,
     "n_lines": null,
+    "line_notes": null,
+    "exact_len": false,
     "top": 3,
     "split": "all",
     "used_count": 2,
@@ -723,6 +800,111 @@
    "name": "cli_all",
    "pass": true,
    "n": 25
+  },
+  {
+   "name": "instrument_not_loaded_for_vocal_default",
+   "pass": true,
+   "loaded": false,
+   "types": [
+    "blueprint",
+    "rhythm_template",
+    "contour",
+    "phrase",
+    "motif",
+    "cadence",
+    "melisma",
+    "breath"
+   ]
+  },
+  {
+   "name": "instrument_lazy_loaded_on_request",
+   "pass": true,
+   "n": 4,
+   "n_eligible": 2468,
+   "types": [
+    "blueprint",
+    "rhythm_template",
+    "contour",
+    "phrase",
+    "motif",
+    "cadence",
+    "melisma",
+    "breath",
+    "instrument_phrase"
+   ]
+  },
+  {
+   "name": "instrument_cards_schema_and_role_tier",
+   "pass": true,
+   "ids": [
+    "ip:ref_001:001",
+    "ip:ref_002:001",
+    "ip:ref_003:001",
+    "ip:ref_004:001"
+   ]
+  },
+  {
+   "name": "instrument_tiers_c_filter",
+   "pass": true,
+   "ids": [
+    "ip:yt_-G3G_Ey3ypg:007",
+    "ip:yt_-IqPTB_4SI0:005",
+    "ip:yt_-VHdg12ndjM:009"
+   ]
+  },
+  {
+   "name": "instrument_n_bars_filter",
+   "pass": true,
+   "ids": [
+    "ip:ref_032:014",
+    "ip:ref_035:005",
+    "ip:ref_125:014"
+   ]
+  },
+  {
+   "name": "instrument_optional_feature_fields",
+   "pass": true,
+   "q": {
+    "type": "instrument",
+    "role": "intro",
+    "end_role": null,
+    "energy": 0.5,
+    "shape": null,
+    "entry": null,
+    "n_syllables": null,
+    "n_notes": null,
+    "n_lines": null,
+    "line_notes": null,
+    "exact_len": false,
+    "top": 4,
+    "split": "all",
+    "used_count": 0,
+    "used_phrase_count": 0,
+    "seen_count": 0,
+    "key": "Cm",
+    "register": "mid",
+    "tiers": [
+     "A"
+    ]
+   }
+  },
+  {
+   "name": "instrument_brief_preview_and_summary",
+   "pass": true,
+   "preview": "X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=109 K:Fm z16 c16 | c'12 b4 c'16 | z4 f4 a4 b4 c'6 d'6 e'4 | e'12 d'2 c'2 d'8 B4 c4 |"
+  },
+  {
+   "name": "instrument_cli_valid_and_errors",
+   "pass": true,
+   "bad_role_rc": 2,
+   "bad_tier_rc": 2,
+   "ok_rc": 0
+  },
+  {
+   "name": "instrument_does_not_change_vocal_response",
+   "pass": true,
+   "n1": 4,
+   "n2": 4
   }
  ],
  "cli": {
@@ -772,7 +954,7 @@
     "rc": 2,
     "error": {
      "code": "invalid_need",
-     "message": "نوع طلب غير معروف: 'nope'. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/repair/batch"
+     "message": "نوع طلب غير معروف: 'nope'. الأنواع: blueprint/line/phrase/rhythm_template/contour/motif/cadence/melisma/breath/instrument/repair/batch"
     }
    },
    {
@@ -862,7 +1044,7 @@
     "pass": true,
     "rc": 0,
     "n": 3,
-    "full_len": 4863,
+    "full_len": 4902,
     "brief_len": 1585,
     "stderr": ""
    },
@@ -870,7 +1052,7 @@
     "name": "brief_batch",
     "pass": true,
     "rc": 0,
-    "full_len": 10152,
+    "full_len": 10233,
     "brief_len": 3769,
     "stderr": ""
    },
@@ -951,11 +1133,14 @@
   "batch_all": true,
   "build_all": true,
   "cli_all": true,
+  "exact_all": true,
+  "instrument_all": true,
   "line_all": true,
   "maqam_all": true,
   "near_all": true,
   "penalty_all": true,
   "phrase_all": true,
+  "poetry_all": true,
   "repair_all": true,
   "retrieve_all": true,
   "seen_all": true,
@@ -963,6 +1148,7 @@
   "tier_all": true,
   "tiers_all": true,
   "top_all": true,
+  "used_all": true,
   "cli_tests_all": true
  },
  "pass": true
