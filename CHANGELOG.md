@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.9.0 — 2026-12-28
+
+Evidence-backed fixes from the v0.8.0 investigation (H1/H2/H5 confirmed in both sessions; A-M1 cadence scale bug) plus the owner-requested local trace housekeeping. The v0.6.0 checkpoint, bank data, thresholds, gates, export contract, and manual choice remain unchanged; no mandatory refrain/motif, no numeric critique rules, no return-counting check.
+
+### Phrase-card reuse (W1)
+- `scripts/plan_compile.py`: phrase cards are validated per use — each use must contain all its segments in order on consecutive lines — and the same card may return later as another complete run. Incomplete, reordered, or interleaved uses still fail with a card/segment/line error. No reuse obligation, cap, or check; `copy_guard` stays post-write.
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`, `bank/README.md`: wording updated for reusable complete phrase cards.
+
+### Opt-in line joining (W2)
+- New optional plan/choices header `join_lines` (default false/omitted; `plan_compile.py`, `plan_assemble.py`). When true, a non-final line does not get padding rests; the next line (with its `entry_rest_16`) continues the open bar; the final line still pads to close the score; no automatic ties or duration changes. Default output (`work.abc`/`manifest.json`) is byte-identical; when enabled the manifest records `plan.join_lines` and `summary.joined_line_boundaries`.
+- `scripts/line_helper.py`: joined streaming renderer. `scripts/abclib.py` + `scripts/yue2_export.py`: bars keep their source line and section labels align to real bar starts when a bar spans physical lines.
+- Docs (`SKILL.md`, `docs/منهج-التكييف-والبنك.md`, `docs/خطة-تصدير-YuE2-والتحقق.md`) explain the opt-in option and default preservation.
+
+### Motif/return wording (W3)
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`: `motif_returns`/`provenance` are records of compiled facts after choice, not note generators or automatic line links; a real return needs reusing a complete phrase card or chosen notes that state the motif. One short refrain-return sentence added; no new field, gate, or count.
+
+### Cadence scale mapping (W4)
+- `scripts/plan_compile.py`: in `scale_map: "diatonic"`, cadence card steps are degree-mapped from the card's source key to the plan key while keeping the chosen final pitch; records `cadence_scale_map` and provenance mapping. If the source key is unavailable or an out-of-scale pitch would result, compilation fails with line/card/pitch/key and remedies (another card, in-scale override, or explicit `chromatic`). `cadence.scale_map: "chromatic"` (or header `chromatic`) keeps raw semitone behavior unchanged.
+- `SKILL.md`, `docs/منهج-التكييف-والبنك.md`, `docs/مثال-كامل.md`: cadence mapping/opt-out documented; schema lists `cadence.scale_map`.
+
+### Local `.lahn` trace (W5)
+- `scripts/tool_trace.py`: creates the trace at the session invocation root when `plan_scaffold.py --out` writes under it (so final root gates/`yue2_check` log in `work/` layouts); stores a ≤300-char `error` snippet on nonzero exits; records full option `flags` and marks `--schema`/`--help` as `probe`; `summary`/strip add `span_s`, `gap_s`, `probes`, `stage_calls`, `flags_used`, `failed_calls`, and `not_seen` core scripts, plus explicit flags/failed sections in the Markdown strip. Local skill-script-only; no reasoning/full stdout logging.
+- `SKILL.md`, `docs/دليل-رصد-الجلسات.md`, `docs/README.md`: quick-review behavior and limits documented.
+
+### Validation and tests
+- `reports/v090_validation.md`: deterministic replay of saved v0.6.0/v0.8.0 plans (plans without cadence cards byte-identical; cadence-bearing samples record mapping metadata only with verify `1.0` and gate accepted) and W1–W5 fixtures; no raw sessions committed; no token/time savings claimed.
+- `tests`: **38 OK**; `scripts`: **120 OK** (new/updated tests for phrase reuse, join_lines, cadence mapping, trace root/error/flags/probe/summary, docs).
+
 ## v0.8.0 — 2026-12-27
 
 Quality-first cost reduction: make the choice material readable without calculation, speed up the mechanical bank tools, and clarify their contracts. The musical workflow, bank data, thresholds, gates, export contract, manual choice, and v0.6.0 checkpoint behavior are unchanged; C7–C9 single-session candidates are deferred.

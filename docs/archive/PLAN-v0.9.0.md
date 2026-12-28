@@ -1,7 +1,7 @@
 # Implementation Plan — v0.9.0: phrase reuse, opt-in line joining, cadence scale mapping, and a useful local trace
 
 **Date:** 2026-12-28
-**Status:** approved
+**Status:** released
 **Base:** `main` at `3191a03`; version 0.8.0
 **Source:** `reports/v080_findings/final_report.md`, `reports/v080_findings/v090_candidates.md`, `reports/v080_findings/verdicts.json`, and the owner's v0.9.0 housekeeping request about `.lahn/tool_trace.*` (2026-12-28)
 **One sentence:** Fix the two confirmed structural causes of weak v0.8.0 scores (phrase cards cannot return; every line is forced into a closed bar), fix the cadence scale bug, clarify that motif/return fields document rather than create notes, and make the local `.lahn` trace answer quickly where a session spent time, failed, or skipped a tool — with no new musical rules and no change to the v0.6.0 checkpoint.

@@ -82,4 +82,11 @@
 | 2026-12-27 | Validate with deterministic replay and preservation tests; do not claim session token/time savings until an owner trial on another VM with the updated checklist. | accepted by owner |
 | 2026-12-28 | Test `skill_critique.md` hypotheses H1–H9 with isolated per-session groups (A/B) like v0.6.0; merge only after both; tag patterns `both`/`single`; no skill/code behavior change during the investigation. | accepted by owner |
 | 2026-12-28 | The earlier blind listening result (original preferred over copied refrain) is recorded as inconclusive due to design limits; no `repeat_of` or reuse change is started from it alone. | accepted by owner |
-| 2026-12-28 | v0.9.0 scope (line joining, phrase-card reuse, text cleanup, or alternatives) is decided only after the owner accepts the merged hypothesis verdicts. | proposed |
+| 2026-12-28 | v0.9.0 scope (line joining, phrase-card reuse, text cleanup, or alternatives) is decided only after the owner accepts the merged hypothesis verdicts. | accepted by owner |
+| 2026-12-28 | v0.9.0 implements evidence-backed C1–C4 plus local trace T1 from the v0.8.0 investigation; preserve v0.6.0 checkpoint, bank, thresholds, gates, export, and manual choice. | accepted by owner |
+| 2026-12-28 | Allow a phrase card to be reused when every use contains all segments in order on consecutive lines; no obligation, cap, or counting check; copy checking stays post-write. | accepted by owner |
+| 2026-12-28 | Add opt-in plan header `join_lines` (default false) so lines can continue inside a bar without forced padding; default outputs stay byte-identical; no automatic ties or duration changes. | accepted by owner |
+| 2026-12-28 | Clarify that `motif_returns`/`provenance` record compiled facts rather than generate notes; no mandatory motif/refrain and no return check; a real return uses reuse or chosen notes. | accepted by owner |
+| 2026-12-28 | Map cadence steps through the diatonic scale mapping when source key is available, else reject out-of-scale cadence clearly; explicit `chromatic` keeps raw semitone behavior unchanged. | accepted by owner |
+| 2026-12-28 | Improve local `.lahn` trace: root log discovery, ≤300-char failure snippet, flags/probes, and summary failed/not-seen/span; skill-script-only, local, no agent rule. | accepted by owner |
+| 2026-12-28 | Defer H4 text cleanup, H3/H6/H7/H9 changes, H8 `Ins` melody, R3 listening, mandatory refrain/motif, and numeric critique rules; validate with deterministic replay and claim no session savings before an owner trial. | accepted by owner |
