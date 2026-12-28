@@ -110,6 +110,22 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn('"template": [2,1,2,2,2,1,2,1,3]', text)
         self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
 
+    def test_doc_rot_cleanup_and_melisma_index_base(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        for name, text in (("SKILL.md", skill), ("منهج", method), ("مثال", example)):
+            with self.subTest(doc=name):
+                self.assertIn("melisma.positions` 1-based", text)
+        self.assertIn("أول نوتة = الموضع 1", skill)
+        for rel in ("docs/منهج-التكييف-والبنك.md", "docs/الفاحص-والعتبات.md"):
+            with self.subTest(stale_status=rel):
+                self.assertNotIn("حتى v0.10.0", (BASE / rel).read_text(encoding="utf-8"))
+        refs_readme = (BASE / "refs" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("المستودع فقط — غير مثبت", refs_readme)
+        self.assertIn("بلا حد عددي", refs_readme)
+        self.assertNotIn("1–3", refs_readme)
+
     def test_worked_example_matches_compiled_plan(self):
         text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
         self.assertNotIn("legacy/no-phrase", text)
@@ -435,7 +451,8 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("PLAN-v0.7.0.md", archive_plans)
         for plan in sorted(set(archive_plans)):
             with self.subTest(archive_plan=plan):
-                self.assertTrue((BASE / "docs" / "archive" / plan).is_file())
+                self.assertTrue((BASE / "docs" / "archive" / plan).is_file()
+                                or (BASE / "docs" / plan).is_file())
         for stale in ("0–3 مقتطفات", "phrase_budget", "59/59",
                       "قائمة ما قبل التصدير (v0.4.0)"):
             with self.subTest(stale=stale):

@@ -29,6 +29,7 @@ INSTALLED_DOCS = (
     "docs/خطة-تصدير-YuE2-والتحقق.md",
     "docs/مثال-كامل.md",
     "docs/الفاحص-والعتبات.md",
+    "refs/README.md",
 )
 
 

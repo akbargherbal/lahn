@@ -1,7 +1,7 @@
 # Progress — v0.12.0 implementation
 
-- **Last item:** W1: removed `scripts/lines_pilot.py` and its test from skill and repository.
-- **Next item:** W2: repair `refs/README.md`, stale doc status lines, and clarify 1-based melisma positions.
-- **Suite:** `tests/test_install.py` 10 OK; `tests` 50 OK baseline; `scripts` 150 OK (1 skipped) at v0.11.0 record.
+- **Last item:** W2: repaired `refs/README.md`, removed stale status labels, clarified 1-based melisma positions.
+- **Next item:** W3: fix `copy_guard` to read the `Vocal` voice on dual-voice scores.
+- **Suite:** `test_bank_text` 2 OK; `test_skill_docs` 21 OK; `tests/test_install.py` 10 OK at W1; `tests` 50 OK baseline.
 - **Open questions:** none blocking.
 - **Plan:** `docs/PLAN-v0.12.0.md`.
