@@ -880,6 +880,39 @@ class PlanCompileTest(unittest.TestCase):
         for piece in ('ref_001:e01', '[0, 1]', 'الأسطر: [1]', 'أضف المقاطع الناقصة'):
             self.assertIn(piece, msg)
 
+    def test_phrase_card_reuse_as_complete_runs(self):
+        pl = self.phrase_plan()
+        l1, l2 = pl['lines']
+        pl['lines'] = [
+            dict(l1, line=1),
+            dict(l2, line=2),
+            dict(l1, line=3),
+            dict(l2, line=4),
+        ]
+        text, man = P.compile_plan(pl, BANK)
+        parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
+        self.assertTrue(parsed.get('ok'), parsed.get('errors'))
+        self.assertEqual(man['summary']['n_lines'], 4)
+        self.assertEqual(man['summary']['phrase_lines'], 4)
+        import verify_provenance as VP
+        import check as C
+        rep = VP.verify(text, pl, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        tdoc = C.load_thresholds(ROOT / 'thresholds.json')
+        gate = C.check_score(text, tdoc, gate=True, filename='work.abc')
+        self.assertEqual(gate['status'], 'accepted', gate)
+        import yue2_export as YX
+        native, _sidecar = YX.export_score(text)
+        self.assertIn('V: Vocal', native)
+
+        # A second run must still be complete: dropping its last line fails.
+        bad = json.loads(json.dumps(pl))
+        bad['lines'] = bad['lines'][:3]
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(bad, BANK)
+        self.assertIn('ref_001:e01', str(ctx.exception))
+        self.assertIn('الأسطر: [3]', str(ctx.exception))
+
     def test_actionable_error_messages_and_fit_contract(self):
         # Out-of-range start_midi shows card, requested start, and legal range.
         pl = base_plan()

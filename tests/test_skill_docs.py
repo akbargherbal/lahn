@@ -255,6 +255,10 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("التكرار داخل السكور مطلوب", method)
         retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
         self.assertIn("71/71", retrieval)
+        for phrase in ("يمكن إعادة استعمال البطاقة نفسها كاملة", "في كل استعمال"):
+            with self.subTest(skill_v090_phrase_reuse=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("يمكن إعادة البطاقة كاملة في موضع لاحق", method)
 
 
 if __name__ == "__main__":

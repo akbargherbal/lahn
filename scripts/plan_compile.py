@@ -978,7 +978,8 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         seen_line_nos.add(row['line'])
         parsed_lines.append(row)
 
-    # Phrase cards are used as whole units: all segments, consecutive, in order.
+    # Phrase cards are used as whole units per use: a card may return later as
+    # another complete run (same segments in order on consecutive lines).
     phrase_groups: dict[str, list[tuple[int, int, int, int]]] = {}
     for idx, row in enumerate(parsed_lines):
         tr = row.get('transforms') or {}
@@ -989,23 +990,51 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
                  int(tr.get('phrase_segments_total', 1))))
     for pcid, items in phrase_groups.items():
         total = items[0][3]
-        idxs = [it[0] for it in items]
-        segs_used = [it[2] for it in items]
-        lines_here = [it[1] for it in items]
         required = list(range(total))
-        if len(items) != total or sorted(segs_used) != required:
+        if any(it[3] != total for it in items):
             raise PlanError(
-                f'بطاقة المقتطف {pcid} ({total} مقاطع) تحتاج كل مقاطعها {required} في أسطر متتالية؛ '
-                f'المستعمل: {sorted(segs_used)} على {len(items)} أسطر (أرقام الأسطر: {lines_here}). '
-                f'أضف المقاطع الناقصة أو احذف البطاقة كاملة.')
-        if max(idxs) - min(idxs) + 1 != len(idxs) or segs_used != required:
-            raise PlanError(
-                f'بطاقة المقتطف {pcid} ({total} مقاطع): يجب استعمال المقاطع بالترتيب '
-                f'{required} في أسطر خطة متتالية؛ وجدت المقاطع {segs_used} على الأسطر {lines_here}.')
-        if lines_here != list(range(lines_here[0], lines_here[0] + total)):
-            raise PlanError(
-                f'بطاقة المقتطف {pcid} ({total} مقاطع): أرقام الأسطر يجب أن تكون متتالية؛ '
-                f'وجدت {lines_here} والمطلوب مثل {list(range(lines_here[0], lines_here[0] + total))}.')
+                f'بطاقة المقتطف {pcid}: عدد المقاطع غير متسق بين الاستعمالات.')
+        runs: list[list[tuple[int, int, int, int]]] = []
+        cur: list[tuple[int, int, int, int]] = []
+        for it in items:
+            seg = it[2]
+            if seg == 0 and (not cur or len(cur) == total):
+                if cur:
+                    runs.append(cur)
+                cur = [it]
+                if len(cur) == total:
+                    runs.append(cur)
+                    cur = []
+            elif cur and seg == len(cur):
+                cur.append(it)
+                if len(cur) == total:
+                    runs.append(cur)
+                    cur = []
+            else:
+                segs_seen = [x[2] for x in (cur + [it])]
+                lines_seen = [x[1] for x in (cur + [it])]
+                raise PlanError(
+                    f'بطاقة المقتطف {pcid} ({total} مقاطع): يجب استعمال المقاطع بالترتيب '
+                    f'{required} في أسطر خطة متتالية؛ وجدت المقاطع {segs_seen} على الأسطر {lines_seen}.')
+        if cur:
+            runs.append(cur)
+        for run in runs:
+            idxs = [it[0] for it in run]
+            segs_used = [it[2] for it in run]
+            lines_here = [it[1] for it in run]
+            if len(run) != total or sorted(segs_used) != required:
+                raise PlanError(
+                    f'بطاقة المقتطف {pcid} ({total} مقاطع) تحتاج كل مقاطعها {required} في أسطر متتالية؛ '
+                    f'المستعمل: {sorted(segs_used)} على {len(run)} أسطر (أرقام الأسطر: {lines_here}). '
+                    f'أضف المقاطع الناقصة أو احذف البطاقة كاملة.')
+            if max(idxs) - min(idxs) + 1 != len(idxs) or segs_used != required:
+                raise PlanError(
+                    f'بطاقة المقتطف {pcid} ({total} مقاطع): يجب استعمال المقاطع بالترتيب '
+                    f'{required} في أسطر خطة متتالية؛ وجدت المقاطع {segs_used} على الأسطر {lines_here}.')
+            if lines_here != list(range(lines_here[0], lines_here[0] + total)):
+                raise PlanError(
+                    f'بطاقة المقتطف {pcid} ({total} مقاطع): أرقام الأسطر يجب أن تكون متتالية؛ '
+                    f'وجدت {lines_here} والمطلوب مثل {list(range(lines_here[0], lines_here[0] + total))}.')
 
     # Structured motif-return provenance: generated from compiled facts so it cannot go stale.
     raw_motif = plan.get('motif_returns')
