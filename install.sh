@@ -18,7 +18,9 @@ SKILL_ID="lahn"
 # reference corpus used by check.py and duration_prior.py (ABC + metadata).
 # The ref_* patterns
 # expand at install time (177 .abc + 177 .json).  Everything else in the
-# checkout (tests, scores, reports, build tools, the rest of the bank) stays out.
+# checkout (tests, scores, reports, build tools, the rest of the bank such as
+# phrases.jsonl/motifs.jsonl/contours.jsonl, and refs/excerpts.jsonl) stays out
+# and is labeled repository-only/build-only in the installed docs.
 ALLOWLIST=(
   SKILL.md
   docs/المكتبي-والاسترجاع.md
@@ -26,6 +28,7 @@ ALLOWLIST=(
   docs/خطة-تصدير-YuE2-والتحقق.md
   docs/مثال-كامل.md
   docs/skill-philosophy.md
+  docs/الفاحص-والعتبات.md
   scripts/abclib.py
   scripts/retrieve.py
   scripts/check.py
@@ -41,6 +44,7 @@ ALLOWLIST=(
   scripts/verify_provenance.py
   scripts/tool_trace.py
   scripts/copy_guard.py
+  scripts/review.py
   scripts/usage_log.py
   scripts/lines_pilot.py
   scripts/YUE2_ABC_LICENSE.txt

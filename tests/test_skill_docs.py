@@ -212,6 +212,37 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(checker_phrase=phrase):
                 self.assertIn(phrase, checker)
 
+    def test_install_boundary_docs(self):
+        allow = set(subprocess.check_output(
+            ["bash", str(BASE / "install.sh"), "--list"], text=True,
+            encoding="utf-8").splitlines())
+        for shipped in ("scripts/review.py", "docs/الفاحص-والعتبات.md"):
+            self.assertIn(shipped, allow)
+        for repo_only in ("scripts/bank.py", "scripts/intake.py",
+                          "bank/phrases.jsonl", "refs/excerpts.jsonl"):
+            self.assertNotIn(repo_only, allow)
+        checks = {
+            "bank/README.md": ["### ملفات التشغيل المثبتة",
+                               "### ملفات المستودع فقط",
+                               "المستودع فقط — غير مثبت"],
+            "docs/الفاحص-والعتبات.md": ["المستودع فقط — غير مثبت",
+                                         "review.py"],
+            "docs/المكتبي-والاسترجاع.md": ["المستودع فقط — غير مثبت"],
+            "docs/منهج-التكييف-والبنك.md": ["سجل المستودع فقط",
+                                             "docs/data-tiers.md"],
+            "docs/خطة-تصدير-YuE2-والتحقق.md": ["المستودع فقط — غير مثبت"],
+        }
+        for rel, terms in checks.items():
+            text = (BASE / rel).read_text(encoding="utf-8")
+            for term in terms:
+                with self.subTest(doc=rel, term=term):
+                    self.assertIn(term, text)
+        bank_readme = (BASE / "bank" / "README.md").read_text(encoding="utf-8")
+        runtime_table = bank_readme.split("### ملفات التشغيل المثبتة", 1)[1]
+        runtime_table = runtime_table.split("### ملفات المستودع فقط", 1)[0]
+        self.assertNotIn("phrases.jsonl", runtime_table)
+        self.assertNotIn("excerpts.jsonl", runtime_table)
+
     def test_quarter_tone_scope_and_disclosure_docs(self):
         phrase = ("ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون "
                   "أو الزخارف الميكروتونية المطلوبة.")

@@ -12,9 +12,11 @@ Run:
 """
 from __future__ import annotations
 
+import fnmatch
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -36,9 +38,39 @@ FORBIDDEN = [
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
     'scripts/test_yue2.py', 'scripts/test_plan_compile.py', 'scripts/test_verify_provenance.py',
     'scripts/test_plan_worksheet.py', 'scripts/test_plan_scaffold.py',
-    'docs/الفاحص-والعتبات.md', 'docs/data-tiers.md', 'docs/data-inventory.md',
+    'docs/data-tiers.md', 'docs/data-inventory.md',
     '.git', '__pycache__',
 ]
+
+REPO_ONLY_MARKERS = ('المستودع فقط', 'غير مثبت', 'بناء فقط', 'للبناء فقط')
+INSTALLED_PATH_RE = re.compile(
+    r'(?<![A-Za-z0-9_./-])((?:scripts|docs|bank|refs)/[^\s`\'"()\[\]<>،؛]+)')
+
+
+def installed_path_problems(dest: Path) -> list[str]:
+    docs = [dest / 'SKILL.md', dest / 'bank' / 'README.md']
+    docs += sorted((dest / 'docs').glob('*.md'))
+    problems: list[str] = []
+    all_paths = [str(p.relative_to(dest)).replace(os.sep, '/')
+                 for p in dest.rglob('*')]
+    for doc in docs:
+        active_repo_only = False
+        for lineno, line in enumerate(doc.read_text(encoding='utf-8').splitlines(), 1):
+            if line.lstrip().startswith('#'):
+                active_repo_only = any(m in line for m in REPO_ONLY_MARKERS)
+            marked = active_repo_only or any(m in line for m in REPO_ONLY_MARKERS)
+            for match in INSTALLED_PATH_RE.finditer(line):
+                raw = match.group(1).rstrip('.,;:')
+                rel = raw.rstrip('/')
+                if not rel:
+                    continue
+                if '*' in rel:
+                    exists = any(fnmatch.fnmatch(p, rel) for p in all_paths)
+                else:
+                    exists = (dest / rel).exists()
+                if not exists and not marked:
+                    problems.append(f'{doc.relative_to(dest)}:{lineno}: {raw}')
+    return problems
 
 
 def run_install(*args: str, env: dict | None = None):
@@ -100,15 +132,17 @@ class InstallTests(unittest.TestCase):
                     'scripts/plan_scaffold.py', 'scripts/duration_prior.py',
                     'scripts/plan_worksheet.py', 'scripts/plan_assemble.py',
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
-                    'scripts/tool_trace.py', 'scripts/YUE2_ABC_LICENSE.txt',
+                    'scripts/tool_trace.py', 'scripts/review.py',
+                    'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
                     'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
                     'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md',
-                    'docs/skill-philosophy.md'):
+                    'docs/skill-philosophy.md', 'docs/الفاحص-والعتبات.md'):
             self.assertIn(rel, listed)
         for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
-                    'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl'):
+                    'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl',
+                    'refs/excerpts.jsonl', 'scripts/bank.py', 'scripts/intake.py'):
             self.assertNotIn(rel, listed)
         self.assertFalse((BASE / '.opencode' / 'skills' / SKILL_ID).exists())
 
@@ -197,6 +231,75 @@ class InstallTests(unittest.TestCase):
             p = run_install('--help')
             self.assertEqual(p.returncode, 0)
             self.assertIn('bash install.sh --project DIR [--force]', p.stdout)
+
+    def test_fresh_install_smoke_paths_bank_boundary_and_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            p = run_install('--project', str(project))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            dest = project / '.opencode' / 'skills' / SKILL_ID
+            self.assertTrue((dest / 'scripts' / 'review.py').is_file())
+            self.assertTrue((dest / 'docs' / 'الفاحص-والعتبات.md').is_file())
+            for rel in ('bank/phrases.jsonl', 'refs/excerpts.jsonl',
+                        'scripts/bank.py', 'scripts/intake.py'):
+                self.assertFalse((dest / rel).exists(), rel)
+
+            self.assertEqual(installed_path_problems(dest), [])
+
+            bank_readme = (dest / 'bank' / 'README.md').read_text(encoding='utf-8')
+            self.assertIn('### ملفات التشغيل المثبتة', bank_readme)
+            self.assertIn('### ملفات المستودع فقط (غير مثبتة في نسخة المهارة)', bank_readme)
+            runtime_table = bank_readme.split('### ملفات التشغيل المثبتة', 1)[1]
+            runtime_table = runtime_table.split('### ملفات المستودع فقط', 1)[0]
+            self.assertIn('cards.jsonl', runtime_table)
+            self.assertIn('cards_c.jsonl', runtime_table)
+            self.assertNotIn('phrases.jsonl', runtime_table)
+            self.assertNotIn('excerpts.jsonl', runtime_table)
+            repo_only = bank_readme.split('### ملفات المستودع فقط', 1)[1]
+            self.assertIn('phrases.jsonl', repo_only)
+
+            work = project / 'work'
+            work.mkdir()
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+            sp = subprocess.run([sys.executable, str(dest / 'scripts' / 'review.py'),
+                                 '--schema', '--compact'],
+                                cwd=str(work), capture_output=True, text=True,
+                                encoding='utf-8', timeout=120, env=env)
+            self.assertEqual(sp.returncode, 0, sp.stderr)
+            schema = json.loads(sp.stdout)
+            self.assertEqual(schema.get('tool'), 'scripts/review.py')
+            self.assertIn('cadence_context', schema.get('output_top_keys') or [])
+
+            plan_doc = {
+                'title': 'installed review smoke', 'meter': '4/4', 'key': 'Bb', 'bpm': 96,
+                'lines': [{
+                    'line': 1, 'section': 'verse',
+                    'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا',
+                    'rhythm': {'card': 'rt:00003'},
+                    'contour': {'card': 'ct:ref_037:L01', 'start_midi': 60},
+                    'entry_rest_16': 4,
+                }],
+            }
+            plan_path = work / 'plan.json'
+            plan_path.write_text(json.dumps(plan_doc, ensure_ascii=False), encoding='utf-8')
+            plan_work = work / 'plan_work.abc'
+            pp = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_compile.py'),
+                                 '--plan', str(plan_path), '--out', str(plan_work)],
+                                cwd=str(work), capture_output=True, text=True,
+                                encoding='utf-8', timeout=180, env=env)
+            self.assertEqual(pp.returncode, 0, pp.stderr)
+            rp = subprocess.run([sys.executable, str(dest / 'scripts' / 'review.py'),
+                                 '--work', str(plan_work), '--plan', str(plan_path),
+                                 '--compact'],
+                                cwd=str(work), capture_output=True, text=True,
+                                encoding='utf-8', timeout=180, env=env)
+            self.assertEqual(rp.returncode, 0, rp.stderr)
+            rep = json.loads(rp.stdout)
+            self.assertEqual(rep.get('cadence_context', {}).get('status'), 'checked')
+            self.assertFalse(rep['cadence_context'].get('has_cadence_choice'))
+            self.assertTrue(rep.get('copy_guard', {}).get('ok'))
+            self.assertEqual(
+                rep['work_report']['comparison']['final_cadence']['key'], 'Bb')
 
     def test_deployed_skill_runs_retrieve_and_check_from_another_project(self):
         with tempfile.TemporaryDirectory() as tmp:

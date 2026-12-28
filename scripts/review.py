@@ -234,7 +234,7 @@ SCHEMA = {
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description='مراجعة ما بعد الكتابة (خط الإنتاج): فحص كامل + حارس نسخ')
-    ap.add_argument('--work', required=True, help='ملف work.abc')
+    ap.add_argument('--work', default=None, help='ملف work.abc (مطلوب إلا مع --schema)')
     ap.add_argument('--score', default=None, help='ملف score.abc (اختياري)')
     ap.add_argument('--sidecar', default=None, help='sidecar.score.json (اختياري مع --score)')
     ap.add_argument('--plan', default=None, help='plan.json (لتحذيرات الخطة الاستشارية)')
@@ -254,6 +254,8 @@ def main(argv=None) -> int:
                          separators=(',', ':') if args.compact else None,
                          indent=None if args.compact else 1))
         return 0
+    if not args.work:
+        ap.error('the following arguments are required: --work')
     try:
         rep = review(
             args.work, score_path=args.score, sidecar_path=args.sidecar,
