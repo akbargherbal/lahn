@@ -358,7 +358,7 @@ class SkillDocsTest(unittest.TestCase):
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
-        for phrase in ["عقد المدخلات", "سكتات كاملة فقط", "تعليقات الأصل", "Z|"]:
+        for phrase in ["عقد المدخلات", "خط الآلة الاختياري", "تعليقات الأصل", "Z|"]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 

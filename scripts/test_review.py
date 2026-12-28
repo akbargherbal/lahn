@@ -14,10 +14,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import abclib  # noqa: E402
 import check as C  # noqa: E402
 import plan_compile as P  # noqa: E402
 import review as RV  # noqa: E402
 import test_plan_compile as TP  # noqa: E402
+import yue2_abc  # noqa: E402
+import yue2_check  # noqa: E402
+import yue2_export  # noqa: E402
 
 BANK = ROOT / 'bank'
 THRESH = ROOT / 'thresholds.json'
@@ -238,6 +242,181 @@ class GateAndReviewTest(unittest.TestCase):
             self.assertIsNotNone(rep['score_report'])
             self.assertEqual(rep['score_report']['status'], 'accepted')
             self.assertTrue(rep['score_report']['warnings'] is not None)
+
+
+    def _instrument_plan(self):
+        p = TP.base_plan()
+        p['scale_map'] = 'diatonic'
+        p['instrument'] = [
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60},
+            {'role': 'outro', 'after_line': 3, 'card': 'ip:ref_001:023', 'start_midi': 60},
+        ]
+        return p
+
+    def test_two_voice_export_has_aligned_ins_notes_and_sidecar(self):
+        plan = self._instrument_plan()
+        work, man = P.compile_plan(plan, BANK)
+        self.assertEqual(C.check_score(work, self.tdoc, gate=True)['status'], 'accepted')
+        native, side = yue2_export.export_score(work)
+        nv = yue2_check.validate_text(native)
+        self.assertTrue(nv['ok'], nv['errors'])
+        score = yue2_abc.parse(native)
+        expected_notes = man['instrument']['summary']['n_notes']
+        self.assertEqual(len(score.voices['Ins'].notes), expected_notes)
+        self.assertEqual(score.voices['Ins'].chords, [])
+        self.assertEqual(len(score.voices['Vocal'].bars), len(score.voices['Ins'].bars))
+        self.assertEqual(score.voices['Vocal'].bars, score.voices['Ins'].bars)
+        # final written bar is Z in both voices
+        ins_lines = [l.strip() for i, l in enumerate(native.splitlines())
+                     if i > 0 and native.splitlines()[i - 1].strip() == 'V: Ins']
+        voc_lines = [l.strip() for i, l in enumerate(native.splitlines())
+                     if i > 0 and native.splitlines()[i - 1].strip() == 'V: Vocal']
+        self.assertTrue(ins_lines and ins_lines[-1].endswith('Z|'))
+        self.assertTrue(voc_lines and voc_lines[-1].endswith('Z|'))
+        self.assertTrue(side['native']['ins_notes_added'])
+        self.assertEqual(side['native']['ins_summary']['n_notes'], expected_notes)
+        self.assertGreater(len(side['native']['ins_summary']['source_comments']), 0)
+        self.assertEqual([n['lyric'] for n in side['notes'] if n['lyric']],
+                         [n['lyric'] for n in side['notes'] if n['lyric']])
+        # native gate and full check accept the exported two-voice score
+        ngate = C.check_score(native, self.tdoc, gate=True, sidecar=side,
+                              filename='score.abc')
+        self.assertEqual(ngate['status'], 'accepted', ngate['structural_errors'])
+        # replacing Ins notes by rests in the same native bars keeps vocal metrics/warnings
+        def rest_out_ins(text: str) -> str:
+            lines = text.splitlines()
+            out = []
+            i = 0
+            while i < len(lines):
+                if lines[i].strip() == 'V: Ins':
+                    out.append(lines[i])
+                    i += 1
+                    while i < len(lines) and lines[i].startswith(('M:', 'K:')):
+                        out.append(lines[i])
+                        i += 1
+                    if i < len(lines):
+                        bars = lines[i].strip().split('|')
+                        out.append('|'.join('Z' if b.strip() else '' for b in bars))
+                        i += 1
+                    continue
+                out.append(lines[i])
+                i += 1
+            return '\n'.join(out) + '\n'
+        full_inst = C.check_score(native, self.tdoc, sidecar=side, filename='score.abc')
+        full_rest = C.check_score(rest_out_ins(native), self.tdoc,
+                                  sidecar={**side, 'lyrics': side['lyrics']},
+                                  filename='score.abc')
+        self.assertEqual(full_inst['metrics'], full_rest['metrics'])
+        self.assertEqual(full_inst['warnings'], full_rest['warnings'])
+
+    def test_no_instrument_export_sidecar_legacy_shape(self):
+        work, _ = P.compile_plan(TP.base_plan(), BANK)
+        native, side = yue2_export.export_score(work)
+        self.assertTrue(yue2_check.validate_text(native)['ok'])
+        self.assertEqual(side['native'], {
+            'bpm': 96, 'unit_length': '1/32', 'n_bars': side['native']['n_bars'],
+            'groups': side['native']['groups'],
+            'sections_by_bar': side['native']['sections_by_bar'],
+            'chords_added': False, 'ins_notes_added': False,
+            'ins_strategy': 'full-bar rests (native minimum); add instrumental notes in a later revision if desired',
+        })
+        self.assertNotIn('ins_summary', side['native'])
+        self.assertEqual(list(side['native'].keys()),
+                         ['bpm', 'unit_length', 'n_bars', 'groups', 'sections_by_bar',
+                          'chords_added', 'ins_notes_added', 'ins_strategy'])
+
+    def test_work_gate_rejects_broken_ins_voice(self):
+        plan = TP.base_plan()
+        plan['scale_map'] = 'diatonic'
+        plan['instrument'] = [
+            {'role': 'intro', 'before_line': 1, 'card': 'ip:ref_001:001', 'start_midi': 60},
+        ]
+        work, _ = P.compile_plan(plan, BANK)
+        lines = work.splitlines()
+        ins_idx = next(i for i, l in enumerate(lines) if l.strip() == 'V: Ins')
+        # chord in Ins
+        bad_chord = list(lines)
+        bad_chord[ins_idx + 1] = '"C"' + bad_chord[ins_idx + 1]
+        rep = C.check_score('\n'.join(bad_chord) + '\n', self.tdoc, gate=True)
+        self.assertEqual(rep['status'], 'rejected')
+        self.assertTrue(any(e['code'] == 'ins_chord' for e in rep['structural_errors']))
+        # bar-count mismatch
+        bad_count = list(lines)
+        parts = bad_count[ins_idx + 1].split('|')
+        bad_count[ins_idx + 1] = '|'.join(parts[1:])
+        rep = C.check_score('\n'.join(bad_count) + '\n', self.tdoc, gate=True)
+        self.assertEqual(rep['status'], 'rejected')
+        self.assertTrue(any(e['code'] in ('ins_bar_count', 'ins_bar_mismatch')
+                            for e in rep['structural_errors']))
+        # malformed bar length in Ins
+        bad_len = list(lines)
+        bad_len[ins_idx + 1] = bad_len[ins_idx + 1].replace('z16F16', 'z16F16z16', 1)
+        rep = C.check_score('\n'.join(bad_len) + '\n', self.tdoc, gate=True)
+        self.assertEqual(rep['status'], 'rejected')
+        self.assertTrue(any(e['code'] in ('ins_structure', 'ins_bar_mismatch')
+                            for e in rep['structural_errors']))
+        # final Ins rest bar must be written Z|
+        last_ins_idx = max(i for i, l in enumerate(lines) if l.strip() == 'V: Ins')
+        bad_final = list(lines)
+        lastbar = bad_final[last_ins_idx + 1].strip()
+        self.assertTrue(lastbar.endswith('|'))
+        segs = lastbar[:-1].split('|')
+        segs[-1] = 'z32'
+        bad_final[last_ins_idx + 1] = '|'.join(segs) + '|'
+        rep = C.check_score('\n'.join(bad_final) + '\n', self.tdoc, gate=True)
+        self.assertEqual(rep['status'], 'rejected')
+        self.assertTrue(any(e['code'] == 'ins_final_bar_not_Z'
+                            for e in rep['structural_errors']))
+        # native mode rejects broken Ins structurally
+        native, side = yue2_export.export_score(work)
+        bad_native = native.replace('V: Ins\n', 'V: Ins\n', 1)
+        ins_line = next(i for i, l in enumerate(bad_native.splitlines())
+                        if l.strip() == 'V: Vocal')
+        # chord note in Ins breaks yue2 strict validation
+        nlines = bad_native.splitlines()
+        idx_ins = next(i for i, l in enumerate(nlines) if l.strip() == 'V: Ins')
+        nlines[idx_ins + 1] = '"C"' + nlines[idx_ins + 1]
+        rep_n = C.check_score('\n'.join(nlines) + '\n', self.tdoc, gate=True)
+        self.assertEqual(rep_n['status'], 'rejected')
+
+    def test_review_instrument_block_informational_only(self):
+        plan = self._instrument_plan()
+        work, _ = P.compile_plan(plan, BANK)
+        native, side = yue2_export.export_score(work)
+        with tempfile.TemporaryDirectory(prefix='review_inst_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            (td / 'work.abc').write_text(work, encoding='utf-8')
+            (td / 'score.abc').write_text(native, encoding='utf-8')
+            (td / 'side.json').write_text(json.dumps(side, ensure_ascii=False), encoding='utf-8')
+            (td / 'plan.json').write_text(json.dumps(plan, ensure_ascii=False), encoding='utf-8')
+            rep = RV.review(td / 'work.abc', score_path=td / 'score.abc',
+                            sidecar_path=td / 'side.json', plan_path=td / 'plan.json')
+            self.assertIn('instrument', rep)
+            inst = rep['instrument']
+            self.assertTrue(inst['info_only'])
+            self.assertEqual(inst['n_notes'], 35)
+            self.assertGreater(inst['n_bars'], 0)
+            self.assertGreater(inst['range_semitones'], 0)
+            self.assertEqual(inst['source']['tiers'], {'A': 2})
+            self.assertEqual(inst['source']['roles'], {'intro': 1, 'outro': 1})
+            self.assertIn('ip:ref_001:001', inst['source']['cards'])
+            self.assertNotIn('instrument', rep['advisory_codes'])
+            # informational only: no new warnings compared to the underlying check reports
+            self.assertEqual(rep['work_report']['warnings'],
+                             C.check_score(work, self.tdoc, filename=str(td / 'work.abc'))
+                             ['warnings'])
+            # no instrument -> no instrument key and unchanged advisory codes
+            plan0 = TP.base_plan()
+            work0, _ = P.compile_plan(plan0, BANK)
+            native0, side0 = yue2_export.export_score(work0)
+            (td / 'work0.abc').write_text(work0, encoding='utf-8')
+            (td / 'score0.abc').write_text(native0, encoding='utf-8')
+            (td / 'side0.json').write_text(json.dumps(side0, ensure_ascii=False), encoding='utf-8')
+            (td / 'plan0.json').write_text(json.dumps(plan0, ensure_ascii=False), encoding='utf-8')
+            rep0 = RV.review(td / 'work0.abc', score_path=td / 'score0.abc',
+                             sidecar_path=td / 'side0.json', plan_path=td / 'plan0.json')
+            self.assertNotIn('instrument', rep0)
+            self.assertFalse(any(c.startswith('ins_') for c in rep0['advisory_codes']))
 
 
 if __name__ == '__main__':

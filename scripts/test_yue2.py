@@ -455,6 +455,83 @@ w: a b c d
         else:
             add('official_helper_accepts_cli', True, skipped='helper not present')
 
+    # ------------------------------------------------------------------
+    # 9) two-voice authoring export (optional Ins notes, v0.11.0)
+    # ------------------------------------------------------------------
+    two_voice = """X:1
+T:Two voice
+M:4/4
+L:1/32
+Q:1/4=96
+K:D
+% section: intro
+% provenance: instrument 0: intro before_line 1; card ip:test:001 (tier A, start 62) — bank
+V: Vocal
+Z|
+V: Ins
+C8D8E8F8|
+% section: verse
+% provenance: line 1: synthetic — free
+V: Vocal
+C8D8E8F8|
+w: a b c d
+V: Ins
+Z|
+"""
+    try:
+        native2, side2 = yue2_export.export_score(two_voice)
+        nv2 = yue2_check.validate_text(native2)
+        sc2 = yue2_abc.parse(native2)
+        add('two_voice_export_valid_native', nv2.get('ok') is True, errors=nv2.get('errors'))
+        add('two_voice_ins_notes_and_no_chords',
+            len(sc2.voices['Ins'].notes) == 4
+            and len(sc2.voices['Vocal'].notes) == 4
+            and sc2.voices['Ins'].chords == []
+            and len(sc2.voices['Vocal'].bars) == len(sc2.voices['Ins'].bars))
+        nlines2 = native2.splitlines()
+        voc_music = [nlines2[i].strip() for i in range(1, len(nlines2))
+                     if nlines2[i - 1].strip() == 'V: Vocal']
+        ins_music = [nlines2[i].strip() for i in range(1, len(nlines2))
+                     if nlines2[i - 1].strip() == 'V: Ins']
+        add('two_voice_final_bar_Z_both_voices',
+            bool(voc_music) and voc_music[-1].endswith('Z|') and voc_music[-1].split('|')[-2] == 'Z'
+            and bool(ins_music) and ins_music[-1].endswith('Z|') and ins_music[-1].split('|')[-2] == 'Z',
+            vocal_last=voc_music[-1] if voc_music else None,
+            ins_last=ins_music[-1] if ins_music else None)
+        add('two_voice_sidecar_truthful',
+            side2['native']['ins_notes_added'] is True
+            and side2['native']['ins_summary']['n_notes'] == 4
+            and len(side2['native']['ins_summary']['source_comments']) == 1)
+        # negative authoring/Ins cases are rejected
+        bad_cases = {
+            'bar_mismatch': two_voice.replace('C8D8E8F8|\n% section: verse',
+                                              'C8D8E8|\n% section: verse', 1),
+            'chord_in_ins': two_voice.replace('V: Ins\nC8D8E8F8|',
+                                              'V: Ins\n"C"C8D8E8F8|', 1),
+            'malformed_ins': two_voice.replace('V: Ins\nC8D8E8F8|',
+                                               'V: Ins\nQ8D8E8F8|', 1),
+        }
+        for name, bad_text in bad_cases.items():
+            raised = False
+            try:
+                yue2_export.export_score(bad_text)
+            except yue2_export.ExportError:
+                raised = True
+            add(f'two_voice_export_rejects_{name}', raised)
+        # check.py rejects broken Ins in work mode
+        gate_ok = check.check_score(two_voice, check.load_thresholds(ROOT / 'thresholds.json'),
+                                    gate=True)['status'] == 'accepted'
+        add('two_voice_work_gate_accepts_valid', gate_ok)
+        bad_final = two_voice.replace('V: Ins\nZ|\n', 'V: Ins\nz32|\n')
+        gb = check.check_score(bad_final, check.load_thresholds(ROOT / 'thresholds.json'),
+                               gate=True)
+        add('two_voice_work_gate_rejects_bad_final_z',
+            gb['status'] == 'rejected'
+            and any(e.get('code') == 'ins_final_bar_not_Z'
+                    for e in gb.get('structural_errors') or []))
+    except Exception as exc:  # noqa: BLE001
+        add('two_voice_export_block', False, error=f'{type(exc).__name__}: {exc}')
+
     rep_out = {
         'version': 1, 'generator': 'scripts/test_yue2.py',
         'n_tests': len(tests), 'n_passed': sum(1 for t in tests if t['pass']),

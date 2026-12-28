@@ -423,38 +423,78 @@ def _bpm_int(bpm, warnings: list[dict]) -> int:
     return r
 
 
+def _has_two_voice_markers(text: str) -> bool:
+    return any(line.strip() in ('V: Vocal', 'V: Ins') for line in text.splitlines())
+
+
+def _bar_has_note(bar: dict | None) -> bool:
+    return bool(bar and any(t.get('kind') == 'note' for t in (bar.get('tokens') or [])))
+
+
 def export_score(text: str, *, sections=None, default_label: str = 'verse',
                  require_lyrics: bool = True) -> tuple[str, dict]:
     """Convert Lahn authoring ABC text to (native_abc_text, sidecar_dict)."""
     warnings: list[dict] = []
-    parsed = abclib.read_abc(text, strict=True, require_lyrics=require_lyrics)
-    if not parsed.get('ok'):
-        raise ExportError('invalid authoring ABC: ' + '; '.join(parsed.get('errors') or ['unknown error']))
+    two_voice = _has_two_voice_markers(text)
+    ins_parsed = None
+    if two_voice:
+        parsed = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=require_lyrics)
+        if not parsed.get('ok'):
+            raise ExportError('invalid authoring Vocal voice: '
+                              + '; '.join(parsed.get('errors') or ['unknown error']))
+        ins_parsed = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+        if not ins_parsed.get('ok'):
+            raise ExportError('invalid authoring Ins voice: '
+                              + '; '.join(ins_parsed.get('errors') or ['unknown error']))
+    else:
+        parsed = abclib.read_abc(text, strict=True, require_lyrics=require_lyrics)
+        if not parsed.get('ok'):
+            raise ExportError('invalid authoring ABC: ' + '; '.join(parsed.get('errors') or ['unknown error']))
     bars = list(parsed.get('bars') or [])
     if not bars:
         raise ExportError('authoring score has no measures')
     if not parsed.get('events'):
         raise ExportError('authoring score has no notes')
+    ins_bars = list(ins_parsed.get('bars') or []) if ins_parsed is not None else None
+    if ins_bars is not None:
+        if len(ins_bars) != len(bars):
+            raise ExportError(
+                f'Vocal and Ins bar counts differ in authoring score ({len(bars)} vs {len(ins_bars)})')
+        for i, (bv, bi) in enumerate(zip(bars, ins_bars)):
+            if int(bv.get('len', -1)) != int(bi.get('len', -2)) \
+                    or str(bv.get('meter')) != str(bi.get('meter')):
+                raise ExportError(f'Vocal and Ins differ in bar {i + 1} meter/length')
+    ins_events = list(ins_parsed.get('events') or []) if ins_parsed is not None else []
 
     keys = _bar_keys(bars, parsed)
     labels = _extract_sections_from_source(text, len(bars), default=default_label, bars=bars) if sections is None \
         else _normalize_sections_arg(sections, len(bars), default=default_label)
     labels = [normalize_label(x, default_label) for x in labels]
 
-    # Ensure a clean final full-bar rest after the final cadence.
-    last_bar = bars[-1]
-    last_has_note = any(t.get('kind') == 'note' for t in (last_bar.get('tokens') or []))
+    # Ensure a clean final full-bar rest after the final cadence in both voices.
+    last_has_note = _bar_has_note(bars[-1]) or (ins_bars is not None and _bar_has_note(ins_bars[-1]))
     if last_has_note:
-        last_meter = str(last_bar.get('meter') or bars[0].get('meter') or '4/4')
+        last_meter = str(bars[-1].get('meter') or bars[0].get('meter') or '4/4')
         last_len = abclib.meter_ticks(last_meter)
-        bars.append({
+        last_start = int(bars[-1]['start']) + int(bars[-1]['len'])
+        silent = {
             'index': len(bars),
-            'start': int(last_bar['start']) + int(last_bar['len']),
+            'start': last_start,
             'len': last_len,
             'meter': last_meter,
             'kind': 'silent',
             'tokens': [],
-        })
+        }
+        bars.append(silent)
+        if ins_bars is not None:
+            ins_bars.append({
+                'index': len(ins_bars),
+                'start': last_start,
+                'len': last_len,
+                'meter': last_meter,
+                'kind': 'silent',
+                'tokens': [],
+            })
         keys.append(keys[-1] if keys else native_key(parsed.get('initial_key') or 'C'))
         labels.append(labels[-1] if labels else default_label)
 
@@ -516,7 +556,10 @@ def export_score(text: str, *, sections=None, default_label: str = 'verse',
         lines.append(vocal)
         lines.append('V: Ins')
         lines.extend(fields)
-        ins = '|'.join('Z' for _ in g) + '|'
+        if ins_bars is not None:
+            ins = '|'.join(_compile_bar(ins_bars[i], keys[i]) for i in g) + '|'
+        else:
+            ins = '|'.join('Z' for _ in g) + '|'
         lines.append(ins)
         group_meta.append({'label': label, 'bars': len(g), 'meter': meter, 'key': key})
         prev_meter, prev_key = meter, key
@@ -527,6 +570,48 @@ def export_score(text: str, *, sections=None, default_label: str = 'verse',
         msgs = '; '.join(e['message'] for e in validation['errors'])
         raise ExportError(f'exported score failed native validation: {msgs}')
 
+    if two_voice:
+        ins_added = bool(ins_events)
+        native_sidecar = {
+            'bpm': bpm,
+            'unit_length': '1/32',
+            'n_bars': len(bars),
+            'groups': group_meta,
+            'sections_by_bar': labels,
+            'chords_added': False,
+            'ins_notes_added': ins_added,
+            'ins_strategy': (
+                'instrumental phrases from bank cards in the optional Ins voice; monophonic, no chords, '
+                'bar-aligned with Vocal; final Z rests in both voices'
+                if ins_added else
+                'full-bar rests (native minimum); source has no Ins notes'),
+        }
+        if ins_added:
+            src_comments = [
+                {'line': ln, 'text': raw.strip()}
+                for ln, raw in enumerate(text.splitlines(), 1)
+                if raw.strip().startswith('% provenance: instrument')
+            ]
+            active_bars = sum(
+                1 for b in ins_bars
+                if any(t.get('kind') == 'note' for t in (b.get('tokens') or [])))
+            native_sidecar['ins_summary'] = {
+                'n_notes': len(ins_events),
+                'n_bars': len(ins_bars),
+                'n_active_bars': active_bars,
+                'source_comments': src_comments,
+            }
+    else:
+        native_sidecar = {
+            'bpm': bpm,
+            'unit_length': '1/32',
+            'n_bars': len(bars),
+            'groups': group_meta,
+            'sections_by_bar': labels,
+            'chords_added': False,
+            'ins_notes_added': False,
+            'ins_strategy': 'full-bar rests (native minimum); add instrumental notes in a later revision if desired',
+        }
     sidecar = {
         'format': 'lahn-yue2-sidecar-v1',
         'source': {
@@ -538,16 +623,7 @@ def export_score(text: str, *, sections=None, default_label: str = 'verse',
             'meter': initial_meter,
             'key_was_remapped': native_key(parsed.get('initial_key') or 'C') != str(parsed.get('initial_key') or 'C'),
         },
-        'native': {
-            'bpm': bpm,
-            'unit_length': '1/32',
-            'n_bars': len(bars),
-            'groups': group_meta,
-            'sections_by_bar': labels,
-            'chords_added': False,
-            'ins_notes_added': False,
-            'ins_strategy': 'full-bar rests (native minimum); add instrumental notes in a later revision if desired',
-        },
+        'native': native_sidecar,
         'lyrics': [
             {'line': g.get('line'), 'tokens': g.get('tokens') or [],
              'event_start': g.get('event_start'), 'event_end': g.get('event_end')}

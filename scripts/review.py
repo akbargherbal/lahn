@@ -30,11 +30,102 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import tool_trace  # noqa: E402
 
+import abclib  # noqa: E402
 import check as C  # noqa: E402
 import copy_guard as G  # noqa: E402
 import plan_compile as PC  # noqa: E402
+import yue2_abc  # noqa: E402
 
 VERSION = 1
+
+
+def _instrument_stats_from_work(text: str) -> dict | None:
+    if not C._authoring_has_two_voices(text):
+        return None
+    try:
+        ins = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+    except Exception:  # noqa: BLE001
+        return None
+    if not ins.get('ok'):
+        return None
+    events = ins.get('events') or []
+    bars = ins.get('bars') or []
+    if not events or not bars:
+        return None
+    total_ticks = int(ins.get('total_ticks') or 0)
+    note_ticks = sum(int(e['dur']) for e in events)
+    pitches = [int(e['midi']) for e in events]
+    active = sum(1 for b in bars if any(t.get('kind') == 'note' for t in (b.get('tokens') or [])))
+    return {
+        'n_notes': len(events),
+        'n_bars': len(bars),
+        'n_active_bars': active,
+        'rest_share': round(1.0 - note_ticks / total_ticks, 4) if total_ticks else None,
+        'min_midi': min(pitches),
+        'max_midi': max(pitches),
+        'range_semitones': max(pitches) - min(pitches),
+        'mean_midi': round(sum(pitches) / len(pitches), 2),
+    }
+
+
+def _instrument_stats_from_score(text: str) -> dict | None:
+    try:
+        score = yue2_abc.parse(text)
+    except Exception:  # noqa: BLE001
+        return None
+    voice = score.voices.get('Ins')
+    if voice is None or not voice.notes or not voice.bars:
+        return None
+    pitches = [int(p) for _t, p, _d in voice.notes]
+    total = sum(l for _s, l, _m in voice.bars)
+    note_total = sum(d for _t, _p, d in voice.notes)
+    active = 0
+    for start, length, _meter in voice.bars:
+        end = start + length
+        if any(t < end and t + d > start for t, _p, d in voice.notes):
+            active += 1
+    return {
+        'n_notes': len(voice.notes),
+        'n_bars': len(voice.bars),
+        'n_active_bars': active,
+        'rest_share': round(1.0 - float(note_total / total), 4) if total else None,
+        'min_midi': min(pitches),
+        'max_midi': max(pitches),
+        'range_semitones': max(pitches) - min(pitches),
+        'mean_midi': round(sum(pitches) / len(pitches), 2),
+    }
+
+
+def _instrument_source_from_manifest(manifest: dict | None) -> dict | None:
+    if not isinstance(manifest, dict):
+        return None
+    inst = manifest.get('instrument')
+    if not isinstance(inst, dict) or not inst.get('blocks'):
+        return None
+    blocks = inst.get('blocks') or []
+    roles = {}
+    tiers = {}
+    cards = []
+    placements = []
+    for b in blocks:
+        r = str(b.get('role') or '')
+        if r:
+            roles[r] = roles.get(r, 0) + 1
+        t = str(b.get('tier') or '').upper()
+        if t:
+            tiers[t] = tiers.get(t, 0) + 1
+        cid = b.get('card')
+        if cid and cid not in cards:
+            cards.append(cid)
+        placements.append(b.get('placement'))
+    return {'n_blocks': len(blocks), 'roles': roles, 'tiers': tiers,
+            'cards': cards, 'placements': placements,
+            'summary': inst.get('summary')}
+
+
+def _instrument_provenance_from_work(text: str) -> list[str]:
+    return [raw.strip() for raw in text.splitlines()
+            if raw.strip().startswith('% provenance: instrument')]
 
 
 def _compact_report(rep: dict) -> dict:
@@ -131,6 +222,7 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
     copy_rep = G.guard_text(work_text, refs_dir=refs_dir or (ROOT / 'refs'))
 
     score_rep = None
+    score_text = None
     if score_path:
         score_path = Path(score_path)
         try:
@@ -149,11 +241,13 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
         score_rep = _compact_report(srep)
 
     plan_review = None
+    plan_manifest = None
     if plan_path:
         try:
             plan = PC._read_json_arg(str(plan_path), 'plan')
             bdir = Path(bank_dir) if bank_dir else (ROOT / 'bank')
             _text, manifest = PC.compile_plan(plan, bdir, include_review=True)
+            plan_manifest = manifest
             msum = manifest.get('summary') or {}
             plan_review = {
                 'warnings': manifest.get('warnings') or [],
@@ -215,6 +309,30 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
                            + (['copy_guard_scale_robust']
                               if (copy_rep.get('scale_robust_matches') or []) else [])),
     }
+    work_inst = _instrument_stats_from_work(work_text)
+    score_inst = _instrument_stats_from_score(score_text) if score_text else None
+    source = _instrument_source_from_manifest(plan_manifest)
+    if source is None:
+        prov = _instrument_provenance_from_work(work_text)
+        if prov:
+            source = {'provenance': prov}
+    if work_inst or score_inst or source:
+        primary = work_inst or score_inst or {}
+        inst_block = {
+            'info_only': True,
+            'note': 'معلومات الآلة للعلم فقط؛ لا تحذيرات ولا عتبات ولا تأثير على رمز الخروج.',
+        }
+        for k in ('n_notes', 'n_bars', 'n_active_bars', 'rest_share',
+                  'min_midi', 'max_midi', 'range_semitones', 'mean_midi'):
+            if k in primary:
+                inst_block[k] = primary[k]
+        if work_inst:
+            inst_block['work'] = work_inst
+        if score_inst:
+            inst_block['score'] = score_inst
+        if source:
+            inst_block['source'] = source
+        out['instrument'] = inst_block
     return out
 
 
@@ -226,7 +344,7 @@ SCHEMA = {
                   '--fail-on-copy', '--schema'],
     'output_top_keys': ['version', 'tool', 'work', 'score', 'work_report',
                         'score_report', 'copy_guard', 'plan_review', 'cadence_context',
-                        'ledger', 'advisory_codes'],
+                        'ledger', 'advisory_codes', 'instrument'],
     'exit_codes': {'0': 'report produced', '1': '--fail-on-copy and copy match',
                    '2': 'unreadable input'},
 }

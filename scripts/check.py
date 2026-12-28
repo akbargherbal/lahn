@@ -1263,6 +1263,59 @@ def _headline(status: str, n_errors: int, n_warnings: int) -> str:
             else f'مقبول بنيويًا — {n_warnings} تحذير رتابة/حيوية')
 
 
+def _authoring_has_two_voices(text: str) -> bool:
+    return any(line.strip() in ('V: Vocal', 'V: Ins') for line in text.splitlines())
+
+
+def _validate_authoring_ins(text: str, vocal_parsed: dict | None) -> list[dict]:
+    """Validate the optional Ins voice of a two-voice authoring work file."""
+    errs: list[dict] = []
+    # Explicitly reject chord symbols in Ins music lines (in addition to strict parse).
+    voice = None
+    for line_no, raw in enumerate(text.splitlines(), 1):
+        s = raw.strip()
+        if s.startswith('V:'):
+            parts = s[2:].split()
+            voice = parts[0] if parts else None
+            continue
+        if voice != 'Ins' or not s or s.startswith('%') or s.startswith('w:') or s.startswith('W:'):
+            continue
+        if '"' in s:
+            errs.append({'code': 'ins_chord',
+                         'message': f'سطر {line_no}: رموز الكوردات غير مسموحة في صوت Ins.'})
+    try:
+        ins = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+    except Exception as exc:  # noqa: BLE001
+        errs.append({'code': 'ins_structure', 'message': f'{type(exc).__name__}: {exc}'})
+        return errs
+    if not ins.get('ok'):
+        for msg in ins.get('errors') or ['ABC غير صالح']:
+            errs.append({'code': 'ins_structure', 'message': str(msg)})
+    if vocal_parsed is None or not vocal_parsed.get('ok'):
+        return errs
+    vb = vocal_parsed.get('bars') or []
+    ib = ins.get('bars') or []
+    if len(vb) != len(ib):
+        errs.append({'code': 'ins_bar_count',
+                     'message': f'عدد مازورات Ins ({len(ib)}) لا يساوي Vocal ({len(vb)}).'})
+    else:
+        for i, (bv, bi) in enumerate(zip(vb, ib)):
+            if int(bv.get('len', -1)) != int(bi.get('len', -2)) \
+                    or str(bv.get('meter')) != str(bi.get('meter')):
+                errs.append({'code': 'ins_bar_mismatch',
+                             'message': (f'المازورة {i + 1}: وزن/طول Ins ({bi.get("meter")}/'
+                                         f'{bi.get("len")}) لا يطابق Vocal ({bv.get("meter")}/'
+                                         f'{bv.get("len")}).')})
+    if ib:
+        last = ib[-1]
+        has_note = any(t.get('kind') == 'note' for t in (last.get('tokens') or []))
+        # Rest-only final Ins bar must be written as full-bar Z (work-file convention).
+        if not has_note and last.get('kind') != 'silent':
+            errs.append({'code': 'ins_final_bar_not_Z',
+                         'message': 'آخر مازورة في Ins يجب أن تكون سكتة كاملة Z|.'})
+    return errs
+
+
 def check_score(text: str, thresholds_doc: dict,
                 maqam: str | None = None,
                 filename: str | None = None, native: bool | None = None,
@@ -1317,8 +1370,12 @@ def check_score(text: str, thresholds_doc: dict,
                         parser_warnings.append(
                             'لا يوجد sidecar صالح لمحاذاة الأسطر؛ تخطّي تحذيرات الأسطر في وضع YuE2 الأصلي.')
     else:
+        two_voice_work = _authoring_has_two_voices(text)
         try:
-            parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
+            if two_voice_work:
+                parsed = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
+            else:
+                parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
         except Exception as exc:  # noqa: BLE001
             errors.append({'code': 'parse_exception', 'message': f'{type(exc).__name__}: {exc}'})
             parsed = None
@@ -1329,6 +1386,8 @@ def check_score(text: str, thresholds_doc: dict,
                     errors.append({'code': 'abc_structure', 'message': str(msg)})
             elif not parsed.get('events'):
                 errors.append({'code': 'no_notes', 'message': 'السكور لا يحتوي أي نوتات غنائية.'})
+        if two_voice_work:
+            errors.extend(_validate_authoring_ins(text, parsed))
 
     if parsed is not None and parsed.get('ok') and parsed.get('events'):
         events = parsed['events']

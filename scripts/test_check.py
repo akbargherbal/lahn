@@ -402,6 +402,46 @@ def main(argv=None) -> int:
         'gate_has_comparison': 'comparison' in cad_gate,
     }
 
+    # 5i) two-voice authoring work gate (optional Ins, v0.11.0)
+    two_voice_work = (
+        'X:1\nT:two\nM:4/4\nL:1/32\nQ:1/4=96\nK:D\n'
+        '% section: intro\n'
+        '% provenance: instrument 0: intro before_line 1; card ip:test:001 (tier A, start 62) — bank\n'
+        'V: Vocal\nZ|\n'
+        'V: Ins\nC8D8E8F8|\n'
+        '% section: verse\n'
+        '% provenance: line 1: synthetic — free\n'
+        'V: Vocal\nC8D8E8F8|\n'
+        'w: a b c d\n'
+        'V: Ins\nZ|\n'
+    )
+    tv_ok = check.check_score(two_voice_work, T, gate=True)
+    tv_chord = check.check_score(
+        two_voice_work.replace('V: Ins\nC8D8E8F8|', 'V: Ins\n"C"C8D8E8F8|', 1),
+        T, gate=True)
+    tv_bar = check.check_score(
+        two_voice_work.replace('V: Ins\nC8D8E8F8|', 'V: Ins\nC8D8E8|', 1),
+        T, gate=True)
+    tv_final = check.check_score(
+        two_voice_work.replace('V: Ins\nZ|\n', 'V: Ins\nz32|\n'),
+        T, gate=True)
+    inst_ok = (
+        tv_ok['status'] == 'accepted'
+        and tv_chord['status'] == 'rejected'
+        and any(e.get('code') == 'ins_chord' for e in tv_chord['structural_errors'])
+        and tv_bar['status'] == 'rejected'
+        and any(e.get('code') in ('ins_structure', 'ins_bar_mismatch', 'ins_bar_count')
+                for e in tv_bar['structural_errors'])
+        and tv_final['status'] == 'rejected'
+        and any(e.get('code') == 'ins_final_bar_not_Z'
+                for e in tv_final['structural_errors'])
+    )
+    rep['instrument_work_gate'] = {
+        'pass': inst_ok,
+        'valid': tv_ok['status'], 'chord': tv_chord['status'],
+        'bar': tv_bar['status'], 'final_z': tv_final['status'],
+    }
+
     # ------------------------------------------------------------------
     # 6) معايير القبول
     # ------------------------------------------------------------------
@@ -417,6 +457,7 @@ def main(argv=None) -> int:
         'native_key_header_order_agrees': bool(rep['native_key_regression']['pass']),
         'leap_diagnostics_groups': bool(rep['diagnostics']['pass']),
         'final_cadence_advisory': bool(rep['final_cadence_advisory']['pass']),
+        'instrument_work_gate': bool(rep['instrument_work_gate']['pass']),
         'maqam_soft_note_does_not_change_exit': bool(rep['maqam_soft_note']['does_not_change_exit_code'])
                                                and rep['maqam_soft_note']['maqam_status'] == 'checked',
     }

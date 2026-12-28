@@ -1,8 +1,8 @@
 {
  "version": 1,
  "generator": "scripts/test_check.py",
- "thresholds": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/thresholds.json",
- "refs": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/refs",
+ "thresholds": "/content/lahn/thresholds.json",
+ "refs": "/content/lahn/refs",
  "split": {
   "n_groups_build": 90,
   "n_groups_test": 22,
@@ -15,9 +15,10 @@
   "accepted": 29,
   "accept_rate": 1.0,
   "rejected": [],
-  "accepted_with_warnings": 14,
-  "total_warnings": 18,
+  "accepted_with_warnings": 15,
+  "total_warnings": 20,
   "warnings_by_code": {
+   "trailing_padding_high": 2,
    "line_register_flat": 3,
    "rhythm_top3_dominant": 2,
    "rhythm_top1_dominant": 2,
@@ -380,6 +381,7 @@
      "range_narrow",
      "leap_none",
      "rest_share_high",
+     "trailing_padding_high",
      "no_barline_ties",
      "line_register_flat",
      "cadence_same_degree"
@@ -665,6 +667,59 @@
    }
   }
  },
+ "final_cadence_advisory": {
+  "pass": true,
+  "A_B2_in_D": {
+   "definition": "final sounding pitch and pitch class compared with the key tonic (advisory only)",
+   "line": 1,
+   "final_pitch": 47,
+   "final_pitch_name": "B2",
+   "final_pitch_class": 11,
+   "final_pitch_class_name": "B",
+   "key": "D",
+   "tonic_pc": 2,
+   "tonic_name": "D",
+   "tonic_pitch_class_name": "D",
+   "matches_tonic": false,
+   "note": "ملاحظة استرشادية بعد الكتابة: القفلة على غير نغمة المفتاح مسموحة؛ لا رفض ولا تغيير في رمز الخروج ولا بوابة."
+  },
+  "B_E4_in_D": {
+   "definition": "final sounding pitch and pitch class compared with the key tonic (advisory only)",
+   "line": 1,
+   "final_pitch": 64,
+   "final_pitch_name": "E4",
+   "final_pitch_class": 4,
+   "final_pitch_class_name": "E",
+   "key": "D",
+   "tonic_pc": 2,
+   "tonic_name": "D",
+   "tonic_pitch_class_name": "D",
+   "matches_tonic": false,
+   "note": "ملاحظة استرشادية بعد الكتابة: القفلة على غير نغمة المفتاح مسموحة؛ لا رفض ولا تغيير في رمز الخروج ولا بوابة."
+  },
+  "tonic_D_in_D": {
+   "definition": "final sounding pitch and pitch class compared with the key tonic (advisory only)",
+   "line": 1,
+   "final_pitch": 62,
+   "final_pitch_name": "D4",
+   "final_pitch_class": 2,
+   "final_pitch_class_name": "D",
+   "key": "D",
+   "tonic_pc": 2,
+   "tonic_name": "D",
+   "tonic_pitch_class_name": "D",
+   "matches_tonic": true,
+   "note": "ملاحظة استرشادية بعد الكتابة: القفلة على غير نغمة المفتاح مسموحة؛ لا رفض ولا تغيير في رمز الخروج ولا بوابة."
+  },
+  "gate_has_comparison": false
+ },
+ "instrument_work_gate": {
+  "pass": true,
+  "valid": "accepted",
+  "chord": "rejected",
+  "bar": "rejected",
+  "final_z": "rejected"
+ },
  "acceptance": {
   "heldout_100pct_structurally_accepted": true,
   "structural_reject_ge_95pct": true,
@@ -675,6 +730,8 @@
   "cli_exit_codes_0_1_2": true,
   "native_key_header_order_agrees": true,
   "leap_diagnostics_groups": true,
+  "final_cadence_advisory": true,
+  "instrument_work_gate": true,
   "maqam_soft_note_does_not_change_exit": true
  },
  "pass": true
