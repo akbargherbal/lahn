@@ -57,6 +57,57 @@ def _compact_report(rep: dict) -> dict:
     }
 
 
+def _cadence_context(plan_path: str | Path | None) -> dict:
+    """Advisory plan context: does the final line record a cadence choice?"""
+    ctx = {
+        'plan_supplied': bool(plan_path),
+        'status': 'not_checked',
+        'final_line': None,
+        'has_cadence_choice': None,
+        'cadence_card': None,
+        'override_last_midi': None,
+        'explicit_steps': False,
+        'note': 'لم تُمرَّر --plan؛ لم يُفحص اختيار قفلة السطر الأخير.',
+    }
+    if not plan_path:
+        return ctx
+    try:
+        plan = PC._read_json_arg(str(plan_path), 'plan')
+    except (PC.PlanError, OSError) as exc:
+        ctx.update({'status': 'unknown', 'error': str(exc)})
+        return ctx
+    lines = plan.get('lines') if isinstance(plan, dict) else None
+    if not isinstance(lines, list) or not lines:
+        ctx['status'] = 'unknown'
+        return ctx
+    final_line = next((ln for ln in reversed(lines) if isinstance(ln, dict)), None)
+    if final_line is None:
+        ctx['status'] = 'unknown'
+        return ctx
+    cad = final_line.get('cadence')
+    card = None
+    override = None
+    explicit_steps = False
+    if isinstance(cad, dict):
+        raw_card = cad.get('card')
+        if isinstance(raw_card, str) and raw_card.strip():
+            card = raw_card.strip()
+        if cad.get('override_last_midi') is not None:
+            override = cad.get('override_last_midi')
+        explicit_steps = bool(cad.get('steps') or cad.get('notes'))
+    has_choice = bool(card or override is not None or explicit_steps)
+    ctx.update({
+        'status': 'checked',
+        'final_line': final_line.get('line'),
+        'has_cadence_choice': has_choice,
+        'cadence_card': card,
+        'override_last_midi': override,
+        'explicit_steps': explicit_steps,
+        'note': ('سياق استرشادي فقط من الخطة: لا يشترط بطاقة قفلة ولا يغيّر رمز الخروج.'),
+    })
+    return ctx
+
+
 def review(work_path: str | Path, *, score_path: str | Path | None = None,
            sidecar_path: str | Path | None = None,
            plan_path: str | Path | None = None,
@@ -158,6 +209,7 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
         'score_report': score_rep,
         'copy_guard': copy_rep,
         'plan_review': plan_review,
+        'cadence_context': _cadence_context(plan_path),
         'ledger': ledger_entry,
         'advisory_codes': ([w.get('code') for w in (work_rep.get('warnings') or [])]
                            + (['copy_guard_scale_robust']
@@ -173,8 +225,8 @@ SCHEMA = {
                   '--ledger', '--thresholds', '--maqam', '--out', '--compact',
                   '--fail-on-copy', '--schema'],
     'output_top_keys': ['version', 'tool', 'work', 'score', 'work_report',
-                        'score_report', 'copy_guard', 'plan_review', 'ledger',
-                        'advisory_codes'],
+                        'score_report', 'copy_guard', 'plan_review', 'cadence_context',
+                        'ledger', 'advisory_codes'],
     'exit_codes': {'0': 'report produced', '1': '--fail-on-copy and copy match',
                    '2': 'unreadable input'},
 }

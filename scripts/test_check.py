@@ -369,6 +369,39 @@ def main(argv=None) -> int:
         'by_line_leaps': {str(r['line']): r['leaps'] for r in diag_rows},
     }
 
+    # 5h) Advisory final cadence in comparison/review only, never in --gate.
+    def _cadence_fixture(final_note: str) -> str:
+        return (
+            'X:1\nT:cadence\nM:4/4\nL:1/32\nQ:1/4=96\nK:D\n'
+            '% section: verse\n% provenance: synthetic cadence\n'
+            f'D4E4F4G4A4G4F4{final_note}4|\nw: ' + ' '.join(['يَا'] * 8) + '\n'
+        )
+    cad_a = check.check_score(_cadence_fixture('B,,'), T, filename='a.abc',
+                              include_compare=True)
+    cad_b = check.check_score(_cadence_fixture('E'), T, filename='b.abc',
+                              include_compare=True)
+    cad_d = check.check_score(_cadence_fixture('D'), T, filename='d.abc',
+                              include_compare=True)
+    cad_gate = check.check_score(_cadence_fixture('B,,'), T, filename='gate.abc',
+                                 gate=True, include_compare=True)
+    ca = (cad_a.get('comparison') or {}).get('final_cadence') or {}
+    cb = (cad_b.get('comparison') or {}).get('final_cadence') or {}
+    cd = (cad_d.get('comparison') or {}).get('final_cadence') or {}
+    cad_ok = (
+        cad_a['exit_code'] == 0 and cad_b['exit_code'] == 0
+        and ca.get('final_pitch') == 47 and ca.get('tonic_pc') == 2
+        and ca.get('matches_tonic') is False
+        and cb.get('final_pitch') == 64 and cb.get('matches_tonic') is False
+        and cd.get('final_pitch') == 62 and cd.get('matches_tonic') is True
+        and all(x.get('note') for x in (ca, cb, cd))
+        and cad_gate['exit_code'] == 0 and 'comparison' not in cad_gate
+    )
+    rep['final_cadence_advisory'] = {
+        'pass': cad_ok,
+        'A_B2_in_D': ca, 'B_E4_in_D': cb, 'tonic_D_in_D': cd,
+        'gate_has_comparison': 'comparison' in cad_gate,
+    }
+
     # ------------------------------------------------------------------
     # 6) معايير القبول
     # ------------------------------------------------------------------
@@ -383,6 +416,7 @@ def main(argv=None) -> int:
         'cli_exit_codes_0_1_2': bool(rep['cli']['all_pass']),
         'native_key_header_order_agrees': bool(rep['native_key_regression']['pass']),
         'leap_diagnostics_groups': bool(rep['diagnostics']['pass']),
+        'final_cadence_advisory': bool(rep['final_cadence_advisory']['pass']),
         'maqam_soft_note_does_not_change_exit': bool(rep['maqam_soft_note']['does_not_change_exit_code'])
                                                and rep['maqam_soft_note']['maqam_status'] == 'checked',
     }

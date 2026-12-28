@@ -32,6 +32,15 @@ def _plan_with_prior() -> dict:
     return plan
 
 
+def _cadence_work_text(final_note: str, key: str = 'D') -> str:
+    notes = f'D4E4F4G4A4G4F4{final_note}4'
+    return (
+        f'X:1\nT:t\nM:4/4\nL:1/32\nQ:1/4=96\nK:{key}\n'
+        '% section: verse\n% provenance: synthetic cadence fixture\n'
+        f'{notes}|\nw: ' + ' '.join(['يَا'] * 8) + '\n'
+    )
+
+
 class GateAndReviewTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -122,6 +131,94 @@ class GateAndReviewTest(unittest.TestCase):
             self.assertTrue(rep['copy_guard']['matches'])
             self.assertTrue(all(isinstance(m.get('line'), int) and m['line'] >= 1
                                 for m in rep['copy_guard']['matches']))
+
+    def test_advisory_final_cadence_a_b_tonic_and_gate_isolation(self):
+        cases = {
+            'A_B2_in_D': ('B,,', 'D', 47, 2, False),
+            'B_E4_in_D': ('E', 'D', 64, 2, False),
+            'tonic_D_in_D': ('D', 'D', 62, 2, True),
+        }
+        for name, (note, key, midi, tonic_pc, matches) in cases.items():
+            with self.subTest(case=name):
+                text = _cadence_work_text(note, key)
+                full = C.check_score(text, self.tdoc, filename='work.abc',
+                                     include_by_line=True, include_compare=True)
+                self.assertEqual(full['exit_code'], 0)
+                fc = full['comparison']['final_cadence']
+                self.assertEqual(fc['final_pitch'], midi)
+                self.assertEqual(fc['final_pitch_class'], midi % 12)
+                self.assertEqual(fc['key'], 'D')
+                self.assertEqual(fc['tonic_pc'], tonic_pc)
+                self.assertIs(fc['matches_tonic'], matches)
+                self.assertTrue(fc['note'])
+                self.assertIn('مسموحة', fc['note'])
+                gate = C.check_score(text, self.tdoc, filename='work.abc',
+                                     include_by_line=True, include_compare=True, gate=True)
+                self.assertEqual(gate['exit_code'], 0)
+                self.assertNotIn('comparison', gate)
+                self.assertNotIn('final_cadence', gate)
+                with tempfile.TemporaryDirectory(prefix='cadence_review_', dir='/tmp/opencode') as tmp:
+                    work = Path(tmp) / 'work.abc'
+                    work.write_text(text, encoding='utf-8')
+                    cp = subprocess.run(
+                        [sys.executable, str(HERE / 'review.py'), '--work', str(work),
+                         '--compact'],
+                        capture_output=True, text=True, encoding='utf-8', timeout=180)
+                    self.assertEqual(cp.returncode, 0, cp.stderr)
+                    rep = json.loads(cp.stdout)
+                    rfc = rep['work_report']['comparison']['final_cadence']
+                    self.assertEqual(rfc['final_pitch'], midi)
+                    self.assertIs(rfc['matches_tonic'], matches)
+                    self.assertEqual(rep['cadence_context']['status'], 'not_checked')
+
+    def test_final_cadence_unknown_key_does_not_crash(self):
+        text = _cadence_work_text('D', 'qz')
+        rep = C.check_score(text, self.tdoc, filename='unknown.abc',
+                            include_compare=True)
+        self.assertEqual(rep['status'], 'accepted')
+        fc = rep['comparison']['final_cadence']
+        self.assertEqual(fc['key'], 'qz')
+        self.assertIsNone(fc['tonic_pc'])
+        self.assertIsNone(fc['matches_tonic'])
+
+    def test_review_plan_cadence_context_choice_and_missing_plan(self):
+        plan = TP.base_plan()
+        plan['lines'] = [plan['lines'][0]]
+        text, _ = P.compile_plan(plan, BANK)
+        with tempfile.TemporaryDirectory(prefix='cadence_plan_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            work = td / 'work.abc'
+            plan_path = td / 'plan.json'
+            work.write_text(text, encoding='utf-8')
+            plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding='utf-8')
+            rep = RV.review(work, plan_path=plan_path)
+            ctx = rep['cadence_context']
+            self.assertEqual(ctx['status'], 'checked')
+            self.assertTrue(ctx['plan_supplied'])
+            self.assertEqual(ctx['final_line'], 1)
+            self.assertTrue(ctx['has_cadence_choice'])
+            self.assertEqual(ctx['cadence_card'], TP.CD)
+            self.assertEqual(ctx['override_last_midi'], 60)
+            self.assertFalse(ctx['explicit_steps'])
+
+            no_plan = RV.review(work)
+            self.assertEqual(no_plan['cadence_context']['status'], 'not_checked')
+            self.assertIsNone(no_plan['cadence_context']['has_cadence_choice'])
+
+            plan_no_cad = TP.base_plan()
+            plan_no_cad_path = td / 'plan_no_cad.json'
+            plan_no_cad_path.write_text(json.dumps(plan_no_cad, ensure_ascii=False),
+                                        encoding='utf-8')
+            no_cad_text, _ = P.compile_plan(plan_no_cad, BANK)
+            work_no_cad = td / 'work_no_cad.abc'
+            work_no_cad.write_text(no_cad_text, encoding='utf-8')
+            rep_no = RV.review(work_no_cad, plan_path=plan_no_cad_path)
+            self.assertEqual(rep_no['cadence_context']['status'], 'checked')
+            self.assertFalse(rep_no['cadence_context']['has_cadence_choice'])
+
+            missing = RV.review(work, plan_path=td / 'does_not_exist.json')
+            self.assertEqual(missing['cadence_context']['status'], 'unknown')
+            self.assertIn('error', missing['cadence_context'])
 
     def test_review_with_score_and_sidecar(self):
         plan = TP.base_plan()

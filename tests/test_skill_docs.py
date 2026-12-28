@@ -163,6 +163,15 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(checker_phrase=phrase):
                 self.assertIn(phrase, checker)
 
+    def test_final_cadence_advisory_docs(self):
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for phrase in ["final_cadence", "final_pitch_name", "tonic_pc",
+                       "matches_tonic", "--gate", "cadence_context",
+                       "has_cadence_choice", "not_checked",
+                       "لا يشترط بطاقة قفلة ولا يغيّر رمز الخروج"]:
+            with self.subTest(checker_phrase=phrase):
+                self.assertIn(phrase, checker)
+
     def test_quarter_tone_scope_and_disclosure_docs(self):
         phrase = ("ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون "
                   "أو الزخارف الميكروتونية المطلوبة.")

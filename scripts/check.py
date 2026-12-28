@@ -47,6 +47,22 @@ MAQAM_ALIASES = {
     'nahawand': 'nahawand', 'نهاوند': 'nahawand',
 }
 _LETTER_PC = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+_PC_NAMES = ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B')
+
+
+def _pitch_class_name(pc: int | None) -> str | None:
+    if pc is None:
+        return None
+    return _PC_NAMES[int(pc) % 12]
+
+
+def _key_tonic_name(key: str | None) -> str | None:
+    if not key:
+        return None
+    m = re.match(r'^\s*([A-Ga-g])([#b]?)', str(key))
+    if not m:
+        return None
+    return m.group(1).upper() + m.group(2)
 
 
 def load_thresholds(path: str | Path) -> dict:
@@ -1102,6 +1118,33 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
         ] if n_lines else [],
     }
 
+    # Advisory final cadence: last sounding pitch vs key tonic (never a gate).
+    last_midi = int(events[-1]['midi']) if events else None
+    keys = _event_keys(parsed)
+    last_key = keys[-1] if keys else parsed.get('initial_key')
+    tonic_pc = _parse_key_tonic(last_key)
+    final_pc = last_midi % 12 if last_midi is not None else None
+    matches_tonic = (final_pc == tonic_pc
+                     if final_pc is not None and tonic_pc is not None else None)
+    final_pitch_name = (f'{_pitch_class_name(final_pc)}{last_midi // 12 - 1}'
+                        if last_midi is not None else None)
+    final_cadence = {
+        'definition': ('final sounding pitch and pitch class compared with the key tonic '
+                       '(advisory only)'),
+        'line': group_rows[-1]['line'] if group_rows else None,
+        'final_pitch': last_midi,
+        'final_pitch_name': final_pitch_name,
+        'final_pitch_class': final_pc,
+        'final_pitch_class_name': _pitch_class_name(final_pc),
+        'key': last_key,
+        'tonic_pc': tonic_pc,
+        'tonic_name': _key_tonic_name(last_key),
+        'tonic_pitch_class_name': _pitch_class_name(tonic_pc),
+        'matches_tonic': matches_tonic,
+        'note': ('ملاحظة استرشادية بعد الكتابة: القفلة على غير نغمة المفتاح مسموحة؛ '
+                 'لا رفض ولا تغيير في رمز الخروج ولا بوابة.'),
+    }
+
     # Duration and range.
     all_midis = [int(e['midi']) for e in events]
     bpm = parsed.get('bpm')
@@ -1170,6 +1213,7 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
             'adjacent_openings': adjacent_openings['definition'],
             'motif_repeats': motif_repeats['definition'],
             'cadence_distribution': cadence_distribution['definition'],
+            'final_cadence': final_cadence['definition'],
             'duration': duration['definition'],
             'vocal_range': 'span = max MIDI − min MIDI; p95_p05 is the older range_semitones metric',
             'prosody': prosody['definition'],
@@ -1181,6 +1225,7 @@ def _comparison_report(parsed: dict, text: str, *, is_native: bool = False,
         'adjacent_openings': adjacent_openings,
         'motif_repeats': motif_repeats,
         'cadence_distribution': cadence_distribution,
+        'final_cadence': final_cadence,
         'duration': duration,
         'vocal_range': vocal_range,
         'prosody': prosody,
