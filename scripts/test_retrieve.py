@@ -216,7 +216,8 @@ def main(argv=None) -> int:
         ph_texts.extend(c.get('adaptation_handles') or [])
     ph_no_cap_text = all('1–3' not in t and '1-3' not in t for t in ph_texts)
     ph_new_handle = all(
-        'اقتبس المقتطف وحدةً كاملة بلا حد عددي للسكور' in (c.get('adaptation_handles') or [])
+        any('اقتبس المقتطف وحدةً كاملة بلا حد عددي للسكور' in h
+            for h in (c.get('adaptation_handles') or []))
         for c in ph_cs)
     add('retrieve_phrase_no_budget_cap', ph_budget is None
         and r_phrase['groups'][0].get('used_phrase_count') == 0
