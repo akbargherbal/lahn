@@ -5,7 +5,7 @@
 1) البنك: 38,547 بطاقة، 8 أنواع، 177 مرجعًا، ولا فهرس بالمقام؛ split=build يحصر في 148 مرجعًا.
 2) الاسترجاع: 3–5 بطاقات لكل نوع مع why/adaptation_handles/adjust، تنويع في المصدر/القالب،
    ومطابقة أقرب لا تامة مع «وش تعدّل».
-3) العقوبات: البطاقة/القالب المستعمل يُخفَّض، وحد المقتطفات 3 لكل سكور (وطلب line يحترمه).
+3) العقوبات: البطاقة/القالب المستعمل يُخفَّض، ولا حد للمقتطفات لكل سكور (وطلب line يحترمه).
 4) الطبقات: A للأقواس فقط؛ C للخلايا/المفردات ومع المقتطف C بشرط كلمات موثوقة (بنك مصغّر).
 5) الإصلاح: كل أكواد check.py الـ16 تُربط بالنوع الصحيح، والرد كله ≤ top، والسياق يُدمج.
 6) المقام/المزاج: لا يغيّران المرشحين (ملاحظة فقط)؛ لا كلمة maqam في البطاقات.
@@ -210,9 +210,18 @@ def main(argv=None) -> int:
     r_phrase = base_results['phrase']
     ph_cs = r_phrase['groups'][0]['candidates']
     ph_budget = r_phrase['groups'][0].get('phrase_budget')
+    ph_texts = []
+    for c in ph_cs:
+        ph_texts.extend(c.get('adjust') or [])
+        ph_texts.extend(c.get('adaptation_handles') or [])
+    ph_no_cap_text = all('1–3' not in t and '1-3' not in t for t in ph_texts)
+    ph_new_handle = all(
+        'اقتبس المقتطف وحدةً كاملة بلا حد عددي للسكور' in (c.get('adaptation_handles') or [])
+        for c in ph_cs)
     add('retrieve_phrase_no_budget_cap', ph_budget is None
-        and r_phrase['groups'][0].get('used_phrase_count') == 0,
-        budget=ph_budget)
+        and r_phrase['groups'][0].get('used_phrase_count') == 0
+        and ph_no_cap_text and ph_new_handle,
+        budget=ph_budget, no_cap_text=ph_no_cap_text, new_handle=ph_new_handle)
     # المقتطفات C المعطوبة (بلا حركات أو عدّ المقاطع=الكلمات) لا تُرجع افتراضيًا وتظهر بـtiers=C
     def _broken_c(c):
         if str(c.get('tier')).upper() != 'C':
@@ -315,7 +324,7 @@ def main(argv=None) -> int:
     add('line_include_phrase_motif', inc_ok, groups=inc_types, n=r_line_inc.get('n_candidates'))
 
     # ------------------------------------------------------------------
-    # 3) top يُحصر 3–5 + العقوبات + حد المقتطفات
+    # 3) top يُحصر 3–5 + العقوبات + لا حد للمقتطفات
     # ------------------------------------------------------------------
     r3 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=3)
     r5 = lib.retrieve({'type': 'motif', 'n_notes': 4}, top_override=5)
