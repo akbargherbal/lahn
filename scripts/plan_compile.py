@@ -949,6 +949,11 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
     header_scale_map = str(plan.get('scale_map') or 'chromatic').strip().lower()
     if header_scale_map not in ('diatonic', 'chromatic', 'none'):
         raise PlanError('scale_map في رأس الخطة يجب أن يكون diatonic أو chromatic.')
+    join_lines = plan.get('join_lines', False)
+    if join_lines is None:
+        join_lines = False
+    if not isinstance(join_lines, bool):
+        raise PlanError('join_lines في رأس الخطة يجب أن يكون true أو false.')
 
     # Collect card IDs first so cards.jsonl is scanned once.
     needed: set[str] = set()
@@ -969,14 +974,24 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         row = _parse_line(ldoc, idx, cards, min_midi=min_midi, max_midi=max_midi,
                           header_key=key, refs_dir=refs_dir,
                           header_scale_map=header_scale_map)
-        # Render with the real meter/key after parsing (parse is meter-independent).
-        bars = line_helper._render_items(row['items'], meter, key)
-        row['bars'] = bars
-        row['music'] = '|'.join(bars) + '|'
         if row['line'] in seen_line_nos:
             raise PlanError(f'رقم السطر مكرر: {row["line"]}')
         seen_line_nos.add(row['line'])
         parsed_lines.append(row)
+    # Render with the real meter/key after parsing (parse is meter-independent).
+    join_boundaries = 0
+    if join_lines:
+        fragments = line_helper._render_joined_lines(
+            [row['items'] for row in parsed_lines], meter, key)
+        for i, (row, frag) in enumerate(zip(parsed_lines, fragments)):
+            row['music'] = frag
+            if i < len(fragments) - 1 and not frag.endswith('|'):
+                join_boundaries += 1
+    else:
+        for row in parsed_lines:
+            bars = line_helper._render_items(row['items'], meter, key)
+            row['bars'] = bars
+            row['music'] = '|'.join(bars) + '|'
 
     # Phrase cards are used as whole units per use: a card may return later as
     # another complete run (same segments in order on consecutive lines).
@@ -1290,6 +1305,9 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         },
         'warnings': warnings if include_review else [],
     }
+    if join_lines:
+        manifest['plan']['join_lines'] = True
+        manifest['summary']['joined_line_boundaries'] = join_boundaries
     return text, manifest
 
 
@@ -1319,7 +1337,7 @@ SCHEMA = {
                   '--compact', '--schema'],
     'input_top_keys': ['title', 'meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                        'provenance', 'motif_returns', 'plan', 'post_join_review',
-                       'duration_prior', 'lines'],
+                       'duration_prior', 'join_lines', 'lines'],
     'line_keys': ['line', 'section', 'lyrics', 'role', 'phrase', 'rhythm', 'contour',
                   'cadence', 'melisma', 'entry_rest_16', 'free'],
     'phrase_keys': ['card', 'segment', 'start_midi', 'scale_map', 'notes', 'steps', 'durs_16'],
@@ -1332,7 +1350,8 @@ SCHEMA = {
                               'bank_rhythm_share', 'bank_pitch_share', 'bank_note_share',
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
                               'rest_share_estimate', 'trailing_padding_ticks_32',
-                              'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm'],
+                              'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm',
+                              'joined_line_boundaries'],
     'summary_keys': ['status', 'tool', 'out', 'manifest', 'n_lines', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'phrase_lines', 'phrase_line_share',
                      'bpm', 'nominal_duration_s', 'total_ticks_32', 'rest_share_estimate',

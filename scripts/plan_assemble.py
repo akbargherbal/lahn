@@ -47,7 +47,7 @@ MUSICAL_FIELDS = ('phrase', 'rhythm', 'contour', 'cadence', 'free',
                   'melisma', 'entry_rest_16', 'start_rest_16')
 HEADER_FIELDS = ('key', 'scale_map', 'bpm', 'meter', 'title', 'provenance',
                  'motif_returns', 'plan', 'post_join_review', 'design_order',
-                 'min_midi', 'max_midi', 'duration_prior')
+                 'min_midi', 'max_midi', 'duration_prior', 'join_lines')
 
 
 class AssembleError(ValueError):
@@ -164,6 +164,8 @@ def assemble_plan(base_plan: dict, choices: dict, bank_dir: Path | str, *,
                 plan['plan'] = merged
             else:
                 plan[k] = copy.deepcopy(choices[k])
+    if 'join_lines' in plan and plan.get('join_lines') is not None and not isinstance(plan.get('join_lines'), bool):
+        raise AssembleError('join_lines في رأس الخطة يجب أن يكون true أو false.')
     by_line = {}
     for i, ln in enumerate(plan['lines']):
         if not isinstance(ln, dict):
@@ -276,7 +278,7 @@ SCHEMA = {
     'description': 'Merge explicit agent choices into a numbered plan; validates cards/fields, chooses nothing.',
     'cli_flags': ['--plan', '--choices', '--out', '--bank', '--lines', '--compact', '--schema'],
     'choices_keys': ['lines', 'provenance', 'motif_returns', 'plan', 'post_join_review',
-                     'key', 'scale_map', 'bpm', 'meter', 'design_order'],
+                     'key', 'scale_map', 'bpm', 'meter', 'design_order', 'join_lines'],
     'line_keys': ['line', 'phrase', 'rhythm', 'contour', 'cadence', 'free',
                   'melisma', 'entry_rest_16', 'start_rest_16'],
     'fit_values': ['strict', 'cycle'],

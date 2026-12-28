@@ -576,7 +576,8 @@ def read_abc(text: str, voice: str | None = None, strict: bool = True,
             mt = meter_ticks(bar_meter or meter)
             for _ in range(n):
                 bars.append({'index': len(bars), 'start': tick, 'len': mt,
-                             'meter': bar_meter or meter, 'kind': 'silent', 'tokens': []})
+                             'meter': bar_meter or meter, 'kind': 'silent', 'tokens': [],
+                             'line': bar_first_line})
                 tick += mt
             bar_buf = []
             bar_start_tick = None
@@ -596,7 +597,8 @@ def read_abc(text: str, voice: str | None = None, strict: bool = True,
                 t['bar'] = bar_idx
         bars.append({'index': bar_idx, 'start': tick - total, 'len': total,
                      'meter': bar_meter or meter,
-                     'kind': 'notes' if has_notes else 'rest', 'tokens': bar_buf})
+                     'kind': 'notes' if has_notes else 'rest', 'tokens': bar_buf,
+                     'line': bar_first_line})
         # tick وصلت نهاية المازورة أثناء قراءة الرموز؛ لا نضيفها مرة ثانية
         bar_buf = []
         bar_start_tick = None

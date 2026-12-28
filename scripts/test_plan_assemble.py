@@ -93,6 +93,16 @@ class PlanAssembleTest(unittest.TestCase):
             A.assemble_plan(_base(), ch, BANK)
         self.assertIn('بلا اختيار', str(ctx.exception))
 
+    def test_join_lines_header_is_copied_and_validated(self):
+        ch = _choices()
+        ch['join_lines'] = True
+        plan, _meta = A.assemble_plan(_base(), ch, BANK)
+        self.assertIs(plan.get('join_lines'), True)
+        bad = _choices()
+        bad['join_lines'] = 'yes'
+        with self.assertRaises(A.AssembleError):
+            A.assemble_plan(_base(), bad, BANK)
+
     def test_partial_lines_keeps_other_lines_untouched(self):
         ch = {'lines': [_choices()['lines'][0]]}
         plan, meta = A.assemble_plan(_base(), ch, BANK, lines_filter={1})

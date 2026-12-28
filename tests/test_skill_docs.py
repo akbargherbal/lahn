@@ -259,6 +259,10 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(skill_v090_phrase_reuse=phrase):
                 self.assertIn(phrase, skill)
         self.assertIn("يمكن إعادة البطاقة كاملة في موضع لاحق", method)
+        for phrase in ("join_lines", "آخر سطر يُغلق دائمًا", "لا يضيف أربطة تلقائية"):
+            with self.subTest(skill_v090_join=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("ضمّ الأسطر داخل المازورة", method)
 
 
 if __name__ == "__main__":

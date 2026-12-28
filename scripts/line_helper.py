@@ -180,6 +180,77 @@ def _render_items(items: list[tuple], meter: str, key: str) -> list[str]:
     return merged
 
 
+def _render_joined_lines(items_list: list[list[tuple]], meter: str, key: str) -> list[str]:
+    """Render consecutive lines with an open bar carried across line boundaries.
+
+    Each returned string is the music fragment for one line: it appends '|' only
+    when a bar completes inside that line. A non-final line may end without '|'
+    and the next line continues the same bar. The final line is padded to a full
+    bar so the whole score closes cleanly.
+    """
+    bar_ticks = abclib.meter_ticks(meter)
+    fragments: list[list[str]] = [[] for _ in items_list]
+    cur_len = 0
+    acc: dict = {}
+    n_lines = len(items_list)
+
+    def close(li: int):
+        nonlocal cur_len, acc
+        fragments[li].append('|')
+        cur_len = 0
+        acc = {}
+
+    for li, items in enumerate(items_list):
+        out = fragments[li]
+        for item in items:
+            kind = item[0]
+            if kind == 'rest':
+                dur = int(item[1])
+                if dur <= 0:
+                    continue
+                remaining = dur
+                while remaining > 0:
+                    space = bar_ticks - cur_len
+                    if cur_len == 0 and remaining == bar_ticks:
+                        out.append('Z|')
+                        remaining = 0
+                        cur_len = 0
+                        acc = {}
+                        continue
+                    piece = min(remaining, space)
+                    out.append('z' if piece == 1 else f'z{piece}')
+                    cur_len += piece
+                    remaining -= piece
+                    if cur_len == bar_ticks:
+                        close(li)
+            elif kind == 'note':
+                midi, dur = int(item[1]), int(item[2])
+                if dur <= 0:
+                    raise HelperError('مدة النغمة يجب أن تكون > 0.')
+                remaining = dur
+                while remaining > 0:
+                    space = bar_ticks - cur_len
+                    piece = min(remaining, space)
+                    try:
+                        tok = abclib.format_abc_note(
+                            midi, key, acc_state=acc, unit_ticks=1,
+                            dur_ticks=piece, tie=(remaining > piece))
+                    except Exception as exc:  # noqa: BLE001
+                        raise HelperError(f'تعذّر كتابة النغمة {midi}: {exc}') from exc
+                    out.append(tok)
+                    cur_len += piece
+                    remaining -= piece
+                    if cur_len == bar_ticks:
+                        close(li)
+            else:
+                raise HelperError(f'عنصر غير معروف: {kind!r}')
+        if li == n_lines - 1 and cur_len > 0:
+            remaining = bar_ticks - cur_len
+            out.append('z' if remaining == 1 else f'z{remaining}')
+            close(li)
+    return [''.join(x) for x in fragments]
+
+
 def _validate_abc(text: str) -> dict:
     parsed = abclib.read_abc(text, strict=True, require_lyrics=True)
     if not parsed.get('ok'):

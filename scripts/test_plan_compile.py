@@ -145,6 +145,48 @@ class PlanCompileTest(unittest.TestCase):
         self.assertIn('free', l3['provenance'])
         self.assertEqual(l3['tokens'], abclib.syllabify_tokens('لَيْسَ الْجَمَالُ بِمِئْزَرٍ'))
 
+    def test_join_lines_opt_in_carries_open_bar(self):
+        p = base_plan()
+        t_default, m_default = P.compile_plan(p, BANK)
+        p_false = json.loads(json.dumps(p))
+        p_false['join_lines'] = False
+        t_false, m_false = P.compile_plan(p_false, BANK)
+        self.assertEqual(t_default, t_false)
+        self.assertEqual(m_default, m_false)
+        self.assertNotIn('join_lines', m_default['plan'])
+
+        p_join = json.loads(json.dumps(p))
+        p_join['join_lines'] = True
+        t_join, m_join = P.compile_plan(p_join, BANK)
+        self.assertNotEqual(t_default, t_join)
+        self.assertTrue(m_join['plan'].get('join_lines'))
+        self.assertIn('joined_line_boundaries', m_join['summary'])
+        self.assertGreater(m_join['summary']['joined_line_boundaries'], 0)
+        self.assertLessEqual(m_join['summary']['trailing_padding_ticks_32'],
+                             m_default['summary']['trailing_padding_ticks_32'])
+        parsed = abclib.read_abc(t_join, strict=True, require_lyrics=True)
+        self.assertTrue(parsed.get('ok'), parsed.get('errors'))
+        self.assertTrue(all(b['len'] == 32 for b in parsed['bars']))
+        import verify_provenance as VP
+        import check as C
+        import yue2_export as YX
+        rep = VP.verify(t_join, p_join, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        tdoc = C.load_thresholds(ROOT / 'thresholds.json')
+        gate = C.check_score(t_join, tdoc, gate=True, filename='work.abc')
+        self.assertEqual(gate['status'], 'accepted', gate)
+        native, sidecar = YX.export_score(t_join)
+        self.assertIn('V: Vocal', native)
+        labels = sidecar['native']['sections_by_bar']
+        self.assertEqual(len(labels), sidecar['native']['n_bars'])
+        self.assertEqual(labels[0], 'verse')
+        self.assertIn('chorus', labels)
+
+        p_bad = json.loads(json.dumps(p))
+        p_bad['join_lines'] = 'yes'
+        with self.assertRaises(P.PlanError):
+            P.compile_plan(p_bad, BANK)
+
     def test_deterministic_and_checker_accepts(self):
         t1, m1 = P.compile_plan(base_plan(), BANK)
         t2, m2 = P.compile_plan(base_plan(), BANK)

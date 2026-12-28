@@ -281,7 +281,22 @@ def _note_text(midi: int, key: str, local_state: dict[str, int]) -> str:
 # ---------------------------------------------------------------------------
 # Source scanning for section labels
 # ---------------------------------------------------------------------------
-def _extract_sections_from_source(text: str, n_bars: int, default: str = 'verse') -> list[str]:
+def _extract_sections_from_source(text: str, n_bars: int, default: str = 'verse',
+                                  bars=None) -> list[str]:
+    if bars and all(isinstance(b.get('line'), int) for b in bars):
+        line_label: dict[int, str | None] = {}
+        current: str | None = None
+        for ln, raw in enumerate(text.splitlines(), 1):
+            s = raw.strip()
+            if s.startswith('%'):
+                lab = section_label_from_comment(s[1:].strip())
+                if lab:
+                    current = lab
+            line_label[ln] = current
+        labels = [line_label.get(int(b['line'])) or default for b in bars]
+        if len(labels) < n_bars:
+            labels.extend([default] * (n_bars - len(labels)))
+        return labels[:n_bars]
     labels: list[str] = []
     pending: str | None = None
     for raw in text.splitlines():
@@ -422,7 +437,7 @@ def export_score(text: str, *, sections=None, default_label: str = 'verse',
         raise ExportError('authoring score has no notes')
 
     keys = _bar_keys(bars, parsed)
-    labels = _extract_sections_from_source(text, len(bars), default=default_label) if sections is None \
+    labels = _extract_sections_from_source(text, len(bars), default=default_label, bars=bars) if sections is None \
         else _normalize_sections_arg(sections, len(bars), default=default_label)
     labels = [normalize_label(x, default_label) for x in labels]
 
