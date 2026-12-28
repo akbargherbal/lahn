@@ -684,10 +684,15 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             'R len=src/req units pv; C st=src/req rg=near ed=out pv; D cv v f ir seg',
             '# header: '
             f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
-            f"scale_map={_fmt_value(header.get('scale_map'))} bpm={_fmt_value(header.get('bpm'))} "
+            f"scale_map={_fmt_value(header.get('scale_map'))} "
+            f"scale_map_source={_fmt_value(header.get('scale_map_source'))} "
+            f"bpm={_fmt_value(header.get('bpm'))} "
             f"design_order={_fmt_value(header.get('design_order'))}",
             f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}",
         ]
+        if header.get('scale_map_source') == 'default_legacy':
+            out.append('# note: input had no scale_map; previews use legacy chromatic default '
+                       '(copy scale_map from the plan into lines.json)')
         for line in rep.get('lines') or []:
             exact = line.get('exact_preference') or {}
             mel = line.get('melisma_positions') or []
@@ -894,13 +899,20 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     if not isinstance(lines_in, list) or not lines_in:
         raise WorksheetError('lines يجب أن تكون قائمة غير فارغة.')
 
-    scale_mode = str(doc.get('scale_map') or 'chromatic').strip().lower()
+    raw_scale_map = doc.get('scale_map')
+    if raw_scale_map is None or not str(raw_scale_map).strip():
+        scale_mode = 'chromatic'
+        scale_source = 'default_legacy'
+    else:
+        scale_mode = str(raw_scale_map).strip().lower()
+        scale_source = 'input'
     if scale_mode not in ('diatonic', 'chromatic'):
         raise WorksheetError('scale_map يجب أن يكون diatonic أو chromatic.')
     scale_cfg = {'mode': scale_mode, 'target_key': key,
                  'refs_dir': ROOT / 'refs'}
     header = {
-        'meter': meter, 'key': key, 'scale_map': scale_mode, 'bpm': bpm,
+        'meter': meter, 'key': key, 'scale_map': scale_mode,
+        'scale_map_source': scale_source, 'bpm': bpm,
         'min_midi': min_midi, 'max_midi': max_midi,
         'exact_len': exact_preference,
         'default_section': doc.get('default_section'),
@@ -1059,7 +1071,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'tool': 'scripts/plan_worksheet.py',
         'status': 'ok',
         'header': dict({
-            'meter': meter, 'key': key, 'scale_map': scale_mode, 'bpm': bpm,
+            'meter': meter, 'key': key, 'scale_map': scale_mode,
+            'scale_map_source': scale_source, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
         }, **({'design_order': header['design_order']} if 'design_order' in header else {}),
@@ -1099,8 +1112,8 @@ SCHEMA = {
                   '--lines', '--summary', '--brief', '--out', '--compact', '--top', '--tiers',
                   '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema',
                   '--instrument'],
-    'input_header_keys': ['meter', 'key', 'bpm', 'min_midi', 'max_midi', 'exact_len',
-                          'used', 'tiers', 'default_section', 'briefs'],
+    'input_header_keys': ['meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
+                          'exact_len', 'used', 'tiers', 'default_section', 'briefs'],
     'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
                         'target_last_midi', 'melisma', 'melisma_count', 'used', 'top',
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],

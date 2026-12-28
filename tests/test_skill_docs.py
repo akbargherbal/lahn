@@ -125,6 +125,10 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("المستودع فقط — غير مثبت", refs_readme)
         self.assertIn("بلا حد عددي", refs_readme)
         self.assertNotIn("1–3", refs_readme)
+        for rel in ("SKILL.md", "docs/منهج-التكييف-والبنك.md",
+                    "docs/المكتبي-والاسترجاع.md", "docs/مثال-كامل.md"):
+            with self.subTest(scale_map_doc=rel):
+                self.assertIn("default_legacy", (BASE / rel).read_text(encoding="utf-8"))
 
     def test_worked_example_matches_compiled_plan(self):
         text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")

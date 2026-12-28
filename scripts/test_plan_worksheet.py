@@ -425,16 +425,24 @@ class PlanWorksheetTest(unittest.TestCase):
         rep = W.run_worksheet(doc, self.bank)
         l1 = rep['lines'][0]
         self.assertEqual(rep['header'].get('scale_map'), 'diatonic')
+        self.assertEqual(rep['header'].get('scale_map_source'), 'input')
         rows = l1['contour']
         self.assertTrue(rows)
         self.assertTrue(any('scale_map' in r for r in rows))
         r0 = rows[0]
         self.assertIn('outside_target_scale_estimate', r0)
         self.assertIn('mapped_preview_steps', r0)
-        # old input without scale_map keeps chromatic
+        # old input without scale_map keeps chromatic but marks legacy fallback
         rep2 = W.run_worksheet(base_doc(), self.bank)
         self.assertEqual(rep2['header'].get('scale_map'), 'chromatic')
+        self.assertEqual(rep2['header'].get('scale_map_source'), 'default_legacy')
         self.assertEqual(rep2['lines'][0]['contour'][0]['scale_map']['mode'], 'chromatic')
+        summary_text = W._choice_summary_report(rep2, self.bank)
+        self.assertIn('scale_map_source=default_legacy', summary_text)
+        self.assertIn('input had no scale_map', summary_text)
+        self.assertNotIn('input had no scale_map', W._choice_summary_report(rep, self.bank))
+        schema = W.SCHEMA
+        self.assertIn('scale_map', schema['input_header_keys'])
 
     def test_phrase_candidates_returned_with_segments(self):
         rep = W.run_worksheet(base_doc(), self.bank)
