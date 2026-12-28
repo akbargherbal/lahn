@@ -1,7 +1,7 @@
 # Implementation Plan — v0.12.0: remove skill rot and fix the v0.11 truth defects
 
 **Date:** 2026-12-28
-**Status:** approved
+**Status:** released
 **Base:** `main` at `2a8beee`; version 0.11.0
 **Source:** `reports/v011_skill_audit.md`, `reports/v011_findings/final_report.md`, `reports/v011_findings/v012_candidates.md`, and the owner request on 2026-12-28
 > **Approved by the owner on 2026-12-28** to implement and push. The file name and tag use `v0.12.0` as the working name.

@@ -105,3 +105,9 @@
 | 2026-12-28 | Instrument provenance is separate from vocal `full_bank`/`partial_bank`/bank shares; adding instrument notes never changes vocal shares. | accepted by owner |
 | 2026-12-28 | Structural gate validates both voices; warnings/thresholds/review stay on the vocal line; instrument info in review is advisory information only with no warning codes or exit-code change. | accepted by owner |
 | 2026-12-28 | Stability guard: plans without `instrument` produce byte-identical work/manifest/score/sidecar as v0.10.0; vocal bank, `refs/`, thresholds, `review.py` separation, and the v0.6.0 checkpoint remain unchanged. | accepted by owner |
+| 2026-12-28 | Remove legacy `scripts/lines_pilot.py` and its test from the installed skill and repository; keep production/post-write tools and their data. | accepted by owner |
+| 2026-12-28 | Repair `refs/README.md` in the installed skill (shipped vs repo-only files, no-cap rule, post-write copy check) and remove brittle version labels from installed docs. | accepted by owner |
+| 2026-12-28 | State melisma positions as 1-based on the final note list in SKILL/docs; no code behavior change. | accepted by owner |
+| 2026-12-28 | Make copy_guard voice-aware on dual-voice scores (`Vocal` parsing) with regression tests; keep post-write review separation, gate, and thresholds unchanged. | accepted by owner |
+| 2026-12-28 | Make worksheet `scale_map` truthful: accept and report the input value, mark a missing legacy default explicitly, and pass `scale_map` from the plan in `lines.json` docs. | accepted by owner |
+| 2026-12-28 | Keep the worked example updated to a real diatonic phrase-card plan (already in baseline) and tested against compiled outputs; no return to legacy/no-phrase example. | accepted by owner |

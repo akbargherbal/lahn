@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.12.0 — 2026-12-28
+
+Cleanup of installed-skill rot from the v0.11.0 audit plus the two truthful-tool defects confirmed by the v0.11.0 investigation. The v0.6.0 checkpoint, phrase-first workflow, scale mapping, structural gate, thresholds, YuE2 export, optional `Ins` behavior, bank data, and post-write review separation remain unchanged. No new composing rules.
+
+### Installed-skill rot cleanup (W1–W2)
+- Removed legacy `scripts/lines_pilot.py` and its test from the repository and `install.sh` allowlist (installed file count 387 → 386); it had no caller in SKILL, installed docs, or runtime scripts. Historical CHANGELOG/archive remain.
+- Rewrote installed `refs/README.md` to match shipped data: only `ref_*.abc`/`ref_*.json` + README are installed; `excerpts.jsonl`, `intake_report.json`, `scripts/intake.py`, and the pkl are marked repository-only; removed the stale 1–3 phrase cap and now points copy checking to post-write `review.py`/`copy_guard.py`.
+- Removed brittle “until v0.10.0” status labels from installed method/checker docs, refreshed export-doc date, and stated explicitly that `melisma.positions` is 1-based on the final note list in `SKILL.md`, the method doc, and the worked example. Added doc-test guards (including `refs/README.md` in stale-pattern checks).
+- Replaced the worked example's legacy/no-phrase plan with a real diatonic phrase-card plan (`ref_037:e01` on lines 1–2, compiled summary/ABC/verification matched by tests).
+
+### Truthful tools (W3–W4)
+- `scripts/copy_guard.py` now reads only the `Vocal` voice on dual-voice files (`V: Vocal`/`V: Ins`), so `review.py`/`copy_guard` findings on a score with instrument notes match the Vocal-only result; exact/near/scale-robust thresholds, `ok`, exit codes, `--fail-on-copy`, and `check.py --gate` are unchanged. Added dual-voice parity regression tests in `test_copy_guard.py` and `test_review.py`.
+- `scripts/plan_worksheet.py` adds `scale_map` to input-header schema/help and reports `scale_map_source` (`input` vs `default_legacy`); a missing field still keeps legacy chromatic previews but is labeled and noted in the summary instead of silently claiming chromatic. `SKILL.md`/docs/example say to copy `scale_map` from the plan into `lines.json`.
+
+### Validation and tests (W5)
+- `reports/v012_validation.md` records full suites, focused checks (copy-guard dual-voice parity, worksheet scale_map source, remove-lines-pilot install count 386, updated example compile), and doc reread.
+- `tests`: **51 OK**; `scripts` unittest: **147 OK (1 skipped)**; full focused checks recorded in `reports/v012_validation.md`.
+
 ## v0.11.0 — 2026-12-28
 
 Optional instrumental line from the bank, closing the open `Ins` issue without changing the default vocal workflow. The v0.6.0 checkpoint, vocal bank, `refs/`, thresholds, warnings, post-write review separation, and default exported score/sidecar remain unchanged. No simultaneous accompaniment, chords, multi-instrument arrangement, free instrumental composition, mandatory instrument, or new instrumental thresholds.
