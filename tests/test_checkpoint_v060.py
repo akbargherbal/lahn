@@ -75,6 +75,25 @@ class CheckpointV060Test(unittest.TestCase):
         self.assertTrue(rep['pass'], rep['issues'])
         self.assertEqual(rep['warnings'], [])
 
+    def test_checkpoint_default_has_no_instrument_side_effects(self):
+        plan = phrase_plan()
+        text, man = P.compile_plan(plan, BANK)
+        self.assertNotIn('instrument', man)
+        self.assertNotIn('V: Ins', text)
+        self.assertNotIn('V: Vocal', text)
+        with tempfile.TemporaryDirectory(prefix='ckpt_review_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            work = td / 'work.abc'
+            plan_path = td / 'plan.json'
+            work.write_text(text, encoding='utf-8')
+            plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding='utf-8')
+            rep = RV.review(work, plan_path=plan_path)
+            self.assertNotIn('instrument', rep)
+            expected_codes = [w.get('code') for w in rep['work_report'].get('warnings') or []]
+            if (rep.get('copy_guard') or {}).get('scale_robust_matches'):
+                expected_codes.append('copy_guard_scale_robust')
+            self.assertEqual(rep['advisory_codes'], expected_codes)
+
     def test_gate_is_structural_only_and_keeps_exit_codes(self):
         text, _ = P.compile_plan(phrase_plan(), BANK)
         tdoc = C.load_thresholds(BASE / 'thresholds.json')

@@ -2,6 +2,8 @@
 
 **نسخة المهارة المثبّتة لا تتضمن إلا ملفات التشغيل:** `cards.jsonl` و`cards_c.jsonl` و`blueprints.jsonl` و`instrument_cards.jsonl` وهذا الملف. الملفات التفصيلية وأدوات البناء في المستودع فقط ولا تُنسخ عند التثبيت.
 
+**أدوات وملفات بناء الآلة (المستودع فقط — غير مثبتة):** `scripts/instrument_bank.py` (سكربت البناء)، `bank/instrument_phrases.jsonl` (النسخة التفصيلية)، و`bank/instrument_bank_report.json` (تقرير البناء والتحقق) لا تُنسخ في نسخة المهارة المثبتة؛ المثبت هو `bank/instrument_cards.jsonl` فقط.
+
 **البناء (المستودع فقط — غير مثبت):** `python3 scripts/bank.py` (يقرأ `refs/` + `refs/excerpts.jsonl` + `scripts/abclib.py`)
 **آخر بناء:** 2026-12-25 · **الطبقة:** A فقط (177 تراكًا) · **وسم المقام:** غير مستعمل في أي بطاقة/فهرس
 
@@ -82,7 +84,7 @@
 - **مزايا البطاقة (`features`):** `role`، `n_bars`، `meter`، `key`، `bpm`، `n_notes`، `start_midi`/`end_midi`/`min_midi`/`max_midi`/`mean_midi`، `range_semitones`، `net_contour`، `shape`، `rest_share`، `entry` (`downbeat`/`offbeat`) و`entry_offset_ticks`، `energy` (تطبيع متوسط الطبقة على 48–84 MIDI للعلم فقط، ليست شدة صوتية)، و`tier`.
 - **حقول البطاقة:** `id` (`ip:ref_NNN:NNN` لطبقة A، `ip:yt_<video_id>:NNN` لطبقة C)، `unit_type: "instrument_phrase"`، `tier`، `ref`، `source_track_id`، `pkl_row` أو `video_id`، `occurrences` و`n_refs` (التكرارات المتطابقة تمامًا)، `sources` (مصادر مختصرة)، `features`، `adaptation_handles`، و`excerpt` (ABC مستقل بترويسة `X/T/M/L/Q/K` فقط، بلا `w:` ولا كوردات).
 - **التكرار:** تُجمع الجمل المتطابقة تمامًا (نفس الوزن/المفتاح/المدة/الدور وتتابع النوتات والمدد) في بطاقة واحدة مع إبقاء المصادر؛ لا يُجمع المختلف. لا توجد عتبة أو فلتر درجة يحجب طبقة كاملة.
-- **التحقق عند البناء:** كل مقتطف يُعاد قراءته بـ`abclib.read_abc(strict=True, require_lyrics=False)` مع مطابقة عدد المازورات والوزن وطول كل مازورة ومقارنة أحداث النوتات (البداية/المدة/الطبقة) وتأكيد خلوّه من الكوردات و`w:`؛ النتيجة في `bank/instrument_bank_report.json`.
+- **التحقق عند البناء:** كل مقتطف يُعاد قراءته بـ`abclib.read_abc(strict=True, require_lyrics=False)` مع مطابقة عدد المازورات والوزن وطول كل مازورة ومقارنة أحداث النوتات (البداية/المدة/الطبقة) وتأكيد خلوّه من الكوردات و`w:`؛ النتيجة في `bank/instrument_bank_report.json` (المستودع فقط).
 - **الملف التفصيلي (`instrument_phrases.jsonl`):** يضيف `bar_start`/`bar_end` (0-based)، `source_section`، `examples[]` (كل المصادر بمواضعها)، و`validation{}`.
 - **الاسترجاع:** `retrieve.py` يقرأ `instrument_cards.jsonl` **عند أول طلب `type: "instrument"` فقط** (تحميل كسول)؛ الطلبات الغنائية لا تلمس الملف. `plan_worksheet.py --instrument <roles>` يعرض قسم خيارات منفصلًا بلا اختيار.
 

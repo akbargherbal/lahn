@@ -14,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ID="lahn"
 
 # Runtime files only: SKILL.md, the reference docs it points to, the runtime
-# scripts, thresholds, the compact bank (cards + blueprints) and the tier-A
+# scripts, thresholds, the compact bank (cards + blueprints + instrument cards) and the tier-A
 # reference corpus used by check.py and duration_prior.py (ABC + metadata).
 # The ref_* patterns
 # expand at install time (177 .abc + 177 .json).  Everything else in the
@@ -53,6 +53,7 @@ ALLOWLIST=(
   bank/cards.jsonl
   bank/cards_c.jsonl
   bank/blueprints.jsonl
+  bank/instrument_cards.jsonl
   refs/README.md
   'refs/ref_*.abc'
   'refs/ref_*.json'

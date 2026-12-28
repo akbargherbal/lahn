@@ -31,7 +31,10 @@ class SkillDocsTest(unittest.TestCase):
             "الأبيات العربية هي النص الثابت",
             "الوسوم المربعة بالإنجليزية إرشادية فقط",
             "تعارضًا بين أنواع",
-            "سكتات كاملة فقط",
+            "خط آلة اختياري من البنك",
+            "لا كوردات",
+            "بلا مصاحبة متزامنة",
+            "لا حصة ولا تحذير ولا عقوبة",
             "abclib.syllabify",
             "abclib.syllabify_tokens",
             "1–4 مازورات لكل مجموعة صوت",
@@ -355,6 +358,26 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(retrieval_phrase=phrase):
                 self.assertIn(phrase, retrieval)
         self.assertNotIn("phrase_budget = {limit: 3", retrieval)
+
+    def test_no_rests_only_contradiction_and_optional_instrument_docs(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        bank = (BASE / "bank" / "README.md").read_text(encoding="utf-8")
+        for name, text in (("SKILL.md", skill), ("export", export),
+                           ("method", method), ("bank/README", bank)):
+            with self.subTest(doc=name):
+                for stale in ("سكتات كاملة فقط", "Ins` صوت سكتات فقط",
+                              "Ins is rests only", "لا نوتات آليّة"):
+                    self.assertNotIn(stale, text, f"{name}: stale {stale!r}")
+        for phrase in ("instrument_phrase", "--instrument", "intro", "interlude",
+                       "outro", "answer", "سكتات كاملة", "Z|"):
+            with self.subTest(skill_instrument=phrase):
+                self.assertIn(phrase, skill)
+        self.assertIn("خط الآلة الاختياري", export)
+        self.assertIn("instrument_cards.jsonl", export)
+        self.assertIn("instrument_cards.jsonl", bank)
+        self.assertIn("لا تُنسخ في نسخة المهارة المثبتة", bank)
 
     def test_export_doc_states_contract(self):
         text = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")

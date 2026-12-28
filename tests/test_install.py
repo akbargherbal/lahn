@@ -33,6 +33,8 @@ FORBIDDEN = [
     'refs/intake_report.json', 'refs/excerpts.jsonl',
     'bank/phrases.jsonl', 'bank/motifs.jsonl', 'bank/contours.jsonl',
     'bank/rhythm_templates.jsonl', 'bank/cadences.jsonl', 'bank/bank_report.json',
+    'bank/instrument_phrases.jsonl', 'bank/instrument_bank_report.json',
+    'scripts/instrument_bank.py', 'scripts/test_instrument_bank.py',
     'scripts/test_retrieve.py', 'scripts/test_check.py', 'scripts/phase4b_compose.py',
     'scripts/phase4b_audio.py', 'scripts/phase4b_ab_score.py', 'scripts/test_phase4b.py',
     'scripts/intake.py', 'scripts/bank.py', 'scripts/stats.py', 'scripts/corrupt.py',
@@ -118,7 +120,8 @@ def assert_deployed(test: unittest.TestCase, dest: Path, listed: list[str]):
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.abc'))), 177)
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.json'))), 177)
     test.assertEqual(sorted(p.name for p in (dest / 'bank').iterdir() if p.is_file()),
-                     ['README.md', 'blueprints.jsonl', 'cards.jsonl', 'cards_c.jsonl'])
+                     ['README.md', 'blueprints.jsonl', 'cards.jsonl', 'cards_c.jsonl',
+                      'instrument_cards.jsonl'])
     front = (dest / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
     test.assertTrue(any(line.strip() == 'name: ' + SKILL_ID for line in front.splitlines()))
 
@@ -135,13 +138,16 @@ class InstallTests(unittest.TestCase):
                     'scripts/tool_trace.py', 'scripts/review.py',
                     'scripts/YUE2_ABC_LICENSE.txt',
                     'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
-                    'bank/blueprints.jsonl', 'refs/ref_*.abc', 'refs/ref_*.json',
+                    'bank/blueprints.jsonl', 'bank/instrument_cards.jsonl',
+                    'refs/ref_*.abc', 'refs/ref_*.json',
                     'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
                     'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md',
                     'docs/skill-philosophy.md', 'docs/الفاحص-والعتبات.md'):
             self.assertIn(rel, listed)
         for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
                     'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl',
+                    'bank/instrument_phrases.jsonl', 'bank/instrument_bank_report.json',
+                    'scripts/instrument_bank.py', 'scripts/test_instrument_bank.py',
                     'refs/excerpts.jsonl', 'scripts/bank.py', 'scripts/intake.py'):
             self.assertNotIn(rel, listed)
         self.assertFalse((BASE / '.opencode' / 'skills' / SKILL_ID).exists())
@@ -240,8 +246,9 @@ class InstallTests(unittest.TestCase):
             dest = project / '.opencode' / 'skills' / SKILL_ID
             self.assertTrue((dest / 'scripts' / 'review.py').is_file())
             self.assertTrue((dest / 'docs' / 'الفاحص-والعتبات.md').is_file())
-            for rel in ('bank/phrases.jsonl', 'refs/excerpts.jsonl',
-                        'scripts/bank.py', 'scripts/intake.py'):
+            for rel in ('bank/phrases.jsonl', 'bank/instrument_phrases.jsonl',
+                        'bank/instrument_bank_report.json', 'refs/excerpts.jsonl',
+                        'scripts/bank.py', 'scripts/intake.py', 'scripts/instrument_bank.py'):
                 self.assertFalse((dest / rel).exists(), rel)
 
             self.assertEqual(installed_path_problems(dest), [])
@@ -253,10 +260,14 @@ class InstallTests(unittest.TestCase):
             runtime_table = runtime_table.split('### ملفات المستودع فقط', 1)[0]
             self.assertIn('cards.jsonl', runtime_table)
             self.assertIn('cards_c.jsonl', runtime_table)
+            self.assertIn('instrument_cards.jsonl', runtime_table)
             self.assertNotIn('phrases.jsonl', runtime_table)
+            self.assertNotIn('instrument_phrases.jsonl', runtime_table)
             self.assertNotIn('excerpts.jsonl', runtime_table)
             repo_only = bank_readme.split('### ملفات المستودع فقط', 1)[1]
             self.assertIn('phrases.jsonl', repo_only)
+            self.assertIn('instrument_phrases.jsonl', repo_only)
+            self.assertIn('instrument_bank_report.json', repo_only)
 
             work = project / 'work'
             work.mkdir()
@@ -344,6 +355,37 @@ class InstallTests(unittest.TestCase):
             self.assertTrue(native_out.is_file() and side_out.is_file())
             side = json.loads(side_out.read_text(encoding='utf-8'))
             self.assertEqual(len(side.get('lyrics') or []), 8)
+            # optional instrument retrieval and worksheet section run from installed copy
+            inst_need = {'type': 'instrument', 'role': 'intro', 'tiers': 'A', 'top': 3}
+            ip = subprocess.run([sys.executable, str(dest / 'scripts' / 'retrieve.py'),
+                                 '--need', json.dumps(inst_need), '--brief', '--compact'],
+                                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                                timeout=180, env=env)
+            self.assertEqual(ip.returncode, 0, ip.stderr)
+            ij = json.loads(ip.stdout)
+            self.assertEqual(ij.get('status'), 'ok')
+            self.assertEqual(ij['groups'][0].get('unit_type'), 'instrument_phrase')
+            self.assertEqual(len(ij['groups'][0].get('candidates') or []), 3)
+            self.assertTrue(all(c['type'] == 'instrument_phrase'
+                                for c in ij['groups'][0]['candidates']))
+            inst_ws_input = work / 'inst_ws_input.json'
+            inst_ws_input.write_text(json.dumps({
+                'meter': '4/4', 'key': 'Bb', 'bpm': 96,
+                'lines': [{'line': 1, 'section': 'verse', 'role': 'verse',
+                           'energy': 0.55, 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا'}],
+            }, ensure_ascii=False), encoding='utf-8')
+            ws_inst_out = work / 'worksheet_instrument.json'
+            wip = subprocess.run([sys.executable, str(dest / 'scripts' / 'plan_worksheet.py'),
+                                  '--input', str(inst_ws_input), '--out', str(ws_inst_out),
+                                  '--allow-missing-briefs', '--instrument', 'intro',
+                                  '--compact'],
+                                 cwd=str(work), capture_output=True, text=True,
+                                 encoding='utf-8', timeout=180, env=env)
+            self.assertEqual(wip.returncode, 0, wip.stderr or wip.stdout)
+            wj = json.loads(ws_inst_out.read_text(encoding='utf-8'))
+            self.assertIn('instrument', wj)
+            self.assertEqual(wj['instrument']['roles'], ['intro'])
+            self.assertGreater(wj['instrument']['n_candidates'], 0)
             # line helper runs from the installed copy too
             hp = subprocess.run([sys.executable, str(dest / 'scripts' / 'line_helper.py'),
                                  'syllabify', '--text', 'وَ مُحَلِّلُ', '--json'],
