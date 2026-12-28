@@ -1,3 +1,7 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -158,6 +162,77 @@ class SkillDocsTest(unittest.TestCase):
                        "copy_guard_scale_robust", "0 إنذار كاذب", "--fail-on-copy"]:
             with self.subTest(checker_phrase=phrase):
                 self.assertIn(phrase, checker)
+
+    def test_quarter_tone_scope_and_disclosure_docs(self):
+        phrase = ("ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون "
+                  "أو الزخارف الميكروتونية المطلوبة.")
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for item in ["12-TET", "12 نصف تون", "YuE2", "سلالم `check.py` الأربعة",
+                     "تقريبية 12-TET", "لا تمثّل في مخرج ABC", "تبقى الطلبات مقبولة",
+                     phrase, "إذا طلب المدخل أرباع تون", "ولا تضفها إن لم يُطلب ذلك"]:
+            with self.subTest(skill_item=item):
+                self.assertIn(item, skill)
+        export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
+        for item in ["12-TET", "12 نصف تون", "YuE2", "سلالم `check.py` الأربعة",
+                     "تقريبية 12-TET", phrase, "إذا طلب المدخل أرباع تون",
+                     "ولا تضفها إن لم يُطلب ذلك"]:
+            with self.subTest(export_item=item):
+                self.assertIn(item, export)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for item in ["12-TET", "12 نصف تون", "أرباع التون", "لا ترفض الطلب"]:
+            with self.subTest(method_item=item):
+                self.assertIn(item, method)
+        checker = (BASE / "docs" / "الفاحص-والعتبات.md").read_text(encoding="utf-8")
+        for item in ["12 نصف تون (12-TET)", "أرباع التون", "تبقى الطلبات مقبولة"]:
+            with self.subTest(checker_item=item):
+                self.assertIn(item, checker)
+
+    def test_quarter_tone_request_compiles_exports_and_passes_gate(self):
+        plan = {
+            "title": "طلب ربع تون وزخرفة ميكروتونية",
+            "meter": "4/4", "key": "Bb", "bpm": 96,
+            "lines": [{
+                "line": 1, "section": "verse",
+                "lyrics": "يَا أَيُّهَا الْمُغْتَابُنَا",
+                "rhythm": {"card": "rt:00003"},
+                "contour": {"card": "ct:ref_037:L01", "start_midi": 60},
+                "entry_rest_16": 4,
+            }],
+        }
+        with tempfile.TemporaryDirectory(prefix="quarter_scope_", dir="/tmp/opencode") as tmp:
+            td = Path(tmp)
+            plan_path = td / "plan.json"
+            work_path = td / "work.abc"
+            score_path = td / "score.abc"
+            sidecar_path = td / "score.sidecar.json"
+            plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+            compile_cp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "plan_compile.py"),
+                 "--plan", str(plan_path), "--out", str(work_path),
+                 "--manifest", str(td / "manifest.json"), "--compact"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(compile_cp.returncode, 0, compile_cp.stderr)
+            self.assertTrue(work_path.is_file())
+            export_cp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "yue2_export.py"),
+                 str(work_path), "-o", str(score_path), "--sidecar", str(sidecar_path)],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(export_cp.returncode, 0, export_cp.stderr)
+            check_cp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "yue2_check.py"),
+                 str(score_path), "--compact"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(check_cp.returncode, 0, check_cp.stderr)
+            self.assertTrue(json.loads(check_cp.stdout).get("ok"))
+            gate_cp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "check.py"),
+                 str(score_path), "--gate", "--compact", "--sidecar", str(sidecar_path)],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(gate_cp.returncode, 0, gate_cp.stderr)
+            gate = json.loads(gate_cp.stdout)
+            self.assertEqual(gate.get("status"), "accepted")
+            self.assertEqual(gate.get("exit_code"), 0)
+            self.assertEqual(gate.get("blocking_errors"), 0)
 
     def test_truthful_provenance_docs(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
