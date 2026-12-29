@@ -22,14 +22,10 @@ STALE_PATTERNS = (
 
 INSTALLED_DOCS = (
     "SKILL.md",
-    "bank/README.md",
-    "docs/skill-philosophy.md",
-    "docs/المكتبي-والاسترجاع.md",
-    "docs/منهج-التكييف-والبنك.md",
-    "docs/خطة-تصدير-YuE2-والتحقق.md",
-    "docs/مثال-كامل.md",
-    "docs/الفاحص-والعتبات.md",
-    "refs/README.md",
+    "docs/skill/دليل-الكتابة.md",
+    "docs/skill/مرجع-الأدوات.md",
+    "docs/skill/بطاقات-البنك.md",
+    "docs/skill/مثال-كامل.md",
 )
 
 

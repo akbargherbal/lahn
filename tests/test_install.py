@@ -42,28 +42,29 @@ FORBIDDEN = [
     'scripts/test_yue2.py', 'scripts/test_plan_compile.py', 'scripts/test_verify_provenance.py',
     'scripts/test_plan_worksheet.py', 'scripts/test_plan_scaffold.py',
     'docs/data-tiers.md', 'docs/data-inventory.md',
+    'docs/skill-philosophy.md', 'docs/منهج-التكييف-والبنك.md',
+    'docs/المكتبي-والاسترجاع.md', 'docs/خطة-تصدير-YuE2-والتحقق.md',
+    'docs/الفاحص-والعتبات.md', 'docs/مثال-كامل.md',
+    'bank/README.md', 'refs/README.md',
     '.git', '__pycache__',
 ]
 
-REPO_ONLY_MARKERS = ('المستودع فقط', 'غير مثبت', 'بناء فقط', 'للبناء فقط')
 INSTALLED_PATH_RE = re.compile(
     r'(?<![A-Za-z0-9_./-])((?:scripts|docs|bank|refs)/[^\s`\'"()\[\]<>،؛]+)')
+SKILL_PATH_RE = re.compile(r'\$SKILL/((?:scripts|docs|bank|refs|thresholds\.json)[^\s`\'"()\[\]<>،؛]*)')
 
 
 def installed_path_problems(dest: Path) -> list[str]:
-    docs = [dest / 'SKILL.md', dest / 'bank' / 'README.md']
-    docs += sorted((dest / 'docs').glob('*.md'))
+    docs = [dest / 'SKILL.md'] + sorted((dest / 'docs').rglob('*.md'))
     problems: list[str] = []
     all_paths = [str(p.relative_to(dest)).replace(os.sep, '/')
                  for p in dest.rglob('*')]
     for doc in docs:
-        active_repo_only = False
         for lineno, line in enumerate(doc.read_text(encoding='utf-8').splitlines(), 1):
-            if line.lstrip().startswith('#'):
-                active_repo_only = any(m in line for m in REPO_ONLY_MARKERS)
-            marked = active_repo_only or any(m in line for m in REPO_ONLY_MARKERS)
-            for match in INSTALLED_PATH_RE.finditer(line):
-                raw = match.group(1).rstrip('.,;:')
+            raw_paths = [m.group(1) for m in INSTALLED_PATH_RE.finditer(line)]
+            raw_paths += [m.group(1) for m in SKILL_PATH_RE.finditer(line)]
+            for raw in raw_paths:
+                raw = raw.rstrip('.,;:')
                 rel = raw.rstrip('/')
                 if not rel:
                     continue
@@ -71,7 +72,7 @@ def installed_path_problems(dest: Path) -> list[str]:
                     exists = any(fnmatch.fnmatch(p, rel) for p in all_paths)
                 else:
                     exists = (dest / rel).exists()
-                if not exists and not marked:
+                if not exists:
                     problems.append(f'{doc.relative_to(dest)}:{lineno}: {raw}')
     return problems
 
@@ -121,7 +122,7 @@ def assert_deployed(test: unittest.TestCase, dest: Path, listed: list[str]):
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.abc'))), 177)
     test.assertEqual(len(list((dest / 'refs').glob('ref_*.json'))), 177)
     test.assertEqual(sorted(p.name for p in (dest / 'bank').iterdir() if p.is_file()),
-                     ['README.md', 'blueprints.jsonl', 'cards.jsonl', 'cards_c.jsonl',
+                     ['blueprints.jsonl', 'cards.jsonl', 'cards_c.jsonl',
                       'instrument_cards.jsonl'])
     front = (dest / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
     test.assertTrue(any(line.strip() == 'name: ' + SKILL_ID for line in front.splitlines()))
@@ -130,7 +131,8 @@ def assert_deployed(test: unittest.TestCase, dest: Path, listed: list[str]):
 class InstallTests(unittest.TestCase):
     def test_list_names_allowlist_and_copies_nothing(self):
         listed = listed_files()
-        for rel in ('SKILL.md', 'scripts/retrieve.py', 'scripts/check.py',
+        for rel in ('SKILL.md', 'docs/skill/*.md',
+                    'scripts/retrieve.py', 'scripts/check.py',
                     'scripts/abclib.py', 'scripts/yue2_abc.py', 'scripts/yue2_check.py',
                     'scripts/yue2_export.py', 'scripts/line_helper.py',
                     'scripts/plan_scaffold.py', 'scripts/duration_prior.py',
@@ -138,20 +140,25 @@ class InstallTests(unittest.TestCase):
                     'scripts/plan_compile.py', 'scripts/verify_provenance.py',
                     'scripts/tool_trace.py', 'scripts/review.py',
                     'scripts/YUE2_ABC_LICENSE.txt',
-                    'thresholds.json', 'bank/cards.jsonl', 'bank/cards_c.jsonl',
+                    'thresholds.json', 'bank/cards*.jsonl',
                     'bank/blueprints.jsonl', 'bank/instrument_cards.jsonl',
-                    'refs/ref_*.abc', 'refs/ref_*.json',
-                    'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
-                    'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md',
-                    'docs/skill-philosophy.md', 'docs/الفاحص-والعتبات.md'):
+                    'refs/ref_*.abc', 'refs/ref_*.json'):
             self.assertIn(rel, listed)
+        expanded = expanded_allowlist(listed)
+        for rel in ('docs/skill/دليل-الكتابة.md', 'docs/skill/مرجع-الأدوات.md',
+                    'docs/skill/بطاقات-البنك.md', 'docs/skill/مثال-كامل.md'):
+            self.assertIn(rel, expanded)
         for rel in ('scripts/phase4b_compose.py', 'tests/test_install.py',
                     'scores/phase4b/new/nur_al_atma.abc', 'bank/phrases.jsonl',
                     'bank/instrument_phrases.jsonl', 'bank/instrument_bank_report.json',
                     'scripts/instrument_bank.py', 'scripts/test_instrument_bank.py',
                     'refs/excerpts.jsonl', 'scripts/bank.py', 'scripts/intake.py',
-                    'scripts/lines_pilot.py'):
+                    'scripts/lines_pilot.py', 'docs/skill-philosophy.md',
+                    'docs/المكتبي-والاسترجاع.md', 'docs/منهج-التكييف-والبنك.md',
+                    'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md',
+                    'docs/الفاحص-والعتبات.md', 'bank/README.md', 'refs/README.md'):
             self.assertNotIn(rel, listed)
+            self.assertNotIn(rel, expanded)
         self.assertFalse((BASE / '.opencode' / 'skills' / SKILL_ID).exists())
 
     def test_project_install_uses_lahn_id_and_exact_allowlist(self):
@@ -247,29 +254,19 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             dest = project / '.opencode' / 'skills' / SKILL_ID
             self.assertTrue((dest / 'scripts' / 'review.py').is_file())
-            self.assertTrue((dest / 'docs' / 'الفاحص-والعتبات.md').is_file())
+            for name in ('دليل-الكتابة.md', 'مرجع-الأدوات.md',
+                         'بطاقات-البنك.md', 'مثال-كامل.md'):
+                self.assertTrue((dest / 'docs' / 'skill' / name).is_file(), name)
             for rel in ('bank/phrases.jsonl', 'bank/instrument_phrases.jsonl',
                         'bank/instrument_bank_report.json', 'refs/excerpts.jsonl',
-                        'scripts/bank.py', 'scripts/intake.py', 'scripts/instrument_bank.py'):
+                        'scripts/bank.py', 'scripts/intake.py', 'scripts/instrument_bank.py',
+                        'bank/README.md', 'refs/README.md',
+                        'docs/skill-philosophy.md', 'docs/الفاحص-والعتبات.md',
+                        'docs/منهج-التكييف-والبنك.md', 'docs/المكتبي-والاسترجاع.md',
+                        'docs/خطة-تصدير-YuE2-والتحقق.md', 'docs/مثال-كامل.md'):
                 self.assertFalse((dest / rel).exists(), rel)
 
             self.assertEqual(installed_path_problems(dest), [])
-
-            bank_readme = (dest / 'bank' / 'README.md').read_text(encoding='utf-8')
-            self.assertIn('### ملفات التشغيل المثبتة', bank_readme)
-            self.assertIn('### ملفات المستودع فقط (غير مثبتة في نسخة المهارة)', bank_readme)
-            runtime_table = bank_readme.split('### ملفات التشغيل المثبتة', 1)[1]
-            runtime_table = runtime_table.split('### ملفات المستودع فقط', 1)[0]
-            self.assertIn('cards.jsonl', runtime_table)
-            self.assertIn('cards_c.jsonl', runtime_table)
-            self.assertIn('instrument_cards.jsonl', runtime_table)
-            self.assertNotIn('phrases.jsonl', runtime_table)
-            self.assertNotIn('instrument_phrases.jsonl', runtime_table)
-            self.assertNotIn('excerpts.jsonl', runtime_table)
-            repo_only = bank_readme.split('### ملفات المستودع فقط', 1)[1]
-            self.assertIn('phrases.jsonl', repo_only)
-            self.assertIn('instrument_phrases.jsonl', repo_only)
-            self.assertIn('instrument_bank_report.json', repo_only)
 
             work = project / 'work'
             work.mkdir()

@@ -13,22 +13,17 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_ID="lahn"
 
-# Runtime files only: SKILL.md, the reference docs it points to, the runtime
-# scripts, thresholds, the compact bank (cards + blueprints + instrument cards) and the tier-A
-# reference corpus used by check.py and duration_prior.py (ABC + metadata).
-# The ref_* patterns
-# expand at install time (177 .abc + 177 .json).  Everything else in the
-# checkout (tests, scores, reports, build tools, the rest of the bank such as
-# phrases.jsonl/motifs.jsonl/contours.jsonl, and refs/excerpts.jsonl) stays out
-# and is labeled repository-only/build-only in the installed docs.
+# Runtime files only: SKILL.md, the production docs bundle under docs/skill/,
+# the runtime scripts, thresholds, the compact bank (cards + blueprints +
+# instrument cards), and the tier-A reference corpus used by check.py and
+# duration_prior.py (ABC + metadata).  The ref_* patterns and docs/skill/*.md
+# expand at install time.  Development docs and READMEs (including the full
+# docs/*.md development references, bank/README.md, refs/README.md), tests,
+# scores, reports, build tools, the rest of the bank, and refs/excerpts.jsonl
+# stay out of the installed skill and remain repository-only.
 ALLOWLIST=(
   SKILL.md
-  docs/المكتبي-والاسترجاع.md
-  docs/منهج-التكييف-والبنك.md
-  docs/خطة-تصدير-YuE2-والتحقق.md
-  docs/مثال-كامل.md
-  docs/skill-philosophy.md
-  docs/الفاحص-والعتبات.md
+  'docs/skill/*.md'
   scripts/abclib.py
   scripts/retrieve.py
   scripts/check.py
@@ -48,12 +43,9 @@ ALLOWLIST=(
   scripts/usage_log.py
   scripts/YUE2_ABC_LICENSE.txt
   thresholds.json
-  bank/README.md
-  bank/cards.jsonl
-  bank/cards_c.jsonl
+  'bank/cards*.jsonl'
   bank/blueprints.jsonl
   bank/instrument_cards.jsonl
-  refs/README.md
   'refs/ref_*.abc'
   'refs/ref_*.json'
 )
@@ -70,6 +62,8 @@ Usage:
   --global        Install into ~/.config/opencode/skills/lahn/
   --force         Replace a non-empty destination
   --list          Print the skill files and copy nothing
+
+  Installs production docs under docs/skill/ only; development docs stay in the repository.
 EOF
 }
 
