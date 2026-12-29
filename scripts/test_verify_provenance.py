@@ -383,6 +383,24 @@ class VerifyProvenanceTest(unittest.TestCase):
         self.assertEqual(rep['score_provenance']['manual_count'], 1)
 
 
+    def test_answer_block_verified_and_card_tamper_reported(self):
+        plan = TP.base_plan()
+        plan['scale_map'] = 'diatonic'
+        plan['instrument'] = [
+            {'role': 'answer', 'after_line': 2, 'card': 'ip:ref_001:005', 'start_midi': 70},
+        ]
+        text, man = PC.compile_plan(plan, BANK)
+        rep = V.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep['issues'])
+        self.assertEqual(rep['instrument']['n_blocks'], 1)
+        self.assertTrue(rep['instrument']['blocks'][0]['verified'])
+        bad = json.loads(json.dumps(plan))
+        bad['instrument'][0]['card'] = 'ip:ref_001:004'
+        rep_bad = V.verify(text, bad, BANK)
+        self.assertFalse(rep_bad['pass'])
+        self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
+                            for i in rep_bad['issues']))
+
     def test_instrument_blocks_verify_bar_alignment_and_tamper(self):
         plain = TP.base_plan()
         plain_rep = V.verify(PC.compile_plan(plain, BANK)[0], plain, BANK)

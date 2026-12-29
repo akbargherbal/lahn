@@ -754,6 +754,97 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual(seg['natural_start_basis'], 'unavailable')
             self.assertEqual(seg['natural_start_reason'], 'mapping_failed')
 
+    def test_attached_same_track_answer_fields_and_summary(self):
+        doc = dict(base_doc(), scale_map='diatonic')
+        rep = W.run_worksheet(doc, self.bank)
+        self.assertNotIn('instrument', rep)
+        panel = rep['phrase_cards']['panels'][0]
+        with_ans = [o for o in panel['options'] if isinstance(o.get('answer'), dict)]
+        without = [o for o in panel['options'] if o.get('answer') is None]
+        self.assertTrue(with_ans)
+        self.assertTrue(without)
+        for opt in with_ans:
+            ans = opt['answer']
+            card = self.bank.by_id.get(ans['id'])
+            self.assertIsInstance(card, dict)
+            self.assertEqual(card.get('unit_type'), 'instrument_phrase')
+            self.assertEqual(ans.get('role'), 'answer')
+            self.assertTrue(ans.get('same_track'))
+            self.assertEqual(ans.get('source_track_id'), opt.get('source_track_id'))
+            feat = card.get('features') or {}
+            data = PC._instrument_card_timeline(card, 0)
+            self.assertEqual(ans.get('n_bars'), data['n_bars'])
+            self.assertEqual(ans.get('n_notes'), data['n_notes'])
+            self.assertEqual(ans.get('rest_share'), data['rest_share'])
+            self.assertEqual(ans.get('meter'), '4/4')
+            self.assertEqual(ans.get('meter'), feat.get('meter'))
+            self.assertEqual(ans.get('shape'), feat.get('shape'))
+            self.assertIsInstance(ans.get('n_rests'), int)
+            self.assertGreaterEqual(ans.get('n_rests'), 0)
+            self.assertEqual(ans.get('placement_after_line'), panel.get('end_line'))
+            self.assertTrue(ans.get('optional'))
+            # natural start is first mapped pitch of the answer excerpt
+            mapped, _info = abclib.map_pitches_to_scale(
+                ans['source_pitches'], ans['key'], rep['header']['key'])
+            self.assertEqual(ans.get('natural_start_midi'), mapped[0])
+            self.assertEqual(ans.get('natural_start_basis'), 'diatonic_mapped')
+            self.assertEqual(ans.get('mapped_pitches'), mapped)
+            others = ans.get('other_same_track_answer_ids') or []
+            self.assertEqual(others, sorted(others))
+            self.assertNotIn(ans['id'], others)
+            for other_id in others:
+                other = self.bank.by_id.get(other_id)
+                self.assertIsInstance(other, dict)
+                self.assertEqual((other.get('features') or {}).get('role'), 'answer')
+                self.assertEqual(other.get('source_track_id'), opt.get('source_track_id'))
+                self.assertEqual((other.get('features') or {}).get('meter'), '4/4')
+        for opt in without:
+            self.assertEqual(opt.get('answer_reason'), 'no_same_track_answer')
+        text = W._choice_summary_report(rep, self.bank)
+        shown_ans = [o for o in with_ans if o.get('shortlisted')]
+        self.assertTrue(shown_ans)
+        for opt in shown_ans:
+            self.assertIn(opt['answer']['id'], text)
+        self.assertIn('ans_bars=', text)
+        self.assertIn('ans_nat=', text)
+        self.assertIn('never writes instrument', text)
+        more_text = W._choice_summary_report(rep, self.bank, show_more=True)
+        for opt in with_ans:
+            self.assertIn(opt['answer']['id'], more_text)
+        summ = W._summary_report(rep)
+        self.assertIn('phrase_cards', summ)
+        self.assertIn('answer', summ['phrase_cards']['panels'][0]['options'][0])
+        self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
+
+    def test_answer_never_borrowed_from_another_track_or_wrong_meter(self):
+        card = self.bank.by_id.get('ref_001:e01')
+        self.assertIsInstance(card, dict)
+        targets = [{'line': 1, 'syllable_count': 8},
+                   {'line': 2, 'syllable_count': 10}]
+        ans_card = self.bank.by_id.get('ip:ref_001:005')
+        self.assertIsInstance(ans_card, dict)
+        # only a different track's answer exists -> honest null, never borrowed
+        opt, reason = W._panel_card_option(
+            card, targets, scale_mode='diatonic', target_key='D',
+            refs_dir=ROOT / 'refs', used_set=set(),
+            answer_index={'some-other-track': [ans_card]}, meter='4/4')
+        self.assertIsNone(reason)
+        self.assertIsNone(opt['answer'])
+        self.assertEqual(opt['answer_reason'], 'no_same_track_answer')
+        # same track but incompatible meter -> honest null with meter reason
+        opt2, _ = W._panel_card_option(
+            card, targets, scale_mode='diatonic', target_key='D',
+            refs_dir=ROOT / 'refs', used_set=set(),
+            answer_index={str(card.get('source_track_id')): [ans_card]}, meter='3/8')
+        self.assertIsNone(opt2['answer'])
+        self.assertEqual(opt2['answer_reason'], 'no_same_track_answer')
+        # direct call with no answer index also does not invent an answer
+        opt3, _ = W._panel_card_option(
+            card, targets, scale_mode='diatonic', target_key='D',
+            refs_dir=ROOT / 'refs', used_set=set(), meter='4/4')
+        self.assertIsNone(opt3['answer'])
+        self.assertEqual(opt3['answer_reason'], 'no_same_track_answer')
+
     def test_phrase_cards_more_flag_and_schema(self):
         doc = base_doc()
         with tempfile.TemporaryDirectory(prefix='worksheet_more_', dir='/tmp/opencode') as tmp:

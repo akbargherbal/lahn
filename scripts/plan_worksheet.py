@@ -539,9 +539,136 @@ def _natural_start_for_segment(seg: dict, mapped: list[int] | None,
     return int(src[0]), 'chromatic_source'
 
 
+ANSWER_PICK_RULE = (
+    'deterministic pick among same-track same-meter answer cards: fewest bars, '
+    'then most notes, then highest rest_share, then card id ascending; no aesthetic score'
+)
+ANSWER_POLICY = (
+    'Attach only an existing answer-role instrument card from the same source_track and '
+    'same meter; never borrow from another track and never invent or lengthen an answer. '
+    'The answer is an optional, removable extension shown after the panel last line; the '
+    'worksheet never writes instrument or fills any plan value.'
+)
+
+
+def _instrument_answer_index(bank: R.Bank) -> dict:
+    cache = getattr(bank, '_ws_answer_index', None)
+    if isinstance(cache, dict):
+        return cache
+    bank.ensure_instrument_cards()
+    index: dict[str, list[dict]] = {}
+    for card in bank.by_type.get('instrument_phrase', []):
+        feat = card.get('features') or {}
+        if str(feat.get('role') or card.get('role') or '').strip().lower() != 'answer':
+            continue
+        track = card.get('source_track_id')
+        if track is None:
+            continue
+        index.setdefault(str(track), []).append(card)
+    try:
+        bank._ws_answer_index = index
+    except Exception:  # noqa: BLE001
+        pass
+    return index
+
+
+def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
+                              scale_mode: str, target_key: str,
+                              scale_source: str) -> None:
+    opt['answer'] = None
+    opt['answer_reason'] = None
+    opt['answer_note'] = ANSWER_POLICY
+    track = opt.get('source_track_id')
+    track_list = list((answer_index or {}).get(str(track)) or [])
+    eligible: list[tuple[dict, dict]] = []
+    for card in track_list:
+        try:
+            data = PC._instrument_card_timeline(card, 0)
+        except Exception:  # noqa: BLE001
+            continue
+        if str(data.get('meter')) != str(meter):
+            continue
+        eligible.append((card, data))
+    if not eligible:
+        opt['answer_reason'] = 'no_same_track_answer'
+        return
+    eligible.sort(key=lambda item: (
+        int(item[1].get('n_bars') or 0),
+        -int(item[1].get('n_notes') or 0),
+        -float(item[1].get('rest_share') or 0.0),
+        str(item[0].get('id') or ''),
+    ))
+    card, data = eligible[0]
+    feat = card.get('features') or {}
+    mids = [int(e['midi']) for e in (data.get('events') or [])]
+    src_key = data.get('key') or feat.get('key') or abclib.card_source_key(card, None)
+    mapped, minfo = _map_segment_pitches(
+        {'pitches': mids}, src_key, scale_mode, target_key)
+    natural, basis = _natural_start_for_segment(
+        {'pitches': mids}, mapped, minfo, scale_mode)
+    n_rests = 0
+    try:
+        for item in PC._instrument_items(data.get('events') or [],
+                                         int(data.get('total_ticks') or 0)):
+            if item and item[0] == 'rest' and len(item) > 1 and int(item[1]) > 0:
+                n_rests += 1
+    except Exception:  # noqa: BLE001
+        n_rests = None
+    shape = feat.get('shape')
+    entry = feat.get('entry')
+    energy = feat.get('energy')
+    try:
+        energy_f = round(float(energy), 4) if energy is not None else None
+    except (TypeError, ValueError):
+        energy_f = None
+    other_ids = sorted(str(c.get('id')) for c, _d in eligible[1:])
+    opt['answer'] = {
+        'id': card.get('id'),
+        'type': card.get('unit_type') or 'instrument_phrase',
+        'tier': card.get('tier'),
+        'ref': card.get('ref'),
+        'role': 'answer',
+        'same_track': True,
+        'source_track_id': track,
+        'n_bars': data.get('n_bars'),
+        'n_notes': data.get('n_notes'),
+        'n_rests': n_rests,
+        'rest_share': data.get('rest_share'),
+        'shape': shape,
+        'shape_label': _label_shape(shape),
+        'entry': entry,
+        'entry_label': _label_entry(entry),
+        'energy': energy_f,
+        'energy_label': _energy_label(energy_f),
+        'meter': data.get('meter'),
+        'key': src_key,
+        'target_key': target_key,
+        'scale_mode': scale_mode,
+        'scale_map_source': scale_source,
+        'source_pitches': mids,
+        'mapped_pitches': mapped,
+        'natural_start_midi': natural,
+        'natural_start_basis': basis,
+        'natural_start_reason': minfo.get('reason'),
+        'scale_map': {
+            'mode': minfo.get('mode'), 'applied': bool(minfo.get('applied')),
+            'source_key': minfo.get('source_key'), 'target_key': minfo.get('target_key'),
+            'mapped_notes': minfo.get('mapped_notes'),
+            'snapped_notes': minfo.get('snapped_notes'),
+            'reason': minfo.get('reason'),
+        },
+        'other_same_track_answer_ids': other_ids,
+        'n_same_track_compatible_answers': len(eligible),
+        'placement_after_line': (opt.get('panel_lines') or [None])[-1],
+        'optional': True,
+        'pick_rule': ANSWER_PICK_RULE,
+    }
+
+
 def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
                        target_key: str, refs_dir: Path,
-                       used_set: set[str]) -> tuple[dict | None, str | None]:
+                       used_set: set[str], answer_index: dict | None = None,
+                       meter=None, scale_source: str = 'input') -> tuple[dict | None, str | None]:
     """Build one complete phrase-card option, or return (None, reason)."""
     try:
         segs = PC._phrase_segments(card)
@@ -654,6 +781,9 @@ def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
         'why_shown': [],
         'why_in_pool': [],
     }
+    _attach_same_track_answer(option, answer_index=answer_index, meter=meter,
+                              scale_mode=scale_mode, target_key=target_key,
+                              scale_source=scale_source)
     return option, None
 
 
@@ -692,7 +822,8 @@ def _full_signature(opt: dict) -> list[tuple[str, object]]:
 
 def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
                       target_key: str, refs_dir: Path, tiers,
-                      used_set: set[str]) -> tuple[list[dict], int, str]:
+                      used_set: set[str], meter=None, scale_source: str = 'input',
+                      answer_index: dict | None = None) -> tuple[list[dict], int, str]:
     """Deterministic mixed pool of complete phrase-card options for a panel."""
     allowed = None
     if tiers is not None and tiers != '':
@@ -744,7 +875,8 @@ def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
         _key, card, _feat, sig = best
         opt, reason = _panel_card_option(card, targets, scale_mode=scale_mode,
                                          target_key=target_key, refs_dir=refs_dir,
-                                         used_set=used_set)
+                                         used_set=used_set, answer_index=answer_index,
+                                         meter=meter, scale_source=scale_source)
         if opt is None:
             rejected.add(str(card.get('id')))
             continue
@@ -818,7 +950,7 @@ def _panel_groups(p_infos: list[dict]) -> list[list[dict]]:
 
 
 def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
-                     tiers) -> tuple:
+                     tiers, meter=None, scale_source: str = 'input') -> tuple:
     if isinstance(tiers, (list, tuple)):
         tkey = tuple(str(x).strip().upper() for x in tiers)
     elif tiers is None or tiers == '':
@@ -826,13 +958,15 @@ def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
     else:
         tkey = tuple(x.strip().upper() for x in str(tiers).split(',') if x.strip())
     return (tuple((int(t['line']), int(t['syllable_count'])) for t in targets),
-            scale_mode, target_key, tkey)
+            scale_mode, target_key, tkey, str(meter), scale_source)
 
 
 def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
                         target_key: str, refs_dir: Path, tiers,
-                        used_set: set[str]) -> dict:
+                        used_set: set[str], meter=None,
+                        scale_source: str = 'input') -> dict:
     panels_out = []
+    answer_index = _instrument_answer_index(bank)
     cache = getattr(bank, '_ws_panel_cache', None)
     if not isinstance(cache, dict):
         cache = {}
@@ -842,12 +976,14 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
             cache = {}
     for pi, group in enumerate(_panel_groups(p_infos), start=1):
         targets = group
-        cache_key = _panel_cache_key(targets, scale_mode, target_key, tiers)
+        cache_key = _panel_cache_key(targets, scale_mode, target_key, tiers,
+                                     meter=meter, scale_source=scale_source)
         cached = cache.get(cache_key)
         if cached is None:
             options, n_matching, pool_rule = _build_panel_pool(
                 targets, bank, scale_mode=scale_mode, target_key=target_key,
-                refs_dir=refs_dir, tiers=tiers, used_set=set())
+                refs_dir=refs_dir, tiers=tiers, used_set=set(),
+                meter=meter, scale_source=scale_source, answer_index=answer_index)
             shortlist_ids = _select_panel_shortlist(options)
             cached = {
                 'options': options,
@@ -891,6 +1027,8 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
             'scale_map (diatonic uses the compiler mapping; chromatic legacy uses source pitch). '
             'It is a suggested register, changing phrase.start_midi is allowed; the worksheet '
             'never fills plan values.'),
+        'answer_pick_rule': ANSWER_PICK_RULE,
+        'answer_policy': ANSWER_POLICY,
         'panels': panels_out,
     }
 
@@ -1095,6 +1233,18 @@ def _summary_report(rep: dict) -> dict:
                                        for sg in (opt.get('segments') or [])],
                     'shortlisted': opt.get('shortlisted'),
                     'why_shown': list(opt.get('why_shown') or []),
+                    'answer': ({
+                        'id': (opt.get('answer') or {}).get('id'),
+                        'same_track': (opt.get('answer') or {}).get('same_track'),
+                        'n_bars': (opt.get('answer') or {}).get('n_bars'),
+                        'n_notes': (opt.get('answer') or {}).get('n_notes'),
+                        'rest_share': (opt.get('answer') or {}).get('rest_share'),
+                        'shape': (opt.get('answer') or {}).get('shape'),
+                        'natural_start_midi': (opt.get('answer') or {}).get('natural_start_midi'),
+                        'other_same_track_answer_ids': (
+                            (opt.get('answer') or {}).get('other_same_track_answer_ids')),
+                    } if isinstance(opt.get('answer'), dict) else None),
+                    'answer_reason': opt.get('answer_reason'),
                 })
             panels.append({
                 'panel': panel.get('panel'),
@@ -1107,6 +1257,8 @@ def _summary_report(rep: dict) -> dict:
         out['phrase_cards'] = {
             'panel_pool_limit': pc.get('panel_pool_limit'),
             'shortlist_limit': pc.get('shortlist_limit'),
+            'answer_pick_rule': pc.get('answer_pick_rule'),
+            'answer_policy': pc.get('answer_policy'),
             'panels': panels,
         }
     inst = rep.get('instrument')
@@ -1285,6 +1437,22 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
             preview.append(f'{p}:{d}')
         if preview:
             base.append('pv=[' + ','.join(preview) + ']')
+    ans = opt.get('answer')
+    if isinstance(ans, dict):
+        base.extend([
+            'ans=' + _fmt_value(ans.get('id')),
+            'ans_after=' + _fmt_value(ans.get('placement_after_line')),
+            'ans_bars=' + _fmt_value(ans.get('n_bars')),
+            'ans_notes=' + _fmt_value(ans.get('n_notes')),
+            'ans_rests=' + _fmt_value(ans.get('n_rests')),
+            'ans_rest=' + _fmt_value(ans.get('rest_share')),
+            'ans_shape=' + _fmt_value(ans.get('shape')),
+            'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
+            'ans_other=' + _fmt_value(ans.get('other_same_track_answer_ids')),
+        ])
+    else:
+        base.append('ans=-')
+        base.append('ans_reason=' + _fmt_value(opt.get('answer_reason')))
     if show_why:
         base.append('why=' + ';'.join(opt.get('why_shown') or []) or 'why=-')
     return ' '.join(base)
@@ -1323,6 +1491,11 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 f"# pool_limit={_fmt_value(pc.get('panel_pool_limit'))} "
                 f"shortlist_limit={_fmt_value(pc.get('shortlist_limit'))} "
                 f"panels={len(pc.get('panels') or [])}; --more prints every pooled option"
+            )
+            out.append(
+                '# answer ans= is the optional same-track same-meter answer card shown after '
+                'the panel last line; ans=- means no same-track answer available. '
+                'Add it in instrument only if wanted; the worksheet never writes instrument.'
             )
             for panel in pc.get('panels') or []:
                 opts = panel.get('options') or []
@@ -1744,7 +1917,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'lines': out_lines,
         'phrase_cards': _build_phrase_cards(
             panel_targets, bank, scale_mode=scale_mode, target_key=key,
-            refs_dir=ROOT / 'refs', tiers=header_tiers, used_set=panel_used),
+            refs_dir=ROOT / 'refs', tiers=header_tiers, used_set=panel_used,
+            meter=meter, scale_source=scale_source),
     }
     if instrument_roles:
         rep['instrument'] = _instrument_section(
@@ -1817,12 +1991,26 @@ SCHEMA = {
                         'density', 'density_label', 'neighbour_share', 'neighbour_label',
                         'metrics_basis', 'scale_mode', 'source_key', 'target_key', 'n_lines',
                         'n_notes', 'n_syllables', 'panel_lines', 'segments', 'already_used',
-                        'shortlisted', 'why_shown', 'why_in_pool'],
+                        'shortlisted', 'why_shown', 'why_in_pool', 'answer',
+                        'answer_reason', 'answer_note'],
         'segment_keys': ['segment', 'target_line', 'n_notes', 'source_n_syllables',
                          'required_melisma_extra', 'feasible_for_line', 'source_tokens',
                          'source_pitches', 'mapped_pitches', 'pitches', 'durs_16',
                          'natural_start_midi', 'natural_start_basis', 'natural_start_reason',
                          'scale_map'],
+        'option_answer_keys': ['answer', 'answer_reason', 'answer_note'],
+        'answer_keys': ['id', 'type', 'tier', 'ref', 'role', 'same_track',
+                        'source_track_id', 'n_bars', 'n_notes', 'n_rests', 'rest_share',
+                        'shape', 'shape_label', 'entry', 'entry_label', 'energy',
+                        'energy_label', 'meter', 'key', 'target_key', 'scale_mode',
+                        'scale_map_source', 'source_pitches', 'mapped_pitches',
+                        'natural_start_midi', 'natural_start_basis',
+                        'natural_start_reason', 'scale_map',
+                        'other_same_track_answer_ids', 'n_same_track_compatible_answers',
+                        'placement_after_line', 'optional', 'pick_rule'],
+        'answer_pick_rule': ANSWER_PICK_RULE,
+        'answer_policy': ANSWER_POLICY,
+        'answers_are_optional_and_never_filled': True,
         'labels_are_descriptive_only': True,
         'natural_start_note': ('natural_start_midi is the mapped first pitch per segment; '
                                'a suggested register, manual changes remain valid.'),

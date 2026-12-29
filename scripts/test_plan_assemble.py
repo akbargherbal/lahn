@@ -14,9 +14,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
+import check as C  # noqa: E402
 import plan_assemble as A  # noqa: E402
 import plan_compile as PC  # noqa: E402
 import plan_scaffold as S  # noqa: E402
+import verify_provenance as V  # noqa: E402
 
 BANK = ROOT / 'bank'
 POEM = '''[Verse 1]
@@ -176,6 +178,69 @@ class PlanAssembleTest(unittest.TestCase):
                       'ct:ref_037:L01'):
             self.assertIn(piece, msg)
 
+
+    def test_attached_answer_paths_gate_verify_and_never_autofill(self):
+        base = {
+            'title': 'w3 answer', 'meter': '4/4', 'key': 'D', 'scale_map': 'diatonic',
+            'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse', 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا'},
+                {'line': 2, 'section': 'verse', 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا'},
+            ],
+        }
+        choices = {'lines': [
+            {'line': 1, 'phrase': {'card': 'ref_001:e01', 'segment': 0, 'start_midi': 57},
+             'melisma': {'positions': list(range(9, 21))}},
+            {'line': 2, 'phrase': {'card': 'ref_001:e01', 'segment': 1, 'start_midi': 57},
+             'melisma': {'positions': list(range(11, 18))}},
+        ]}
+        tdoc = C.load_thresholds(ROOT / 'thresholds.json')
+        # choices omit instrument -> assembled plan has no instrument at all
+        plan_plain, _ = A.assemble_plan(base, choices, BANK)
+        self.assertNotIn('instrument', plan_plain)
+        text_plain, man_plain = PC.compile_plan(plan_plain, BANK)
+        self.assertNotIn('V: Ins', text_plain)
+        gate_plain = C.check_score(text_plain, tdoc, gate=True, filename='plain.abc')
+        self.assertEqual(gate_plain['status'], 'accepted')
+        self.assertEqual(gate_plain['exit_code'], 0)
+        vrep_plain = V.verify(text_plain, plan_plain, BANK)
+        self.assertTrue(vrep_plain['pass'], vrep_plain['issues'])
+        self.assertNotIn('instrument', vrep_plain)
+        # explicit attached answer after the panel last line
+        ch_answer = json.loads(json.dumps(choices, ensure_ascii=False))
+        ch_answer['instrument'] = [
+            {'role': 'answer', 'after_line': 2, 'card': 'ip:ref_001:005', 'start_midi': 62},
+        ]
+        plan_ans, meta = A.assemble_plan(base, ch_answer, BANK)
+        self.assertTrue(meta['complete'])
+        self.assertEqual(len(plan_ans['instrument']), 1)
+        text_ans, man_ans = PC.compile_plan(plan_ans, BANK)
+        self.assertIn('V: Ins', text_ans)
+        self.assertEqual(man_ans['lines'], man_plain['lines'])
+        self.assertEqual(man_ans['instrument']['blocks'][0]['role'], 'answer')
+        self.assertEqual(man_ans['instrument']['blocks'][0]['placement'], {'after_line': 2})
+        gate_ans = C.check_score(text_ans, tdoc, gate=True, filename='answer.abc')
+        self.assertEqual(gate_ans['status'], 'accepted')
+        self.assertEqual(gate_ans['exit_code'], 0)
+        vrep_ans = V.verify(text_ans, plan_ans, BANK)
+        self.assertTrue(vrep_ans['pass'], vrep_ans['issues'])
+        self.assertEqual(vrep_ans['instrument']['n_blocks'], 1)
+        # vocal shares unchanged by adding the answer
+        for k in ('n_lines', 'full_bank_lines', 'free_lines', 'phrase_lines',
+                  'bank_note_share', 'bank_pitch_share', 'bank_rhythm_share'):
+            self.assertEqual(vrep_ans['summary'][k], vrep_plain['summary'][k], k)
+        # tampered answer card id in plan or text is reported
+        bad_plan = json.loads(json.dumps(plan_ans))
+        bad_plan['instrument'][0]['card'] = 'ip:ref_001:004'
+        vbad_plan = V.verify(text_ans, bad_plan, BANK)
+        self.assertFalse(vbad_plan['pass'])
+        self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
+                            for i in vbad_plan['issues']))
+        bad_text = text_ans.replace('card ip:ref_001:005', 'card ip:ref_001:004', 1)
+        vbad_text = V.verify(bad_text, plan_ans, BANK)
+        self.assertFalse(vbad_text['pass'])
+        self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
+                            for i in vbad_text['issues']))
 
     def test_instrument_header_is_copied_validated_and_actionable(self):
         ch = _choices()

@@ -19,6 +19,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -483,6 +484,25 @@ def main(argv=None) -> int:
     if not rep['pass']:
         print('[test_check] فشل: ' + '، '.join(k for k, v in acc.items() if not v))
     return 0 if rep['pass'] else 1
+
+
+class AnswerGateTest(unittest.TestCase):
+    def test_answer_two_voice_work_passes_gate(self):
+        import sys as _sys
+        from pathlib import Path as _Path
+        _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+        import test_plan_compile as TP
+        import plan_compile as PC
+        plan = TP.base_plan()
+        plan['scale_map'] = 'diatonic'
+        plan['instrument'] = [
+            {'role': 'answer', 'after_line': 2, 'card': 'ip:ref_001:005', 'start_midi': 70},
+        ]
+        text, _man = PC.compile_plan(plan, ROOT / 'bank')
+        tdoc = check.load_thresholds(ROOT / 'thresholds.json')
+        gate = check.check_score(text, tdoc, gate=True, filename='answer.abc')
+        self.assertEqual(gate['status'], 'accepted')
+        self.assertEqual(gate['exit_code'], 0)
 
 
 if __name__ == '__main__':

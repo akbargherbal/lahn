@@ -1005,6 +1005,35 @@ class PlanCompileTest(unittest.TestCase):
         self.assertNotIn('V: Ins', base_text)
         self.assertNotIn('V: Vocal', base_text)
 
+    def test_answer_block_natural_start_matches_mapping_and_keeps_vocal_bytes(self):
+        plain = base_plan()
+        plain['scale_map'] = 'diatonic'
+        base_text, base_man = P.compile_plan(plain, BANK)
+        card = P._load_instrument_cards({'ip:ref_001:005'}, BANK)['ip:ref_001:005']
+        data = P._instrument_card_timeline(card, 0)
+        mids = [e['midi'] for e in data['events']]
+        mapped, _info = abclib.map_pitches_to_scale(mids, data['key'], plain['key'])
+        self.assertIsNotNone(mapped)
+        p = base_plan()
+        p['scale_map'] = 'diatonic'
+        p['instrument'] = [{'role': 'answer', 'after_line': 2,
+                            'card': 'ip:ref_001:005', 'start_midi': mapped[0]}]
+        text, man = P.compile_plan(p, BANK)
+        block = man['instrument']['blocks'][0]
+        self.assertEqual(block['role'], 'answer')
+        self.assertEqual(block['placement'], {'after_line': 2})
+        self.assertEqual(block['source_track_id'], card.get('source_track_id'))
+        reg = block['adaptation']['register']
+        self.assertEqual(reg['requested_start_midi'], mapped[0])
+        self.assertEqual(reg['mapped_start_midi'], mapped[0])
+        self.assertEqual(block['adaptation']['scale_mapping']['mode'], 'diatonic')
+        self.assertEqual(man['lines'], base_man['lines'])
+        # vocal-only output remains byte identical when instrument is added as empty list
+        empty = base_plan()
+        empty['scale_map'] = 'diatonic'
+        empty['instrument'] = []
+        self.assertEqual(P.compile_plan(empty, BANK)[0], base_text)
+
     def test_instrument_blocks_compile_to_aligned_two_voices(self):
         plain = base_plan()
         base_text, base_man = P.compile_plan(plain, BANK)
