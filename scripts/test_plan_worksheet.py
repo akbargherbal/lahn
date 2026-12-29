@@ -784,6 +784,13 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertGreaterEqual(ans.get('n_rests'), 0)
             self.assertEqual(ans.get('placement_after_line'), panel.get('end_line'))
             self.assertTrue(ans.get('optional'))
+            block = ans.get('instrument_block')
+            self.assertEqual(block, {
+                'role': 'answer',
+                'after_line': panel.get('end_line'),
+                'card': ans.get('id'),
+                'start_midi': ans.get('natural_start_midi'),
+            })
             # natural start is first mapped pitch of the answer excerpt
             mapped, _info = abclib.map_pitches_to_scale(
                 ans['source_pitches'], ans['key'], rep['header']['key'])
@@ -808,14 +815,23 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertIn(opt['answer']['id'], text)
         self.assertIn('ans_bars=', text)
         self.assertIn('ans_nat=', text)
+        self.assertIn('ins_block=', text)
+        self.assertIn('omission is valid', text)
         self.assertIn('never writes instrument', text)
+        for opt in shown_ans:
+            self.assertIn(json.dumps(opt['answer'].get('instrument_block'),
+                                     ensure_ascii=False, separators=(',', ':')), text)
         more_text = W._choice_summary_report(rep, self.bank, show_more=True)
         for opt in with_ans:
             self.assertIn(opt['answer']['id'], more_text)
         summ = W._summary_report(rep)
         self.assertIn('phrase_cards', summ)
         self.assertIn('answer', summ['phrase_cards']['panels'][0]['options'][0])
+        self.assertIn('instrument_block',
+                      summ['phrase_cards']['panels'][0]['options'][0]['answer'])
         self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
+        self.assertNotIn('choices', rep)
+        self.assertNotIn('instrument', rep)
 
     def test_answer_never_borrowed_from_another_track_or_wrong_meter(self):
         card = self.bank.by_id.get('ref_001:e01')
@@ -905,6 +921,7 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual([sg['target_line'] for sg in opt['segments']], [3, 4])
             if isinstance(opt.get('answer'), dict):
                 self.assertEqual(opt['answer']['placement_after_line'], 4)
+                self.assertEqual(opt['answer']['instrument_block']['after_line'], 4)
         # literal tags stay unchanged; no invented sections or forced returns
         self.assertEqual([(x['line'], x['section'], x['role']) for x in rep['lines']],
                          [(1, 'verse', 'verse'), (2, 'verse', 'verse'),

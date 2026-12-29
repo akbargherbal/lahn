@@ -546,7 +546,8 @@ ANSWER_PICK_RULE = (
 ANSWER_POLICY = (
     'Attach only an existing answer-role instrument card from the same source_track and '
     'same meter; never borrow from another track and never invent or lengthen an answer. '
-    'The answer is an optional, removable extension shown after the panel last line; the '
+    'The answer is optional and removable, shown after the panel last line with an exact '
+    'instrument_block entry to copy into the top-level instrument list if wanted; the '
     'worksheet never writes instrument or fills any plan value.'
 )
 
@@ -634,6 +635,15 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
     except (TypeError, ValueError):
         energy_f = None
     other_ids = sorted(str(c.get('id')) for c, _d in eligible[1:])
+    placement_after = (opt.get('panel_lines') or [None])[-1]
+    instrument_block = None
+    if natural is not None and placement_after is not None:
+        instrument_block = {
+            'role': 'answer',
+            'after_line': int(placement_after),
+            'card': card.get('id'),
+            'start_midi': int(natural),
+        }
     opt['answer'] = {
         'id': card.get('id'),
         'type': card.get('unit_type') or 'instrument_phrase',
@@ -671,7 +681,8 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
         },
         'other_same_track_answer_ids': other_ids,
         'n_same_track_compatible_answers': len(eligible),
-        'placement_after_line': (opt.get('panel_lines') or [None])[-1],
+        'placement_after_line': placement_after,
+        'instrument_block': instrument_block,
         'optional': True,
         'pick_rule': ANSWER_PICK_RULE,
     }
@@ -776,6 +787,8 @@ def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
                 copy_opt['already_used'] = copy_opt.get('id') in (used_set or set())
                 if isinstance(copy_opt.get('answer'), dict):
                     copy_opt['answer']['placement_after_line'] = int(cur_lines[-1])
+                    if isinstance(copy_opt['answer'].get('instrument_block'), dict):
+                        copy_opt['answer']['instrument_block']['after_line'] = int(cur_lines[-1])
                 copy_opt['reuse_of_panel'] = src.get('panel')
                 copy_opt['reuse_from_lines'] = list(src_lines)
                 copy_opt['reuse_target_lines'] = list(cur_lines)
@@ -1460,6 +1473,7 @@ def _summary_report(rep: dict) -> dict:
                         'rest_share': (opt.get('answer') or {}).get('rest_share'),
                         'shape': (opt.get('answer') or {}).get('shape'),
                         'natural_start_midi': (opt.get('answer') or {}).get('natural_start_midi'),
+                        'instrument_block': (opt.get('answer') or {}).get('instrument_block'),
                         'other_same_track_answer_ids': (
                             (opt.get('answer') or {}).get('other_same_track_answer_ids')),
                     } if isinstance(opt.get('answer'), dict) else None),
@@ -1679,6 +1693,9 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
             base.append('pv=[' + ','.join(preview) + ']')
     ans = opt.get('answer')
     if isinstance(ans, dict):
+        block = ans.get('instrument_block')
+        if isinstance(block, dict):
+            base.append('ins_block=' + json.dumps(block, ensure_ascii=False, separators=(',', ':')))
         base.extend([
             'ans=' + _fmt_value(ans.get('id')),
             'ans_after=' + _fmt_value(ans.get('placement_after_line')),
@@ -1735,6 +1752,9 @@ def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
         ])
     ans = opt.get('answer')
     if isinstance(ans, dict):
+        block = ans.get('instrument_block')
+        if level == 1 and isinstance(block, dict):
+            bits.append('ins_block=' + json.dumps(block, ensure_ascii=False, separators=(',', ':')))
         bits.extend([
             'ans=' + _fmt_value(ans.get('id')),
             'ans_after=' + _fmt_value(ans.get('placement_after_line')),
@@ -1829,7 +1849,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             out.append(
                 '# answer ans= is the optional same-track same-meter answer card shown after '
                 'the panel last line; ans=- means no same-track answer available. '
-                'Add it in instrument only if wanted; the worksheet never writes instrument.'
+                'ins_block is the exact entry to copy into "instrument" in choices.json if wanted '
+                '(omission is valid); the worksheet never writes instrument.'
             )
             for panel in pc.get('panels') or []:
                 opts = panel.get('options') or []
@@ -2378,7 +2399,7 @@ SCHEMA = {
                         'natural_start_midi', 'natural_start_basis',
                         'natural_start_reason', 'scale_map',
                         'other_same_track_answer_ids', 'n_same_track_compatible_answers',
-                        'placement_after_line', 'optional', 'pick_rule'],
+                        'placement_after_line', 'instrument_block', 'optional', 'pick_rule'],
         'answer_pick_rule': ANSWER_PICK_RULE,
         'answer_policy': ANSWER_POLICY,
         'panel_keys': ['panel', 'lines', 'start_line', 'end_line', 'n_lines',

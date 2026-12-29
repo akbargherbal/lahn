@@ -18,6 +18,8 @@ import check as C  # noqa: E402
 import plan_assemble as A  # noqa: E402
 import plan_compile as PC  # noqa: E402
 import plan_scaffold as S  # noqa: E402
+import plan_worksheet as W  # noqa: E402
+import retrieve as R  # noqa: E402
 import verify_provenance as V  # noqa: E402
 
 BANK = ROOT / 'bank'
@@ -198,6 +200,9 @@ class PlanAssembleTest(unittest.TestCase):
         # choices omit instrument -> assembled plan has no instrument at all
         plan_plain, _ = A.assemble_plan(base, choices, BANK)
         self.assertNotIn('instrument', plan_plain)
+        plan_omit, _ = A.assemble_plan(
+            base, {'lines': json.loads(json.dumps(choices['lines'], ensure_ascii=False))}, BANK)
+        self.assertEqual(plan_plain, plan_omit)
         text_plain, man_plain = PC.compile_plan(plan_plain, BANK)
         self.assertNotIn('V: Ins', text_plain)
         gate_plain = C.check_score(text_plain, tdoc, gate=True, filename='plain.abc')
@@ -206,11 +211,21 @@ class PlanAssembleTest(unittest.TestCase):
         vrep_plain = V.verify(text_plain, plan_plain, BANK)
         self.assertTrue(vrep_plain['pass'], vrep_plain['issues'])
         self.assertNotIn('instrument', vrep_plain)
-        # explicit attached answer after the panel last line
+        # explicit attached answer after the panel last line, copied from the
+        # worksheet's read-only optional block (worksheet writes no choices/instrument)
+        bank_obj = R.Bank(BANK, split='all')
+        ws = W.run_worksheet(base, bank_obj)
+        self.assertNotIn('instrument', ws)
+        self.assertNotIn('choices', ws)
+        ws_opt = next(o for p in ws['phrase_cards']['panels'] for o in p['options']
+                      if o.get('id') == 'ref_001:e01')
+        block = ws_opt['answer']['instrument_block']
+        self.assertEqual(block, {
+            'role': 'answer', 'after_line': 2,
+            'card': 'ip:ref_001:005', 'start_midi': 62,
+        })
         ch_answer = json.loads(json.dumps(choices, ensure_ascii=False))
-        ch_answer['instrument'] = [
-            {'role': 'answer', 'after_line': 2, 'card': 'ip:ref_001:005', 'start_midi': 62},
-        ]
+        ch_answer['instrument'] = [block]
         plan_ans, meta = A.assemble_plan(base, ch_answer, BANK)
         self.assertTrue(meta['complete'])
         self.assertEqual(len(plan_ans['instrument']), 1)
