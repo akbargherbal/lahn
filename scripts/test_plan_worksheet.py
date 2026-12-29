@@ -552,7 +552,8 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertIn('C', cp.stdout)
             self.assertIn('D', cp.stdout)
             self.assertIn('pv=', cp.stdout)
-            self.assertNotIn('why', cp.stdout)
+            self.assertIn('why=', cp.stdout)
+            self.assertIn('why_shown', W._choice_summary_report(rep, self.bank))
             self.assertLessEqual(len(cp.stdout), W.CHOICE_SUMMARY_MAX_CHARS)
             full = json.loads(out.read_text(encoding='utf-8'))
             self.assertNotIn('brief', full)
@@ -565,6 +566,123 @@ class PlanWorksheetTest(unittest.TestCase):
                         self.assertIn(row['id'], cp.stdout)
                 self.assertEqual([r['id'] for r in line['phrase']],
                                  [r['id'] for r in base_line['phrase']])
+
+    def test_phrase_cards_complete_described_and_shortlisted(self):
+        doc = dict(base_doc(), scale_map='diatonic')
+        rep = W.run_worksheet(doc, self.bank)
+        pc = rep.get('phrase_cards')
+        self.assertIsInstance(pc, dict)
+        self.assertEqual(pc.get('panel_pool_limit'), W.PANEL_POOL_LIMIT)
+        self.assertEqual(pc.get('shortlist_limit'), W.PANEL_SHORTLIST_LIMIT)
+        self.assertTrue(pc.get('label_definitions', {}).get('note'))
+        panels = pc.get('panels') or []
+        self.assertEqual(len(panels), 1)
+        panel = panels[0]
+        self.assertEqual(panel.get('lines'), [1, 2])
+        self.assertEqual(panel.get('start_line'), 1)
+        self.assertEqual(panel.get('end_line'), 2)
+        opts = panel.get('options') or []
+        self.assertTrue(opts)
+        self.assertLessEqual(len(opts), W.PANEL_POOL_LIMIT)
+        seen_ids = []
+        target_syl = [len(abclib.syllabify_tokens(l['lyrics'])) for l in doc['lines']]
+        dense = plain = False
+        for opt in opts:
+            self.assertNotIn(opt.get('id'), seen_ids)
+            seen_ids.append(opt.get('id'))
+            self.assertEqual(opt.get('n_lines'), 2)
+            self.assertEqual(opt.get('type'), 'phrase')
+            self.assertEqual(opt.get('panel_lines'), [1, 2])
+            segs = opt.get('segments') or []
+            self.assertEqual(len(segs), 2)
+            for i, seg in enumerate(segs):
+                self.assertEqual(seg.get('segment'), i)
+                self.assertEqual(seg.get('target_line'), i + 1)
+                self.assertEqual(seg.get('n_notes'), len(seg.get('pitches') or []))
+                self.assertEqual(seg.get('n_notes'), len(seg.get('durs_16') or []))
+                self.assertEqual(seg.get('n_notes'), len(seg.get('source_pitches') or []))
+                self.assertIsInstance(seg.get('source_tokens'), list)
+                self.assertIn('mapped_pitches', seg)
+                self.assertIn('feasible_for_line', seg)
+                self.assertEqual(seg.get('required_melisma_extra'),
+                                 seg.get('n_notes') - target_syl[i])
+                # natural start is per segment (W2) and keeps a reason/basis
+                self.assertIn('natural_start_midi', seg)
+                self.assertIn(seg.get('natural_start_basis'),
+                              ('diatonic_mapped', 'chromatic_source', 'unavailable'))
+                self.assertTrue(seg.get('natural_start_midi') is not None
+                                or seg.get('natural_start_reason'))
+            for key in ('role', 'role_label', 'shape', 'shape_label', 'entry_label',
+                        'energy', 'energy_label', 'melisma_rate', 'melisma_label',
+                        'density', 'density_label', 'neighbour_share', 'neighbour_label',
+                        'source_track_id', 'metrics_basis', 'shortlisted', 'why_shown',
+                        'why_in_pool'):
+                self.assertIn(key, opt)
+            # Labels are consistent with raw values/definitions (display only).
+            self.assertEqual(opt.get('energy_label'), W._energy_label(opt.get('energy')))
+            self.assertEqual(opt.get('density_label'), W._density_label(opt.get('density')))
+            self.assertEqual(opt.get('neighbour_label'),
+                             W._neighbour_label(opt.get('neighbour_share')))
+            self.assertEqual(opt.get('melisma_label'), W._melisma_label(opt.get('melisma_rate')))
+            dense = dense or opt.get('density_label') == 'مزدحم/سريع النَفَس'
+            plain = plain or opt.get('neighbour_label') == 'خط قريب من المستقيم'
+        self.assertTrue(dense, 'pool must keep dense candidates reachable')
+        self.assertTrue(plain, 'pool must keep plain/no-ornament candidates reachable')
+        short_ids = panel.get('shortlist_ids') or []
+        self.assertTrue(short_ids)
+        self.assertLessEqual(len(short_ids), W.PANEL_SHORTLIST_LIMIT)
+        by_id = {o['id']: o for o in opts}
+        short_opts = [by_id[i] for i in short_ids]
+        self.assertTrue(all(o.get('shortlisted') for o in short_opts))
+        self.assertTrue(all(o.get('why_shown') for o in short_opts))
+        self.assertGreaterEqual(len({o.get('source_track_id') for o in short_opts}), 2)
+        self.assertGreaterEqual(len({o.get('role') for o in short_opts}), 2)
+        self.assertGreaterEqual(len({o.get('shape') for o in short_opts}), 2)
+        self.assertGreaterEqual(len({o.get('energy_label') for o in short_opts}), 2)
+        all_ids = [o['id'] for o in opts]
+        more_ids = panel.get('more_ids') or []
+        self.assertEqual(sorted(short_ids + more_ids), sorted(all_ids))
+        self.assertFalse(set(short_ids) & set(more_ids))
+        text = W._choice_summary_report(rep, self.bank)
+        self.assertLessEqual(len(text), W.CHOICE_SUMMARY_MAX_CHARS)
+        self.assertIn('why=', text)
+        self.assertIn('nat=', text)
+        self.assertIn('--more', text)
+        for oid in all_ids:
+            self.assertIn(oid, text)
+        more_text = W._choice_summary_report(rep, self.bank, show_more=True)
+        self.assertLessEqual(len(more_text), W.CHOICE_SUMMARY_MAX_CHARS)
+        for oid in all_ids:
+            self.assertIn(oid, more_text)
+        # full worksheet keeps complete payload, read-only, and deterministic
+        self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
+        rep2 = W.run_worksheet(doc, self.bank)
+        self.assertEqual(json.dumps(rep, sort_keys=True, ensure_ascii=False),
+                         json.dumps(rep2, sort_keys=True, ensure_ascii=False))
+
+    def test_phrase_cards_more_flag_and_schema(self):
+        doc = base_doc()
+        with tempfile.TemporaryDirectory(prefix='worksheet_more_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = W.main(['--input', str(inp), '--allow-missing-briefs',
+                             '--summary', '--brief', '--more'])
+            self.assertEqual(rc, 0)
+            text = buf.getvalue()
+            self.assertLessEqual(len(text), W.CHOICE_SUMMARY_MAX_CHARS)
+            rep = W.run_worksheet(doc, self.bank)
+            panel = rep['phrase_cards']['panels'][0]
+            for oid in panel['shortlist_ids'] + panel['more_ids']:
+                self.assertIn(oid, text)
+            # shortlist and more both carry descriptive fields in --more
+            self.assertGreaterEqual(text.count('why='), len(panel['options']))
+        self.assertIn('--more', W.SCHEMA['cli_flags'])
+        self.assertIn('phrase_cards', W.SCHEMA['output_top_keys'])
+        self.assertIn('phrase_cards', W.SCHEMA)
+        self.assertIn('natural_start_midi', W.SCHEMA['phrase_cards']['segment_keys'])
 
     def test_choice_summary_cap_trims_previews_not_fields(self):
         rep = W.run_worksheet(base_doc(), self.bank)

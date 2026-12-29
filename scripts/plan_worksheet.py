@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 from pathlib import Path
@@ -325,22 +326,39 @@ def _contour_row(c: dict, n_notes: int, min_midi: int, max_midi: int,
 
 
 def _phrase_row(c: dict, current_syllables: int, target_key: str,
-                used_set: set[str]) -> dict:
+                used_set: set[str], scale_mode: str = 'chromatic') -> dict:
     feat = c.get('features') or {}
     segs = []
     try:
         raw_segs = PC._phrase_segments(c)
     except Exception:  # noqa: BLE001
         raw_segs = []
+    src_key = abclib.card_source_key(c, ROOT / 'refs')
     for sg in raw_segs:
         n_syl = sum(1 for t in (sg.get('source_tokens') or []) if t != '_')
+        seg_src_key = sg.get('source_key') or src_key
+        mapped, minfo = _map_segment_pitches(sg, seg_src_key, scale_mode, target_key)
+        natural, basis = _natural_start_for_segment(sg, mapped, minfo, scale_mode)
         segs.append({
             'segment': sg.get('idx'),
             'n_notes': sg.get('n_notes'),
             'n_syllables': n_syl or None,
             'feasible_for_current_line': (sg.get('n_notes') or 0) >= current_syllables,
+            'source_key': seg_src_key,
+            'source_pitches': [int(p) for p in (sg.get('pitches') or [])],
+            'mapped_pitches': mapped,
+            'durs_16': [int(d) for d in (sg.get('durs_16') or [])],
+            'natural_start_midi': natural,
+            'natural_start_basis': basis,
+            'natural_start_reason': minfo.get('reason'),
+            'scale_map': {
+                'mode': minfo.get('mode'), 'applied': bool(minfo.get('applied')),
+                'source_key': minfo.get('source_key'), 'target_key': minfo.get('target_key'),
+                'mapped_notes': minfo.get('mapped_notes'),
+                'snapped_notes': minfo.get('snapped_notes'),
+                'reason': minfo.get('reason'),
+            },
         })
-    src_key = abclib.card_source_key(c, ROOT / 'refs')
     feasible = [sg['segment'] for sg in segs if sg['feasible_for_current_line']]
     return {
         'id': c.get('id'), 'type': c.get('unit_type'), 'tier': c.get('tier'),
@@ -360,6 +378,516 @@ def _phrase_row(c: dict, current_syllables: int, target_key: str,
         'already_used': c.get('id') in used_set,
     }
 
+
+
+# ---------------------------------------------------------------------------
+# v0.13.0: living phrase-card panels (read-only presentation)
+# ---------------------------------------------------------------------------
+PANEL_MAX_LINES = 4
+PANEL_POOL_LIMIT = 24
+PANEL_SHORTLIST_LIMIT = 4
+
+JSON_TO_LABELS = {
+    'role': {
+        'opening': 'افتتاح', 'verse': 'سرد/بيت', 'hook': 'لازمة تعود',
+        'peak': 'ذروة', 'calm': 'هدوء/تأمل', 'build': 'صعود وبناء',
+        'release': 'انفراج', 'closing': 'خاتمة', 'interlude': 'فاصل',
+        'bridge': 'جسر',
+    },
+    'shape': {
+        'arch': 'يصعد ثم ينزل', 'valley': 'ينزل ثم يصعد', 'rising': 'صاعد',
+        'falling': 'هابط', 'wave': 'متموّج', 'flat': 'مستقر',
+    },
+    'entry': {
+        'downbeat': 'يبدأ على الضربة', 'offbeat': 'يبدأ قبل الضربة',
+    },
+}
+LABEL_DEFS = {
+    'note': 'الوصف للعرض فقط: لا يفلتر ولا يرتّب ولا يختار بطاقة.',
+    'density': {'spacious_max': 1.8, 'mid_max': 2.4,
+                'formula': 'n_notes / (sum(durs_16) / 4)',
+                'labels': ['فسيح فيه نَفَس', 'متوسط الحركة', 'مزدحم/سريع النَفَس']},
+    'neighbour': {'ornament_min': 0.15,
+                  'formula': 'reversed_adjacent_intervals / all_intervals (مجمّع على مقاطع البطاقة)',
+                  'labels': ['فيه التفات وزخرفة حول النغمة', 'خط قريب من المستقيم']},
+    'energy': {'strong_min': 0.66, 'calm_max': 0.34,
+               'labels': ['هادئة', 'متوسطة', 'قوية']},
+    'melisma': {'much_min': 0.25, 'some_min': 0.12,
+                'labels': ['مقاطع واضحة قليلة الميليسما', 'بعض الميليسما', 'مليسما كثيرة']},
+}
+PANEL_POOL_RULE = (
+    'greedy mixed pool: deterministic coverage of source_track, role, energy band, '
+    'shape, melisma label and parsed density/neighbour labels; bank order is the tie-break. '
+    'No aesthetic score or role_fit threshold; descriptors are display-only.'
+)
+PANEL_SHORTLIST_RULE = (
+    'deterministic greedy shortlist from the panel pool: pick the option adding the most '
+    'new values of source_track/role/energy/shape/density/neighbour; pool order is the tie-break. '
+    'Reasons are recorded in why_shown; the rest stay in the full worksheet and --more.'
+)
+
+
+def _label_role(v):
+    if v is None:
+        return None
+    return JSON_TO_LABELS['role'].get(str(v), str(v))
+
+
+def _label_shape(v):
+    if v is None:
+        return None
+    return JSON_TO_LABELS['shape'].get(str(v), str(v))
+
+
+def _label_entry(v):
+    if v is None:
+        return None
+    return JSON_TO_LABELS['entry'].get(str(v), str(v))
+
+
+def _energy_label(e) -> str:
+    if e is None:
+        return 'غير محددة'
+    e = float(e)
+    if e >= LABEL_DEFS['energy']['strong_min']:
+        return 'قوية'
+    if e < LABEL_DEFS['energy']['calm_max']:
+        return 'هادئة'
+    return 'متوسطة'
+
+
+def _density_label(d) -> str:
+    if d is None:
+        return 'غير محددة'
+    d = float(d)
+    if d <= LABEL_DEFS['density']['spacious_max']:
+        return 'فسيح فيه نَفَس'
+    if d <= LABEL_DEFS['density']['mid_max']:
+        return 'متوسط الحركة'
+    return 'مزدحم/سريع النَفَس'
+
+
+def _neighbour_label(share) -> str:
+    if share is None:
+        return 'غير محدد'
+    if float(share) >= LABEL_DEFS['neighbour']['ornament_min']:
+        return 'فيه التفات وزخرفة حول النغمة'
+    return 'خط قريب من المستقيم'
+
+
+def _melisma_label(rate) -> str:
+    if rate is None:
+        return 'غير محددة'
+    rate = float(rate)
+    if rate >= LABEL_DEFS['melisma']['much_min']:
+        return 'مليسما كثيرة'
+    if rate >= LABEL_DEFS['melisma']['some_min']:
+        return 'بعض الميليسما'
+    return 'مقاطع واضحة قليلة الميليسما'
+
+
+def _map_segment_pitches(seg: dict, source_key: str | None, scale_mode: str,
+                         target_key: str | None) -> tuple[list[int] | None, dict]:
+    """Map one segment with the same helper plan_compile uses.
+
+    Returns (pitches, info). pitches is None only when diatonic mapping was
+    requested but could not be produced; chromatic/none returns source pitches.
+    """
+    src = [int(p) for p in (seg.get('pitches') or [])]
+    info = {'mode': scale_mode, 'applied': False,
+            'source_key': source_key, 'target_key': target_key,
+            'mapped_notes': 0, 'snapped_notes': 0}
+    if not src:
+        info['reason'] = 'empty_segment'
+        return None, info
+    if scale_mode == 'diatonic':
+        mapped, minfo = abclib.map_pitches_to_scale(src, source_key, target_key)
+        info.update({k: minfo.get(k) for k in
+                     ('mode', 'applied', 'source_key', 'target_key',
+                      'source_ok', 'target_ok', 'mapped_notes', 'snapped_notes')})
+        if mapped is None:
+            if not minfo.get('source_ok'):
+                info['reason'] = 'source_key_missing'
+            elif not minfo.get('target_ok'):
+                info['reason'] = 'target_key_invalid'
+            else:
+                info['reason'] = 'mapping_failed'
+            info['mode'] = 'none'
+            return None, info
+        info['applied'] = True
+        info['mode'] = 'diatonic'
+        return list(mapped), info
+    info['mode'] = scale_mode
+    info['reason'] = 'chromatic_no_mapping' if scale_mode == 'chromatic' else 'mapping_disabled'
+    return src, info
+
+
+def _natural_start_for_segment(seg: dict, mapped: list[int] | None,
+                               minfo: dict, scale_mode: str) -> tuple[int | None, str]:
+    """Natural starting MIDI for a segment, matching compiler register behavior.
+
+    Returns (value, basis). basis is one of: diatonic_mapped, chromatic_source,
+    unavailable.
+    """
+    if scale_mode == 'diatonic':
+        if mapped is None:
+            return None, 'unavailable'
+        return int(mapped[0]), 'diatonic_mapped'
+    src = seg.get('pitches') or []
+    if not src:
+        return None, 'unavailable'
+    return int(src[0]), 'chromatic_source'
+
+
+def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
+                       target_key: str, refs_dir: Path,
+                       used_set: set[str]) -> tuple[dict | None, str | None]:
+    """Build one complete phrase-card option, or return (None, reason)."""
+    try:
+        segs = PC._phrase_segments(card)
+    except Exception:  # noqa: BLE001
+        return None, 'unreadable_segment'
+    if len(segs) != len(targets):
+        return None, 'n_lines_mismatch'
+    for seg, tgt in zip(segs, targets):
+        if int(seg.get('n_notes') or 0) < int(tgt['syllable_count']):
+            return None, 'segment_shorter_than_line_syllables'
+        if int(seg.get('n_notes') or 0) > int(tgt['syllable_count']) + 40:
+            # Still presentable, but keep payload bounded for pathological cards.
+            return None, 'segment_too_long_for_display'
+    feat = card.get('features') or {}
+    src_key = abclib.card_source_key(card, refs_dir) or segs[0].get('source_key')
+    segments = []
+    all_pitches = []
+    all_durs = []
+    mapping_applied_all = True
+    metrics_basis = 'mapped' if scale_mode == 'diatonic' else 'source_chromatic'
+    for seg, tgt in zip(segs, targets):
+        seg_src_key = seg.get('source_key') or src_key
+        mapped, minfo = _map_segment_pitches(seg, seg_src_key, scale_mode, target_key)
+        natural, basis = _natural_start_for_segment(seg, mapped, minfo, scale_mode)
+        use_pitches = mapped if mapped is not None else [int(p) for p in seg.get('pitches') or []]
+        if scale_mode == 'diatonic' and mapped is None:
+            mapping_applied_all = False
+            metrics_basis = 'source_fallback'
+        all_pitches.extend(use_pitches)
+        all_durs.extend(int(d) for d in (seg.get('durs_16') or []))
+        n_syl = sum(1 for t in (seg.get('source_tokens') or []) if t != '_')
+        segments.append({
+            'segment': int(seg.get('idx', len(segments))),
+            'target_line': int(tgt['line']),
+            'n_notes': int(seg.get('n_notes') or 0),
+            'source_n_syllables': n_syl,
+            'required_melisma_extra': int(seg.get('n_notes') or 0) - int(tgt['syllable_count']),
+            'feasible_for_line': True,
+            'source_tokens': list(seg.get('source_tokens') or []),
+            'source_pitches': [int(p) for p in (seg.get('pitches') or [])],
+            'mapped_pitches': mapped,
+            'pitches': use_pitches,
+            'durs_16': [int(d) for d in (seg.get('durs_16') or [])],
+            'natural_start_midi': natural,
+            'natural_start_basis': basis,
+            'natural_start_reason': minfo.get('reason'),
+            'scale_map': {
+                'mode': minfo.get('mode'), 'applied': bool(minfo.get('applied')),
+                'source_key': minfo.get('source_key'), 'target_key': minfo.get('target_key'),
+                'mapped_notes': minfo.get('mapped_notes'),
+                'snapped_notes': minfo.get('snapped_notes'),
+                'reason': minfo.get('reason'),
+            },
+        })
+    active = (sum(all_durs) / 4.0) if all_durs else 0.0
+    density = round(len(all_pitches) / active, 4) if active > 0 else None
+    intervals = [b - a for a, b in zip(all_pitches, all_pitches[1:])]
+    if intervals:
+        neighbour = round(
+            sum(1 for a, b in zip(intervals, intervals[1:]) if b == -a and a != 0)
+            / len(intervals), 4)
+    else:
+        neighbour = 0.0
+    energy = feat.get('energy')
+    try:
+        energy_f = round(float(energy), 4) if energy is not None else None
+    except (TypeError, ValueError):
+        energy_f = None
+    mel_rate = feat.get('melisma_rate')
+    try:
+        mel_f = round(float(mel_rate), 4) if mel_rate is not None else None
+    except (TypeError, ValueError):
+        mel_f = None
+    shape = feat.get('shape')
+    entry = feat.get('entry')
+    role = feat.get('role') or card.get('role')
+    option = {
+        'id': card.get('id'),
+        'type': card.get('unit_type') or 'phrase',
+        'tier': card.get('tier'),
+        'ref': card.get('ref'),
+        'source_track_id': card.get('source_track_id'),
+        'role': role,
+        'role_label': _label_role(role),
+        'end_role': feat.get('end_role') or card.get('end_role'),
+        'shape': shape,
+        'shape_label': _label_shape(shape),
+        'entry': entry,
+        'entry_label': _label_entry(entry),
+        'energy': energy_f,
+        'energy_label': _energy_label(energy_f),
+        'melisma_rate': mel_f,
+        'melisma_label': _melisma_label(mel_f),
+        'melisma_count': feat.get('n_melisma'),
+        'density': density,
+        'density_label': _density_label(density),
+        'neighbour_share': neighbour,
+        'neighbour_label': _neighbour_label(neighbour),
+        'metrics_basis': metrics_basis,
+        'scale_mode': scale_mode,
+        'source_key': src_key,
+        'target_key': target_key,
+        'n_lines': len(segs),
+        'n_notes': sum(int(s.get('n_notes') or 0) for s in segs),
+        'n_syllables': feat.get('n_syllables'),
+        'panel_lines': [int(t['line']) for t in targets],
+        'segments': segments,
+        'already_used': card.get('id') in used_set,
+        'shortlisted': False,
+        'why_shown': [],
+        'why_in_pool': [],
+    }
+    return option, None
+
+
+def _cheap_signature(card: dict, feat: dict) -> list[tuple[str, object]]:
+    energy = feat.get('energy')
+    try:
+        energy_f = float(energy) if energy is not None else None
+    except (TypeError, ValueError):
+        energy_f = None
+    mel = feat.get('melisma_rate')
+    try:
+        mel_f = float(mel) if mel is not None else None
+    except (TypeError, ValueError):
+        mel_f = None
+    role = feat.get('role') or card.get('role')
+    shape = feat.get('shape')
+    return [
+        ('source_track', card.get('source_track_id')),
+        ('role', role),
+        ('energy', _energy_label(energy_f)),
+        ('shape', shape),
+        ('melisma', _melisma_label(mel_f)),
+    ]
+
+
+def _full_signature(opt: dict) -> list[tuple[str, object]]:
+    return [
+        ('source_track', opt.get('source_track_id')),
+        ('role', opt.get('role')),
+        ('energy', opt.get('energy_label')),
+        ('shape', opt.get('shape')),
+        ('density', opt.get('density_label')),
+        ('neighbour', opt.get('neighbour_label')),
+    ]
+
+
+def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
+                      target_key: str, refs_dir: Path, tiers,
+                      used_set: set[str]) -> tuple[list[dict], int, str]:
+    """Deterministic mixed pool of complete phrase-card options for a panel."""
+    allowed = None
+    if tiers is not None and tiers != '':
+        vals = tiers if isinstance(tiers, (list, tuple)) else str(tiers).split(',')
+        allowed = {str(x).strip().upper() for x in vals if str(x).strip()}
+    total_syl = sum(int(t['syllable_count']) for t in targets)
+    n_lines = len(targets)
+    candidates = []
+    for idx, card in enumerate(bank.by_type.get('phrase', [])):
+        feat = card.get('features') or {}
+        card_n_lines = feat.get('n_lines') or card.get('n_lines')
+        try:
+            card_n_lines = int(card_n_lines) if card_n_lines is not None else None
+        except (TypeError, ValueError):
+            card_n_lines = None
+        if card_n_lines != n_lines:
+            continue
+        try:
+            card_notes = int(feat.get('n_notes') or card.get('n_notes') or 0)
+        except (TypeError, ValueError):
+            card_notes = 0
+        if card_notes < total_syl:
+            continue
+        tier = str(card.get('tier', 'A')).upper()
+        if allowed is not None and tier not in allowed:
+            continue
+        strict_c = not (allowed is not None and 'C' in allowed)
+        if not R.tier_allowed('phrase', tier, feat, card=card, strict_c=strict_c):
+            continue
+        candidates.append((idx, card, feat))
+    covered: set[tuple[str, object]] = set()
+    selected: list[dict] = []
+    rejected: set[str] = set()
+    selected_ids: set[str] = set()
+    while len(selected) < PANEL_POOL_LIMIT:
+        best = None
+        for idx, card, feat in candidates:
+            cid = str(card.get('id'))
+            if cid in rejected or cid in selected_ids:
+                continue
+            sig = _cheap_signature(card, feat)
+            gain = sum(1 for dim in sig if dim not in covered
+                       and dim[1] is not None and dim[1] != '')
+            key = (gain, -idx)
+            if best is None or key > best[0]:
+                best = (key, card, feat, sig)
+        if best is None:
+            break
+        _key, card, _feat, sig = best
+        opt, reason = _panel_card_option(card, targets, scale_mode=scale_mode,
+                                         target_key=target_key, refs_dir=refs_dir,
+                                         used_set=used_set)
+        if opt is None:
+            rejected.add(str(card.get('id')))
+            continue
+        full_sig = _full_signature(opt)
+        added = [dim for dim in full_sig
+                 if dim not in covered and dim[1] is not None and dim[1] != '']
+        opt['why_in_pool'] = [f'different_{d[0]}' for d in added] or ['repeats_labels']
+        covered.update(dim for dim in full_sig if dim[1] is not None and dim[1] != '')
+        selected.append(opt)
+        selected_ids.add(str(opt.get('id')))
+    return selected, len(candidates), PANEL_POOL_RULE
+
+
+def _select_panel_shortlist(options: list[dict],
+                            limit: int = PANEL_SHORTLIST_LIMIT) -> list[str]:
+    remaining = list(range(len(options)))
+    covered: set[tuple[str, object]] = set()
+    chosen_ids: list[str] = []
+    for opt in options:
+        opt['shortlisted'] = False
+        opt['why_shown'] = []
+    while remaining and len(chosen_ids) < limit:
+        best = None
+        for pos, i in enumerate(remaining):
+            opt = options[i]
+            sig = _full_signature(opt)
+            added = [dim for dim in sig
+                     if dim not in covered and dim[1] is not None and dim[1] != '']
+            key = (len(added), -i)
+            if best is None or key > best[0]:
+                best = (key, pos, i, added, sig)
+        if best is None:
+            break
+        _key, pos, i, added, sig = best
+        opt = options[i]
+        opt['shortlisted'] = True
+        if not covered:
+            opt['why_shown'] = ['first_option_in_pool']
+        else:
+            opt['why_shown'] = [f'different_{d[0]}' for d in added] or ['additional_option_in_pool']
+        covered.update(dim for dim in sig if dim[1] is not None and dim[1] != '')
+        chosen_ids.append(str(opt.get('id')))
+        remaining.pop(pos)
+    return chosen_ids
+
+
+def _panel_groups(p_infos: list[dict]) -> list[list[dict]]:
+    """Split input lines into consecutive panels (<= PANEL_MAX_LINES, section-aware)."""
+    groups: list[list[dict]] = []
+    cur: list[dict] = []
+    for p in p_infos:
+        if cur and (p.get('section') != cur[-1].get('section')
+                    or len(cur) >= PANEL_MAX_LINES):
+            groups.append(cur)
+            cur = []
+        cur.append(p)
+    if cur:
+        groups.append(cur)
+    balanced: list[list[dict]] = []
+    for g in groups:
+        n = len(g)
+        i = 0
+        while n - i > PANEL_MAX_LINES:
+            remain = n - i
+            take = 3 if remain == 5 else PANEL_MAX_LINES
+            balanced.append(g[i:i + take])
+            i += take
+        if i < n:
+            balanced.append(g[i:])
+    return balanced
+
+
+def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
+                     tiers) -> tuple:
+    if isinstance(tiers, (list, tuple)):
+        tkey = tuple(str(x).strip().upper() for x in tiers)
+    elif tiers is None or tiers == '':
+        tkey = None
+    else:
+        tkey = tuple(x.strip().upper() for x in str(tiers).split(',') if x.strip())
+    return (tuple((int(t['line']), int(t['syllable_count'])) for t in targets),
+            scale_mode, target_key, tkey)
+
+
+def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
+                        target_key: str, refs_dir: Path, tiers,
+                        used_set: set[str]) -> dict:
+    panels_out = []
+    cache = getattr(bank, '_ws_panel_cache', None)
+    if not isinstance(cache, dict):
+        cache = {}
+        try:
+            bank._ws_panel_cache = cache
+        except Exception:  # noqa: BLE001
+            cache = {}
+    for pi, group in enumerate(_panel_groups(p_infos), start=1):
+        targets = group
+        cache_key = _panel_cache_key(targets, scale_mode, target_key, tiers)
+        cached = cache.get(cache_key)
+        if cached is None:
+            options, n_matching, pool_rule = _build_panel_pool(
+                targets, bank, scale_mode=scale_mode, target_key=target_key,
+                refs_dir=refs_dir, tiers=tiers, used_set=set())
+            shortlist_ids = _select_panel_shortlist(options)
+            cached = {
+                'options': options,
+                'n_matching_by_features': n_matching,
+                'pool_rule': pool_rule,
+                'shortlist_ids': shortlist_ids,
+            }
+            cache[cache_key] = cached
+        options = copy.deepcopy(cached['options'])
+        for opt in options:
+            opt['already_used'] = opt.get('id') in used_set
+            opt['panel_lines'] = [int(t['line']) for t in targets]
+            for seg, tgt in zip(opt.get('segments') or [], targets):
+                seg['target_line'] = int(tgt['line'])
+                seg['required_melisma_extra'] = (
+                    int(seg.get('n_notes') or 0) - int(tgt['syllable_count']))
+        shortlist_ids = list(cached['shortlist_ids'])
+        more_ids = [str(o.get('id')) for o in options
+                    if str(o.get('id')) not in set(shortlist_ids)]
+        panels_out.append({
+            'panel': pi,
+            'lines': [int(t['line']) for t in targets],
+            'start_line': int(targets[0]['line']),
+            'end_line': int(targets[-1]['line']),
+            'n_lines': len(targets),
+            'n_matching_by_features': cached['n_matching_by_features'],
+            'n_options': len(options),
+            'pool_limited': len(options) >= PANEL_POOL_LIMIT,
+            'shortlist_ids': shortlist_ids,
+            'more_ids': more_ids,
+            'options': options,
+        })
+    return {
+        'panel_pool_limit': PANEL_POOL_LIMIT,
+        'shortlist_limit': PANEL_SHORTLIST_LIMIT,
+        'pool_rule': PANEL_POOL_RULE,
+        'shortlist_rule': PANEL_SHORTLIST_RULE,
+        'label_definitions': LABEL_DEFS,
+        'panels': panels_out,
+    }
 
 def _cadence_row(c: dict, n_notes: int, reference_last, min_midi: int,
                  max_midi: int, used_set: set[str]) -> dict:
@@ -672,7 +1200,56 @@ def _choice_candidate_line(kind: str, row: dict, bank, preview_limit: int) -> st
     return '    - ' + ' '.join(base)
 
 
-def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMMARY_MAX_CHARS) -> str:
+def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> str:
+    segs = opt.get('segments') or []
+    seg_bits = []
+    for sg in segs:
+        seg_bits.append(
+            f"{sg.get('segment')}:{sg.get('n_notes')}/{sg.get('source_n_syllables')}"
+            f"+{sg.get('required_melisma_extra')}"
+        )
+    starts = [sg.get('natural_start_midi') for sg in segs]
+    base = [
+        '    - ' + str(opt.get('id')),
+        't=' + _fmt_value(opt.get('tier')),
+    ]
+    if opt.get('already_used'):
+        base.append('u=1')
+    base.extend([
+        'src=' + _fmt_value(opt.get('source_track_id')),
+        'r=' + _fmt_value(opt.get('role')),
+        'rl=' + _fmt_value(opt.get('role_label')),
+        'sh=' + _fmt_value(opt.get('shape')),
+        'shl=' + _fmt_value(opt.get('shape_label')),
+        'e=' + _fmt_value(opt.get('energy')),
+        'el=' + _fmt_value(opt.get('energy_label')),
+        'den=' + _fmt_value(opt.get('density')),
+        'dl=' + _fmt_value(opt.get('density_label')),
+        'nb=' + _fmt_value(opt.get('neighbour_share')),
+        'nl=' + _fmt_value(opt.get('neighbour_label')),
+        'mel=' + _fmt_value(opt.get('melisma_rate')),
+        'ml=' + _fmt_value(opt.get('melisma_label')),
+        'k=' + _fmt_value(opt.get('source_key')),
+        'n=' + _fmt_value(opt.get('n_lines')),
+        's=' + ','.join(seg_bits),
+        'f=1',
+        'nat=' + _fmt_value(starts),
+    ])
+    if preview_limit > 0 and segs:
+        preview = []
+        sg = segs[0]
+        for p, d in zip((sg.get('pitches') or [])[:preview_limit],
+                        (sg.get('durs_16') or [])[:preview_limit]):
+            preview.append(f'{p}:{d}')
+        if preview:
+            base.append('pv=[' + ','.join(preview) + ']')
+    if show_why:
+        base.append('why=' + ';'.join(opt.get('why_shown') or []) or 'why=-')
+    return ' '.join(base)
+
+
+def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMMARY_MAX_CHARS,
+                            show_more: bool = False) -> str:
     """Bounded text choice summary: full fields for a shortlist, IDs for the rest."""
     def build(preview_limit: int) -> str:
         header = rep.get('header') or {}
@@ -693,6 +1270,37 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
         if header.get('scale_map_source') == 'default_legacy':
             out.append('# note: input had no scale_map; previews use legacy chromatic default '
                        '(copy scale_map from the plan into lines.json)')
+        pc = rep.get('phrase_cards') if isinstance(rep.get('phrase_cards'), dict) else None
+        if pc:
+            out.append(
+                '# phrase cards: complete cards over consecutive lines; shortlist options show '
+                'why=why_shown; descriptions are display-only, not filters or ranking. '
+                'natural start nat= is the mapped first pitch (suggested register; changing it is allowed).'
+            )
+            out.append(
+                f"# pool_limit={_fmt_value(pc.get('panel_pool_limit'))} "
+                f"shortlist_limit={_fmt_value(pc.get('shortlist_limit'))} "
+                f"panels={len(pc.get('panels') or [])}; --more prints every pooled option"
+            )
+            for panel in pc.get('panels') or []:
+                opts = panel.get('options') or []
+                by_id = {str(o.get('id')): o for o in opts}
+                lines_txt = ','.join(str(x) for x in (panel.get('lines') or []))
+                short_ids = list(panel.get('shortlist_ids') or [])
+                more_ids = list(panel.get('more_ids') or [])
+                out.append(
+                    f"PANEL {_fmt_value(panel.get('panel'))} lines={lines_txt} "
+                    f"n={_fmt_value(panel.get('n_options'))} "
+                    f"matching={_fmt_value(panel.get('n_matching_by_features'))} "
+                    f"pool_limited={_fmt_value(panel.get('pool_limited'))}"
+                )
+                show_ids = ([str(o.get('id')) for o in opts] if show_more else short_ids)
+                for oid in show_ids:
+                    opt = by_id.get(str(oid))
+                    if opt is not None:
+                        out.append(_panel_option_line(opt, preview_limit, show_why=True))
+                if not show_more and more_ids:
+                    out.append('  more[%d]=%s' % (len(more_ids), ','.join(str(x) for x in more_ids)))
         for line in rep.get('lines') or []:
             exact = line.get('exact_preference') or {}
             mel = line.get('melisma_positions') or []
@@ -708,6 +1316,10 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 shown = rows[:limit]
                 rest = rows[limit:]
                 out.append(f'  {label}{len(rows)}')
+                if kind == 'phrase' and pc is not None:
+                    if rows:
+                        out.append('   ids=' + ','.join(str(r.get('id')) for r in rows))
+                    continue
                 for row in shown:
                     out.append(_choice_candidate_line(kind, row, bank, preview_limit))
                 if rest:
@@ -928,9 +1540,14 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     accum_seen: list[str] = []
     out_lines = []
     seen_line_nos = set()
+    panel_targets: list[dict] = []
+    panel_used: set[str] = set(header_used)
     for idx, ldoc in enumerate(lines_in):
         p = _line_params(ldoc, idx, header)
         line_no = p['line']
+        panel_targets.append({'line': line_no, 'section': p['section'],
+                              'syllable_count': len(p['syllables'])})
+        panel_used.update(p['line_used'])
         if line_no in seen_line_nos:
             raise WorksheetError(f'رقم السطر مكرر: {line_no}')
         seen_line_nos.add(line_no)
@@ -1028,7 +1645,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             for g in (d_resp.get('groups') or []) for c in (g.get('candidates') or [])
         ]
         phrase_rows = [
-            _phrase_row(c, len(p['syllables']), key, used_set)
+            _phrase_row(c, len(p['syllables']), key, used_set, scale_mode)
             for g in (ph_resp.get('groups') or []) for c in (g.get('candidates') or [])
         ]
         if not independent:
@@ -1083,6 +1700,9 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             **({'lines_filter': lines_filter} if lines_filter is not None else {})),
         'n_lines': len(out_lines),
         'lines': out_lines,
+        'phrase_cards': _build_phrase_cards(
+            panel_targets, bank, scale_mode=scale_mode, target_key=key,
+            refs_dir=ROOT / 'refs', tiers=header_tiers, used_set=panel_used),
     }
     if instrument_roles:
         rep['instrument'] = _instrument_section(
@@ -1111,7 +1731,7 @@ SCHEMA = {
     'cli_flags': ['--input', '--blueprint-brief', '--motif-brief', '--allow-missing-briefs',
                   '--lines', '--summary', '--brief', '--out', '--compact', '--top', '--tiers',
                   '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema',
-                  '--instrument'],
+                  '--instrument', '--more'],
     'input_header_keys': ['meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                           'exact_len', 'used', 'tiers', 'default_section', 'briefs'],
     'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
@@ -1119,7 +1739,7 @@ SCHEMA = {
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
     'briefs_keys': ['blueprint', 'motif'],
     'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary',
-                        'instrument'],
+                        'instrument', 'phrase_cards'],
     'briefs_optional': True,
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence', 'phrase'],
@@ -1136,6 +1756,32 @@ SCHEMA = {
         'per_type_keys': ['n', 'shown', 'more_ids'],
         'full_worksheet_with_out': True,
         'chooses_nothing': True,
+        'panel_shortlist_limit': PANEL_SHORTLIST_LIMIT,
+        'panel_pool_limit': PANEL_POOL_LIMIT,
+        'more_flag': '--more',
+    },
+    'phrase_cards': {
+        'panel_max_lines': PANEL_MAX_LINES,
+        'pool_limit': PANEL_POOL_LIMIT,
+        'shortlist_limit': PANEL_SHORTLIST_LIMIT,
+        'pool_rule': PANEL_POOL_RULE,
+        'shortlist_rule': PANEL_SHORTLIST_RULE,
+        'label_definitions': LABEL_DEFS,
+        'display_only': True,
+        'chooses_nothing': True,
+        'option_keys': ['id', 'type', 'tier', 'ref', 'source_track_id', 'role', 'role_label',
+                        'end_role', 'shape', 'shape_label', 'entry', 'entry_label', 'energy',
+                        'energy_label', 'melisma_rate', 'melisma_label', 'melisma_count',
+                        'density', 'density_label', 'neighbour_share', 'neighbour_label',
+                        'metrics_basis', 'scale_mode', 'source_key', 'target_key', 'n_lines',
+                        'n_notes', 'n_syllables', 'panel_lines', 'segments', 'already_used',
+                        'shortlisted', 'why_shown', 'why_in_pool'],
+        'segment_keys': ['segment', 'target_line', 'n_notes', 'source_n_syllables',
+                         'required_melisma_extra', 'feasible_for_line', 'source_tokens',
+                         'source_pitches', 'mapped_pitches', 'pitches', 'durs_16',
+                         'natural_start_midi', 'natural_start_basis', 'natural_start_reason',
+                         'scale_map'],
+        'labels_are_descriptive_only': True,
     },
     'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
 }
@@ -1170,6 +1816,9 @@ def main(argv=None) -> int:
                          'يحمل حقول الاختيار، و--out يكتب الورقة الكاملة')
     ap.add_argument('--lines', default=None,
                     help='فلتر أرقام الأسطر المطلوبة مثل 5,9 أو 5-9 لإعادة جزئية')
+    ap.add_argument('--more', action='store_true',
+                    help='مع --summary --brief: اطبع كل خيارات البطاقات المجمّعة بدل الاقتصار على '
+                         'القائمة القصيرة؛ الورقة الكاملة تحويها دائمًا')
     ap.add_argument('--instrument', default=None,
                     help='أدوار الآلة الاختيارية المطلوبة (قائمة بفواصل: intro,interlude,outro,answer)؛ '
                          'يضيف قسم instrument منفصلًا للخيارات فقط')
@@ -1265,7 +1914,7 @@ def main(argv=None) -> int:
         abclib.atomic_write_text(args.out, _dump(out_rep) + '\n')
     if args.summary:
         if args.brief:
-            sys.stdout.write(_choice_summary_report(rep, bank))
+            sys.stdout.write(_choice_summary_report(rep, bank, show_more=args.more))
         else:
             print(_dump(_summary_report(rep)))
     else:
