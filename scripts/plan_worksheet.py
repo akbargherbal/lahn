@@ -827,6 +827,22 @@ def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
         grp['reuse_panels'] = linked
 
 
+def _raw_duration_profile(durs_16: list[int]) -> dict:
+    """Raw duration facts for one complete card option (display only)."""
+    vals = sorted(int(d) for d in durs_16)
+    n = len(vals)
+    if not n:
+        return {'n_notes': 0, 'short16_share': None, 'median_dur_16': None}
+    short = sum(1 for d in vals if d <= 1)
+    mid = n // 2
+    median = vals[mid] if n % 2 else (vals[mid - 1] + vals[mid]) / 2.0
+    return {
+        'n_notes': n,
+        'short16_share': round(short / n, 4),
+        'median_dur_16': round(median, 4),
+    }
+
+
 def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
                        target_key: str, refs_dir: Path,
                        used_set: set[str], answer_index: dict | None = None,
@@ -935,6 +951,7 @@ def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
         'target_key': target_key,
         'n_lines': len(segs),
         'n_notes': sum(int(s.get('n_notes') or 0) for s in segs),
+        'duration_profile': _raw_duration_profile(all_durs),
         'n_syllables': feat.get('n_syllables'),
         'panel_lines': [int(t['line']) for t in targets],
         'segments': segments,
@@ -1460,6 +1477,7 @@ def _summary_report(rep: dict) -> dict:
                     'neighbour_label': opt.get('neighbour_label'),
                     'melisma_rate': opt.get('melisma_rate'),
                     'melisma_label': opt.get('melisma_label'),
+                    'duration_profile': opt.get('duration_profile'),
                     'source_track_id': opt.get('source_track_id'),
                     'natural_starts': [sg.get('natural_start_midi')
                                        for sg in (opt.get('segments') or [])],
@@ -1675,6 +1693,9 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
         'dl=' + _fmt_value(opt.get('density_label')),
         'nb=' + _fmt_value(opt.get('neighbour_share')),
         'nl=' + _fmt_value(opt.get('neighbour_label')),
+        'dn=' + _fmt_value((opt.get('duration_profile') or {}).get('n_notes')),
+        'sn=' + _fmt_value((opt.get('duration_profile') or {}).get('short16_share')),
+        'md=' + _fmt_value((opt.get('duration_profile') or {}).get('median_dur_16')),
         'mel=' + _fmt_value(opt.get('melisma_rate')),
         'ml=' + _fmt_value(opt.get('melisma_label')),
         'k=' + _fmt_value(opt.get('source_key')),
@@ -1736,6 +1757,9 @@ def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
         'e=' + _fmt_value(opt.get('energy')),
         'den=' + _fmt_value(opt.get('density')),
         'nb=' + _fmt_value(opt.get('neighbour_share')),
+        'dn=' + _fmt_value((opt.get('duration_profile') or {}).get('n_notes')),
+        'sn=' + _fmt_value((opt.get('duration_profile') or {}).get('short16_share')),
+        'md=' + _fmt_value((opt.get('duration_profile') or {}).get('median_dur_16')),
         'mel=' + _fmt_value(opt.get('melisma_rate')),
     ])
     if level == 1:
@@ -1788,6 +1812,13 @@ def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
 def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMMARY_MAX_CHARS,
                             show_more: bool = False) -> str:
     """Bounded text choice summary: full fields for a shortlist, IDs for the rest."""
+    def _option_ref(opt: dict | None, fallback_id=None) -> str:
+        oid = str((opt or {}).get('id') if (opt or {}).get('id') is not None else fallback_id)
+        ans = (opt or {}).get('answer')
+        if isinstance(ans, dict) and ans.get('id'):
+            return oid + '>' + str(ans.get('id'))
+        return oid
+
     def build(preview_limit: int, compact: int = 0) -> str:
         header = rep.get('header') or {}
         out = [
@@ -1796,6 +1827,9 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             'fit trim/tile=preview only (plan strict/cycle/explicit)',
             '# fields: P r=role e=energy k=key f=feasible s=seg(n/syl+/-) pv(first-seg midi:dur); '
             'R len=src/req units pv; C st=src/req rg=near ed=out pv; D cv v f ir seg',
+            '# card duration raw facts: dn=notes sn=share(durs_16<=1) md=median(durs_16); '
+            'display-only, no threshold/ranking/warning',
+            '# more/reuse_more lists option ids; id>ans attaches that option\'s answer id',
             '# header: '
             f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
             f"scale_map={_fmt_value(header.get('scale_map'))} "
@@ -1871,7 +1905,9 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                         out.append(_panel_option_line_compact(opt, compact) if compact
                                    else _panel_option_line(opt, preview_limit, show_why=True))
                 if not show_more and more_ids:
-                    out.append('  more[%d]=%s' % (len(more_ids), ','.join(str(x) for x in more_ids)))
+                    out.append('  more[%d]=%s' % (
+                        len(more_ids),
+                        ','.join(_option_ref(by_id.get(str(x)), x) for x in more_ids)))
                 reuse_opts = panel.get('reuse_options') or []
                 if reuse_opts:
                     rby = {str(o.get('id')): o for o in reuse_opts}
@@ -1892,9 +1928,15 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                         if ropt is not None:
                             out.append(_panel_option_line_compact(ropt, compact) if compact
                                        else _panel_option_line(ropt, preview_limit, show_why=True))
-                    if not show_more and rmore and rshort:
-                        out.append('  reuse_more[%d]=%s' % (
-                            len(rmore), ','.join(str(x) for x in rmore)))
+                    if not show_more:
+                        shown_r = set(str(x) for x in rids)
+                        rmore_show = [str(o.get('id')) for o in reuse_opts
+                                      if str(o.get('id')) not in shown_r]
+                        if rmore_show:
+                            out.append('  reuse_more[%d]=%s' % (
+                                len(rmore_show),
+                                ','.join(_option_ref(rby.get(str(x)), x)
+                                         for x in rmore_show)))
         for line in rep.get('lines') or []:
             exact = line.get('exact_preference') or {}
             mel = line.get('melisma_positions') or []
@@ -1938,16 +1980,106 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     )
         return '\n'.join(out) + '\n'
 
+    def build_minimal() -> str:
+        """Deterministic ID-complete fallback when normal/compact summaries exceed the cap."""
+        header = rep.get('header') or {}
+        out = [
+            f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
+            '# minimal id index: full details and previews stay in --out worksheet.json',
+            '# *shortlisted=1; id>ans = option id and optional attached answer id',
+        ]
+        out.append(
+            '# header: '
+            f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
+            f"scale_map={_fmt_value(header.get('scale_map'))} "
+            f"bpm={_fmt_value(header.get('bpm'))} "
+            f"design_order={_fmt_value(header.get('design_order'))}")
+        out.append(f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}")
+        reading = rep.get('reading') if isinstance(rep.get('reading'), dict) else None
+        if reading:
+            out.append('# reading: literal tags; reuse and new-card paths both valid')
+            rgs = reading.get('repeat_groups') or []
+            if rgs:
+                for g in rgs:
+                    out.append(
+                        f"# repeat group {_fmt_value(g.get('group'))} "
+                        f"lines={_fmt_value(g.get('lines'))} (reuse optional)")
+            else:
+                out.append('# repeat groups=-')
+        pc = rep.get('phrase_cards') if isinstance(rep.get('phrase_cards'), dict) else None
+        if pc:
+            out.append(
+                f"# panels={len(pc.get('panels') or [])} "
+                f"pool_limit={_fmt_value(pc.get('panel_pool_limit'))} "
+                f"shortlist_limit={_fmt_value(pc.get('shortlist_limit'))}")
+            for panel in pc.get('panels') or []:
+                opts = panel.get('options') or []
+                short_ids = {str(x) for x in (panel.get('shortlist_ids') or [])}
+                lines_txt = ','.join(str(x) for x in (panel.get('lines') or []))
+                out.append(
+                    f"PANEL {_fmt_value(panel.get('panel'))} lines={lines_txt} "
+                    f"n={_fmt_value(panel.get('n_options'))} "
+                    f"matching={_fmt_value(panel.get('n_matching_by_features'))}")
+                refs = []
+                for opt in opts:
+                    ref = _option_ref(opt)
+                    if str(opt.get('id')) in short_ids:
+                        ref = '*' + ref
+                    refs.append(ref)
+                if refs:
+                    out.append('  options=' + ','.join(refs))
+                reuse_opts = panel.get('reuse_options') or []
+                if reuse_opts:
+                    rshort = {str(x) for x in (panel.get('reuse_shortlist_ids') or [])}
+                    out.append(
+                        '  REUSE from_panels='
+                        + _fmt_value(panel.get('reuse_of_panels'))
+                        + ' lines=' + _fmt_value(reuse_opts[0].get('reuse_target_lines')))
+                    rrefs = []
+                    for opt in reuse_opts:
+                        ref = _option_ref(opt)
+                        if str(opt.get('id')) in rshort:
+                            ref = '*' + ref
+                        rrefs.append(ref)
+                    out.append('  reuse_options=' + ','.join(rrefs))
+        for line in rep.get('lines') or []:
+            out.append(
+                f"L{_fmt_value(line.get('line'))} "
+                f"{_fmt_value(line.get('section'))}/{_fmt_value(line.get('role'))} "
+                f"syl={_fmt_value(line.get('syllable_count'))} n={_fmt_value(line.get('n_notes'))}")
+            for kind, label in (('phrase', 'P'), ('rhythm', 'R'),
+                                ('contour', 'C'), ('cadence', 'D')):
+                rows = line.get(kind) or []
+                if rows:
+                    out.append(f"  {label}=" + ','.join(str(r.get('id')) for r in rows))
+        inst = rep.get('instrument')
+        if isinstance(inst, dict):
+            out.append(
+                f"# instrument (opt-in) roles={_fmt_value(inst.get('roles'))} "
+                f"n={_fmt_value(inst.get('n_candidates'))}")
+            for g in inst.get('groups') or []:
+                ids = [str(c.get('id')) for c in (g.get('candidates') or [])]
+                out.append(f"I {_fmt_value(g.get('role'))}=" + ','.join(ids))
+        return '\n'.join(out) + '\n'
+
     for limit in _CHOICE_PREVIEW_LIMITS:
         text = build(limit)
         if len(text) <= max_chars:
             return text
-    if show_more:
-        for level in (1, 2, 3):
-            text = build(0, compact=level)
-            if len(text) <= max_chars:
-                return text
-    return build(0)
+    for level in (1, 2, 3):
+        text = build(0, compact=level)
+        if len(text) <= max_chars:
+            return text
+    minimal = build_minimal()
+    if len(minimal) <= max_chars:
+        return minimal
+    # The cap is smaller than the irreducible ID index itself.  Keep a
+    # deterministic compact rendering (no previews/reasons inflation) rather
+    # than hiding identifiers; callers asking for a tiny cap still get a
+    # stable, inspectable fallback.
+    if max_chars < 64:
+        return build(0, compact=1)
+    return minimal
 
 
 def _parse_instrument_roles(spec) -> list[str]:
@@ -2374,13 +2506,19 @@ SCHEMA = {
         'shortlist_limit': PANEL_SHORTLIST_LIMIT,
         'pool_rule': PANEL_POOL_RULE,
         'shortlist_rule': PANEL_SHORTLIST_RULE,
-        'label_definitions': LABEL_DEFS,
+        'label_definitions': dict(LABEL_DEFS, duration_profile={
+            'n_notes': 'count of notes across the complete card',
+            'short16_share': 'share of notes with durs_16 <= 1, rounded to 4 places',
+            'median_dur_16': 'median of durs_16 values across the complete card',
+            'note': 'raw display-only facts; no threshold, ranking, filter or warning',
+        }),
         'display_only': True,
         'chooses_nothing': True,
         'option_keys': ['id', 'type', 'tier', 'ref', 'source_track_id', 'role', 'role_label',
                         'end_role', 'shape', 'shape_label', 'entry', 'entry_label', 'energy',
                         'energy_label', 'melisma_rate', 'melisma_label', 'melisma_count',
                         'density', 'density_label', 'neighbour_share', 'neighbour_label',
+                        'duration_profile',
                         'metrics_basis', 'scale_mode', 'source_key', 'target_key', 'n_lines',
                         'n_notes', 'n_syllables', 'panel_lines', 'segments', 'already_used',
                         'shortlisted', 'why_shown', 'why_in_pool', 'answer',

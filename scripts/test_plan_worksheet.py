@@ -1003,6 +1003,123 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertNotIn('REUSE earlier panel cards', text)
         self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
 
+    def test_raw_duration_profile_hand_computed_real_cards_and_display_only(self):
+        self.assertEqual(
+            W._raw_duration_profile([1, 2, 2, 4, 1]),
+            {'n_notes': 5, 'short16_share': 0.4, 'median_dur_16': 2})
+        self.assertEqual(
+            W._raw_duration_profile([1, 2, 3, 4]),
+            {'n_notes': 4, 'short16_share': 0.25, 'median_dur_16': 2.5})
+        self.assertEqual(
+            W._raw_duration_profile([]),
+            {'n_notes': 0, 'short16_share': None, 'median_dur_16': None})
+        expected = {
+            'ref_002:e04': {'n_notes': 71, 'short16_share': 0.6479,
+                            'median_dur_16': 1},
+            'ref_004:e49': {'n_notes': 58, 'short16_share': 0.569,
+                            'median_dur_16': 1.0},
+            'ref_005:e13': {'n_notes': 60, 'short16_share': 0.5833,
+                            'median_dur_16': 1.0},
+        }
+        for cid, exp in expected.items():
+            card = self.bank.by_id.get(cid)
+            self.assertIsInstance(card, dict)
+            segs = PC._phrase_segments(card)
+            # recompute independently from raw durations
+            durs = sorted(int(d) for seg in segs for d in (seg.get('durs_16') or []))
+            n = len(durs)
+            want = {
+                'n_notes': n,
+                'short16_share': round(sum(1 for d in durs if d <= 1) / n, 4),
+                'median_dur_16': (durs[n // 2] if n % 2
+                                  else (durs[n // 2 - 1] + durs[n // 2]) / 2.0),
+            }
+            self.assertEqual(want, exp)
+            targets = [{'line': i + 1, 'syllable_count': 1}
+                       for i in range(len(segs))]
+            opt, reason = W._panel_card_option(
+                card, targets, scale_mode='diatonic', target_key='D',
+                refs_dir=ROOT / 'refs', used_set=set(), meter='4/4')
+            self.assertIsNone(reason)
+            self.assertEqual(opt.get('duration_profile'), exp)
+            line = W._panel_option_line(opt, 0)
+            self.assertIn(f"dn={exp['n_notes']}", line)
+            self.assertIn(f"sn={exp['short16_share']:g}", line)
+            self.assertIn(f"md={exp['median_dur_16']:g}", line)
+            cline = W._panel_option_line_compact(opt, 1)
+            self.assertIn(f"sn={exp['short16_share']:g}", cline)
+        rep = W.run_worksheet(base_doc(), self.bank)
+        panel = rep['phrase_cards']['panels'][0]
+        # New display-only field did not enter signature/shortlist/order inputs.
+        names = [x[0] for x in W._full_signature(panel['options'][0])]
+        self.assertNotIn('duration_profile', names)
+        self.assertEqual(panel['shortlist_ids'],
+                         ['ref_001:e01', 'ref_004:e26', 'ref_003:e29', 'ref_002:e02'])
+        text = W._choice_summary_report(rep, self.bank)
+        self.assertIn('# card duration raw facts: dn=notes', text)
+        self.assertIn('sn=', text)
+        self.assertIn('md=', text)
+        self.assertIn('duration_profile', W.SCHEMA['phrase_cards']['option_keys'])
+        self.assertIn('duration_profile',
+                      W.SCHEMA['phrase_cards']['label_definitions'])
+
+    def test_choice_summary_rich_panels_cap_keeps_every_id_and_is_deterministic(self):
+        rep = W.run_worksheet(dict(base_doc(), scale_map='diatonic'), self.bank)
+        src = rep['phrase_cards']['panels'][0]
+        panels = []
+        for pi in range(1, 13):
+            panel = json.loads(json.dumps(src, ensure_ascii=False))
+            panel['panel'] = pi
+            panel['lines'] = [2 * pi - 1, 2 * pi]
+            for opt in panel['options']:
+                opt['id'] = f'p{pi}:{opt["id"]}'
+                ans = opt.get('answer')
+                if isinstance(ans, dict):
+                    ans['id'] = f'p{pi}:{ans["id"]}'
+                    if isinstance(ans.get('instrument_block'), dict):
+                        ans['instrument_block']['card'] = ans['id']
+                    if isinstance(ans.get('instrument_block'), dict):
+                        ans['instrument_block']['after_line'] = 2 * pi
+            panel['shortlist_ids'] = [f'p{pi}:{x}' for x in panel['shortlist_ids']]
+            panel['more_ids'] = [f'p{pi}:{x}' for x in panel['more_ids']]
+            if pi % 2 == 0:
+                reuse_opts = []
+                for idx, o in enumerate(panel['options'][:8]):
+                    ro = json.loads(json.dumps(o, ensure_ascii=False))
+                    ro['id'] = f'r{pi}:{idx}'
+                    ra = ro.get('answer')
+                    if isinstance(ra, dict):
+                        ra['id'] = f'r{pi}:a{idx}'
+                        if isinstance(ra.get('instrument_block'), dict):
+                            ra['instrument_block']['card'] = ra['id']
+                            ra['instrument_block']['after_line'] = 2 * pi
+                    reuse_opts.append(ro)
+                panel['reuse_options'] = reuse_opts
+                panel['reuse_option_ids'] = [o['id'] for o in reuse_opts]
+                panel['reuse_shortlist_ids'] = [o['id'] for o in reuse_opts[:4]]
+                panel['reuse_more_ids'] = [o['id'] for o in reuse_opts[4:]]
+                panel['reuse_of_panels'] = [1]
+                panel['reuse_reason'] = 'test reuse'
+            panels.append(panel)
+        rich = dict(rep, phrase_cards=dict(rep['phrase_cards'], panels=panels))
+        all_ids = []
+        for panel in panels:
+            all_ids += [o['id'] for o in panel['options']]
+            all_ids += [o['answer']['id'] for o in panel['options']
+                        if isinstance(o.get('answer'), dict)]
+            all_ids += [o['id'] for o in panel.get('reuse_options') or []]
+            all_ids += [o['answer']['id'] for o in panel.get('reuse_options') or []
+                        if isinstance(o.get('answer'), dict)]
+        for show_more in (False, True):
+            text = W._choice_summary_report(rich, self.bank, show_more=show_more)
+            self.assertLessEqual(len(text), W.CHOICE_SUMMARY_MAX_CHARS)
+            for oid in all_ids:
+                self.assertIn(oid, text, (show_more, oid))
+            self.assertEqual(
+                text, W._choice_summary_report(rich, self.bank, show_more=show_more))
+        self.assertIn('minimal id index',
+                      W._choice_summary_report(rich, self.bank, show_more=True))
+
     def test_phrase_cards_more_flag_and_schema(self):
         doc = base_doc()
         with tempfile.TemporaryDirectory(prefix='worksheet_more_', dir='/tmp/opencode') as tmp:
