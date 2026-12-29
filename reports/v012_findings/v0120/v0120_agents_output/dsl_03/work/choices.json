@@ -1,0 +1,63 @@
+{
+  "key": "D Kurd",
+  "scale_map": "diatonic",
+  "bpm": 84,
+  "plan": {
+    "mood": "heroic, tragic, defiant; symphonic-metal operatic energy with maqam Kurd colour, deep baritone, opening lament, rising verse, climax at line 24, exhausted close",
+    "climax_line": 24,
+    "calm_line": 28,
+    "join_breaths": []
+  },
+  "provenance": [
+    "blueprint bp:ref_094 (A, five sections, peak 0.815) adapted: the poem's tags become intro 2, verse 8, verse 8, verse 8, outro 2; climax at line 24, calm at line 28; 4/4 at 84 BPM in D Kurd as a 12-TET approximation.",
+    "style reading: symphonic-metal/operatic weight, lament and defiance are carried by phrase choice, baritone register and melisma; the score writes one vocal line plus one optional bank monophonic Ins line, not simultaneous choir, guitars or oud.",
+    "structure: lines 1-2 and 3-4 reuse the whole phrase ref_048:e01; lines 5-8 ref_159:e46; 9-12 ref_133:e22; 13-16 ref_023:e31; 17-20 ref_097:e04; 21-22 ref_138:e50; 23-24 ref_154:e13; 25-26 ref_128:e44; outro 27-28 ref_084:e62. Cards ref_138:e50, ref_154:e13 and ref_128:e44 were moved from their worksheet positions to shape the rise to line 24 and the release, using all their segments in order.",
+    "instrument planning: intro ip:ref_003:001 before line 1 and interlude ip:ref_035:005 after line 18, both mapped diatonically into D Kurd; no instrumental outro.",
+    "no free composition: every sung note comes from a complete bank phrase segment; changes are lyrics, diatonic scale map, octave register, entry rests and melisma distribution.",
+    "microtonal ornaments and quarter-tones requested in the style prompt are not representable in this score; the output is 12-TET and the Kurd scale is approximate."
+  ],
+  "instrument": [
+    {
+      "role": "intro",
+      "before_line": 1,
+      "card": "ip:ref_003:001",
+      "start_midi": 65
+    },
+    {
+      "role": "interlude",
+      "after_line": 18,
+      "card": "ip:ref_035:005",
+      "start_midi": 62
+    }
+  ],
+  "lines": [
+    {"line": 1, "phrase": {"card": "ref_048:e01", "segment": 0, "start_midi": 62}, "melisma": {"positions": [13]}, "entry_rest_16": 0},
+    {"line": 2, "phrase": {"card": "ref_048:e01", "segment": 1, "start_midi": 67}, "melisma": {"positions": []}, "entry_rest_16": 0},
+    {"line": 3, "phrase": {"card": "ref_048:e01", "segment": 0, "start_midi": 62}, "melisma": {"positions": [8]}, "entry_rest_16": 0},
+    {"line": 4, "phrase": {"card": "ref_048:e01", "segment": 1, "start_midi": 67}, "melisma": {"positions": []}, "entry_rest_16": 0},
+    {"line": 5, "phrase": {"card": "ref_159:e46", "segment": 0, "start_midi": 62}, "melisma": {"positions": [13]}, "entry_rest_16": 2},
+    {"line": 6, "phrase": {"card": "ref_159:e46", "segment": 1, "start_midi": 65}, "melisma": {"positions": [5, 11, 12]}, "entry_rest_16": 0},
+    {"line": 7, "phrase": {"card": "ref_159:e46", "segment": 2, "start_midi": 58}, "melisma": {"positions": [3, 4, 7, 16]}, "entry_rest_16": 2},
+    {"line": 8, "phrase": {"card": "ref_159:e46", "segment": 3, "start_midi": 69}, "melisma": {"positions": [6, 16]}, "entry_rest_16": 0},
+    {"line": 9, "phrase": {"card": "ref_133:e22", "segment": 0, "start_midi": 57}, "melisma": {"positions": [9, 10, 15]}, "entry_rest_16": 0},
+    {"line": 10, "phrase": {"card": "ref_133:e22", "segment": 1, "start_midi": 60}, "melisma": {"positions": [3, 4, 7, 13]}, "entry_rest_16": 2},
+    {"line": 11, "phrase": {"card": "ref_133:e22", "segment": 2, "start_midi": 58}, "melisma": {"positions": [3, 4, 12, 13, 18, 19]}, "entry_rest_16": 2},
+    {"line": 12, "phrase": {"card": "ref_133:e22", "segment": 3, "start_midi": 60}, "melisma": {"positions": [3, 10, 14]}, "entry_rest_16": 0},
+    {"line": 13, "phrase": {"card": "ref_023:e31", "segment": 0, "start_midi": 57}, "melisma": {"positions": [6, 11]}, "entry_rest_16": 2},
+    {"line": 14, "phrase": {"card": "ref_023:e31", "segment": 1, "start_midi": 57}, "melisma": {"positions": [5, 11]}, "entry_rest_16": 0},
+    {"line": 15, "phrase": {"card": "ref_023:e31", "segment": 2, "start_midi": 60}, "melisma": {"positions": [6, 11, 13, 17]}, "entry_rest_16": 2},
+    {"line": 16, "phrase": {"card": "ref_023:e31", "segment": 3, "start_midi": 63}, "melisma": {"positions": [3, 11]}, "entry_rest_16": 0},
+    {"line": 17, "phrase": {"card": "ref_097:e04", "segment": 0, "start_midi": 67}, "melisma": {"positions": []}, "entry_rest_16": 0},
+    {"line": 18, "phrase": {"card": "ref_097:e04", "segment": 1, "start_midi": 70}, "melisma": {"positions": [3, 6]}, "entry_rest_16": 2},
+    {"line": 19, "phrase": {"card": "ref_097:e04", "segment": 2, "start_midi": 55}, "melisma": {"positions": [6]}, "entry_rest_16": 0},
+    {"line": 20, "phrase": {"card": "ref_097:e04", "segment": 3, "start_midi": 62}, "melisma": {"positions": []}, "entry_rest_16": 0},
+    {"line": 21, "phrase": {"card": "ref_138:e50", "segment": 0, "start_midi": 57}, "melisma": {"positions": [9]}, "entry_rest_16": 2},
+    {"line": 22, "phrase": {"card": "ref_138:e50", "segment": 1, "start_midi": 67}, "melisma": {"positions": [7]}, "entry_rest_16": 0},
+    {"line": 23, "phrase": {"card": "ref_154:e13", "segment": 0, "start_midi": 57}, "melisma": {"positions": [6, 7, 11, 17, 18]}, "entry_rest_16": 2},
+    {"line": 24, "phrase": {"card": "ref_154:e13", "segment": 1, "start_midi": 69}, "melisma": {"positions": []}, "entry_rest_16": 0},
+    {"line": 25, "phrase": {"card": "ref_128:e44", "segment": 0, "start_midi": 63}, "melisma": {"positions": [3, 14]}, "entry_rest_16": 0},
+    {"line": 26, "phrase": {"card": "ref_128:e44", "segment": 1, "start_midi": 67}, "melisma": {"positions": [8, 14, 15]}, "entry_rest_16": 2},
+    {"line": 27, "phrase": {"card": "ref_084:e62", "segment": 0, "start_midi": 62}, "melisma": {"positions": [3, 4, 8, 14, 17]}, "entry_rest_16": 4},
+    {"line": 28, "phrase": {"card": "ref_084:e62", "segment": 1, "start_midi": 57}, "melisma": {"positions": [8, 14]}, "entry_rest_16": 0}
+  ]
+}

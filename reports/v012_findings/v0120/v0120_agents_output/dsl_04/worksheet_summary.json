@@ -1,0 +1,369 @@
+# choice summary (read-only; full worksheet in --out); cap=24000
+# P/R/C/D=phrase/rhythm/contour/cadence; 2nd token=tier; u=1 used; fit trim/tile=preview only (plan strict/cycle/explicit)
+# fields: P r=role e=energy k=key f=feasible s=seg(n/syl+/-) pv(first-seg midi:dur); R len=src/req units pv; C st=src/req rg=near ed=out pv; D cv v f ir seg
+# header: meter=4/4 key=D kurd scale_map=diatonic scale_map_source=input bpm=88 design_order=-
+# lines=28 status=ok
+L1 intro/opening syl=14 n=15 mel=- ex=exact,exact
+  P3
+    - ref_119:e01 A r=opening e=0.139 k=Cm f=0,1 s=0:18/14+,1:24/14+ pv=[60:2,60:4,67:6,67:2,67:2,67:2]
+   + ref_176:e01,ref_068:e01
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:00965
+  C4
+    - ct:ref_090:L01 A fit=exact st=14/14 rg=40-84 nr=- ed=48-92 o=0 pv=[12,0,0,0,0,-2]
+   + ct:ref_055:L01,ct:ref_014:L01,ct:ref_043:L02
+  D3
+    - cd:00007 A cv=3 v=1 f=70 ir=1 seg=[72,70,70]
+   + cd:00016,cd:00017
+L2 intro/opening syl=14 n=16 mel=- ex=exact,exact
+  P3
+    - ref_027:e01 A r=opening e=0.32 k=Dm f=0,1 s=0:34/14+,1:19/14+ pv=[62:4,64:4,65:4,69:4,70:6,69:2]
+   + ref_048:e01,ref_057:e01
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:00992
+  C4
+    - ct:ref_006:L02 A fit=exact st=15/15 rg=42-77 nr=- ed=61-96 o=0 pv=[1,-3,0,3,2,-2]
+   + ct:ref_009:L01,ct:ref_163:L01,ct:ref_177:L01
+  D3
+    - cd:00008 A cv=3 v=1 f=78 ir=1 seg=[79,79,78]
+   + yt_cd:00049,cd:00021
+L3 verse/verse syl=14 n=15 mel=- ex=exact,exact
+  P3
+    - ref_030:e28 A r=verse e=0.381 k=Dm f=0,1,2,3 s=0:17/14+,1:16/14+,2:17/14+,3:18/14+ pv=[69:1,69:2,69:2,67:1,65:2,64:1]
+   + ref_141:e04,ref_073:e05
+  R4
+    - yt_rt:02137 C fit=exact len=15/15 units=16 pv=[1,1,1,1,1,2]
+   + yt_rt:02156,yt_rt:02607,rt:01012
+  C3
+    - ct:ref_156:L03 A fit=exact st=14/14 rg=40-84 nr=- ed=46-90 o=0 pv=[5,1,2,-2,-1,0]
+   + ct:ref_091:L05,ct:ref_012:L27
+  D3
+    - cd:00001 A cv=3 v=1 f=68 ir=1 seg=[70,68,68]
+   + cd:00003,cd:00004
+L4 verse/verse syl=14 n=15 mel=- ex=exact,exact
+  P3
+    - ref_073:e04 A r=verse e=0.418 k=Bbm f=0,1,2,3 s=0:16/14+,1:20/14+,2:18/14+,3:17/14+ pv=[65:2,70:4,72:2,75:2,72:2,70:4]
+   + ref_029:e12,ref_001:e27
+  R4
+    - yt_rt:01153 C fit=exact len=15/15 units=17 pv=[1,1,1,1,1,1]
+   + yt_rt:00704,yt_rt:02199,rt:01026
+  C3
+    - ct:ref_018:L05 A fit=exact st=14/14 rg=40-88 nr=- ed=42-90 o=0 pv=[5,0,0,2,1,0]
+   + ct:ref_009:L19,ct:ref_024:L07
+  D3
+    - cd:00002 A cv=3 v=1 f=66 ir=1 seg=[68,68,66]
+   + cd:00006,cd:00012
+L5 verse/verse syl=14 n=16 mel=- ex=exact,exact
+  P3
+    - ref_141:e07 A r=verse e=0.5 k=Dm f=0,1,2,3 s=0:16/14+,1:16/14+,2:14/14+,3:19/14+ pv=[64:1,64:1,62:1,60:2,62:1,64:2]
+   + ref_022:e06,ref_023:e28
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01027
+  C4
+    - ct:ref_122:L18 A fit=exact st=15/15 rg=40-85 nr=- ed=46-91 o=0 pv=[2,2,2,-2,0,0]
+   + ct:ref_063:L20,ct:ref_117:L05,ct:ref_058:L14
+  D3
+    - cd:00009 A cv=3 v=1 f=68 ir=1 seg=[70,70,68]
+   + cd:00013,cd:00015
+L6 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_148:e40 A r=verse e=0.533 k=Dm f=0,1,2,3 s=0:14/13+,1:14/13+,2:17/12+,3:17/13+ pv=[81:8,57:1,62:2,62:1,64:1,65:2]
+   + ref_048:e27,ref_111:e04
+  R4
+    - rt:00910 A fit=exact len=14/14 units=15 pv=[1,1,1,1,1,1]
+   + rt:00911,rt:00941,rt:01029
+  C3
+    - ct:ref_035:L11 A fit=exact st=13/13 rg=40-86 nr=- ed=41-87 o=0 pv=[8,-3,0,1,2,0]
+   + ct:ref_040:L12,ct:ref_156:L19
+  D3
+    - cd:00010 A cv=3 v=1 f=64 ir=1 seg=[66,66,64]
+   + cd:00014,yt_cd:00004
+L7 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_156:e07 A r=verse e=0.554 k=Am f=0,1,2,3 s=0:15/13+,1:14/12+,2:15/13+,3:14/13+ pv=[74:4,74:1,74:2,76:2,71:1,71:1]
+   + ref_022:e07,ref_003:e04
+  R4
+    - rt:00946 A fit=exact len=14/14 units=16 pv=[1,1,1,1,2,1]
+   + rt:01001,rt:01179,rt:01030
+  C4
+    - ct:ref_156:L05 A fit=exact st=13/13 rg=47-93 nr=- ed=48-94 o=0 pv=[0,-4,0,0,-2,-1]
+   + ct:ref_010:L30,ct:ref_055:L07,ct:ref_101:L26
+  D3
+    - yt_cd:00002 C cv=3 v=1 f=71 ir=1 seg=[73,73,71]
+   + yt_cd:00007,yt_cd:00008
+L8 verse/verse syl=15 n=16 mel=- ex=exact,exact
+  P3
+    - ref_016:e35 A r=verse e=0.512 k=D#m f=0,1 s=0:20/14+,1:19/15+ pv=[73:4,77:4,77:2,77:2,75:2,75:2]
+   + ref_022:e05,ref_160:e18
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01035
+  C4
+    - ct:ref_026:L18 A fit=exact st=15/15 rg=42-87 nr=- ed=46-91 o=0 pv=[-2,0,0,2,2,5]
+   + ct:ref_009:L22,ct:ref_024:L05,ct:ref_045:L15
+  D3
+    - yt_cd:00006 C cv=3 v=1 f=68 ir=1 seg=[71,69,68]
+   + yt_cd:00009,yt_cd:00011
+L9 verse/verse syl=14 n=16 mel=- ex=exact,exact
+  P3
+    - ref_067:e16 A r=verse e=0.561 k=Fm f=0,1,2,3 s=0:16/14+,1:16/14+,2:20/14+,3:26/14+ pv=[72:2,77:4,79:2,80:2,80:4,72:4]
+   + ref_046:e27,ref_085:e33
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01036
+  C3
+    - ct:ref_083:L20 A fit=exact st=15/15 rg=40-85 nr=- ed=46-91 o=0 pv=[0,4,2,0,-2,5]
+   + ct:ref_138:L25,ct:ref_058:L18
+  D3
+    - yt_cd:00012 C cv=3 v=1 f=68 ir=1 seg=[66,66,68]
+   + yt_cd:00016,yt_cd:00017
+L10 verse/verse syl=13 n=15 mel=- ex=exact,exact
+  P3
+    - ref_064:e13 A r=verse e=0.623 k=D#m f=1,2,3 s=0:10/9-,1:18/14+,2:17/14+,3:23/14+ pv=[71:1,77:2,77:2,77:2,75:2,73:3]
+   + ref_086:e28,ref_003:e06
+  R4
+    - yt_rt:00943 C fit=exact len=15/15 units=15 pv=[1,1,1,1,1,1]
+   + yt_rt:02087,yt_rt:00531,rt:01083
+  C3
+    - ct:ref_128:L12 A fit=exact st=14/14 rg=40-84 nr=- ed=46-90 o=0 pv=[2,2,0,5,0,0]
+   + ct:ref_009:L20,ct:ref_149:L21
+  D3
+    - yt_cd:00018 C cv=3 v=1 f=68 ir=1 seg=[69,69,68]
+   + yt_cd:00019,yt_cd:00022
+L11 verse/verse syl=14 n=15 mel=- ex=exact,exact
+  P3
+    - ref_085:e34 A r=verse e=0.614 k=Cm f=0,1,2,3 s=0:24/14+,1:24/14+,2:17/14+,3:19/14+ pv=[67:2,72:2,72:1,72:3,72:2,72:2]
+   + ref_159:e22,ref_067:e10
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:01085
+  C3
+    - ct:ref_034:L15 A fit=exact st=14/14 rg=40-84 nr=- ed=50-94 o=0 pv=[0,0,0,8,0,0]
+   + ct:ref_024:L10,ct:ref_008:L24
+  D3
+    - yt_cd:00023 C cv=3 v=1 f=72 ir=1 seg=[76,74,72]
+   + yt_cd:00024,yt_cd:00025
+L12 verse/verse syl=12 n=13 mel=- ex=exact,exact
+  P3
+    - ref_149:e27 A r=verse e=0.578 k=D#m f=0,1,2 s=0:25/13+,1:14/12+,2:14/11+ pv=[70:1,71:1,73:2,71:1,71:1,70:4]
+   + ref_145:e22,ref_101:e48
+  R4
+    - rt:00915 A fit=exact len=13/13 units=15 pv=[1,1,1,1,1,1]
+   + rt:00926,rt:00940,rt:01094
+  C3
+    - ct:ref_005:L13 A fit=exact st=12/12 rg=43-89 nr=- ed=48-94 o=0 pv=[2,0,0,-2,3,-1]
+   + ct:ref_037:L12,ct:ref_006:L20
+  D3
+    - yt_cd:00026 C cv=3 v=1 f=71 ir=1 seg=[73,71,71]
+   + yt_cd:00028,yt_cd:00031
+L13 verse/verse syl=14 n=16 mel=- ex=exact,exact
+  P3
+    - ref_026:e48 A r=verse e=0.681 k=Gm f=0,1,2 s=0:17/14+,1:19/14+,2:16/14+ pv=[77:1,81:2,81:1,81:1,79:1,79:2]
+   + ref_098:e51,ref_160:e36
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01096
+  C3
+    - ct:ref_130:L24 A fit=exact st=15/15 rg=40-84 nr=- ed=42-86 o=0 pv=[5,2,1,4,-2,-2]
+   + ct:ref_124:L09,ct:ref_131:L17
+  D3
+    - yt_cd:00029 C cv=3 v=1 f=64 ir=1 seg=[66,64,64]
+   + yt_cd:00033,yt_cd:00035
+L14 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_154:e12 A r=verse e=0.699 k=Gm f=0,1,2 s=0:15/13+,1:18/13+,2:15/13+ pv=[72:1,72:1,72:2,72:2,72:2,72:2]
+   + ref_149:e52,ref_086:e30
+  R4
+    - rt:01351 A fit=exact len=14/14 units=16 pv=[2,2,1,1,1,1]
+   + yt_rt:02088,yt_rt:02091,rt:01098
+  C3
+    - ct:ref_146:L16 A fit=exact st=13/13 rg=40-86 nr=- ed=43-89 o=0 pv=[5,0,0,2,1,2]
+   + ct:ref_043:L25,ct:ref_166:L22
+  D3
+    - yt_cd:00036 C cv=3 v=1 f=66 ir=1 seg=[69,67,66]
+   + yt_cd:00039,yt_cd:00040
+L15 verse/verse syl=14 n=16 mel=- ex=exact,exact
+  P3
+    - ref_111:e29 A r=verse e=0.738 k=Dm f=0,1,2,3 s=0:15/14+,1:19/14+,2:16/14+,3:17/14+ pv=[62:2,65:2,67:2,69:4,69:2,69:2]
+   + ref_138:e52,ref_167:e13
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01101
+  C4
+    - ct:ref_029:L13 A fit=exact st=15/15 rg=40-86 nr=- ed=45-91 o=0 pv=[7,0,0,1,0,-1]
+   + ct:ref_098:L27,ct:ref_151:L25,ct:ref_109:L10
+  D3
+    - yt_cd:00042 C cv=3 v=1 f=68 ir=1 seg=[66,66,68]
+   + yt_cd:00045,yt_cd:00047
+L16 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_088:e60 A r=verse e=0.711 k=Dm f=0,1,2 s=0:18/13+,1:15/14+,2:18/13+ pv=[79:4,79:4,77:2,81:4,79:4,77:2]
+   + ref_151:e52,ref_028:e18
+  R4
+    - yt_rt:02109 C fit=exact len=14/14 units=16 pv=[1,1,1,1,1,1]
+   + yt_rt:02114,yt_rt:02138,rt:01102
+  C3
+    - ct:ref_092:L12 A fit=exact st=13/13 rg=40-88 nr=- ed=42-90 o=0 pv=[0,0,5,0,2,1]
+   + ct:ref_124:L16,ct:ref_005:L09
+  D3
+    - yt_cd:00053 C cv=3 v=1 f=66 ir=1 seg=[66,64,66]
+   + yt_cd:00057,cd:00019
+L17 verse/verse syl=14 n=15 mel=- ex=exact,exact
+  P3
+    - ref_085:e36 A r=verse e=0.677 k=Cm f=0,1,2 s=0:24/14+,1:17/14+,2:19/14+ pv=[72:2,74:4,74:2,74:2,77:1,77:3]
+   + ref_098:e49,ref_064:e19
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:01103
+  C3
+    - ct:ref_126:L07 A fit=exact st=14/14 rg=40-86 nr=- ed=41-87 o=0 pv=[0,0,5,0,1,4]
+   + ct:ref_133:L11,ct:ref_023:L25
+  D3
+    - cd:00018 A cv=3 v=1 f=64 ir=1 seg=[65,64,64]
+   + cd:00020,yt_cd:00043
+L18 verse/verse syl=12 n=13 mel=- ex=exact,exact
+  P3
+    - ref_109:e40 A r=verse e=0.618 k=Cm f=0,1,2 s=0:21/16+,1:15/8+,2:21/14+,3:11/10- pv=[75:2,74:1,72:2,72:2,70:1,72:2]
+   + ref_145:e24,ref_148:e51
+  R4
+    - rt:00943 A fit=exact len=13/13 units=16 pv=[1,1,1,1,2,1]
+   + rt:00947,rt:01160,rt:01114
+  C3
+    - ct:ref_018:L25 A fit=exact st=12/12 rg=41-89 nr=- ed=43-91 o=0 pv=[-1,8,0,0,0,-3]
+   + ct:ref_043:L08,ct:ref_006:L30
+  D3
+    - yt_cd:00065 C cv=3 v=1 f=67 ir=1 seg=[64,67,67]
+   + yt_cd:00060,yt_cd:00048
+L19 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_063:e42 A r=verse e=0.809 k=Gm f=0,1,2 s=0:16/14+,1:15/13+,2:26/13+ pv=[67:2,69:2,70:1,72:2,72:2,74:2]
+   + ref_151:e51,ref_088:e55
+  R4
+    - yt_rt:02158 C fit=exact len=14/14 units=16 pv=[1,1,1,1,2,1]
+   + yt_rt:02263,yt_rt:02398,rt:01129
+  C3
+    - ct:ref_147:L15 A fit=exact st=13/13 rg=40-86 nr=- ed=45-91 o=0 pv=[0,0,5,0,0,0]
+   + ct:ref_148:L25,ct:ref_011:L07
+  D3
+    - yt_cd:00051 C cv=3 v=1 f=68 ir=1 seg=[68,66,68]
+   + yt_cd:00052,cd:00023
+L20 verse/verse syl=14 n=17 mel=- ex=fallback,exact
+  P3
+    - ref_023:e50 A r=verse e=0.907 k=Dm f=0,1 s=0:16/14+,1:16/14+ pv=[69:1,77:2,77:1,77:1,77:2,77:2]
+   + ref_138:e51,ref_096:e51
+  R3
+    - rt:01138 A fit=tile len=7/17 units=14 pv=[1,4,2,2,2,1]
+   + rt:01139,rt:01186
+  C4
+    - ct:ref_096:L23 A fit=exact st=16/16 rg=40-83 nr=- ed=50-93 o=0 pv=[12,0,0,0,1,-1]
+   + ct:ref_127:L07,ct:ref_045:L05,ct:ref_125:L17
+  D3
+    - cd:00025 A cv=3 v=1 f=72 ir=1 seg=[76,74,72]
+   + cd:00022,yt_cd:00059
+L21 verse/verse syl=13 n=15 mel=- ex=exact,exact
+  P3
+    - ref_056:e40 A r=verse e=0.878 k=Fm f=0,1,2,3 s=0:19/12+,1:17/14+,2:14/14+,3:21/13+ pv=[77:2,84:2,84:1,84:1,82:1,82:1]
+   + ref_145:e25,ref_128:e28
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:01195
+  C3
+    - ct:ref_009:L27 A fit=exact st=14/14 rg=40-84 nr=- ed=50-94 o=0 pv=[5,0,3,0,0,4]
+   + ct:ref_117:L07,ct:ref_046:L23
+  D3
+    - yt_cd:00064 C cv=3 v=1 f=72 ir=1 seg=[74,74,72]
+   + yt_cd:00062,cd:00024
+L22 verse/verse syl=15 n=17 mel=- ex=fallback,exact
+  P3
+    - ref_111:e32 A r=verse e=0.833 k=Dm f=0,1,2,3 s=0:19/14+,1:16/14+,2:17/14+,3:24/17+ pv=[72:2,72:4,74:2,76:4,76:2,74:2]
+   + ref_049:e37,ref_065:e32
+  R3
+    - rt:01232 A fit=tile len=7/17 units=11 pv=[2,1,1,2,2,1]
+   + rt:01252,rt:01261
+  C3
+    - ct:ref_002:L09 A fit=exact st=16/16 rg=40-84 nr=- ed=46-90 o=0 pv=[0,5,1,2,-2,-1]
+   + ct:ref_118:L09,ct:ref_111:L18
+  D3
+    - yt_cd:00068 C cv=3 v=1 f=68 ir=1 seg=[66,66,68]
+   + cd:00026,yt_cd:00074
+L23 verse/verse syl=13 n=14 mel=- ex=exact,exact
+  P3
+    - ref_056:e39 A r=verse e=0.872 k=Fm f=0,1,2 s=0:19/12+,1:17/14+,2:14/14+ pv=[77:2,84:2,84:1,84:1,82:1,82:1]
+   + ref_048:e39,ref_011:e77
+  R4
+    - yt_rt:02609 C fit=exact len=14/14 units=16 pv=[2,1,1,1,1,1]
+   + yt_rt:01460,yt_rt:01474,rt:01246
+  C4
+    - ct:ref_111:L05 A fit=exact st=13/13 rg=40-86 nr=- ed=46-92 o=0 pv=[5,1,2,0,0,0]
+   + ct:ref_146:L18,ct:ref_166:L20,ct:ref_009:L21
+  D3
+    - yt_cd:00070 C cv=3 v=1 f=69 ir=1 seg=[67,69,69]
+   + yt_cd:00082,yt_cd:00061
+L24 verse/verse syl=15 n=16 mel=- ex=exact,exact
+  P3
+    - ref_023:e51 A r=verse e=0.862 k=Dm f=0,1,2 s=0:16/14+,1:16/14+,2:15/14+ pv=[69:1,77:2,77:1,77:1,77:2,77:2]
+   + ref_061:e33,ref_111:e36
+  R2
+    - yt_rt:00377 C fit=exact len=16/16 units=16 pv=[1,1,1,1,1,1]
+   + rt:01260
+  C3
+    - ct:ref_094:L16 A fit=exact st=15/15 rg=47-91 nr=- ed=49-93 o=0 pv=[0,0,0,-2,-2,2]
+   + ct:ref_143:L05,ct:ref_160:L14
+  D3
+    - yt_cd:00077 C cv=3 v=1 f=71 ir=1 seg=[73,73,71]
+   + yt_cd:00072,cd:00027
+L25 verse/verse syl=12 n=13 mel=- ex=exact,exact
+  P3
+    - ref_143:e18 A r=verse e=0.697 k=Cm f=0,1,2 s=0:21/12+,1:16/12+,2:16/12+ pv=[68:2,70:2,68:2,67:4,67:2,67:4]
+   + ref_151:e46,ref_012:e61
+  R4
+    - rt:01163 A fit=exact len=13/13 units=16 pv=[2,1,1,1,1,1]
+   + rt:01230,rt:01368,rt:01265
+  C4
+    - ct:ref_009:L23 A fit=exact st=12/12 rg=40-88 nr=- ed=45-93 o=0 pv=[5,0,0,0,1,2]
+   + ct:ref_151:L18,ct:ref_056:L04,ct:ref_038:L12
+  D3
+    - yt_cd:00080 C cv=3 v=1 f=69 ir=1 seg=[67,69,69]
+   + yt_cd:00096,cd:00028
+L26 verse/verse syl=13 n=15 mel=- ex=exact,exact
+  P3
+    - ref_149:e26 A r=verse e=0.618 k=D#m f=0,1 s=0:25/13+,1:14/12+ pv=[70:1,71:1,73:2,71:1,71:1,70:4]
+   + ref_028:e15,ref_155:e25
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:01277
+  C3
+    - ct:ref_022:L06 A fit=exact st=14/14 rg=40-88 nr=- ed=42-90 o=0 pv=[5,0,0,0,2,1]
+   + ct:ref_084:L25,ct:ref_005:L25
+  D3
+    - yt_cd:00079 C cv=3 v=1 f=66 ir=1 seg=[67,67,66]
+   + yt_cd:00094,yt_cd:00089
+L27 outro/closing syl=12 n=13 mel=- ex=exact,exact
+  P3
+    - ref_149:e74 A r=closing e=0.635 k=D#m f=0,1 s=0:13/11+,1:18/13+ pv=[75:1,75:2,75:2,75:2,77:1,78:2]
+   + ref_127:e44,ref_091:e41
+  R4
+    - yt_rt:02078 C fit=exact len=13/13 units=16 pv=[1,1,1,1,1,1]
+   + yt_rt:02089,yt_rt:02111,rt:01317
+  C4
+    - ct:ref_149:L33 A fit=exact st=12/12 rg=45-93 nr=- ed=41-89 o=0 pv=[0,0,0,1,2,-3]
+   + ct:ref_060:L10,ct:ref_052:L07,ct:ref_013:L32
+  D3
+    - cd:00011 A cv=3 v=1 f=65 ir=1 seg=[67,67,65]
+   + yt_cd:00054,cd:00031
+L28 outro/closing syl=13 n=15 mel=- ex=exact,exact
+  P3
+    - ref_057:e50 A r=closing e=0.358 k=D#m f=0,1 s=0:18/14+,1:19/13+ pv=[70:4,70:4,68:2,68:2,66:2,66:2]
+   + ref_138:e56,ref_047:e44
+  R4
+    - rt:00909 A fit=exact len=15/15 units=16 pv=[1,1,1,1,1,1]
+   + rt:00914,rt:01056,rt:01318
+  C3
+    - ct:ref_176:L21 A fit=exact st=14/14 rg=49-93 nr=- ed=49-93 o=0 pv=[1,0,-1,1,0,-1]
+   + ct:ref_028:L27,ct:ref_170:L21
+  D3
+    - yt_cd:00105 C cv=3 v=1 f=71 ir=1 seg=[73,75,71]
+   + cd:00035,cd:00033

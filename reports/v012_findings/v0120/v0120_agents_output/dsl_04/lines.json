@@ -1,0 +1,235 @@
+{
+ "meter": "4/4",
+ "key": "D kurd",
+ "scale_map": "diatonic",
+ "bpm": 88,
+ "min_midi": 40,
+ "max_midi": 96,
+ "exact_len": true,
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ",
+   "energy": 0.25,
+   "melisma_count": 1
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ...",
+   "energy": 0.3,
+   "melisma_count": 2
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ",
+   "energy": 0.38,
+   "melisma_count": 1
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ...",
+   "energy": 0.42,
+   "melisma_count": 1
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَيْقَنْتُ أَنْ سَيَكُونُ عِنْدَ لِقَائِهِمْ",
+   "energy": 0.5,
+   "melisma_count": 2
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "ضَرْبٌ يَطِيرُ عَنِ الْفِرَاخِ الْجُثَّمِ...",
+   "energy": 0.52,
+   "melisma_count": 1
+  },
+  {
+   "line": 7,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "لَمَّا رَأَيْتُ الْقَوْمَ أَقْبَلَ جَمْعُهُمْ",
+   "energy": 0.55,
+   "melisma_count": 1
+  },
+  {
+   "line": 8,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "يَتَذَامَرُونَ كَرَرْتُ غَيْرَ مُذَمَّمِ...",
+   "energy": 0.48,
+   "melisma_count": 1
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَلَقَدْ هَمَمْتُ بِغَارَةٍ فِي لَيْلَةٍ",
+   "energy": 0.56,
+   "melisma_count": 2
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "سَوْدَاءَ حَالِكَةٍ كَلَوْنِ الْأَدْلَمِ...",
+   "energy": 0.6,
+   "melisma_count": 2
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "يَدْعُونَ عَنْتَرَ وَالرِّمَاحُ كَأَنَّهَا",
+   "energy": 0.62,
+   "melisma_count": 1
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَشْطَانُ بِئْرٍ فِي لَبَانِ الْأَدْهَمِ...",
+   "energy": 0.58,
+   "melisma_count": 1
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "كَيْفَ التَّقَدُّمُ وَالرِّمَاحُ كَأَنَّهَا",
+   "energy": 0.68,
+   "melisma_count": 2
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "بَرْقٌ تَلَأْلَأَ فِي السَّحَابِ الْأَرْكَمِ...",
+   "energy": 0.7,
+   "melisma_count": 1
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "كَيْفَ التَّقَدُّمُ وَالسُّيُوفُ كَأَنَّهَا",
+   "energy": 0.74,
+   "melisma_count": 2
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "غَوْغَاءُ جَرَادٍ فِي كَثِيبٍ أَهْيَمِ...",
+   "energy": 0.7,
+   "melisma_count": 1
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَإِذَا اشْتَكَى وَقْعَ الْقَنَا بِلَبَانِهِ",
+   "energy": 0.68,
+   "melisma_count": 1
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَدْنَيْتُهُ مِنْ سَلِّ عَضْبٍ مِخْذَمِ...",
+   "energy": 0.64,
+   "melisma_count": 1
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "مَا زِلْتُ أَرْمِيهِمْ بِغُرَّةِ وَجْهِهِ",
+   "energy": 0.82,
+   "melisma_count": 1
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَلَبَانِهِ حَتَّى تَسَرْبَلَ بِالدَّمِ...",
+   "energy": 0.96,
+   "melisma_count": 3
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَازْوَرَّ مِنْ وَقْعِ الْقَنَا بِلَبَانِهِ",
+   "energy": 0.9,
+   "melisma_count": 2
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَشَكَا إِلَيَّ بِعَبْرَةٍ وَتَحَمْحُمِ...",
+   "energy": 0.82,
+   "melisma_count": 2
+  },
+  {
+   "line": 23,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "لَوْ كَانَ يَدْرِي مَا الْمُحَاوَرَةُ اشْتَكَى",
+   "energy": 0.88,
+   "melisma_count": 1
+  },
+  {
+   "line": 24,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَلَكَانَ لَوْ عَلِمَ الْكَلَامَ مُكَلِّمِي...",
+   "energy": 0.86,
+   "melisma_count": 1
+  },
+  {
+   "line": 25,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا",
+   "energy": 0.7,
+   "melisma_count": 1
+  },
+  {
+   "line": 26,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ...",
+   "energy": 0.62,
+   "melisma_count": 2
+  },
+  {
+   "line": 27,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا",
+   "energy": 0.45,
+   "melisma_count": 1
+  },
+  {
+   "line": 28,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ...",
+   "energy": 0.32,
+   "melisma_count": 2
+  }
+ ]
+}

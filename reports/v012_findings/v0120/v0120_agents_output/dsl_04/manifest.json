@@ -1,0 +1,5126 @@
+{
+ "format": "lahn-plan-manifest-v2",
+ "plan": {
+  "title": "معلقة عنترة",
+  "meter": "4/4",
+  "key": "D kurd",
+  "bpm": 80,
+  "min_midi": 40,
+  "max_midi": 96,
+  "n_lines": 28,
+  "provenance": [],
+  "provenance_generated": [
+   "motif returns [1, 3, 10, 12, 13, 27]: line 1 start=50 end=58 rhythm=explicit(none) contour=explicit(none) cadence=none; line 3 start=50 end=58 rhythm=explicit(none) contour=explicit(none) cadence=none; line 10 start=60 end=57 rhythm=explicit(none) contour=explicit(none) cadence=none; line 12 start=45 end=51 rhythm=explicit(none) contour=explicit(none) cadence=none; line 13 start=51 end=57 rhythm=explicit(none) contour=explicit(none) cadence=none; line 27 start=50 end=50 rhythm=explicit(none) contour=explicit(none) cadence=none — mt:00727 (steps +2,+2,0; durs 2,1,2,2) returns at different registers, durations and phrase positions (intros/outro, verse 1, verse 2 and verse 3)."
+  ],
+  "provenance_manual_unverified": false,
+  "motif_returns": [
+   {
+    "lines": [
+     1,
+     3,
+     10,
+     12,
+     13,
+     27
+    ],
+    "facts": [
+     {
+      "line": 1,
+      "section": "intro",
+      "start_midi": 50,
+      "end_midi": 58,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 3,
+      "section": "verse",
+      "start_midi": 50,
+      "end_midi": 58,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 10,
+      "section": "verse",
+      "start_midi": 60,
+      "end_midi": 57,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 12,
+      "section": "verse",
+      "start_midi": 45,
+      "end_midi": 51,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 13,
+      "section": "verse",
+      "start_midi": 51,
+      "end_midi": 57,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 27,
+      "section": "outro",
+      "start_midi": 50,
+      "end_midi": 50,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     }
+    ],
+    "note": "mt:00727 (steps +2,+2,0; durs 2,1,2,2) returns at different registers, durations and phrase positions (intros/outro, verse 1, verse 2 and verse 3)."
+   }
+  ],
+  "design": {
+   "mood": "heroic, tragic, defiant; Maqam Kurd colour with tarab melisma and symphonic-metal weight",
+   "climax_line": 20,
+   "calm_line": 1,
+   "motif_card": "mt:00727",
+   "motif_return_lines": [
+    1,
+    3,
+    10,
+    12,
+    13,
+    27
+   ],
+   "join_breaths": [
+    5,
+    9,
+    11,
+    15,
+    19,
+    23
+   ]
+  },
+  "post_join_review": []
+ },
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_048:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     13
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_048:e01",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 50
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_048:e01",
+     "tier": "A",
+     "ref": "ref_048",
+     "source_track_id": "f44c781f-c84e-43c1-8e54-f5d2b7cf81f3",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 1: phrase ref_048:e01 seg 0/1 (start 50, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 50 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 50,
+     "last_midi": 58,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "وَ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مٌ",
+    "يَسْ",
+    "عَوْ",
+    "نَ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "pitches": [
+    50,
+    51,
+    53,
+    55,
+    57,
+    57,
+    57,
+    57,
+    58,
+    57,
+    57,
+    53,
+    51,
+    50,
+    58
+   ],
+   "durs_16": [
+    1,
+    1,
+    4,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "c718c22e3641d86e9104a7389eaa5ecdb4d16279892ab486fdf0699b63e90bd3",
+   "block_sha256": "85da981d3ec37ba788c3aa9a0fce17afc2e407947e28038a2115020d8f970556"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_048:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_048:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_048:e01",
+     "tier": "A",
+     "ref": "ref_048",
+     "source_track_id": "f44c781f-c84e-43c1-8e54-f5d2b7cf81f3",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 2: phrase ref_048:e01 seg 1/1 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 55 last 46; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 46,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "وَالْ",
+    "مَوْ",
+    "تُ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "ءِ",
+    "آ",
+    "لِ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مِ..."
+   ],
+   "pitches": [
+    55,
+    55,
+    53,
+    53,
+    51,
+    50,
+    51,
+    50,
+    50,
+    48,
+    48,
+    46,
+    48,
+    46
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "9b4825858dbdf21ae3f50e5692ccd155913dfc4e0036162bfb994ae5bd240273",
+   "block_sha256": "9dbb25443ca05e4c9be76a4ff31d604a34cb0bfcd8a1e356ca4505ac63358f88"
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_048:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     13
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_048:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 50
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_048:e01",
+     "tier": "A",
+     "ref": "ref_048",
+     "source_track_id": "f44c781f-c84e-43c1-8e54-f5d2b7cf81f3",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 3: phrase ref_048:e01 seg 0/1 (start 50, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 50 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 50,
+     "last_midi": 58,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "وَ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مٌ",
+    "يَسْ",
+    "عَوْ",
+    "نَ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "pitches": [
+    50,
+    51,
+    53,
+    55,
+    57,
+    57,
+    57,
+    57,
+    58,
+    57,
+    57,
+    53,
+    51,
+    50,
+    58
+   ],
+   "durs_16": [
+    1,
+    1,
+    4,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "6e6200d1d78d5a4f5a83621397ce0fbe378444867318657cd9b9fcb481676b96",
+   "block_sha256": "19b299d1d200f9d0f82f81d837100b2a977a253bc472cd33af4f81bde987e407"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_048:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_048:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_048:e01",
+     "tier": "A",
+     "ref": "ref_048",
+     "source_track_id": "f44c781f-c84e-43c1-8e54-f5d2b7cf81f3",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 4: phrase ref_048:e01 seg 1/1 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 55 last 46; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 46,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "وَالْ",
+    "مَوْ",
+    "تُ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "ءِ",
+    "آ",
+    "لِ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مِ..."
+   ],
+   "pitches": [
+    55,
+    55,
+    53,
+    53,
+    51,
+    50,
+    51,
+    50,
+    50,
+    48,
+    48,
+    46,
+    48,
+    46
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "9b4825858dbdf21ae3f50e5692ccd155913dfc4e0036162bfb994ae5bd240273",
+   "block_sha256": "c0764089e9288c8af616237443163992e4e51b78efed587076fe1c342671990f"
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_141:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     8,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 51,
+     "mapped_start_midi": 51
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_141:e07",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 51
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_141:e07",
+     "tier": "A",
+     "ref": "ref_141",
+     "source_track_id": "0d65f2cd-b7f4-4a6c-bd14-930fccf5b996",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 5: phrase ref_141:e07 seg 0/3 (start 51, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 51 last 50; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 51,
+     "last_midi": 50,
+     "requested_start_midi": 51,
+     "mapped_start_midi": 51,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "أَيْ",
+    "قَنْ",
+    "تُ",
+    "أَنْ",
+    "سَ",
+    "يَ",
+    "كُو",
+    "_",
+    "نُ",
+    "عِنْ",
+    "دَ",
+    "لِ",
+    "قَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "pitches": [
+    51,
+    51,
+    50,
+    48,
+    50,
+    51,
+    51,
+    51,
+    50,
+    50,
+    48,
+    53,
+    53,
+    51,
+    51,
+    50
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "f5b38a0d6faa96ef4e94e3b82e8a8ce9e799417b28a87b0fa1cbf8f9cd964247",
+   "block_sha256": "874ee4502f064b57fb56a973f3db6146bf36b24e4499b03cfc3bde85c4d287d5"
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_141:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     5,
+     11,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_141:e07",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_141:e07",
+     "tier": "A",
+     "ref": "ref_141",
+     "source_track_id": "0d65f2cd-b7f4-4a6c-bd14-930fccf5b996",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 6: phrase ref_141:e07 seg 1/3 (start 57, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/16n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 57 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 58,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 16,
+   "tokens": [
+    "ضَرْ",
+    "بٌ",
+    "يَ",
+    "طِي",
+    "_",
+    "رُ",
+    "عَ",
+    "نِ",
+    "الْفِ",
+    "رَا",
+    "_",
+    "خِ",
+    "الْجُ",
+    "ثَّ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    57,
+    62,
+    62,
+    63,
+    63,
+    62,
+    62,
+    62,
+    62,
+    63,
+    62,
+    60,
+    60,
+    60,
+    58,
+    58
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "c46ec55abe603e823012f7912e9918c670bb10b0173c9475f91b6a56690a7167",
+   "block_sha256": "83ed223961c2df76de21dd23f735168abe31dee0348fc338e9bb6a48d56cd898"
+  },
+  {
+   "line": 7,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_141:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     3
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_141:e07",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 60
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_141:e07",
+     "tier": "A",
+     "ref": "ref_141",
+     "source_track_id": "0d65f2cd-b7f4-4a6c-bd14-930fccf5b996",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 7: phrase ref_141:e07 seg 2/3 (start 60, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/14n; melisma 1; entry_rest 2 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 60 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 60,
+     "last_midi": 57,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 14,
+   "tokens": [
+    "لَ",
+    "مَّا",
+    "_",
+    "رَ",
+    "أَيْ",
+    "تُ",
+    "الْقَوْ",
+    "مَ",
+    "أَقْ",
+    "بَ",
+    "لَ",
+    "جَمْ",
+    "عُ",
+    "هُمْ"
+   ],
+   "pitches": [
+    60,
+    60,
+    63,
+    62,
+    60,
+    60,
+    60,
+    62,
+    63,
+    60,
+    58,
+    57,
+    58,
+    57
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    4
+   ],
+   "music_sha256": "1d523fa04a83cb3ce5c3978f136ca187b43940366132659964e339912be09f39",
+   "block_sha256": "cab08c454386a2ce2dce4238f3d2303f81187fe7888afae5dcd20e0ee8e49a17"
+  },
+  {
+   "line": 8,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_141:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     7,
+     13,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 1,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 73,
+       "snapped_to": 72,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "octave_align": -1,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_141:e07",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_141:e07",
+     "tier": "A",
+     "ref": "ref_141",
+     "source_track_id": "0d65f2cd-b7f4-4a6c-bd14-930fccf5b996",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 8: phrase ref_141:e07 seg 3/3 (start 57, scale_map Dm→D kurd snapped 1) — full_bank; adaptation: lyrics 15s/19n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 19 snapped 1; register first 57 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 15,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 1,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 58,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 15,
+   "n_notes": 19,
+   "tokens": [
+    "يَ",
+    "تَ",
+    "ذَا",
+    "_",
+    "مَ",
+    "رُو",
+    "_",
+    "نَ",
+    "كَ",
+    "رَرْ",
+    "تُ",
+    "غَيْ",
+    "_",
+    "رَ",
+    "مُ",
+    "ذَ",
+    "مَّ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    57,
+    58,
+    60,
+    63,
+    65,
+    65,
+    63,
+    65,
+    65,
+    63,
+    62,
+    63,
+    62,
+    62,
+    60,
+    60,
+    60,
+    60,
+    58
+   ],
+   "durs_16": [
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "music_sha256": "81908e89c11574a1da2046d08ddc4a0e4235df0134f3542ee54f093c0af33ec1",
+   "block_sha256": "075706792de1750e81cf6aa1961c30c2ba7e70c79bc1ba54b092015ad833e4ac"
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_046:e27"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     9,
+     10,
+     13,
+     15,
+     16,
+     18,
+     21
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_046:e27",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 60
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_046:e27",
+     "tier": "A",
+     "ref": "ref_046",
+     "source_track_id": "ec4b360e-ccdd-45b3-a6d5-19d66b04167c",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 9: phrase ref_046:e27 seg 0/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 21 snapped 0; register first 60 last 55; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 21
+    },
+    "melisma": {
+     "positions": 7
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 60,
+     "last_midi": 55,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "قَدْ",
+    "هَ",
+    "مَمْ",
+    "تُ",
+    "بِ",
+    "غَا",
+    "_",
+    "_",
+    "رَ",
+    "ةٍ",
+    "_",
+    "فِي",
+    "_",
+    "_",
+    "لَيْ",
+    "_",
+    "لَ",
+    "ةٍ",
+    "_"
+   ],
+   "pitches": [
+    60,
+    62,
+    62,
+    62,
+    62,
+    57,
+    57,
+    57,
+    55,
+    53,
+    55,
+    53,
+    53,
+    51,
+    50,
+    50,
+    51,
+    53,
+    57,
+    57,
+    55
+   ],
+   "durs_16": [
+    4,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "7c2f481efa73ecb94932e234a1822a4ab9d34de7e8f61f763fff7f623ed7bc84",
+   "block_sha256": "beafb54f7d13f609001d05177bca49f4cf713694312aa5239f20119fddb5d656"
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_046:e27"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     6,
+     10,
+     13,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_046:e27",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 60
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_046:e27",
+     "tier": "A",
+     "ref": "ref_046",
+     "source_track_id": "ec4b360e-ccdd-45b3-a6d5-19d66b04167c",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 10: phrase ref_046:e27 seg 1/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 13s/18n; melisma 5; entry_rest 0 (explicit); scale_map Fm→D kurd mapped 18 snapped 0; register first 60 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 60,
+     "last_midi": 57,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 18,
+   "tokens": [
+    "سَوْ",
+    "دَا",
+    "_",
+    "ءَ",
+    "حَا",
+    "_",
+    "لِ",
+    "كَ",
+    "ةٍ",
+    "_",
+    "كَ",
+    "لَوْ",
+    "_",
+    "نِ",
+    "الْأَدْ",
+    "لَ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    60,
+    60,
+    60,
+    62,
+    60,
+    60,
+    58,
+    58,
+    58,
+    58,
+    57,
+    57,
+    55,
+    55,
+    53,
+    55,
+    57,
+    57
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "music_sha256": "39a22d42213d41e433fa20eef8ee6f474d8894a0f764883ff997fbcefa754b90",
+   "block_sha256": "8d2a2f901b28992ae3822bb394fff30ddadeb42a04f41f07cdc8e2d460164165"
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_046:e27"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_046:e27",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_046:e27",
+     "tier": "A",
+     "ref": "ref_046",
+     "source_track_id": "ec4b360e-ccdd-45b3-a6d5-19d66b04167c",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 11: phrase ref_046:e27 seg 2/2 (start 57, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 15 snapped 0; register first 57 last 60; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 60,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "يَدْ",
+    "عُو",
+    "نَ",
+    "عَنْ",
+    "تَ",
+    "رَ",
+    "وَال",
+    "رِّ",
+    "مَا",
+    "حُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا",
+    "_"
+   ],
+   "pitches": [
+    57,
+    65,
+    65,
+    63,
+    63,
+    62,
+    62,
+    62,
+    63,
+    62,
+    62,
+    60,
+    63,
+    62,
+    60
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2
+   ],
+   "music_sha256": "1290587df711bb7c6ff9e96bd0559ffc2fb2688fe29cf77da1a7d29715a79c93",
+   "block_sha256": "6a7d7021647eb34bf71354a3ee39678fa53020670c0633a2dcd505d0ecbf057c"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_101:e48"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 12,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 45,
+     "mapped_start_midi": 45
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_101:e48",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 45
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_101:e48",
+     "tier": "A",
+     "ref": "ref_101",
+     "source_track_id": "71528061-ed24-458d-b048-1f4098e30665",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 12: phrase ref_101:e48 seg 0/2 (start 45, scale_map Gm→D kurd) — full_bank; adaptation: lyrics 12s/12n; melisma 0; entry_rest 2 (explicit); scale_map Gm→D kurd mapped 12 snapped 0; register first 45 last 51; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 12,
+     "notes": 12
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 12,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 45,
+     "last_midi": 51,
+     "requested_start_midi": 45,
+     "mapped_start_midi": 45,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 12,
+   "n_notes": 12,
+   "tokens": [
+    "أَشْ",
+    "طَا",
+    "نُ",
+    "بِئْ",
+    "رٍ",
+    "فِي",
+    "لَ",
+    "بَا",
+    "نِ",
+    "الْأَدْ",
+    "هَ",
+    "مِ..."
+   ],
+   "pitches": [
+    45,
+    50,
+    51,
+    53,
+    55,
+    57,
+    57,
+    55,
+    55,
+    53,
+    53,
+    51
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "12af8b5a2f2b7b602f2563ec812474994fed84273a1ea35798814ef55f616c9a",
+   "block_sha256": "02cd83460a28c40086fcea2df7640f992eb2d7b665827ddd9a71c24b01552b80"
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_101:e48"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 51,
+     "mapped_start_midi": 51
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_101:e48",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 51
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_101:e48",
+     "tier": "A",
+     "ref": "ref_101",
+     "source_track_id": "71528061-ed24-458d-b048-1f4098e30665",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 13: phrase ref_101:e48 seg 1/2 (start 51, scale_map Gm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Gm→D kurd mapped 14 snapped 0; register first 51 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 51,
+     "last_midi": 57,
+     "requested_start_midi": 51,
+     "mapped_start_midi": 51,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "كَيْ",
+    "فَ",
+    "التَّ",
+    "قَ",
+    "دُّ",
+    "مُ",
+    "وَال",
+    "رِّ",
+    "مَا",
+    "حُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا"
+   ],
+   "pitches": [
+    51,
+    51,
+    51,
+    53,
+    55,
+    55,
+    55,
+    58,
+    57,
+    57,
+    55,
+    58,
+    57,
+    57
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "225d33f4140d2e9a8f7c5976aeb5904f34783d896b3917d9e3b502d405130ef1",
+   "block_sha256": "63a96f19f4c0946e96528dc920fb6b0765fbd49c423ef2558f974011c0f3153f"
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_101:e48"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     8,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 78,
+       "snapped_to": 77,
+       "degree": 7,
+       "mapped_midi": 72
+      },
+      {
+       "midi": 78,
+       "snapped_to": 77,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "octave_align": -1,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_101:e48",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_101:e48",
+     "tier": "A",
+     "ref": "ref_101",
+     "source_track_id": "71528061-ed24-458d-b048-1f4098e30665",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 14: phrase ref_101:e48 seg 2/2 (start 57, scale_map Gm→D kurd snapped 2) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Gm→D kurd mapped 15 snapped 2; register first 57 last 50; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 2,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 50,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 15,
+   "tokens": [
+    "بَرْ",
+    "قٌ",
+    "تَ",
+    "لَأْ",
+    "لَ",
+    "أَ",
+    "فِي",
+    "_",
+    "السَّ",
+    "حَا",
+    "_",
+    "بِ",
+    "الْأَرْ",
+    "كَ",
+    "مِ..."
+   ],
+   "pitches": [
+    57,
+    57,
+    60,
+    63,
+    62,
+    60,
+    58,
+    57,
+    57,
+    55,
+    53,
+    53,
+    51,
+    51,
+    50
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "91942c034905d347ce66207d1efef452fdfd5972046fb42c48eb21e30f090716",
+   "block_sha256": "42448d000b3abf96ff3084b8009232573b1cfe50790b21a85ea09d19e52d5b0e"
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_167:e13"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     10
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_167:e13",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_167:e13",
+     "tier": "A",
+     "ref": "ref_167",
+     "source_track_id": "7fbb69d1-013e-4a2f-9bb8-e11ebd520705",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 15: phrase ref_167:e13 seg 0/3 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 55 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 57,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "كَيْ",
+    "فَ",
+    "التَّ",
+    "قَ",
+    "دُّ",
+    "مُ",
+    "وَال",
+    "سُّ",
+    "يُو",
+    "_",
+    "فُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا"
+   ],
+   "pitches": [
+    55,
+    60,
+    62,
+    63,
+    63,
+    62,
+    62,
+    60,
+    63,
+    62,
+    60,
+    58,
+    60,
+    58,
+    57
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "56a8d5fb066c1f9b85c9a0473e85db79609d903aa760d53f08c8efadb257f416",
+   "block_sha256": "e370d457cc0df4499be984e392801675564691d9566f19288ecae3e434d6dbab"
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_167:e13"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -2,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_167:e13",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_167:e13",
+     "tier": "A",
+     "ref": "ref_167",
+     "source_track_id": "7fbb69d1-013e-4a2f-9bb8-e11ebd520705",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 16: phrase ref_167:e13 seg 1/3 (start 57, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 57 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -2
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 58,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 15,
+   "tokens": [
+    "غَوْ",
+    "غَا",
+    "_",
+    "ءُ",
+    "جَ",
+    "رَا",
+    "دٍ",
+    "فِي",
+    "كَ",
+    "ثِي",
+    "_",
+    "بٍ",
+    "أَهْ",
+    "يَ",
+    "مِ..."
+   ],
+   "pitches": [
+    57,
+    55,
+    51,
+    51,
+    50,
+    50,
+    51,
+    51,
+    50,
+    50,
+    51,
+    53,
+    55,
+    57,
+    58
+   ],
+   "durs_16": [
+    3,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    1,
+    2,
+    1,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "6422e39749313e4ebf620f54b08c7ae40cbe60c04f9b81c3622dc0b5b64d5d97",
+   "block_sha256": "72a18875243a51376d1ff61b19f86be7d86c773e88b591aded69484f08969341"
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_167:e13"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     7,
+     12,
+     16,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -2,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_167:e13",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_167:e13",
+     "tier": "A",
+     "ref": "ref_167",
+     "source_track_id": "7fbb69d1-013e-4a2f-9bb8-e11ebd520705",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 17: phrase ref_167:e13 seg 2/3 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 19 snapped 0; register first 55 last 45; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": -2
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 45,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "فَ",
+    "إِ",
+    "ذَا",
+    "_",
+    "اشْتَ",
+    "كَى",
+    "_",
+    "وَقْ",
+    "عَ",
+    "الْقَ",
+    "نَا",
+    "_",
+    "بِ",
+    "لَ",
+    "بَا",
+    "_",
+    "نِ",
+    "هِ",
+    "_"
+   ],
+   "pitches": [
+    55,
+    55,
+    53,
+    51,
+    51,
+    51,
+    51,
+    51,
+    51,
+    51,
+    51,
+    50,
+    48,
+    50,
+    48,
+    48,
+    46,
+    46,
+    45
+   ],
+   "durs_16": [
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    4
+   ],
+   "music_sha256": "09d7be58613770c562bd7028e311067b33a756ddc0bbebee5857ca14bc516f69",
+   "block_sha256": "6e6109522fe1ebdfa662ad107d96f65d5f3241011e9ee59f2b0b6d7163a5ec40"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_167:e13"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     3,
+     6,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_167:e13",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 62
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_167:e13",
+     "tier": "A",
+     "ref": "ref_167",
+     "source_track_id": "7fbb69d1-013e-4a2f-9bb8-e11ebd520705",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 18: phrase ref_167:e13 seg 3/3 (start 62, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 12s/15n; melisma 3; entry_rest 2 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 62 last 63; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 12,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 62,
+     "last_midi": 63,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 12,
+   "n_notes": 15,
+   "tokens": [
+    "أَدْ",
+    "نَيْ",
+    "_",
+    "تُ",
+    "هُ",
+    "_",
+    "مِنْ",
+    "سَ",
+    "لِّ",
+    "عَضْ",
+    "بٍ",
+    "مِخْ",
+    "ذَ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    62,
+    62,
+    63,
+    65,
+    63,
+    62,
+    62,
+    62,
+    63,
+    65,
+    69,
+    67,
+    65,
+    63,
+    63
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    1
+   ],
+   "music_sha256": "60ec811fd847f3a2e961990583a12e491be2523ac9d6c3c823a2379875812516",
+   "block_sha256": "2af60008ba9dbc5e0e74b78139cf1156591d0b800481fb18b98db8bab88b267c"
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_088:e55"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     2,
+     7,
+     13,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -2,
+     "requested_start_midi": 48,
+     "mapped_start_midi": 48
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_088:e55",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 48
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_088:e55",
+     "tier": "A",
+     "ref": "ref_088",
+     "source_track_id": "b9e9154b-eb38-4708-b72f-b5788b16b0aa",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 19: phrase ref_088:e55 seg 0/3 (start 48, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/17n; melisma 4; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 17 snapped 0; register first 48 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": -2
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 48,
+     "last_midi": 57,
+     "requested_start_midi": 48,
+     "mapped_start_midi": 48,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 17,
+   "tokens": [
+    "مَا",
+    "_",
+    "زِلْ",
+    "تُ",
+    "أَرْ",
+    "مِي",
+    "_",
+    "هِمْ",
+    "بِ",
+    "غُ",
+    "رَّ",
+    "ةِ",
+    "_",
+    "وَجْ",
+    "هِ",
+    "هِ",
+    "_"
+   ],
+   "pitches": [
+    48,
+    51,
+    53,
+    55,
+    57,
+    58,
+    55,
+    53,
+    53,
+    55,
+    57,
+    58,
+    60,
+    58,
+    58,
+    57,
+    57
+   ],
+   "durs_16": [
+    2,
+    4,
+    2,
+    4,
+    4,
+    2,
+    2,
+    2,
+    4,
+    4,
+    2,
+    4,
+    1,
+    1,
+    2,
+    2,
+    12
+   ],
+   "music_sha256": "2030dfa934445803624056f1aa6655cac0622163074c9d1210fe96f79b4e2c52",
+   "block_sha256": "d36c8b4315c5003b7e861f58900271b9fd4c9032ab8f6fb2ff49b219589746d1"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_088:e55"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_088:e55",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_088:e55",
+     "tier": "A",
+     "ref": "ref_088",
+     "source_track_id": "b9e9154b-eb38-4708-b72f-b5788b16b0aa",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 20: phrase ref_088:e55 seg 1/3 (start 69, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 69 last 70; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 70,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "بَا",
+    "_",
+    "نِ",
+    "هِ",
+    "حَ",
+    "تَّى",
+    "تَ",
+    "سَرْ",
+    "بَ",
+    "لَ",
+    "بِال",
+    "دَّ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    69,
+    69,
+    67,
+    67,
+    70,
+    69,
+    67,
+    65,
+    65,
+    63,
+    62,
+    62,
+    65,
+    67,
+    69,
+    70
+   ],
+   "durs_16": [
+    4,
+    2,
+    1,
+    2,
+    4,
+    4,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "225c4c3240bedeafd458ff311f0ac36ac2ea76a774161e67b9f50a9bab9e752f",
+   "block_sha256": "cccf450f0b237042b85882a1b8bfeb269c595547f102bbd9a9468a18dfbcaab1"
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_088:e55"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     9,
+     10,
+     14,
+     15,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 67,
+     "mapped_start_midi": 67
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_088:e55",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 67
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_088:e55",
+     "tier": "A",
+     "ref": "ref_088",
+     "source_track_id": "b9e9154b-eb38-4708-b72f-b5788b16b0aa",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 21: phrase ref_088:e55 seg 2/3 (start 67, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/18n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 18 snapped 0; register first 67 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 67,
+     "last_midi": 57,
+     "requested_start_midi": 67,
+     "mapped_start_midi": 67,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 18,
+   "tokens": [
+    "فَازْ",
+    "وَ",
+    "رَّ",
+    "مِنْ",
+    "وَقْ",
+    "عِ",
+    "الْقَ",
+    "نَا",
+    "_",
+    "_",
+    "بِ",
+    "لَ",
+    "بَا",
+    "_",
+    "_",
+    "نِ",
+    "هِ",
+    "_"
+   ],
+   "pitches": [
+    67,
+    67,
+    65,
+    69,
+    67,
+    65,
+    63,
+    62,
+    63,
+    65,
+    63,
+    62,
+    62,
+    60,
+    63,
+    62,
+    60,
+    57
+   ],
+   "durs_16": [
+    4,
+    4,
+    2,
+    4,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "2838f4dddf6b5f04f5ad4f164b9e5758dda4609a4ecbfbd1ffa7e0b9933f5695",
+   "block_sha256": "1da351076e863a7d8c7ce771a16a8a2cfeb33066a036bbe6973bf9f38c01566f"
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_088:e55"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 65,
+     "mapped_start_midi": 65
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_088:e55",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 65
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_088:e55",
+     "tier": "A",
+     "ref": "ref_088",
+     "source_track_id": "b9e9154b-eb38-4708-b72f-b5788b16b0aa",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 22: phrase ref_088:e55 seg 3/3 (start 65, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 15s/15n; melisma 0; entry_rest 2 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 65 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 15,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 65,
+     "last_midi": 58,
+     "requested_start_midi": 65,
+     "mapped_start_midi": 65,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 15,
+   "n_notes": 15,
+   "tokens": [
+    "وَ",
+    "شَ",
+    "كَا",
+    "إِ",
+    "لَ",
+    "يَّ",
+    "بِ",
+    "عَبْ",
+    "رَ",
+    "ةٍ",
+    "وَ",
+    "تَ",
+    "حَمْ",
+    "حُ",
+    "مِ..."
+   ],
+   "pitches": [
+    65,
+    63,
+    63,
+    63,
+    62,
+    62,
+    57,
+    62,
+    62,
+    63,
+    62,
+    63,
+    60,
+    60,
+    58
+   ],
+   "durs_16": [
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "039980c7960993c733c9c87e326c6a9a780472bb7fe73f6b5b06946234509e96",
+   "block_sha256": "a5a6134998533feecd3f3c7bb05fe16bb775a5efc9cfae4f3e6f5bdb7d252590"
+  },
+  {
+   "line": 23,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_056:e39"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     3,
+     7,
+     9,
+     12,
+     18,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_056:e39",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 62
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_056:e39",
+     "tier": "A",
+     "ref": "ref_056",
+     "source_track_id": "5184e33a-2f3b-4672-b578-8c2685e3deb8",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 23: phrase ref_056:e39 seg 0/2 (start 62, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 13s/19n; melisma 6; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 19 snapped 0; register first 62 last 60; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 6
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 62,
+     "last_midi": 60,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 19,
+   "tokens": [
+    "لَوْ",
+    "كَا",
+    "_",
+    "نَ",
+    "يَدْ",
+    "رِي",
+    "_",
+    "مَا",
+    "_",
+    "الْمُ",
+    "حَا",
+    "_",
+    "وَ",
+    "رَ",
+    "ةُ",
+    "اشْتَ",
+    "كَى",
+    "_",
+    "_"
+   ],
+   "pitches": [
+    62,
+    69,
+    69,
+    69,
+    67,
+    67,
+    65,
+    65,
+    63,
+    65,
+    69,
+    65,
+    63,
+    62,
+    62,
+    63,
+    63,
+    62,
+    60
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "51675a59d45ce11de5bc97c8c1548f885695e22f8a38b9e4ca81e7ad84a8baae",
+   "block_sha256": "d9efb6717d521a615ca65f57efe66534228ef4e45594901b474c5872184e153d"
+  },
+  {
+   "line": 24,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_056:e39"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     12
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_056:e39",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 60
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_056:e39",
+     "tier": "A",
+     "ref": "ref_056",
+     "source_track_id": "5184e33a-2f3b-4672-b578-8c2685e3deb8",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 24: phrase ref_056:e39 seg 1/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 15s/17n; melisma 2; entry_rest 0 (explicit); scale_map Fm→D kurd mapped 17 snapped 0; register first 60 last 57; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 15,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 60,
+     "last_midi": 57,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 15,
+   "n_notes": 17,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "كَا",
+    "_",
+    "نَ",
+    "لَوْ",
+    "عَ",
+    "لِ",
+    "مَ",
+    "الْكَ",
+    "لَا",
+    "_",
+    "مَ",
+    "مُ",
+    "كَ",
+    "لِّ",
+    "مِي..."
+   ],
+   "pitches": [
+    60,
+    62,
+    63,
+    63,
+    63,
+    62,
+    62,
+    62,
+    60,
+    58,
+    60,
+    60,
+    58,
+    62,
+    60,
+    57,
+    57
+   ],
+   "durs_16": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    3
+   ],
+   "music_sha256": "03ea9eae4861e25de752ca45663f78c8d772a7011e21ee45764f15e136399ad0",
+   "block_sha256": "f7f4be061df50e6e71ede9ffc92ff29aba4fd4cd9cb55e7a227a30b62c89b499"
+  },
+  {
+   "line": 25,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_056:e39"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     6,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 3,
+    "phrase_card": "ref_056:e39",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_056:e39",
+     "tier": "A",
+     "ref": "ref_056",
+     "source_track_id": "5184e33a-2f3b-4672-b578-8c2685e3deb8",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 25: phrase ref_056:e39 seg 2/2 (start 57, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 12s/14n; melisma 2; entry_rest 2 (explicit); scale_map Fm→D kurd mapped 14 snapped 0; register first 57 last 63; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 12,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D kurd",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 63,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 12,
+   "n_notes": 14,
+   "tokens": [
+    "آ",
+    "سَيْ",
+    "تُ",
+    "هُ",
+    "فِي",
+    "_",
+    "كُ",
+    "لِّ",
+    "أَمْ",
+    "رٍ",
+    "نَا",
+    "بَ",
+    "نَا",
+    "_"
+   ],
+   "pitches": [
+    57,
+    62,
+    62,
+    65,
+    65,
+    65,
+    65,
+    65,
+    69,
+    69,
+    69,
+    69,
+    63,
+    63
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    3
+   ],
+   "music_sha256": "cc6639a6f78438f9032ec4e03a1cc60c7d437eb748292914f7984556613f0cfa",
+   "block_sha256": "82e2341e8737a19324ec8571a99316d377f82807527e3fe9429a5ddbd10f4e2c"
+  },
+  {
+   "line": 26,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "bank_adapted",
+    "contour": "bank",
+    "cadence": "none"
+   },
+   "cards": {
+    "rhythm": "rt:01277",
+    "contour": "ct:ref_022:L06",
+    "cadence": null
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     8,
+     15
+    ],
+    "rhythm_fit": "cycle",
+    "contour_fit": "strict",
+    "rhythm_fit_effect": {
+     "mode": "cycle",
+     "source_len": 7,
+     "target_len": 15,
+     "changed": true,
+     "added": 8,
+     "removed": 0,
+     "changed_count": 8,
+     "changed_share": 0.5333,
+     "l1_change_share": 1.0,
+     "similarity": 0.0,
+     "light_adaptation": false
+    },
+    "contour_fit_effect": {
+     "mode": "exact",
+     "source_len": 14,
+     "target_len": 14,
+     "changed": false,
+     "added": 0,
+     "removed": 0,
+     "changed_count": 0,
+     "changed_share": 0.0,
+     "l1_change_share": 0.0,
+     "similarity": 1.0,
+     "light_adaptation": false
+    },
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "source_ok": true,
+     "target_ok": true,
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "snap_details": [],
+     "octave_align": -1,
+     "first_pitch_used": 67,
+     "mapped_first_pitch": 55,
+     "mapped_start_midi": 55,
+     "mapped_last_pitch": 57,
+     "mapped_steps": [
+      5,
+      0,
+      0,
+      0,
+      2,
+      1,
+      -1,
+      -2,
+      0,
+      -2,
+      4,
+      -2,
+      -2,
+      -1
+     ],
+     "applied": true,
+     "requested_start_midi": 57
+    },
+    "phrase_fit_effect": null,
+    "phrase_segment": null,
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "rhythm": {
+     "id": "rt:01277",
+     "tier": "A",
+     "ref": "ref_001",
+     "source_track_id": "e42095b4-fe57-4816-90a8-b74d029b4d1d"
+    },
+    "contour": {
+     "id": "ct:ref_022:L06",
+     "tier": "A",
+     "ref": "ref_022",
+     "source_track_id": "046fa27f-5614-47c9-a3a6-634fc99bdde4"
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 26: rhythm rt:01277 (manual 7→15); contour ct:ref_022:L06 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 55 last 57 requested 57; explicit_edits rhythm.fit:cycle",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 57,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [
+     "rhythm.fit:cycle"
+    ],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 15,
+   "tokens": [
+    "هَلْ",
+    "بَعْ",
+    "دَ",
+    "أُسْ",
+    "وَ",
+    "ةِ",
+    "صَا",
+    "_",
+    "حِ",
+    "بٍ",
+    "مِنْ",
+    "مَذْ",
+    "مَ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    55,
+    60,
+    60,
+    60,
+    60,
+    62,
+    63,
+    62,
+    60,
+    60,
+    58,
+    62,
+    60,
+    58,
+    57
+   ],
+   "durs_16": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    2
+   ],
+   "music_sha256": "b050eb922bcfa6f08267c6421105e99d85b2376e3ba517ff1d10efc44d9fbe5f",
+   "block_sha256": "8a6c6a8b79ba448f323e3d0e47a58e022113db81de46ab296493f2158c963495"
+  },
+  {
+   "line": 27,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_138:e56"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     6,
+     12,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_138:e56",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 50
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_138:e56",
+     "tier": "A",
+     "ref": "ref_138",
+     "source_track_id": "0f3c18de-a817-4b6d-af7e-8dbd383348b9",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 27: phrase ref_138:e56 seg 0/1 (start 50, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 12s/15n; melisma 3; entry_rest 4 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 50 last 50; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 12,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -1
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 50,
+     "last_midi": 50,
+     "requested_start_midi": 50,
+     "mapped_start_midi": 50,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 12,
+   "n_notes": 15,
+   "tokens": [
+    "آ",
+    "سَيْ",
+    "تُ",
+    "هُ",
+    "فِي",
+    "_",
+    "كُ",
+    "لِّ",
+    "أَمْ",
+    "رٍ",
+    "نَا",
+    "_",
+    "بَ",
+    "نَا",
+    "_"
+   ],
+   "pitches": [
+    50,
+    50,
+    51,
+    53,
+    55,
+    57,
+    57,
+    57,
+    57,
+    55,
+    51,
+    51,
+    55,
+    51,
+    50
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "f1d7846dbf19e3b2f14e4fc324e6b7c156bb6179d2496842d795e9d9878672d6",
+   "block_sha256": "ba6f814d4f98a5e52209abbd16f9329edd6485ac36b67533817532d6d5678706"
+  },
+  {
+   "line": 28,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_138:e56"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     8,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -2,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_138:e56",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 55
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_138:e56",
+     "tier": "A",
+     "ref": "ref_138",
+     "source_track_id": "0f3c18de-a817-4b6d-af7e-8dbd383348b9",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 28: phrase ref_138:e56 seg 1/1 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 55 last 50; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 13,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Cm",
+     "target_key": "D kurd",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": -2
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 55,
+     "last_midi": 50,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 55,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 13,
+   "n_notes": 15,
+   "tokens": [
+    "هَلْ",
+    "بَعْ",
+    "دَ",
+    "أُسْ",
+    "وَ",
+    "ةِ",
+    "صَا",
+    "_",
+    "حِ",
+    "بٍ",
+    "مِنْ",
+    "مَذْ",
+    "مَ",
+    "مِ...",
+    "_"
+   ],
+   "pitches": [
+    55,
+    55,
+    51,
+    57,
+    55,
+    51,
+    53,
+    50,
+    50,
+    50,
+    48,
+    48,
+    50,
+    51,
+    50
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "music_sha256": "9602c5f8fe3acba231fa046babb34986ba5639150dce2774bf31ca321e5e796b",
+   "block_sha256": "a4e03561406637a427ac46659f23957812df88e0f978551ea5b5298cb39d6f7c"
+  }
+ ],
+ "summary": {
+  "n_lines": 28,
+  "full_bank_lines": 28,
+  "partial_bank_lines": 0,
+  "free_lines": 0,
+  "full_bank_line_share": 1.0,
+  "partial_bank_line_share": 0.0,
+  "free_line_share": 0.0,
+  "phrase_lines": 27,
+  "phrase_line_share": 0.9642857142857143,
+  "bank_rhythm_share": 1.0,
+  "bank_pitch_share": 1.0,
+  "bank_note_share": 1.0,
+  "mean_line_bank_note_share": 1.0,
+  "bpm": 80.0,
+  "total_ticks_32": 2336,
+  "beats_quarters": 292.0,
+  "nominal_duration_s": 219.0,
+  "rest_share_estimate": 0.2411,
+  "trailing_padding_ticks_32": 344,
+  "trailing_padding_share": 0.1473,
+  "fit_cycle_counts": {
+   "rhythm": 1,
+   "contour": 0,
+   "any": 1,
+   "n_lines": 28
+  }
+ },
+ "warnings": [],
+ "instrument": {
+  "blocks": [
+   {
+    "index": 0,
+    "role": "intro",
+    "placement": {
+     "before_line": 1
+    },
+    "slot": 0,
+    "card": "ip:ref_004:001",
+    "tier": "A",
+    "ref": "ref_004",
+    "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 3,
+    "bar_ticks_32": 32,
+    "n_notes": 26,
+    "rest_share": 0.0833,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     63,
+     65,
+     69,
+     74,
+     75,
+     77,
+     62,
+     63,
+     65,
+     69,
+     62,
+     63,
+     65,
+     69,
+     74,
+     81,
+     77,
+     74,
+     75,
+     75,
+     77,
+     79,
+     75,
+     72,
+     75
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 26,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 0: intro before_line 1; card ip:ref_004:001 (tier A, start 62, scale_map Dm→D kurd) — bank",
+    "adaptation": {
+     "role": "intro",
+     "placement": {
+      "before_line": 1
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D kurd",
+      "mapped_notes": 26,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 75,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 1,
+    "role": "answer",
+    "placement": {
+     "after_line": 18
+    },
+    "slot": 18,
+    "card": "ip:ref_004:002",
+    "tier": "A",
+    "ref": "ref_004",
+    "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 3,
+    "bar_ticks_32": 32,
+    "n_notes": 16,
+    "rest_share": 0.1458,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     63,
+     65,
+     63,
+     62,
+     58,
+     60,
+     70,
+     72,
+     74,
+     72,
+     69,
+     63,
+     60,
+     62,
+     45
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 1: answer after_line 18; card ip:ref_004:002 (tier A, start 62, scale_map Dm→D kurd) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 18
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D kurd",
+      "mapped_notes": 16,
+      "snapped_notes": 0,
+      "octave_align": -1
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 45,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 2,
+    "role": "outro",
+    "placement": {
+     "after_line": 28
+    },
+    "slot": 28,
+    "card": "ip:ref_004:010",
+    "tier": "A",
+    "ref": "ref_004",
+    "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 3,
+    "bar_ticks_32": 32,
+    "n_notes": 29,
+    "rest_share": 0.0208,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     53,
+     51,
+     50,
+     41,
+     45,
+     41,
+     46,
+     45,
+     45,
+     41,
+     48,
+     46,
+     46,
+     48,
+     45,
+     46,
+     48,
+     50,
+     46,
+     48,
+     45,
+     46,
+     43,
+     51,
+     50,
+     48,
+     48,
+     46,
+     48
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D kurd",
+     "mapped_notes": 29,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -2,
+     "requested_start_midi": 55,
+     "mapped_start_midi": 53
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 2: outro after_line 28; card ip:ref_004:010 (tier A, start 53, scale_map Dm→D kurd) — bank",
+    "adaptation": {
+     "role": "outro",
+     "placement": {
+      "after_line": 28
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D kurd",
+      "mapped_notes": 29,
+      "snapped_notes": 0,
+      "octave_align": -2
+     },
+     "register": {
+      "first_midi": 53,
+      "last_midi": 48,
+      "requested_start_midi": 55,
+      "mapped_start_midi": 53
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   }
+  ],
+  "summary": {
+   "n_blocks": 3,
+   "n_bars": 9,
+   "n_notes": 71,
+   "bank_blocks": 3,
+   "bank_adapted_blocks": 0,
+   "explicit_blocks": 0,
+   "bank_note_share": 1.0,
+   "adapted_note_share": 0.0,
+   "explicit_note_share": 0.0,
+   "rest_share": 0.0833
+  }
+ }
+}

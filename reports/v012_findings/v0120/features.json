@@ -1,0 +1,447 @@
+{
+ "REF": {
+  "name": "REF",
+  "bpm": 100,
+  "dur_beats": 492.0,
+  "vocal_time_share": 0.565,
+  "ins_time_share": 0.265,
+  "ins_while_vocal_share": 0.0,
+  "ins_during_vocal_rest_share": 1.0,
+  "Vocal": {
+   "notes": 467,
+   "total_beats": 492.0,
+   "rest_share": 0.434,
+   "midi_min": 60,
+   "midi_max": 83,
+   "midi_med": 74,
+   "range": 23,
+   "distinct_pitches": 15,
+   "distinct_pc": 8,
+   "repeat_share": 0.28,
+   "step_share": 0.57,
+   "third_share": 0.11,
+   "leap_share": 0.04,
+   "max_leap": 12,
+   "avg_abs_int": 1.61,
+   "n_phrases": 28,
+   "notes_per_phrase": 16.7,
+   "end_long_share": 0.43,
+   "last_note_med": 0.5,
+   "med_dur": 0.5,
+   "short_dur_share": 0.06,
+   "long_dur_share": 0.01,
+   "n_dur_values": 7,
+   "neighbor_motif_share": 0.21,
+   "g3_repeat_share": 0.65,
+   "g4_repeat_share": 0.39,
+   "top_g3": [
+    [
+     "-2 2 -2",
+     20
+    ],
+    [
+     "0 0 0",
+     19
+    ],
+    [
+     "0 0 -2",
+     12
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 33,
+     "dur": 92.0,
+     "rest_share": 0.8,
+     "med_midi": 65,
+     "n_phr": 2
+    },
+    "verse": {
+     "notes": 159,
+     "dur": 116.0,
+     "rest_share": 0.2,
+     "med_midi": 74,
+     "n_phr": 9
+    },
+    "chorus": {
+     "notes": 273,
+     "dur": 195.5,
+     "rest_share": 0.15,
+     "med_midi": 74,
+     "n_phr": 6
+    },
+    "interlude": {
+     "notes": 2,
+     "dur": 88.5,
+     "rest_share": 0.98,
+     "med_midi": 73.0,
+     "n_phr": 1
+    }
+   }
+  },
+  "Ins": {
+   "notes": 292,
+   "total_beats": 492.0,
+   "rest_share": 0.735,
+   "midi_min": 53,
+   "midi_max": 86,
+   "midi_med": 71.0,
+   "range": 33,
+   "distinct_pitches": 21,
+   "distinct_pc": 8,
+   "repeat_share": 0.19,
+   "step_share": 0.6,
+   "third_share": 0.09,
+   "leap_share": 0.12,
+   "max_leap": 17,
+   "avg_abs_int": 2.34,
+   "n_phrases": 13,
+   "notes_per_phrase": 22.5,
+   "end_long_share": 0.23,
+   "last_note_med": 0.5,
+   "med_dur": 0.25,
+   "short_dur_share": 0.54,
+   "long_dur_share": 0.01,
+   "n_dur_values": 7,
+   "neighbor_motif_share": 0.16,
+   "g3_repeat_share": 0.42,
+   "g4_repeat_share": 0.21,
+   "top_g3": [
+    [
+     "0 0 0",
+     19
+    ],
+    [
+     "1 2 2",
+     8
+    ],
+    [
+     "2 2 1",
+     8
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 116,
+     "dur": 92.0,
+     "rest_share": 0.36,
+     "med_midi": 66.0,
+     "n_phr": 2
+    },
+    "verse": {
+     "notes": 5,
+     "dur": 116.0,
+     "rest_share": 0.98,
+     "med_midi": 64,
+     "n_phr": 1
+    },
+    "chorus": {
+     "notes": 12,
+     "dur": 196.0,
+     "rest_share": 0.98,
+     "med_midi": 71.5,
+     "n_phr": 2
+    },
+    "interlude": {
+     "notes": 159,
+     "dur": 88.0,
+     "rest_share": 0.25,
+     "med_midi": 74,
+     "n_phr": 7
+    }
+   }
+  }
+ },
+ "dsl_03": {
+  "name": "dsl_03",
+  "bpm": 84,
+  "dur_beats": 260.0,
+  "vocal_time_share": 0.704,
+  "ins_time_share": 0.046,
+  "ins_while_vocal_share": 0.0,
+  "ins_during_vocal_rest_share": 1.0,
+  "Vocal": {
+   "notes": 437,
+   "total_beats": 260.0,
+   "rest_share": 0.295,
+   "midi_min": 55,
+   "midi_max": 74,
+   "midi_med": 62,
+   "range": 19,
+   "distinct_pitches": 12,
+   "distinct_pc": 7,
+   "repeat_share": 0.33,
+   "step_share": 0.47,
+   "third_share": 0.13,
+   "leap_share": 0.06,
+   "max_leap": 12,
+   "avg_abs_int": 1.69,
+   "n_phrases": 25,
+   "notes_per_phrase": 17.5,
+   "end_long_share": 0.24,
+   "last_note_med": 0.5,
+   "med_dur": 0.5,
+   "short_dur_share": 0.46,
+   "long_dur_share": 0.0,
+   "n_dur_values": 5,
+   "neighbor_motif_share": 0.12,
+   "g3_repeat_share": 0.52,
+   "g4_repeat_share": 0.27,
+   "top_g3": [
+    [
+     "0 0 0",
+     18
+    ],
+    [
+     "0 -2 0",
+     12
+    ],
+    [
+     "-1 0 -2",
+     10
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 29,
+     "dur": 24.0,
+     "rest_share": 0.5,
+     "med_midi": 65,
+     "n_phr": 2
+    },
+    "verse": {
+     "notes": 376,
+     "dur": 196.0,
+     "rest_share": 0.23,
+     "med_midi": 62.5,
+     "n_phr": 8
+    },
+    "interlude": {
+     "notes": 0,
+     "dur": 8.0,
+     "rest_share": 1.0,
+     "med_midi": null,
+     "n_phr": 0
+    },
+    "outro": {
+     "notes": 32,
+     "dur": 32.0,
+     "rest_share": 0.34,
+     "med_midi": 62.0,
+     "n_phr": 1
+    }
+   }
+  },
+  "Ins": {
+   "notes": 29,
+   "total_beats": 260.0,
+   "rest_share": 0.954,
+   "midi_min": 50,
+   "midi_max": 69,
+   "midi_med": 62,
+   "range": 19,
+   "distinct_pitches": 9,
+   "distinct_pc": 7,
+   "repeat_share": 0.25,
+   "step_share": 0.36,
+   "third_share": 0.11,
+   "leap_share": 0.29,
+   "max_leap": 12,
+   "avg_abs_int": 3.21,
+   "n_phrases": 3,
+   "notes_per_phrase": 9.7,
+   "end_long_share": 0.0,
+   "last_note_med": 0.5,
+   "med_dur": 0.5,
+   "short_dur_share": 0.48,
+   "long_dur_share": 0.0,
+   "n_dur_values": 3,
+   "neighbor_motif_share": 0.11,
+   "g3_repeat_share": 0.0,
+   "g4_repeat_share": 0.0,
+   "top_g3": [
+    [
+     "0 0 -8",
+     1
+    ],
+    [
+     "0 -8 5",
+     1
+    ],
+    [
+     "-8 5 1",
+     1
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 10,
+     "dur": 24.0,
+     "rest_share": 0.79,
+     "med_midi": 64.0,
+     "n_phr": 1
+    },
+    "verse": {
+     "notes": 0,
+     "dur": 196.0,
+     "rest_share": 1.0,
+     "med_midi": null,
+     "n_phr": 0
+    },
+    "interlude": {
+     "notes": 19,
+     "dur": 8.0,
+     "rest_share": 0.12,
+     "med_midi": 62,
+     "n_phr": 2
+    },
+    "outro": {
+     "notes": 0,
+     "dur": 32.0,
+     "rest_share": 1.0,
+     "med_midi": null,
+     "n_phr": 0
+    }
+   }
+  }
+ },
+ "dsl_04": {
+  "name": "dsl_04",
+  "bpm": 80,
+  "dur_beats": 296.0,
+  "vocal_time_share": 0.68,
+  "ins_time_share": 0.111,
+  "ins_while_vocal_share": 0.0,
+  "ins_during_vocal_rest_share": 1.0,
+  "Vocal": {
+   "notes": 443,
+   "total_beats": 296.0,
+   "rest_share": 0.319,
+   "midi_min": 45,
+   "midi_max": 70,
+   "midi_med": 58,
+   "range": 25,
+   "distinct_pitches": 16,
+   "distinct_pc": 7,
+   "repeat_share": 0.34,
+   "step_share": 0.51,
+   "third_share": 0.09,
+   "leap_share": 0.06,
+   "max_leap": 17,
+   "avg_abs_int": 1.59,
+   "n_phrases": 25,
+   "notes_per_phrase": 17.7,
+   "end_long_share": 0.24,
+   "last_note_med": 0.5,
+   "med_dur": 0.5,
+   "short_dur_share": 0.44,
+   "long_dur_share": 0.0,
+   "n_dur_values": 6,
+   "neighbor_motif_share": 0.09,
+   "g3_repeat_share": 0.6,
+   "g4_repeat_share": 0.35,
+   "top_g3": [
+    [
+     "0 -2 0",
+     19
+    ],
+    [
+     "0 0 0",
+     18
+    ],
+    [
+     "-2 0 -2",
+     15
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 29,
+     "dur": 28.0,
+     "rest_share": 0.57,
+     "med_midi": 53,
+     "n_phr": 2
+    },
+    "verse": {
+     "notes": 384,
+     "dur": 232.0,
+     "rest_share": 0.25,
+     "med_midi": 60.0,
+     "n_phr": 13
+    },
+    "outro": {
+     "notes": 30,
+     "dur": 36.0,
+     "rest_share": 0.54,
+     "med_midi": 51.0,
+     "n_phr": 2
+    }
+   }
+  },
+  "Ins": {
+   "notes": 71,
+   "total_beats": 296.0,
+   "rest_share": 0.889,
+   "midi_min": 41,
+   "midi_max": 81,
+   "midi_med": 62,
+   "range": 40,
+   "distinct_pitches": 21,
+   "distinct_pc": 7,
+   "repeat_share": 0.06,
+   "step_share": 0.49,
+   "third_share": 0.26,
+   "leap_share": 0.2,
+   "max_leap": 17,
+   "avg_abs_int": 3.46,
+   "n_phrases": 3,
+   "notes_per_phrase": 23.7,
+   "end_long_share": 0.0,
+   "last_note_med": 0.5,
+   "med_dur": 0.25,
+   "short_dur_share": 0.52,
+   "long_dur_share": 0.01,
+   "n_dur_values": 6,
+   "neighbor_motif_share": 0.07,
+   "g3_repeat_share": 0.07,
+   "g4_repeat_share": 0.01,
+   "top_g3": [
+    [
+     "1 2 4",
+     3
+    ],
+    [
+     "2 4 5",
+     2
+    ],
+    [
+     "2 2 -4",
+     2
+    ]
+   ],
+   "sections": {
+    "intro": {
+     "notes": 26,
+     "dur": 28.0,
+     "rest_share": 0.61,
+     "med_midi": 73.0,
+     "n_phr": 1
+    },
+    "verse": {
+     "notes": 16,
+     "dur": 232.0,
+     "rest_share": 0.96,
+     "med_midi": 63.0,
+     "n_phr": 1
+    },
+    "outro": {
+     "notes": 29,
+     "dur": 36.0,
+     "rest_share": 0.67,
+     "med_midi": 46,
+     "n_phr": 1
+    }
+   }
+  }
+ }
+}

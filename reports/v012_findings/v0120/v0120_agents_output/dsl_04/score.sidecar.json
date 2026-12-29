@@ -1,0 +1,4140 @@
+{
+ "format": "lahn-yue2-sidecar-v1",
+ "source": {
+  "title": "معلقة عنترة",
+  "xref": "1",
+  "bpm": 80.0,
+  "initial_key": "D",
+  "native_key": "D",
+  "meter": "4/4",
+  "key_was_remapped": false
+ },
+ "native": {
+  "bpm": 80,
+  "unit_length": "1/32",
+  "n_bars": 74,
+  "groups": [
+   {
+    "label": "intro",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "intro",
+    "bars": 3,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "verse",
+    "bars": 2,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "outro",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "outro",
+    "bars": 4,
+    "meter": "4/4",
+    "key": "D"
+   },
+   {
+    "label": "outro",
+    "bars": 1,
+    "meter": "4/4",
+    "key": "D"
+   }
+  ],
+  "sections_by_bar": [
+   "intro",
+   "intro",
+   "intro",
+   "intro",
+   "intro",
+   "intro",
+   "intro",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "verse",
+   "outro",
+   "outro",
+   "outro",
+   "outro",
+   "outro",
+   "outro",
+   "outro",
+   "outro",
+   "outro"
+  ],
+  "chords_added": false,
+  "ins_notes_added": true,
+  "ins_strategy": "instrumental phrases from bank cards in the optional Ins voice; monophonic, no chords, bar-aligned with Vocal; final Z rests in both voices",
+  "ins_summary": {
+   "n_notes": 71,
+   "n_bars": 74,
+   "n_active_bars": 9,
+   "source_comments": [
+    {
+     "line": 9,
+     "text": "% provenance: instrument 0: intro before_line 1; card ip:ref_004:001 (tier A, start 62, scale_map Dm→D kurd) — bank"
+    },
+    {
+     "line": 124,
+     "text": "% provenance: instrument 1: answer after_line 18; card ip:ref_004:002 (tier A, start 62, scale_map Dm→D kurd) — bank"
+    },
+    {
+     "line": 192,
+     "text": "% provenance: instrument 2: outro after_line 28; card ip:ref_004:010 (tier A, start 53, scale_map Dm→D kurd) — bank"
+    }
+   ]
+  }
+ },
+ "lyrics": [
+  {
+   "line": 17,
+   "tokens": [
+    "وَ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مٌ",
+    "يَسْ",
+    "عَوْ",
+    "نَ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "event_start": 0,
+   "event_end": 15
+  },
+  {
+   "line": 23,
+   "tokens": [
+    "وَالْ",
+    "مَوْ",
+    "تُ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "ءِ",
+    "آ",
+    "لِ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مِ..."
+   ],
+   "event_start": 15,
+   "event_end": 29
+  },
+  {
+   "line": 30,
+   "tokens": [
+    "وَ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مٌ",
+    "يَسْ",
+    "عَوْ",
+    "نَ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "event_start": 29,
+   "event_end": 44
+  },
+  {
+   "line": 36,
+   "tokens": [
+    "وَالْ",
+    "مَوْ",
+    "تُ",
+    "تَحْ",
+    "تَ",
+    "لِ",
+    "وَا",
+    "ءِ",
+    "آ",
+    "لِ",
+    "مُ",
+    "حَ",
+    "لِّ",
+    "مِ..."
+   ],
+   "event_start": 44,
+   "event_end": 58
+  },
+  {
+   "line": 42,
+   "tokens": [
+    "أَيْ",
+    "قَنْ",
+    "تُ",
+    "أَنْ",
+    "سَ",
+    "يَ",
+    "كُو",
+    "_",
+    "نُ",
+    "عِنْ",
+    "دَ",
+    "لِ",
+    "قَا",
+    "_",
+    "ئِ",
+    "هِمْ"
+   ],
+   "event_start": 58,
+   "event_end": 74
+  },
+  {
+   "line": 48,
+   "tokens": [
+    "ضَرْ",
+    "بٌ",
+    "يَ",
+    "طِي",
+    "_",
+    "رُ",
+    "عَ",
+    "نِ",
+    "الْفِ",
+    "رَا",
+    "_",
+    "خِ",
+    "الْجُ",
+    "ثَّ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 74,
+   "event_end": 90
+  },
+  {
+   "line": 54,
+   "tokens": [
+    "لَ",
+    "مَّا",
+    "_",
+    "رَ",
+    "أَيْ",
+    "تُ",
+    "الْقَوْ",
+    "مَ",
+    "أَقْ",
+    "بَ",
+    "لَ",
+    "جَمْ",
+    "عُ",
+    "هُمْ"
+   ],
+   "event_start": 90,
+   "event_end": 104
+  },
+  {
+   "line": 60,
+   "tokens": [
+    "يَ",
+    "تَ",
+    "ذَا",
+    "_",
+    "مَ",
+    "رُو",
+    "_",
+    "نَ",
+    "كَ",
+    "رَرْ",
+    "تُ",
+    "غَيْ",
+    "_",
+    "رَ",
+    "مُ",
+    "ذَ",
+    "مَّ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 104,
+   "event_end": 123
+  },
+  {
+   "line": 66,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "قَدْ",
+    "هَ",
+    "مَمْ",
+    "تُ",
+    "بِ",
+    "غَا",
+    "_",
+    "_",
+    "رَ",
+    "ةٍ",
+    "_",
+    "فِي",
+    "_",
+    "_",
+    "لَيْ",
+    "_",
+    "لَ",
+    "ةٍ",
+    "_"
+   ],
+   "event_start": 123,
+   "event_end": 144
+  },
+  {
+   "line": 72,
+   "tokens": [
+    "سَوْ",
+    "دَا",
+    "_",
+    "ءَ",
+    "حَا",
+    "_",
+    "لِ",
+    "كَ",
+    "ةٍ",
+    "_",
+    "كَ",
+    "لَوْ",
+    "_",
+    "نِ",
+    "الْأَدْ",
+    "لَ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 144,
+   "event_end": 162
+  },
+  {
+   "line": 78,
+   "tokens": [
+    "يَدْ",
+    "عُو",
+    "نَ",
+    "عَنْ",
+    "تَ",
+    "رَ",
+    "وَال",
+    "رِّ",
+    "مَا",
+    "حُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا",
+    "_"
+   ],
+   "event_start": 162,
+   "event_end": 177
+  },
+  {
+   "line": 84,
+   "tokens": [
+    "أَشْ",
+    "طَا",
+    "نُ",
+    "بِئْ",
+    "رٍ",
+    "فِي",
+    "لَ",
+    "بَا",
+    "نِ",
+    "الْأَدْ",
+    "هَ",
+    "مِ..."
+   ],
+   "event_start": 177,
+   "event_end": 189
+  },
+  {
+   "line": 90,
+   "tokens": [
+    "كَيْ",
+    "فَ",
+    "التَّ",
+    "قَ",
+    "دُّ",
+    "مُ",
+    "وَال",
+    "رِّ",
+    "مَا",
+    "حُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا"
+   ],
+   "event_start": 189,
+   "event_end": 203
+  },
+  {
+   "line": 96,
+   "tokens": [
+    "بَرْ",
+    "قٌ",
+    "تَ",
+    "لَأْ",
+    "لَ",
+    "أَ",
+    "فِي",
+    "_",
+    "السَّ",
+    "حَا",
+    "_",
+    "بِ",
+    "الْأَرْ",
+    "كَ",
+    "مِ..."
+   ],
+   "event_start": 203,
+   "event_end": 218
+  },
+  {
+   "line": 102,
+   "tokens": [
+    "كَيْ",
+    "فَ",
+    "التَّ",
+    "قَ",
+    "دُّ",
+    "مُ",
+    "وَال",
+    "سُّ",
+    "يُو",
+    "_",
+    "فُ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "هَا"
+   ],
+   "event_start": 218,
+   "event_end": 233
+  },
+  {
+   "line": 108,
+   "tokens": [
+    "غَوْ",
+    "غَا",
+    "_",
+    "ءُ",
+    "جَ",
+    "رَا",
+    "دٍ",
+    "فِي",
+    "كَ",
+    "ثِي",
+    "_",
+    "بٍ",
+    "أَهْ",
+    "يَ",
+    "مِ..."
+   ],
+   "event_start": 233,
+   "event_end": 248
+  },
+  {
+   "line": 114,
+   "tokens": [
+    "فَ",
+    "إِ",
+    "ذَا",
+    "_",
+    "اشْتَ",
+    "كَى",
+    "_",
+    "وَقْ",
+    "عَ",
+    "الْقَ",
+    "نَا",
+    "_",
+    "بِ",
+    "لَ",
+    "بَا",
+    "_",
+    "نِ",
+    "هِ",
+    "_"
+   ],
+   "event_start": 248,
+   "event_end": 267
+  },
+  {
+   "line": 120,
+   "tokens": [
+    "أَدْ",
+    "نَيْ",
+    "_",
+    "تُ",
+    "هُ",
+    "_",
+    "مِنْ",
+    "سَ",
+    "لِّ",
+    "عَضْ",
+    "بٍ",
+    "مِخْ",
+    "ذَ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 267,
+   "event_end": 282
+  },
+  {
+   "line": 133,
+   "tokens": [
+    "مَا",
+    "_",
+    "زِلْ",
+    "تُ",
+    "أَرْ",
+    "مِي",
+    "_",
+    "هِمْ",
+    "بِ",
+    "غُ",
+    "رَّ",
+    "ةِ",
+    "_",
+    "وَجْ",
+    "هِ",
+    "هِ",
+    "_"
+   ],
+   "event_start": 282,
+   "event_end": 299
+  },
+  {
+   "line": 139,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "بَا",
+    "_",
+    "نِ",
+    "هِ",
+    "حَ",
+    "تَّى",
+    "تَ",
+    "سَرْ",
+    "بَ",
+    "لَ",
+    "بِال",
+    "دَّ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 299,
+   "event_end": 315
+  },
+  {
+   "line": 145,
+   "tokens": [
+    "فَازْ",
+    "وَ",
+    "رَّ",
+    "مِنْ",
+    "وَقْ",
+    "عِ",
+    "الْقَ",
+    "نَا",
+    "_",
+    "_",
+    "بِ",
+    "لَ",
+    "بَا",
+    "_",
+    "_",
+    "نِ",
+    "هِ",
+    "_"
+   ],
+   "event_start": 315,
+   "event_end": 333
+  },
+  {
+   "line": 151,
+   "tokens": [
+    "وَ",
+    "شَ",
+    "كَا",
+    "إِ",
+    "لَ",
+    "يَّ",
+    "بِ",
+    "عَبْ",
+    "رَ",
+    "ةٍ",
+    "وَ",
+    "تَ",
+    "حَمْ",
+    "حُ",
+    "مِ..."
+   ],
+   "event_start": 333,
+   "event_end": 348
+  },
+  {
+   "line": 157,
+   "tokens": [
+    "لَوْ",
+    "كَا",
+    "_",
+    "نَ",
+    "يَدْ",
+    "رِي",
+    "_",
+    "مَا",
+    "_",
+    "الْمُ",
+    "حَا",
+    "_",
+    "وَ",
+    "رَ",
+    "ةُ",
+    "اشْتَ",
+    "كَى",
+    "_",
+    "_"
+   ],
+   "event_start": 348,
+   "event_end": 367
+  },
+  {
+   "line": 163,
+   "tokens": [
+    "وَ",
+    "لَ",
+    "كَا",
+    "_",
+    "نَ",
+    "لَوْ",
+    "عَ",
+    "لِ",
+    "مَ",
+    "الْكَ",
+    "لَا",
+    "_",
+    "مَ",
+    "مُ",
+    "كَ",
+    "لِّ",
+    "مِي..."
+   ],
+   "event_start": 367,
+   "event_end": 384
+  },
+  {
+   "line": 169,
+   "tokens": [
+    "آ",
+    "سَيْ",
+    "تُ",
+    "هُ",
+    "فِي",
+    "_",
+    "كُ",
+    "لِّ",
+    "أَمْ",
+    "رٍ",
+    "نَا",
+    "بَ",
+    "نَا",
+    "_"
+   ],
+   "event_start": 384,
+   "event_end": 398
+  },
+  {
+   "line": 175,
+   "tokens": [
+    "هَلْ",
+    "بَعْ",
+    "دَ",
+    "أُسْ",
+    "وَ",
+    "ةِ",
+    "صَا",
+    "_",
+    "حِ",
+    "بٍ",
+    "مِنْ",
+    "مَذْ",
+    "مَ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 398,
+   "event_end": 413
+  },
+  {
+   "line": 182,
+   "tokens": [
+    "آ",
+    "سَيْ",
+    "تُ",
+    "هُ",
+    "فِي",
+    "_",
+    "كُ",
+    "لِّ",
+    "أَمْ",
+    "رٍ",
+    "نَا",
+    "_",
+    "بَ",
+    "نَا",
+    "_"
+   ],
+   "event_start": 413,
+   "event_end": 428
+  },
+  {
+   "line": 188,
+   "tokens": [
+    "هَلْ",
+    "بَعْ",
+    "دَ",
+    "أُسْ",
+    "وَ",
+    "ةِ",
+    "صَا",
+    "_",
+    "حِ",
+    "بٍ",
+    "مِنْ",
+    "مَذْ",
+    "مَ",
+    "مِ...",
+    "_"
+   ],
+   "event_start": 428,
+   "event_end": 443
+  }
+ ],
+ "provenance_comments": [
+  {
+   "line": 7,
+   "text": "% provenance: motif returns [1, 3, 10, 12, 13, 27]: line 1 start=50 end=58 rhythm=explicit(none) contour=explicit(none) cadence=none; line 3 start=50 end=58 rhythm=explicit(none) contour=explicit(none) cadence=none; line 10 start=60 end=57 rhythm=explicit(none) contour=explicit(none) cadence=none; line 12 start=45 end=51 rhythm=explicit(none) contour=explicit(none) cadence=none; line 13 start=51 end=57 rhythm=explicit(none) contour=explicit(none) cadence=none; line 27 start=50 end=50 rhythm=explicit(none) contour=explicit(none) cadence=none — mt:00727 (steps +2,+2,0; durs 2,1,2,2) returns at different registers, durations and phrase positions (intros/outro, verse 1, verse 2 and verse 3)."
+  },
+  {
+   "line": 8,
+   "text": "% section: intro"
+  },
+  {
+   "line": 9,
+   "text": "% provenance: instrument 0: intro before_line 1; card ip:ref_004:001 (tier A, start 62, scale_map Dm→D kurd) — bank"
+  },
+  {
+   "line": 14,
+   "text": "% provenance: line 1: phrase ref_048:e01 seg 0/1 (start 50, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 50 last 58; explicit_edits none"
+  },
+  {
+   "line": 20,
+   "text": "% provenance: line 2: phrase ref_048:e01 seg 1/1 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 55 last 46; explicit_edits none"
+  },
+  {
+   "line": 26,
+   "text": "% section: verse"
+  },
+  {
+   "line": 27,
+   "text": "% provenance: line 3: phrase ref_048:e01 seg 0/1 (start 50, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 50 last 58; explicit_edits none"
+  },
+  {
+   "line": 33,
+   "text": "% provenance: line 4: phrase ref_048:e01 seg 1/1 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 55 last 46; explicit_edits none"
+  },
+  {
+   "line": 39,
+   "text": "% provenance: line 5: phrase ref_141:e07 seg 0/3 (start 51, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 51 last 50; explicit_edits none"
+  },
+  {
+   "line": 45,
+   "text": "% provenance: line 6: phrase ref_141:e07 seg 1/3 (start 57, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/16n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 57 last 58; explicit_edits none"
+  },
+  {
+   "line": 51,
+   "text": "% provenance: line 7: phrase ref_141:e07 seg 2/3 (start 60, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/14n; melisma 1; entry_rest 2 (explicit); scale_map Dm→D kurd mapped 14 snapped 0; register first 60 last 57; explicit_edits none"
+  },
+  {
+   "line": 57,
+   "text": "% provenance: line 8: phrase ref_141:e07 seg 3/3 (start 57, scale_map Dm→D kurd snapped 1) — full_bank; adaptation: lyrics 15s/19n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 19 snapped 1; register first 57 last 58; explicit_edits none"
+  },
+  {
+   "line": 63,
+   "text": "% provenance: line 9: phrase ref_046:e27 seg 0/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 21 snapped 0; register first 60 last 55; explicit_edits none"
+  },
+  {
+   "line": 69,
+   "text": "% provenance: line 10: phrase ref_046:e27 seg 1/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 13s/18n; melisma 5; entry_rest 0 (explicit); scale_map Fm→D kurd mapped 18 snapped 0; register first 60 last 57; explicit_edits none"
+  },
+  {
+   "line": 75,
+   "text": "% provenance: line 11: phrase ref_046:e27 seg 2/2 (start 57, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 15 snapped 0; register first 57 last 60; explicit_edits none"
+  },
+  {
+   "line": 81,
+   "text": "% provenance: line 12: phrase ref_101:e48 seg 0/2 (start 45, scale_map Gm→D kurd) — full_bank; adaptation: lyrics 12s/12n; melisma 0; entry_rest 2 (explicit); scale_map Gm→D kurd mapped 12 snapped 0; register first 45 last 51; explicit_edits none"
+  },
+  {
+   "line": 87,
+   "text": "% provenance: line 13: phrase ref_101:e48 seg 1/2 (start 51, scale_map Gm→D kurd) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Gm→D kurd mapped 14 snapped 0; register first 51 last 57; explicit_edits none"
+  },
+  {
+   "line": 93,
+   "text": "% provenance: line 14: phrase ref_101:e48 seg 2/2 (start 57, scale_map Gm→D kurd snapped 2) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Gm→D kurd mapped 15 snapped 2; register first 57 last 50; explicit_edits none"
+  },
+  {
+   "line": 99,
+   "text": "% provenance: line 15: phrase ref_167:e13 seg 0/3 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 55 last 57; explicit_edits none"
+  },
+  {
+   "line": 105,
+   "text": "% provenance: line 16: phrase ref_167:e13 seg 1/3 (start 57, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 57 last 58; explicit_edits none"
+  },
+  {
+   "line": 111,
+   "text": "% provenance: line 17: phrase ref_167:e13 seg 2/3 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 19 snapped 0; register first 55 last 45; explicit_edits none"
+  },
+  {
+   "line": 117,
+   "text": "% provenance: line 18: phrase ref_167:e13 seg 3/3 (start 62, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 12s/15n; melisma 3; entry_rest 2 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 62 last 63; explicit_edits none"
+  },
+  {
+   "line": 123,
+   "text": "% section: answer"
+  },
+  {
+   "line": 124,
+   "text": "% provenance: instrument 1: answer after_line 18; card ip:ref_004:002 (tier A, start 62, scale_map Dm→D kurd) — bank"
+  },
+  {
+   "line": 129,
+   "text": "% section: verse"
+  },
+  {
+   "line": 130,
+   "text": "% provenance: line 19: phrase ref_088:e55 seg 0/3 (start 48, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/17n; melisma 4; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 17 snapped 0; register first 48 last 57; explicit_edits none"
+  },
+  {
+   "line": 136,
+   "text": "% provenance: line 20: phrase ref_088:e55 seg 1/3 (start 69, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 16 snapped 0; register first 69 last 70; explicit_edits none"
+  },
+  {
+   "line": 142,
+   "text": "% provenance: line 21: phrase ref_088:e55 seg 2/3 (start 67, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/18n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D kurd mapped 18 snapped 0; register first 67 last 57; explicit_edits none"
+  },
+  {
+   "line": 148,
+   "text": "% provenance: line 22: phrase ref_088:e55 seg 3/3 (start 65, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 15s/15n; melisma 0; entry_rest 2 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 65 last 58; explicit_edits none"
+  },
+  {
+   "line": 154,
+   "text": "% provenance: line 23: phrase ref_056:e39 seg 0/2 (start 62, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 13s/19n; melisma 6; entry_rest 4 (explicit); scale_map Fm→D kurd mapped 19 snapped 0; register first 62 last 60; explicit_edits none"
+  },
+  {
+   "line": 160,
+   "text": "% provenance: line 24: phrase ref_056:e39 seg 1/2 (start 60, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 15s/17n; melisma 2; entry_rest 0 (explicit); scale_map Fm→D kurd mapped 17 snapped 0; register first 60 last 57; explicit_edits none"
+  },
+  {
+   "line": 166,
+   "text": "% provenance: line 25: phrase ref_056:e39 seg 2/2 (start 57, scale_map Fm→D kurd) — full_bank; adaptation: lyrics 12s/14n; melisma 2; entry_rest 2 (explicit); scale_map Fm→D kurd mapped 14 snapped 0; register first 57 last 63; explicit_edits none"
+  },
+  {
+   "line": 172,
+   "text": "% provenance: line 26: rhythm rt:01277 (manual 7→15); contour ct:ref_022:L06 (start 55, scale_map Dm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 4 (explicit); scale_map Dm→D kurd mapped 15 snapped 0; register first 55 last 57 requested 57; explicit_edits rhythm.fit:cycle"
+  },
+  {
+   "line": 178,
+   "text": "% section: outro"
+  },
+  {
+   "line": 179,
+   "text": "% provenance: line 27: phrase ref_138:e56 seg 0/1 (start 50, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 12s/15n; melisma 3; entry_rest 4 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 50 last 50; explicit_edits none"
+  },
+  {
+   "line": 185,
+   "text": "% provenance: line 28: phrase ref_138:e56 seg 1/1 (start 55, scale_map Cm→D kurd) — full_bank; adaptation: lyrics 13s/15n; melisma 2; entry_rest 0 (explicit); scale_map Cm→D kurd mapped 15 snapped 0; register first 55 last 50; explicit_edits none"
+  },
+  {
+   "line": 191,
+   "text": "% section: outro"
+  },
+  {
+   "line": 192,
+   "text": "% provenance: instrument 2: outro after_line 28; card ip:ref_004:010 (tier A, start 53, scale_map Dm→D kurd) — bank"
+  }
+ ],
+ "notes": [
+  {
+   "start_tick": 104,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 106,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 108,
+   "dur_ticks": 8,
+   "midi": 53,
+   "lyric": "حَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 116,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 118,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "مٌ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 122,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "يَسْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 126,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "عَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 128,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 132,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "تَحْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 134,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 136,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 138,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "وَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 140,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 144,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "ئِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 148,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "هِمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 160,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "وَالْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 164,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "مَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 168,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 170,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "تَحْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 174,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 178,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 180,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "وَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 184,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "ءِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 186,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "آ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 188,
+   "dur_ticks": 6,
+   "midi": 48,
+   "lyric": "لِ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 194,
+   "dur_ticks": 2,
+   "midi": 48,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 196,
+   "dur_ticks": 4,
+   "midi": 46,
+   "lyric": "حَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 200,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 204,
+   "dur_ticks": 4,
+   "midi": 46,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 224,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 226,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 228,
+   "dur_ticks": 8,
+   "midi": 53,
+   "lyric": "حَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 236,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 238,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "مٌ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 242,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "يَسْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 246,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "عَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 248,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 252,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "تَحْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 254,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 256,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 258,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "وَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 260,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 264,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "ئِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 268,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "هِمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 288,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "وَالْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 292,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "مَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 296,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 298,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "تَحْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 302,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 306,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 308,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "وَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 312,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "ءِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 314,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "آ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 316,
+   "dur_ticks": 6,
+   "midi": 48,
+   "lyric": "لِ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 322,
+   "dur_ticks": 2,
+   "midi": 48,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 324,
+   "dur_ticks": 4,
+   "midi": 46,
+   "lyric": "حَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 328,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 332,
+   "dur_ticks": 4,
+   "midi": 46,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 360,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "أَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 362,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "قَنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 364,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 366,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "أَنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 370,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "سَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 372,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "يَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 376,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "كُو",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 378,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 382,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "نُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 384,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "عِنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 388,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "دَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 392,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 394,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "قَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 398,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 400,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "ئِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 402,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "هِمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 416,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "ضَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 418,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "بٌ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 422,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "يَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 426,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "طِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 428,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 430,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "رُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 432,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "عَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 436,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 440,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "الْفِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 442,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "رَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 446,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 448,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "خِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 450,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "الْجُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 454,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "ثَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 456,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 458,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 484,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 486,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "مَّا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 490,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 494,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 496,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "أَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 500,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 504,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "الْقَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 508,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 510,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "أَقْ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 514,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "بَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 518,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 520,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "جَمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 524,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "عُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 526,
+   "dur_ticks": 8,
+   "midi": 57,
+   "lyric": "هُمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 544,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "يَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 546,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 548,
+   "dur_ticks": 6,
+   "midi": 60,
+   "lyric": "ذَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 554,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 556,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 560,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "رُو",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 562,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 564,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 568,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 572,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "رَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 576,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 578,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "غَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 582,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 584,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 586,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 588,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "ذَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 590,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "مَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 594,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 596,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 616,
+   "dur_ticks": 8,
+   "midi": 60,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 624,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 626,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "قَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 628,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "هَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 630,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "مَمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 634,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 636,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 638,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "غَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 640,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 642,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 644,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 646,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "ةٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 648,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 650,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 652,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 654,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 656,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "لَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 658,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 662,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 664,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "ةٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 666,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 672,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "سَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 674,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "دَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 678,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 680,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "ءَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 682,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "حَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 684,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 686,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 688,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 690,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "ةٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 692,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 696,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 698,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "لَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 702,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 704,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 706,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "الْأَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 708,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 712,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 714,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 744,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "يَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 746,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "عُو",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 750,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 754,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "عَنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 756,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 758,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 760,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "وَال",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 764,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "رِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 768,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "مَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 770,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "حُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 774,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 778,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "أَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 780,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "نَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 784,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "هَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 786,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 804,
+   "dur_ticks": 2,
+   "midi": 45,
+   "lyric": "أَشْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 806,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "طَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 810,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "نُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 814,
+   "dur_ticks": 6,
+   "midi": 53,
+   "lyric": "بِئْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 820,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "رٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 822,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 826,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 828,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "بَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 832,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 836,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "الْأَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 838,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "هَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 842,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 864,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "كَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 866,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "فَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 870,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "التَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 872,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "قَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 874,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "دُّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 878,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 880,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "وَال",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 884,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "رِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 888,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "مَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 890,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "حُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 894,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 896,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "أَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 898,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "نَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 900,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "هَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 928,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "بَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 930,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "قٌ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 934,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 938,
+   "dur_ticks": 6,
+   "midi": 63,
+   "lyric": "لَأْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 944,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 946,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "أَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 950,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 952,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 956,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "السَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 960,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "حَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 962,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 964,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 966,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "الْأَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 968,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 970,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1000,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "كَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1004,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "فَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1008,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "التَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1010,
+   "dur_ticks": 6,
+   "midi": 63,
+   "lyric": "قَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1016,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "دُّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1020,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1024,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "وَال",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1028,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "سُّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1032,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "يُو",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1036,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1040,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "فُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1044,
+   "dur_ticks": 8,
+   "midi": 58,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1052,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "أَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1056,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "نَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1060,
+   "dur_ticks": 8,
+   "midi": 57,
+   "lyric": "هَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1088,
+   "dur_ticks": 6,
+   "midi": 57,
+   "lyric": "غَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1094,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "غَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1098,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1100,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "ءُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1104,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "جَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1106,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "رَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1108,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "دٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1112,
+   "dur_ticks": 8,
+   "midi": 51,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1120,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1122,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "ثِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1126,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1128,
+   "dur_ticks": 8,
+   "midi": 53,
+   "lyric": "بٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1136,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "أَهْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1140,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "يَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1144,
+   "dur_ticks": 8,
+   "midi": 58,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1152,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "فَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1154,
+   "dur_ticks": 6,
+   "midi": 55,
+   "lyric": "إِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1160,
+   "dur_ticks": 2,
+   "midi": 53,
+   "lyric": "ذَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1162,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1166,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "اشْتَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1168,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "كَى",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1170,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1174,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "وَقْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1178,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "عَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1182,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "الْقَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1184,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1188,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1190,
+   "dur_ticks": 2,
+   "midi": 48,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1192,
+   "dur_ticks": 6,
+   "midi": 50,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1198,
+   "dur_ticks": 2,
+   "midi": 48,
+   "lyric": "بَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1200,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1204,
+   "dur_ticks": 2,
+   "midi": 46,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1206,
+   "dur_ticks": 2,
+   "midi": 46,
+   "lyric": "هِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1208,
+   "dur_ticks": 8,
+   "midi": 45,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1220,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "أَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1222,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "نَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1226,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1230,
+   "dur_ticks": 6,
+   "midi": 65,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1236,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "هُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1238,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1242,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "مِنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1246,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "سَ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1250,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1254,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "عَضْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1258,
+   "dur_ticks": 8,
+   "midi": 69,
+   "lyric": "بٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1266,
+   "dur_ticks": 4,
+   "midi": 67,
+   "lyric": "مِخْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1270,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "ذَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1274,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1278,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1384,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "مَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1388,
+   "dur_ticks": 8,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1396,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "زِلْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1400,
+   "dur_ticks": 8,
+   "midi": 55,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1408,
+   "dur_ticks": 8,
+   "midi": 57,
+   "lyric": "أَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1416,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "مِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1420,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1424,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "هِمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1428,
+   "dur_ticks": 8,
+   "midi": 53,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1436,
+   "dur_ticks": 8,
+   "midi": 55,
+   "lyric": "غُ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1444,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "رَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1448,
+   "dur_ticks": 8,
+   "midi": 58,
+   "lyric": "ةِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1456,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1458,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "وَجْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1460,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "هِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1464,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "هِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1468,
+   "dur_ticks": 24,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1504,
+   "dur_ticks": 8,
+   "midi": 69,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1512,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1516,
+   "dur_ticks": 2,
+   "midi": 67,
+   "lyric": "بَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1518,
+   "dur_ticks": 4,
+   "midi": 67,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1522,
+   "dur_ticks": 8,
+   "midi": 70,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1530,
+   "dur_ticks": 8,
+   "midi": 69,
+   "lyric": "هِ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1538,
+   "dur_ticks": 4,
+   "midi": 67,
+   "lyric": "حَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1542,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "تَّى",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1546,
+   "dur_ticks": 8,
+   "midi": 65,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1554,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "سَرْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1558,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "بَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1562,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1566,
+   "dur_ticks": 8,
+   "midi": 65,
+   "lyric": "بِال",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1574,
+   "dur_ticks": 4,
+   "midi": 67,
+   "lyric": "دَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1578,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1582,
+   "dur_ticks": 8,
+   "midi": 70,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1600,
+   "dur_ticks": 8,
+   "midi": 67,
+   "lyric": "فَازْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1608,
+   "dur_ticks": 8,
+   "midi": 67,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1616,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "رَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1620,
+   "dur_ticks": 8,
+   "midi": 69,
+   "lyric": "مِنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1628,
+   "dur_ticks": 8,
+   "midi": 67,
+   "lyric": "وَقْ",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1636,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "عِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1640,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "الْقَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1644,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1648,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1656,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1660,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1664,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1668,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "بَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1672,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1676,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1684,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "نِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1688,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "هِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1692,
+   "dur_ticks": 8,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 1732,
+   "dur_ticks": 8,
+   "midi": 65,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1740,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "شَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1748,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "كَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1752,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "إِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1756,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1760,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "يَّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1764,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "بِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1768,
+   "dur_ticks": 8,
+   "midi": 62,
+   "lyric": "عَبْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1776,
+   "dur_ticks": 8,
+   "midi": 62,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1784,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "ةٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1792,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1796,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "تَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1804,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "حَمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1808,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "حُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1812,
+   "dur_ticks": 4,
+   "midi": 58,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1832,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "لَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1836,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "كَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1840,
+   "dur_ticks": 2,
+   "midi": 69,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1842,
+   "dur_ticks": 2,
+   "midi": 69,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1844,
+   "dur_ticks": 2,
+   "midi": 67,
+   "lyric": "يَدْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1846,
+   "dur_ticks": 2,
+   "midi": 67,
+   "lyric": "رِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1848,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1850,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "مَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1852,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1854,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "الْمُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1856,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "حَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1860,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1862,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1864,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "رَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1866,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "ةُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1868,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "اشْتَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1870,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "كَى",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1872,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1874,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1888,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1890,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "لَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1892,
+   "dur_ticks": 4,
+   "midi": 63,
+   "lyric": "كَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1896,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1898,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "نَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1900,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "لَوْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1902,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "عَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1904,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "لِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1906,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1908,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "الْكَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1910,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "لَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1912,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1916,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1918,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "مُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1920,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "كَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1924,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1926,
+   "dur_ticks": 6,
+   "midi": 57,
+   "lyric": "مِي...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1956,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "آ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1960,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "سَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1964,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1966,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "هُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1970,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1972,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1974,
+   "dur_ticks": 4,
+   "midi": 65,
+   "lyric": "كُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1978,
+   "dur_ticks": 2,
+   "midi": 65,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1980,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "أَمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1984,
+   "dur_ticks": 2,
+   "midi": 69,
+   "lyric": "رٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1986,
+   "dur_ticks": 2,
+   "midi": 69,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1988,
+   "dur_ticks": 4,
+   "midi": 69,
+   "lyric": "بَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1992,
+   "dur_ticks": 2,
+   "midi": 63,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 1994,
+   "dur_ticks": 6,
+   "midi": 63,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2024,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "هَلْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2028,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "بَعْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2030,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "دَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2034,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "أُسْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2036,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2038,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "ةِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2042,
+   "dur_ticks": 8,
+   "midi": 63,
+   "lyric": "صَا",
+   "crosses_bar": true
+  },
+  {
+   "start_tick": 2050,
+   "dur_ticks": 4,
+   "midi": 62,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2054,
+   "dur_ticks": 2,
+   "midi": 60,
+   "lyric": "حِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2056,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "بٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2060,
+   "dur_ticks": 2,
+   "midi": 58,
+   "lyric": "مِنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2062,
+   "dur_ticks": 2,
+   "midi": 62,
+   "lyric": "مَذْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2064,
+   "dur_ticks": 4,
+   "midi": 60,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2068,
+   "dur_ticks": 8,
+   "midi": 58,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2076,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2088,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "آ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2092,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "سَيْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2096,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "تُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2098,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "هُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2102,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "فِي",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2104,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2106,
+   "dur_ticks": 2,
+   "midi": 57,
+   "lyric": "كُ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2108,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "لِّ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2112,
+   "dur_ticks": 4,
+   "midi": 57,
+   "lyric": "أَمْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2116,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "رٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2120,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2122,
+   "dur_ticks": 6,
+   "midi": 51,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2128,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "بَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2130,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "نَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2132,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2144,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "هَلْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2148,
+   "dur_ticks": 4,
+   "midi": 55,
+   "lyric": "بَعْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2152,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "دَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2154,
+   "dur_ticks": 6,
+   "midi": 57,
+   "lyric": "أُسْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2160,
+   "dur_ticks": 2,
+   "midi": 55,
+   "lyric": "وَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2162,
+   "dur_ticks": 2,
+   "midi": 51,
+   "lyric": "ةِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2164,
+   "dur_ticks": 4,
+   "midi": 53,
+   "lyric": "صَا",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2168,
+   "dur_ticks": 8,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2176,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "حِ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2178,
+   "dur_ticks": 2,
+   "midi": 50,
+   "lyric": "بٍ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2180,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "مِنْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2184,
+   "dur_ticks": 4,
+   "midi": 48,
+   "lyric": "مَذْ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2188,
+   "dur_ticks": 4,
+   "midi": 50,
+   "lyric": "مَ",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2192,
+   "dur_ticks": 4,
+   "midi": 51,
+   "lyric": "مِ...",
+   "crosses_bar": false
+  },
+  {
+   "start_tick": 2196,
+   "dur_ticks": 32,
+   "midi": 50,
+   "lyric": "_",
+   "crosses_bar": true
+  }
+ ],
+ "warnings": [],
+ "hashes": {
+  "source_sha256": "7ab39337d00f9a3ff2091d3651d5762270282803f963125ffc0394681e04d700",
+  "native_sha256": "69ba77145012e27b1c9290c9e62ba994167441402600d83adfd2917308e0c45c"
+ }
+}
