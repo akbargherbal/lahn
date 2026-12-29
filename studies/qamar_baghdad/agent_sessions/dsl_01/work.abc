@@ -1,0 +1,167 @@
+X:1
+T:أستودع الله في بغداد
+M:4/4
+L:1/32
+Q:1/4=84
+K:Dm
+% section: intro
+% provenance: instrument 0: intro before_line 1; card ip:ref_004:001 (tier A, start 62, scale_map Dm→Dm) — bank
+V: Vocal
+Z|Z|Z|
+V: Ins
+z8D4E4F4A4d4e4|f8D2E2F2A2D2E2F2A2d2a2f2d2|e8e4f4g4e4c4e4|
+% provenance: line 1: phrase ref_001:e01 seg 0/1 (start 57, scale_map Fm→Dm) — full_bank; adaptation: lyrics 14s/20n; melisma 6; entry_rest 0 (explicit); scale_map Fm→Dm mapped 20 snapped 0; register first 57 last 60; explicit_edits none
+V: Vocal
+A,4F8F4F8E4D4|D4F4G2F2E4D4D8E2D2|C8E4D4C4C2z10|
+w: أَسْ تَوْ دِ عُ اللَّ _ _ هَ فِي _ بَغْ _ دَا دَ _ لِي قَ مَ رًا _
+V: Ins
+Z|Z|Z|
+% provenance: line 2: phrase ref_001:e01 seg 1/1 (start 57, scale_map Fm→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 4 (explicit); scale_map Fm→Dm mapped 17 snapped 0; register first 57 last 57; explicit_edits none
+V: Vocal
+z8A,4D8D4D8|D4C4C4B,8B,4C8|D4D4B,4C8B,4B,4A,4-|A,4z28|
+w: بِالْ كَرْ خِ مِنْ فَ لَ كِ الْأَزْ _ رَا _ رِ مَطْ _ لَ عُ هُ...
+V: Ins
+Z|Z|Z|Z|
+% section: verse
+% provenance: line 3: phrase ref_003:e29 seg 0/1 (start 67, scale_map Cm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Cm→Dm mapped 16 snapped 0; register first 67 last 69; explicit_edits none
+V: Vocal
+G4G4G2c6c4e4d2d2c4|d2c2B2B2A2A2A8z12|
+w: أَسْ تَوْ دِ عُ اللَّ هَ فِي بَغْ دَا _ دَ لِي _ قَ مَ رًا
+V: Ins
+Z|Z|
+% provenance: line 4: phrase ref_003:e29 seg 1/1 (start 74, scale_map Cm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 4 (explicit); scale_map Cm→Dm mapped 15 snapped 0; register first 74 last 79; explicit_edits none
+V: Vocal
+z8d4d4e2f4f4e2d4|d2d4e4f4g2a2a2g6z6|
+w: بِالْ كَرْ خِ مِنْ فَ لَ كِ الْأَزْ رَا رِ _ مَطْ لَ عُ هُ...
+V: Ins
+Z|Z|
+% provenance: line 5: phrase ref_002:e04 seg 0/3 (start 69, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map D#m→Dm mapped 19 snapped 0; register first 69 last 72; explicit_edits none
+V: Vocal
+A2d4d6e2f2e2d2d2d4e2f4|f2e2e4c2d2c2c2c2z14|
+w: وَ دَّعْ _ تُ هُ وَ بِ وُ دِّي _ _ لَوْ يُ وَ دِّ _ عُ نِي _
+V: Ins
+Z|Z|
+% provenance: line 6: phrase ref_002:e04 seg 1/3 (start 72, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/20n; melisma 6; entry_rest 4 (explicit); scale_map D#m→Dm mapped 20 snapped 0; register first 72 last 69; explicit_edits none
+V: Vocal
+z8c2e4e2d2c2c2d2c2e4d2|c4c2c4B8d2c2B2B2B2A4|
+w: صَفْ _ وَ الْحَ يَا _ ةِ وَ أَ نِّي _ _ لَا أُ وَ دِّ _ عُ هُ... _
+V: Ins
+Z|Z|
+% provenance: line 7: phrase ref_002:e04 seg 2/3 (start 69, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map D#m→Dm mapped 15 snapped 0; register first 69 last 72; explicit_edits none
+V: Vocal
+A2d4d2d2e4d4d4e2f4f2e2|e4e4e2c4z18|
+w: (وَ كَمْ) تَ شَ فَّ عَ بِي أَنْ لَا أُ فَا _ رِ قَ هُ
+V: Ins
+Z|Z|
+% provenance: line 8: phrase ref_002:e04 seg 3/3 (start 72, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 4 (explicit); scale_map D#m→Dm mapped 17 snapped 0; register first 72 last 69; explicit_edits none
+V: Vocal
+z8c2e4e2d2e4d2c2c2c4|c2d6c2B4d4B2A2A2z8|
+w: وَ لِل ضَّ رُو _ رَا تِ حَا _ لٌ لَا تُ شَ فِّ _ عُ هُ...
+V: Ins
+Z|Z|
+% provenance: line 9: phrase ref_008:e32 seg 0/1 (start 74, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map D#m→Dm mapped 14 snapped 0; register first 74 last 72; explicit_edits none
+V: Vocal
+d16d4f8f4-|f4f8e4f8f8|e4d4c4c4e8c4z4|
+w: وَ كَمْ تَ شَ بَّ ثَ بِي يَوْ مَ الرَّ حِي لِ ضُ حًى
+V: Ins
+Z|Z|Z|
+% provenance: line 10: phrase ref_008:e32 seg 1/1 (start 76, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map D#m→Dm mapped 16 snapped 0; register first 76 last 69; explicit_edits none
+V: Vocal
+z8e4f8d8d4-|d4c4d8d4c4c4c4|B4d4c4c4B4A2z10|
+w: وَ أَدْ مُ عِي _ مُسْ تَ هِ لَّا تٌ وَ أَدْ _ مُ عُ هُ...
+V: Ins
+Z|Z|Z|
+% section: chorus
+% provenance: line 11: phrase ref_005:e65 seg 0/1 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→Dm mapped 15 snapped 0; register first 76 last 77; explicit_edits none
+V: Vocal
+e2f2g2g2g2g6f2b4g4f2e2e2-|e2d2f4f2z22|
+w: أَسْ تَوْ دِ عُ اللَّ هَ فِي بَغْ دَا _ دَ لِي قَ مَ رًا
+V: Ins
+Z|Z|
+% provenance: line 12: phrase ref_005:e65 seg 1/1 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 76 last 72; explicit_edits none
+V: Vocal
+z8e2f2e2f2e2d2d4f2e2d2d2-|d2f4d2c2c4c4z14|
+w: بِالْ كَرْ خِ مِنْ فَ لَ كِ الْأَزْ _ رَا رِ مَطْ لَ عُ هُ... _
+V: Ins
+Z|Z|
+% section: verse
+% provenance: line 13: phrase ref_011:e10 seg 0/3 (start 69, scale_map D#m→Dm) — full_bank; adaptation: lyrics 16s/17n; melisma 1; entry_rest 0 (explicit); scale_map D#m→Dm mapped 17 snapped 0; register first 69 last 74; explicit_edits none
+V: Vocal
+A4d8d8d8e4|f4d4d4e4f4f4e4d4|d4e4d4d4z16|
+w: (لَا أَكْ ذِ بُ اللَّ هَ) ثَوْ بُ الصَّبْ _ رِ مُنْ خَ رِ قٌ عَ نِّي
+V: Ins
+Z|Z|Z|
+% provenance: line 14: phrase ref_011:e10 seg 1/3 (start 74, scale_map D#m→Dm) — full_bank; adaptation: lyrics 12s/18n; melisma 6; entry_rest 4 (explicit); scale_map D#m→Dm mapped 18 snapped 0; register first 74 last 69; explicit_edits none
+V: Vocal
+z8d4c8c4d8|d4c4d12c4c4B4|B4B4d8c4B4A4A4|A8z24|
+w: بِ فُرْ _ قَ تِ هِ لَـٰ _ _ كِنْ _ أُ رَ قِّ _ _ عُ هُ...
+V: Ins
+Z|Z|Z|Z|
+% provenance: line 15: phrase ref_011:e10 seg 2/3 (start 69, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map D#m→Dm mapped 14 snapped 0; register first 69 last 76; explicit_edits none
+V: Vocal
+A4f8f8f8e4|f8f4e4f4f4e4d4|f8e12z12|
+w: إِ نِّي أُ وَ سِّ عُ عُذْ رِي فِي جِ نَا يَ تِ هِ
+V: Ins
+Z|Z|Z|
+% provenance: line 16: phrase ref_011:e10 seg 3/3 (start 76, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map D#m→Dm mapped 16 snapped 0; register first 76 last 69; explicit_edits none
+V: Vocal
+z8e4e4d4d8d4-|d8c4d8d4e4d4|c4B4d4c4B4A8z4|
+w: بِالْ بَيْ نِ عَنْ هُ وَ جُرْ مِي _ لَا يُ وَ سِّ _ عُ هُ...
+V: Ins
+Z|Z|Z|
+% provenance: line 17: phrase ref_009:e68 seg 0/1 (start 69, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map D#m→Dm mapped 18 snapped 0; register first 69 last 72; explicit_edits none
+V: Vocal
+A4d8f4e4d4d4a4|f4f4e4e8d4f4e4|e8e2d2c4z16|
+w: (أُعْ طِي _ تُ مُلْ كًا) _ فَ لَمْ أُحْ _ سِنْ سِ يَا _ سَ تَ هُ
+V: Ins
+Z|Z|Z|
+% provenance: line 18: phrase ref_009:e68 seg 1/1 (start 76, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 4 (explicit); scale_map D#m→Dm mapped 17 snapped 0; register first 76 last 81; explicit_edits none
+V: Vocal
+z8e4f4e4d4c4d4|c4d4e4c4B4B4g8|b4b4a4a20-|a28z4|
+w: وَ كُ لُّ _ مَنْ لَا يَ سُو _ سُ الْمُلْ كَ يُخْ _ لَ عُ هُ...
+V: Ins
+Z|Z|Z|Z|
+% provenance: line 19: phrase ref_004:e02 seg 0/1 (start 69, scale_map Dm→Dm) — full_bank; adaptation: lyrics 12s/14n; melisma 2; entry_rest 0 (explicit); scale_map Dm→Dm mapped 14 snapped 0; register first 69 last 64; explicit_edits none
+V: Vocal
+A2A4G2F2E4D4F4F2E2D6-|D2F2F2E2E4z20|
+w: وَ مَنْ غَ دَا _ لَا بِ سًا ثَوْ بَ النَّ عِي مِ _
+V: Ins
+Z|Z|
+% provenance: line 20: phrase ref_004:e02 seg 1/1 (start 64, scale_map Dm→Dm) — full_bank; adaptation: lyrics 16s/17n; melisma 1; entry_rest 4 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 64 last 69; explicit_edits none
+V: Vocal
+z8E2E2F2G4G4G2F2G2F2F2-|F2G2F2F2G2B4A2A4z12|
+w: بِ لَا شُكْ رٍ عَ لَيْ هِ فَ إِ نَّ اللَّ هَ يَنْ زِ عُ هُ... _
+V: Ins
+Z|Z|
+% section: chorus
+% provenance: line 21: phrase ref_005:e65 seg 0/1 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→Dm mapped 15 snapped 0; register first 76 last 77; explicit_edits none
+V: Vocal
+e2f2g2g2g2g6f2b4g4f2e2e2-|e2d2f4f2z22|
+w: أَسْ تَوْ دِ عُ اللَّ هَ فِي بَغْ دَا _ دَ لِي قَ مَ رًا
+V: Ins
+Z|Z|
+% provenance: line 22: phrase ref_005:e65 seg 1/1 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 76 last 72; explicit_edits none
+V: Vocal
+z8e2f2e2f2e2d2d4f2e2d2d2-|d2f4d2c2c4c4z14|
+w: بِالْ كَرْ خِ مِنْ فَ لَ كِ الْأَزْ _ رَا رِ مَطْ لَ عُ هُ... _
+V: Ins
+Z|Z|
+% section: outro
+% provenance: line 23: phrase ref_004:e02 seg 0/1 (start 57, scale_map Dm→Dm) — full_bank; adaptation: lyrics 12s/14n; melisma 2; entry_rest 0 (explicit); scale_map Dm→Dm mapped 14 snapped 0; register first 57 last 52; explicit_edits none
+V: Vocal
+A,2A,4G,2F,2E,4D,4F,4F,2E,2D,6-|D,2F,2F,2E,2E,4z20|
+w: وَ مَنْ غَ دَا _ لَا بِ سًا ثَوْ بَ النَّ عِي مِ _
+V: Ins
+Z|Z|
+% provenance: line 24: phrase ref_004:e02 seg 1/1 (start 52, scale_map Dm→Dm) — full_bank; adaptation: lyrics 16s/17n; melisma 1; entry_rest 4 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 52 last 57; explicit_edits none
+V: Vocal
+z8E,2E,2F,2G,4G,4G,2F,2G,2F,2F,2-|F,2G,2F,2F,2G,2B,4A,2A,4z12|
+w: بِ لَا شُكْ رٍ عَ لَيْ هِ فَ إِ نَّ اللَّ هَ يَنْ زِ عُ هُ... _
+V: Ins
+Z|Z|
+% section: outro
+% provenance: instrument 1: outro after_line 24; card ip:ref_004:010 (tier A, start 65, scale_map Dm→Dm) — bank
+V: Vocal
+Z|Z|Z|
+V: Ins
+F6E6D6F,2A,2F,2B,2A,2A,2F,2|C4B,4z2B,2C2A,2B,2C2D2B,2C2A,2B,2G,2|E6D6C12C2B,2C4|

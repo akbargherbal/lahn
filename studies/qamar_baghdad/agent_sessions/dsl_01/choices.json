@@ -1,0 +1,441 @@
+{
+  "title": "أستودع الله في بغداد",
+  "meter": "4/4",
+  "key": "Dm",
+  "scale_map": "diatonic",
+  "bpm": 84,
+  "design_order": [
+    21,
+    3,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24
+  ],
+  "plan": {
+    "mood": "yearning, deep sorrow, lamenting",
+    "climax_line": 21,
+    "calm_line": 3,
+    "motif_card": "ref_005:e65",
+    "motif_return_lines": [
+      11,
+      12,
+      21,
+      22
+    ],
+    "join_breaths": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      22,
+      24
+    ]
+  },
+  "instrument": [
+    {
+      "role": "intro",
+      "before_line": 1,
+      "card": "ip:ref_004:001",
+      "start_midi": 62
+    },
+    {
+      "role": "outro",
+      "after_line": 24,
+      "card": "ip:ref_004:010",
+      "start_midi": 65
+    }
+  ],
+  "lines": [
+    {
+      "line": 1,
+      "phrase": {
+        "card": "ref_001:e01",
+        "segment": 0,
+        "start_midi": 57
+      },
+      "melisma": {
+        "positions": [
+          6,
+          7,
+          10,
+          12,
+          15,
+          20
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 2,
+      "phrase": {
+        "card": "ref_001:e01",
+        "segment": 1,
+        "start_midi": 57
+      },
+      "melisma": {
+        "positions": [
+          9,
+          11,
+          14
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 3,
+      "phrase": {
+        "card": "ref_003:e29",
+        "segment": 0,
+        "start_midi": 67
+      },
+      "melisma": {
+        "positions": [
+          10,
+          13
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 4,
+      "phrase": {
+        "card": "ref_003:e29",
+        "segment": 1,
+        "start_midi": 74
+      },
+      "melisma": {
+        "positions": [
+          11
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 5,
+      "phrase": {
+        "card": "ref_002:e04",
+        "segment": 0,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": [
+          3,
+          10,
+          11,
+          16,
+          19
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 6,
+      "phrase": {
+        "card": "ref_002:e04",
+        "segment": 1,
+        "start_midi": 72
+      },
+      "melisma": {
+        "positions": [
+          2,
+          6,
+          11,
+          12,
+          17,
+          20
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 7,
+      "phrase": {
+        "card": "ref_002:e04",
+        "segment": 2,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": [
+          12
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 8,
+      "phrase": {
+        "card": "ref_002:e04",
+        "segment": 3,
+        "start_midi": 72
+      },
+      "melisma": {
+        "positions": [
+          5,
+          9,
+          15
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 9,
+      "phrase": {
+        "card": "ref_008:e32",
+        "segment": 0,
+        "start_midi": 74
+      },
+      "melisma": {
+        "positions": []
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 10,
+      "phrase": {
+        "card": "ref_008:e32",
+        "segment": 1,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          5,
+          13
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 11,
+      "phrase": {
+        "card": "ref_005:e65",
+        "segment": 0,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          10
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 12,
+      "phrase": {
+        "card": "ref_005:e65",
+        "segment": 1,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          9,
+          16
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 13,
+      "phrase": {
+        "card": "ref_011:e10",
+        "segment": 0,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": [
+          10
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 14,
+      "phrase": {
+        "card": "ref_011:e10",
+        "segment": 1,
+        "start_midi": 74
+      },
+      "melisma": {
+        "positions": [
+          3,
+          8,
+          9,
+          11,
+          15,
+          16
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 15,
+      "phrase": {
+        "card": "ref_011:e10",
+        "segment": 2,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": []
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 16,
+      "phrase": {
+        "card": "ref_011:e10",
+        "segment": 3,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          9,
+          14
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 17,
+      "phrase": {
+        "card": "ref_009:e68",
+        "segment": 0,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": [
+          3,
+          7,
+          11,
+          15
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 18,
+      "phrase": {
+        "card": "ref_009:e68",
+        "segment": 1,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          4,
+          9,
+          14
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 19,
+      "phrase": {
+        "card": "ref_004:e02",
+        "segment": 0,
+        "start_midi": 69
+      },
+      "melisma": {
+        "positions": [
+          5,
+          14
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 20,
+      "phrase": {
+        "card": "ref_004:e02",
+        "segment": 1,
+        "start_midi": 64
+      },
+      "melisma": {
+        "positions": [
+          17
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 21,
+      "phrase": {
+        "card": "ref_005:e65",
+        "segment": 0,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          10
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 22,
+      "phrase": {
+        "card": "ref_005:e65",
+        "segment": 1,
+        "start_midi": 76
+      },
+      "melisma": {
+        "positions": [
+          9,
+          16
+        ]
+      },
+      "entry_rest_16": 4
+    },
+    {
+      "line": 23,
+      "phrase": {
+        "card": "ref_004:e02",
+        "segment": 0,
+        "start_midi": 57
+      },
+      "melisma": {
+        "positions": [
+          5,
+          14
+        ]
+      },
+      "entry_rest_16": 0
+    },
+    {
+      "line": 24,
+      "phrase": {
+        "card": "ref_004:e02",
+        "segment": 1,
+        "start_midi": 52
+      },
+      "melisma": {
+        "positions": [
+          17
+        ]
+      },
+      "entry_rest_16": 4
+    }
+  ]
+}

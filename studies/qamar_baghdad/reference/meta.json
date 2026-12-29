@@ -1,0 +1,22 @@
+{
+  "tool": "arabmaqamrock-transcribe/1",
+  "created_utc": "2026-12-29T13:54:38Z",
+  "status": "ok",
+  "source_wav": "/content/baghdad_moon/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618.wav",
+  "source_wav_sha256": "dbc00722534d5ee763ae54a048cd704eaa4c927e37834cd54542eaf379e0de42",
+  "source_wav_bytes": 41448748,
+  "duration_s": 215.879,
+  "model": "m-a-p/SheetSage2",
+  "model_revision": "b83c3d79a6d98bcffaf8f9ed112c90aa887887bc",
+  "melody_only": false,
+  "device": "cuda",
+  "dtype": "fp32",
+  "threads": 2,
+  "python": "3.11.18",
+  "torch": "2.8.0+cu126",
+  "transformers": "4.45.2",
+  "seconds": 38.2,
+  "abc": "score.abc",
+  "abc_sha256": "9fc040dc159468ebd8124391ec16995a5be4bef3d91e4085077be0251d2d2692",
+  "abc_bytes": 3297
+}

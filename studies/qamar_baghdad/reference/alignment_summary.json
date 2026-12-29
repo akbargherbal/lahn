@@ -1,0 +1,61 @@
+{
+  "run": "baghdad_moon_songs",
+  "generated_at": "2026-12-29T14:06:51Z",
+  "model": "akbargherbal/wav2vec2-large-xlsr-53-arabic",
+  "revision": "4ca1c9c6ac85d839eebc530ec85b6a89f697e4e8",
+  "device": "cuda",
+  "songs": [
+    {
+      "song": "baghdad_moon",
+      "ok": true,
+      "n_words_in": 125,
+      "n_words_aligned": 125,
+      "duration_s": 215.88,
+      "align_s": 7.9,
+      "lead_silence_s": 1.5,
+      "intro_violation": false,
+      "line_mapping": "line",
+      "warnings": [
+        "14 gaps > 2.0s (max 17.082s) -- skipped stretches"
+      ],
+      "dropped_leading": null,
+      "repeats": {
+        "suspected_extra_rendition": 0,
+        "suspected_lines": [],
+        "median_word_s": 0.78,
+        "thresholds": {
+          "active_db": 10.0,
+          "singing_percentile": 90.0,
+          "min_active_frac": 0.55,
+          "stretch_factor": 3.0,
+          "min_active_line_s": 6.0,
+          "ratio": 4.5,
+          "line_active_ratio": 5.0,
+          "line_content_ratio": 8.0,
+          "one_word_line_ratio": 7.0
+        }
+      },
+      "coverage": 0.981,
+      "monotone": true,
+      "on_off_ratio": 2.49,
+      "suspected_extra_rendition": 0,
+      "files": {
+        "words_json": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.words.json",
+        "vtt": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.vtt",
+        "srt": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.srt",
+        "player": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.player.html",
+        "subtitle_granularity": "line",
+        "cues": 24
+      }
+    }
+  ],
+  "totals": {
+    "songs": 1,
+    "ok": 1,
+    "failed": 0,
+    "words": 125,
+    "intro_violations": 0,
+    "warned_songs": 1,
+    "repeat_suspects": 0
+  }
+}
