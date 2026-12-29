@@ -930,6 +930,43 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertTrue(summ['phrase_cards']['panels'][1]['reuse_options'])
         self.assertIn('reuse_reason', summ['phrase_cards']['panels'][1])
 
+    def test_repeat_span_inside_larger_section_gets_exact_panels_and_reuse(self):
+        l1 = 'يَا أَيُّهَا الْمُغْتَابُنَا'
+        l2 = 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا'
+        l3 = 'لَيْسَ الْجَمَالُ بِمِئْزَرٍ'
+        l4 = 'وَإِذَا أَتَاكَ مِنَ الْجَمِيلِ مَذَمَّةٌ'
+        doc = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+            'min_midi': 40, 'max_midi': 96, 'used': [],
+            'lines': [
+                {'line': 1, 'section': 'verse', 'role': 'verse', 'lyrics': l1},
+                {'line': 2, 'section': 'verse', 'role': 'verse', 'lyrics': l2},
+                {'line': 3, 'section': 'verse', 'role': 'verse', 'lyrics': l3},
+                {'line': 4, 'section': 'verse', 'role': 'verse', 'lyrics': l4},
+                {'line': 5, 'section': 'verse', 'role': 'verse', 'lyrics': l1},
+                {'line': 6, 'section': 'verse', 'role': 'verse', 'lyrics': l2},
+            ],
+        }
+        rep = W.run_worksheet(doc, self.bank)
+        panels = rep['phrase_cards']['panels']
+        self.assertEqual([p['lines'] for p in panels], [[1, 2], [3, 4], [5, 6]])
+        later = panels[2]
+        self.assertTrue(later['reuse_options'])
+        self.assertEqual(later['reuse_of_panels'], [1])
+        for opt in later['reuse_options']:
+            self.assertEqual(len(opt.get('segments') or []), 2)
+            self.assertEqual(opt.get('reuse_from_lines'), [1, 2])
+            self.assertEqual(opt.get('reuse_target_lines'), [5, 6])
+            self.assertEqual(opt.get('panel_lines'), [5, 6])
+        self.assertFalse(panels[0]['reuse_options'])
+        # The repeated span did not drag lines 3-4 into a mixed panel.
+        self.assertEqual([p['lines'] for p in panels if p['panel'] == 2], [[3, 4]])
+        # Non-repeat grouping still uses the existing section-aware rule.
+        plain = W._panel_groups([
+            {'line': i + 1, 'section': 'verse', 'lyrics': f'سطر {i + 1}'}
+            for i in range(5)])
+        self.assertEqual([[x['line'] for x in g] for g in plain], [[1, 2, 3], [4, 5]])
+
     def test_reading_no_repeat_has_no_false_opportunity_or_cues(self):
         rep = W.run_worksheet(base_doc(), self.bank)
         reading = rep['reading']

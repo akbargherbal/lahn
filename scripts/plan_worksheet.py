@@ -743,8 +743,8 @@ def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
         panel.setdefault('reuse_of_panels', [])
         panel.setdefault('reuse_reason', None)
         cur_lines = [int(x) for x in panel.get('lines') or []]
-        cur_norms = {norms.get(ln) for ln in cur_lines}
-        if not (set(cur_lines) & repeat_lines) or not cur_norms:
+        cur_norms = [norms.get(ln) for ln in cur_lines]
+        if len(cur_lines) < 2 or not (set(cur_lines) & repeat_lines) or not all(cur_norms):
             continue
         reuse = []
         seen_ids = set()
@@ -752,16 +752,17 @@ def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
         for si in range(ci):
             src = panels_out[si]
             src_lines = [int(x) for x in src.get('lines') or []]
-            src_norms = {norms.get(ln) for ln in src_lines}
-            if not (cur_norms & src_norms):
+            src_norms = [norms.get(ln) for ln in src_lines]
+            # Match the actual ordered repeated lyric span, not just panel size.
+            if src_norms != cur_norms:
                 continue
-            # The earlier panel must provide complete cards for the same panel size.
+            # The earlier whole card must cover the repeated span in order.
             for opt in src.get('options') or []:
                 oid = str(opt.get('id'))
                 if oid in seen_ids:
                     continue
                 segs = opt.get('segments') or []
-                if len(segs) != len(cur_lines):
+                if len(segs) != len(cur_norms):
                     continue
                 if any(int(sg.get('n_notes') or 0) < sylls.get(ln, 0)
                        for sg, ln in zip(segs, cur_lines)):
@@ -1071,31 +1072,98 @@ def _select_panel_shortlist(options: list[dict],
     return chosen_ids
 
 
-def _panel_groups(p_infos: list[dict]) -> list[list[dict]]:
-    """Split input lines into consecutive panels (<= PANEL_MAX_LINES, section-aware)."""
-    groups: list[list[dict]] = []
-    cur: list[dict] = []
-    for p in p_infos:
-        if cur and (p.get('section') != cur[-1].get('section')
-                    or len(cur) >= PANEL_MAX_LINES):
-            groups.append(cur)
-            cur = []
-        cur.append(p)
-    if cur:
-        groups.append(cur)
-    balanced: list[list[dict]] = []
-    for g in groups:
-        n = len(g)
-        i = 0
-        while n - i > PANEL_MAX_LINES:
-            remain = n - i
-            take = 3 if remain == 5 else PANEL_MAX_LINES
-            balanced.append(g[i:i + take])
-            i += take
-        if i < n:
-            balanced.append(g[i:])
-    return balanced
+def _repeat_span_chunks(p_infos: list[dict]) -> dict[int, list[tuple[int, int]]]:
+    """Return repeated-line chunk starts -> [(length, end_index), ...].
 
+    Only contiguous exact-normalized lyric spans of 2..PANEL_MAX_LINES lines
+    inside disjoint occurrences are returned.  Chunks are maximal and their
+    line counts are the exact repeated span lengths.
+    """
+    norms = [_norm_lyrics(p.get('lyrics')) for p in p_infos]
+    n = len(norms)
+    raw: list[tuple[int, int, int]] = []
+    for i in range(n):
+        for j in range(i + 1, n):
+            if norms[i] != norms[j]:
+                continue
+            if i > 0 and j > 0 and norms[i - 1] == norms[j - 1]:
+                continue
+            length = 0
+            while (i + length < n and j + length < n
+                   and norms[i + length] == norms[j + length]
+                   and i + length < j):
+                length += 1
+            if length >= 2:
+                raw.append((i, j, length))
+    raw.sort(key=lambda x: (x[1], x[0], -x[2]))
+    chunks: dict[int, list[tuple[int, int, int]]] = {}
+    for i, j, length in raw:
+        rem = length
+        off = 0
+        while rem > 0:
+            if rem <= PANEL_MAX_LINES:
+                take = rem
+            else:
+                take = 3 if rem == 5 else PANEL_MAX_LINES
+            if take >= 2:
+                a, b = i + off, j + off
+                # Keep occurrences disjoint; skip chunks that overlap a
+                # previously aligned span in either occurrence.
+                ok = True
+                for start, items in chunks.items():
+                    for ln, _other in items:
+                        end = start + ln
+                        if a < end and start < a + take:
+                            ok = False
+                        if b < end and start < b + take:
+                            ok = False
+                if ok:
+                    chunks.setdefault(a, []).append((take, b))
+                    chunks.setdefault(b, []).append((take, a))
+            off += take
+            rem -= take
+    return {k: [(ln, other) for ln, other in v]
+            for k, v in sorted(chunks.items())}
+
+
+def _panel_groups(p_infos: list[dict]) -> list[list[dict]]:
+    """Split input lines into consecutive panels (<= PANEL_MAX_LINES, section-aware).
+
+    Exact repeated lyric spans of 2..4 lines get their own panel(s) of their
+    exact length, so shorter complete cards stay visible and later occurrences
+    can reuse earlier cards.  Non-repeat chunks use the existing section-aware
+    2..4-line rule.  With no repeat span the grouping is unchanged.
+    """
+    if not p_infos:
+        return []
+    chunks = _repeat_span_chunks(p_infos)
+    n = len(p_infos)
+    groups: list[list[dict]] = []
+    pos = 0
+    while pos < n:
+        if pos in chunks:
+            length, _other = chunks[pos][0]
+            length = min(length, n - pos)
+            groups.append(p_infos[pos:pos + length])
+            pos += length
+            continue
+        # Gather the non-repeat gap up to the next repeat span or section change.
+        gap_start = pos
+        pos += 1
+        while pos < n and pos not in chunks:
+            if p_infos[pos].get('section') != p_infos[pos - 1].get('section'):
+                break
+            pos += 1
+        gap = p_infos[gap_start:pos]
+        i = 0
+        while len(gap) - i > PANEL_MAX_LINES:
+            remain = len(gap) - i
+            take = 3 if remain == 5 else PANEL_MAX_LINES
+            groups.append(gap[i:i + take])
+            i += take
+        if i < len(gap):
+            groups.append(gap[i:])
+    return groups
 
 def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
                      tiers, meter=None, scale_source: str = 'input') -> tuple:
