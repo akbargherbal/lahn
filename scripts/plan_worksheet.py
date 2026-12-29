@@ -550,6 +550,18 @@ ANSWER_POLICY = (
     'worksheet never writes instrument or fills any plan value.'
 )
 
+READING_POLICY = (
+    'Sections and roles stay literal exactly as given; reading cues are display-only. '
+    'Exact normalized repeated lyrics are shown as return/reuse opportunities. Reusing an '
+    'earlier whole card in order is one valid way to make a hook or return; choosing a new '
+    'card is equally valid. Nothing is forced, renamed, or invented.'
+)
+REUSE_PANEL_NOTE = (
+    'Earlier panel card offered again for these repeated lines as an explicit reuse option '
+    'alongside new-card options (return/reuse opportunity). Reusing the whole card in order '
+    'is one way to make a return; choosing a new card is equally valid.'
+)
+
 
 def _instrument_answer_index(bank: R.Bank) -> dict:
     cache = getattr(bank, '_ws_answer_index', None)
@@ -663,6 +675,142 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
         'optional': True,
         'pick_rule': ANSWER_PICK_RULE,
     }
+
+
+def _norm_lyrics(text) -> str:
+    return ' '.join(str(text or '').split())
+
+
+def _build_reading(p_infos: list[dict], cues: dict | None = None) -> dict:
+    """Read-only reading cues, literal section/role sequence, exact repeat groups."""
+    cues = cues or {}
+    groups: dict[str, list[dict]] = {}
+    order: list[str] = []
+    for p in p_infos:
+        norm = _norm_lyrics(p.get('lyrics'))
+        if norm not in groups:
+            groups[norm] = []
+            order.append(norm)
+        groups[norm].append(p)
+    repeats = []
+    gi = 0
+    for norm in order:
+        ps = groups[norm]
+        if len(ps) < 2:
+            continue
+        gi += 1
+        lines = [int(x.get('line')) for x in ps]
+        repeats.append({
+            'group': gi,
+            'lyrics': norm,
+            'lines': lines,
+            'first_line': lines[0],
+            'repeat_lines': lines[1:],
+            'opportunity': 'return/reuse opportunity',
+            'normalization': 'whitespace_collapsed_exact',
+            'reuse_policy': READING_POLICY,
+            'reuse_panels': [],
+        })
+    out = {
+        'literal_tags': True,
+        'policy': READING_POLICY,
+        'sections_roles': [
+            {'line': int(p.get('line')), 'section': p.get('section'),
+             'role': p.get('role')}
+            for p in p_infos
+        ],
+        'repeat_groups': repeats,
+    }
+    for cue in ('design_order', 'climax_line', 'calm_line'):
+        if cue in cues and cues.get(cue) is not None:
+            out[cue] = cues.get(cue)
+    return out
+
+
+def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
+                        reading: dict, used_set: set[str] | None = None) -> None:
+    """Offer compatible earlier-panel cards as explicit reuse options on later panels."""
+    norms = {int(p.get('line')): _norm_lyrics(p.get('lyrics')) for p in p_infos}
+    sylls = {int(p.get('line')): int(p.get('syllable_count') or 0) for p in p_infos}
+    repeat_lines = set()
+    for grp in (reading.get('repeat_groups') or []):
+        repeat_lines.update(int(x) for x in (grp.get('lines') or [])[1:])
+    for ci, panel in enumerate(panels_out):
+        panel.setdefault('reuse_options', [])
+        panel.setdefault('reuse_option_ids', [])
+        panel.setdefault('reuse_shortlist_ids', [])
+        panel.setdefault('reuse_more_ids', [])
+        panel.setdefault('reuse_of_panels', [])
+        panel.setdefault('reuse_reason', None)
+        cur_lines = [int(x) for x in panel.get('lines') or []]
+        cur_norms = {norms.get(ln) for ln in cur_lines}
+        if not (set(cur_lines) & repeat_lines) or not cur_norms:
+            continue
+        reuse = []
+        seen_ids = set()
+        source_panels = []
+        for si in range(ci):
+            src = panels_out[si]
+            src_lines = [int(x) for x in src.get('lines') or []]
+            src_norms = {norms.get(ln) for ln in src_lines}
+            if not (cur_norms & src_norms):
+                continue
+            # The earlier panel must provide complete cards for the same panel size.
+            for opt in src.get('options') or []:
+                oid = str(opt.get('id'))
+                if oid in seen_ids:
+                    continue
+                segs = opt.get('segments') or []
+                if len(segs) != len(cur_lines):
+                    continue
+                if any(int(sg.get('n_notes') or 0) < sylls.get(ln, 0)
+                       for sg, ln in zip(segs, cur_lines)):
+                    continue
+                copy_opt = copy.deepcopy(opt)
+                copy_opt['panel_lines'] = list(cur_lines)
+                for sg, ln in zip(copy_opt.get('segments') or [], cur_lines):
+                    sg['target_line'] = int(ln)
+                    sg['required_melisma_extra'] = (
+                        int(sg.get('n_notes') or 0) - sylls.get(ln, 0))
+                copy_opt['already_used'] = copy_opt.get('id') in (used_set or set())
+                if isinstance(copy_opt.get('answer'), dict):
+                    copy_opt['answer']['placement_after_line'] = int(cur_lines[-1])
+                copy_opt['reuse_of_panel'] = src.get('panel')
+                copy_opt['reuse_from_lines'] = list(src_lines)
+                copy_opt['reuse_target_lines'] = list(cur_lines)
+                copy_opt['reuse_kind'] = 'earlier_card_reuse'
+                copy_opt['reuse_reason'] = REUSE_PANEL_NOTE
+                reuse.append(copy_opt)
+                seen_ids.add(oid)
+                if src.get('panel') not in source_panels:
+                    source_panels.append(src.get('panel'))
+        if not reuse:
+            continue
+        panel['reuse_options'] = reuse
+        panel['reuse_option_ids'] = [str(o.get('id')) for o in reuse]
+        panel['reuse_shortlist_ids'] = [
+            str(o.get('id')) for o in reuse if o.get('shortlisted')]
+        panel['reuse_more_ids'] = [
+            str(o.get('id')) for o in reuse
+            if not o.get('shortlisted')]
+        panel['reuse_of_panels'] = source_panels
+        panel['reuse_reason'] = REUSE_PANEL_NOTE
+    for grp in (reading.get('repeat_groups') or []):
+        rlines = set(int(x) for x in (grp.get('repeat_lines') or []))
+        linked = []
+        for panel in panels_out:
+            if not panel.get('reuse_options'):
+                continue
+            if not (set(int(x) for x in panel.get('lines') or []) & rlines):
+                continue
+            linked.append({
+                'panel': panel.get('panel'),
+                'lines': list(panel.get('lines') or []),
+                'reuse_of_panels': list(panel.get('reuse_of_panels') or []),
+                'reuse_option_ids': list(panel.get('reuse_option_ids') or []),
+                'reuse_shortlist_ids': list(panel.get('reuse_shortlist_ids') or []),
+            })
+        grp['reuse_panels'] = linked
 
 
 def _panel_card_option(card: dict, targets: list[dict], *, scale_mode: str,
@@ -964,7 +1112,8 @@ def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
 def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
                         target_key: str, refs_dir: Path, tiers,
                         used_set: set[str], meter=None,
-                        scale_source: str = 'input') -> dict:
+                        scale_source: str = 'input',
+                        reading: dict | None = None) -> dict:
     panels_out = []
     answer_index = _instrument_answer_index(bank)
     cache = getattr(bank, '_ws_panel_cache', None)
@@ -1016,6 +1165,8 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
             'more_ids': more_ids,
             'options': options,
         })
+    if isinstance(reading, dict):
+        _attach_panel_reuse(panels_out, p_infos, reading, used_set=used_set)
     return {
         'panel_pool_limit': PANEL_POOL_LIMIT,
         'shortlist_limit': PANEL_SHORTLIST_LIMIT,
@@ -1246,6 +1397,19 @@ def _summary_report(rep: dict) -> dict:
                     } if isinstance(opt.get('answer'), dict) else None),
                     'answer_reason': opt.get('answer_reason'),
                 })
+            reuse_opts = []
+            for opt in panel.get('reuse_options') or []:
+                reuse_opts.append({
+                    'id': opt.get('id'),
+                    'reuse_of_panel': opt.get('reuse_of_panel'),
+                    'reuse_from_lines': opt.get('reuse_from_lines'),
+                    'reuse_target_lines': opt.get('reuse_target_lines'),
+                    'shortlisted': opt.get('shortlisted'),
+                    'source_track_id': opt.get('source_track_id'),
+                    'role': opt.get('role'),
+                    'natural_starts': [sg.get('natural_start_midi')
+                                       for sg in (opt.get('segments') or [])],
+                })
             panels.append({
                 'panel': panel.get('panel'),
                 'lines': panel.get('lines'),
@@ -1253,6 +1417,12 @@ def _summary_report(rep: dict) -> dict:
                 'shortlist_ids': panel.get('shortlist_ids'),
                 'more_ids': panel.get('more_ids'),
                 'options': opts,
+                'reuse_option_ids': panel.get('reuse_option_ids') or [],
+                'reuse_shortlist_ids': panel.get('reuse_shortlist_ids') or [],
+                'reuse_more_ids': panel.get('reuse_more_ids') or [],
+                'reuse_of_panels': panel.get('reuse_of_panels') or [],
+                'reuse_reason': panel.get('reuse_reason'),
+                'reuse_options': reuse_opts,
             })
         out['phrase_cards'] = {
             'panel_pool_limit': pc.get('panel_pool_limit'),
@@ -1261,6 +1431,8 @@ def _summary_report(rep: dict) -> dict:
             'answer_policy': pc.get('answer_policy'),
             'panels': panels,
         }
+    if isinstance(rep.get('reading'), dict):
+        out['reading'] = copy.deepcopy(rep.get('reading'))
     inst = rep.get('instrument')
     if isinstance(inst, dict):
         groups = []
@@ -1453,15 +1625,82 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
     else:
         base.append('ans=-')
         base.append('ans_reason=' + _fmt_value(opt.get('answer_reason')))
+    if opt.get('reuse_of_panel') is not None:
+        base.extend([
+            'reuse_from=' + _fmt_value(opt.get('reuse_of_panel')),
+            'reuse_lines=' + _fmt_value(opt.get('reuse_target_lines')),
+        ])
     if show_why:
         base.append('why=' + ';'.join(opt.get('why_shown') or []) or 'why=-')
     return ' '.join(base)
 
 
+def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
+    """Short option line used only when full --more text would exceed the cap."""
+    segs = opt.get('segments') or []
+    seg_bits = ','.join(
+        f"{sg.get('segment')}:{sg.get('n_notes')}/{sg.get('source_n_syllables')}"
+        f"+{sg.get('required_melisma_extra')}" for sg in segs)
+    starts = [sg.get('natural_start_midi') for sg in segs]
+    bits = ['    - ' + str(opt.get('id')), 't=' + _fmt_value(opt.get('tier'))]
+    if level <= 2:
+        bits.append('src=' + _fmt_value(opt.get('source_track_id')))
+    bits.extend([
+        'r=' + _fmt_value(opt.get('role')),
+        'sh=' + _fmt_value(opt.get('shape')),
+        'e=' + _fmt_value(opt.get('energy')),
+        'den=' + _fmt_value(opt.get('density')),
+        'nb=' + _fmt_value(opt.get('neighbour_share')),
+        'mel=' + _fmt_value(opt.get('melisma_rate')),
+    ])
+    if level == 1:
+        bits.extend([
+            'k=' + _fmt_value(opt.get('source_key')),
+            'n=' + _fmt_value(opt.get('n_lines')),
+            's=' + seg_bits,
+        ])
+    bits.append('nat=' + _fmt_value(starts))
+    if opt.get('reuse_of_panel') is not None:
+        bits.extend([
+            'reuse_from=' + _fmt_value(opt.get('reuse_of_panel')),
+            'reuse_lines=' + _fmt_value(opt.get('reuse_target_lines')),
+        ])
+    ans = opt.get('answer')
+    if isinstance(ans, dict):
+        bits.extend([
+            'ans=' + _fmt_value(ans.get('id')),
+            'ans_after=' + _fmt_value(ans.get('placement_after_line')),
+            'ans_bars=' + _fmt_value(ans.get('n_bars')),
+        ])
+        if level == 1:
+            bits.extend([
+                'ans_notes=' + _fmt_value(ans.get('n_notes')),
+                'ans_rests=' + _fmt_value(ans.get('n_rests')),
+            ])
+        bits.extend([
+            'ans_rest=' + _fmt_value(ans.get('rest_share')),
+            'ans_shape=' + _fmt_value(ans.get('shape')),
+            'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
+        ])
+        if level == 1:
+            bits.append('ans_other=' + _fmt_value(
+                ans.get('other_same_track_answer_ids')))
+        else:
+            other = ans.get('other_same_track_answer_ids') or []
+            bits.append('ans_other_n=' + str(len(other)))
+    else:
+        bits.append('ans=-')
+        if level <= 2:
+            bits.append('ans_reason=' + _fmt_value(opt.get('answer_reason')))
+    if level <= 3 or opt.get('why_shown'):
+        bits.append('why=' + (';'.join(opt.get('why_shown') or []) or '-'))
+    return ' '.join(bits)
+
+
 def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMMARY_MAX_CHARS,
                             show_more: bool = False) -> str:
     """Bounded text choice summary: full fields for a shortlist, IDs for the rest."""
-    def build(preview_limit: int) -> str:
+    def build(preview_limit: int, compact: int = 0) -> str:
         header = rep.get('header') or {}
         out = [
             f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
@@ -1480,6 +1719,33 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
         if header.get('scale_map_source') == 'default_legacy':
             out.append('# note: input had no scale_map; previews use legacy chromatic default '
                        '(copy scale_map from the plan into lines.json)')
+        reading = rep.get('reading') if isinstance(rep.get('reading'), dict) else None
+        if reading:
+            cues = []
+            for cue in ('design_order', 'climax_line', 'calm_line'):
+                if cue in reading and reading.get(cue) is not None:
+                    cues.append(f'{cue}={_fmt_value(reading.get(cue))}')
+            if cues:
+                out.append('# reading cues (display-only): ' + ' '.join(cues))
+            sr = reading.get('sections_roles') or []
+            if sr:
+                out.append('# literal sections/roles: ' + ' '.join(
+                    f"L{_fmt_value(r.get('line'))}={_fmt_value(r.get('section'))}/"
+                    f"{_fmt_value(r.get('role'))}" for r in sr))
+            rgs = reading.get('repeat_groups') or []
+            if rgs:
+                for g in rgs:
+                    out.append(
+                        f"# repeat group {_fmt_value(g.get('group'))} "
+                        f"lines={_fmt_value(g.get('lines'))} "
+                        f"lyrics={_fmt_value(g.get('lyrics'))} "
+                        'opportunity=return/reuse opportunity; reusing the earlier whole '
+                        'card in order or choosing a new card is equally valid'
+                    )
+            else:
+                out.append('# repeat groups=- (no exact repeated lyric lines)')
+            out.append('# reading policy: literal tags; reuse and new-card paths both valid; '
+                       'nothing forced or invented')
         pc = rep.get('phrase_cards') if isinstance(rep.get('phrase_cards'), dict) else None
         if pc:
             out.append(
@@ -1513,9 +1779,33 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 for oid in show_ids:
                     opt = by_id.get(str(oid))
                     if opt is not None:
-                        out.append(_panel_option_line(opt, preview_limit, show_why=True))
+                        out.append(_panel_option_line_compact(opt, compact) if compact
+                                   else _panel_option_line(opt, preview_limit, show_why=True))
                 if not show_more and more_ids:
                     out.append('  more[%d]=%s' % (len(more_ids), ','.join(str(x) for x in more_ids)))
+                reuse_opts = panel.get('reuse_options') or []
+                if reuse_opts:
+                    rby = {str(o.get('id')): o for o in reuse_opts}
+                    rshort = [str(x) for x in (panel.get('reuse_shortlist_ids') or [])]
+                    rmore = [str(x) for x in (panel.get('reuse_more_ids') or [])]
+                    out.append(
+                        '  REUSE earlier panel cards: from_panels='
+                        + _fmt_value(panel.get('reuse_of_panels'))
+                        + ' lines=' + _fmt_value(panel.get('reuse_target_lines')
+                                                 if panel.get('reuse_target_lines') is not None
+                                                 else (reuse_opts[0].get('reuse_target_lines')))
+                        + '; reuse whole card in order or choose a new card, both valid'
+                    )
+                    rids = ([str(o.get('id')) for o in reuse_opts] if show_more
+                            else (rshort or rmore[:1]))
+                    for rid in rids:
+                        ropt = rby.get(rid)
+                        if ropt is not None:
+                            out.append(_panel_option_line_compact(ropt, compact) if compact
+                                       else _panel_option_line(ropt, preview_limit, show_why=True))
+                    if not show_more and rmore and rshort:
+                        out.append('  reuse_more[%d]=%s' % (
+                            len(rmore), ','.join(str(x) for x in rmore)))
         for line in rep.get('lines') or []:
             exact = line.get('exact_preference') or {}
             mel = line.get('melisma_positions') or []
@@ -1563,6 +1853,11 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
         text = build(limit)
         if len(text) <= max_chars:
             return text
+    if show_more:
+        for level in (1, 2, 3):
+            text = build(0, compact=level)
+            if len(text) <= max_chars:
+                return text
     return build(0)
 
 
@@ -1744,12 +2039,15 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'exact_len': exact_preference,
         'default_section': doc.get('default_section'),
     }
-    design_order = doc.get('design_order')
-    if design_order is None:
-        plan_block = doc.get('plan') if isinstance(doc.get('plan'), dict) else {}
-        design_order = plan_block.get('design_order')
-    if design_order is not None:
-        header['design_order'] = design_order
+    plan_block = doc.get('plan') if isinstance(doc.get('plan'), dict) else {}
+    reading_cues = {}
+    for cue in ('design_order', 'climax_line', 'calm_line'):
+        val = doc.get(cue)
+        if val is None:
+            val = plan_block.get(cue)
+        if val is not None:
+            header[cue] = val
+            reading_cues[cue] = val
     header_tiers = doc.get('tiers')
     lib = R.Librarian(bank)
     accum_seen: list[str] = []
@@ -1761,6 +2059,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         p = _line_params(ldoc, idx, header)
         line_no = p['line']
         panel_targets.append({'line': line_no, 'section': p['section'],
+                              'lyrics': p['lyrics'], 'role': p['role'],
                               'syllable_count': len(p['syllables'])})
         panel_used.update(p['line_used'])
         if line_no in seen_line_nos:
@@ -1898,6 +2197,7 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             ],
         })
 
+    reading = _build_reading(panel_targets, reading_cues)
     rep = {
         'version': VERSION,
         'tool': 'scripts/plan_worksheet.py',
@@ -1907,7 +2207,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'scale_map_source': scale_source, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
-        }, **({'design_order': header['design_order']} if 'design_order' in header else {}),
+        }, **({k: header[k] for k in ('design_order', 'climax_line', 'calm_line')
+              if k in header}),
             **({'briefs': brief_info['briefs'],
                 'briefs_missing': bool(brief_info.get('missing')),
                 'briefs_invalid': list(brief_info.get('invalid') or [])}
@@ -1918,7 +2219,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'phrase_cards': _build_phrase_cards(
             panel_targets, bank, scale_mode=scale_mode, target_key=key,
             refs_dir=ROOT / 'refs', tiers=header_tiers, used_set=panel_used,
-            meter=meter, scale_source=scale_source),
+            meter=meter, scale_source=scale_source, reading=reading),
+        'reading': reading,
     }
     if instrument_roles:
         rep['instrument'] = _instrument_section(
@@ -1949,13 +2251,14 @@ SCHEMA = {
                   '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema',
                   '--instrument', '--more'],
     'input_header_keys': ['meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
-                          'exact_len', 'used', 'tiers', 'default_section', 'briefs'],
+                          'exact_len', 'used', 'tiers', 'default_section', 'briefs',
+                          'design_order', 'climax_line', 'calm_line'],
     'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
                         'target_last_midi', 'melisma', 'melisma_count', 'used', 'top',
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
     'briefs_keys': ['blueprint', 'motif'],
     'output_top_keys': ['version', 'tool', 'status', 'header', 'n_lines', 'lines', 'brief', 'summary',
-                        'instrument', 'phrase_cards'],
+                        'instrument', 'phrase_cards', 'reading'],
     'briefs_optional': True,
     'line_keys': ['line', 'section', 'syllable_count', 'tokens', 'melisma_positions', 'n_notes',
                   'exact_preference', 'rhythm', 'contour', 'cadence', 'phrase'],
@@ -2010,10 +2313,29 @@ SCHEMA = {
                         'placement_after_line', 'optional', 'pick_rule'],
         'answer_pick_rule': ANSWER_PICK_RULE,
         'answer_policy': ANSWER_POLICY,
+        'panel_keys': ['panel', 'lines', 'start_line', 'end_line', 'n_lines',
+                       'n_matching_by_features', 'n_options', 'pool_limited',
+                       'shortlist_ids', 'more_ids', 'options', 'reuse_options',
+                       'reuse_option_ids', 'reuse_shortlist_ids', 'reuse_more_ids',
+                       'reuse_of_panels', 'reuse_reason'],
+        'reuse_option_keys': ['reuse_of_panel', 'reuse_from_lines',
+                              'reuse_target_lines', 'reuse_kind', 'reuse_reason'],
+        'reuse_reason': REUSE_PANEL_NOTE,
         'answers_are_optional_and_never_filled': True,
         'labels_are_descriptive_only': True,
         'natural_start_note': ('natural_start_midi is the mapped first pitch per segment; '
                                'a suggested register, manual changes remain valid.'),
+    },
+    'reading': {
+        'literal_tags': True,
+        'policy': READING_POLICY,
+        'keys': ['literal_tags', 'policy', 'sections_roles', 'repeat_groups',
+                 'design_order', 'climax_line', 'calm_line'],
+        'repeat_group_keys': ['group', 'lyrics', 'lines', 'first_line',
+                              'repeat_lines', 'opportunity', 'normalization',
+                              'reuse_policy', 'reuse_panels'],
+        'forced_reuse': False,
+        'invented_sections': False,
     },
     'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
 }

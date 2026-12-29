@@ -845,6 +845,109 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertIsNone(opt3['answer'])
         self.assertEqual(opt3['answer_reason'], 'no_same_track_answer')
 
+    def test_reading_repeat_reuse_cues_and_literal_sections(self):
+        doc = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+            'min_midi': 40, 'max_midi': 96, 'used': [],
+            'design_order': [3, 1, 2, 4],
+            'plan': {'climax_line': 3, 'calm_line': 1},
+            'lines': [
+                {'line': 1, 'section': 'verse', 'role': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا'},
+                {'line': 2, 'section': 'verse', 'role': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدًا'},
+                {'line': 3, 'section': 'return', 'role': 'return',
+                 'lyrics': '  يَا   أَيُّهَا الْمُغْتَابُنَا '},
+                {'line': 4, 'section': 'return', 'role': 'return',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدًا'},
+            ],
+        }
+        rep = W.run_worksheet(doc, self.bank)
+        self.assertNotIn('instrument', rep)
+        self.assertNotIn('choices', rep)
+        header = rep['header']
+        self.assertEqual(header.get('design_order'), [3, 1, 2, 4])
+        self.assertEqual(header.get('climax_line'), 3)
+        self.assertEqual(header.get('calm_line'), 1)
+        reading = rep['reading']
+        self.assertTrue(reading.get('literal_tags'))
+        self.assertEqual(reading.get('design_order'), [3, 1, 2, 4])
+        self.assertEqual(reading.get('climax_line'), 3)
+        self.assertEqual(reading.get('calm_line'), 1)
+        self.assertEqual(
+            [(r['line'], r['section'], r['role']) for r in reading['sections_roles']],
+            [(1, 'verse', 'verse'), (2, 'verse', 'verse'),
+             (3, 'return', 'return'), (4, 'return', 'return')])
+        groups = reading['repeat_groups']
+        self.assertEqual([g['lines'] for g in groups], [[1, 3], [2, 4]])
+        for g in groups:
+            self.assertEqual(g['opportunity'], 'return/reuse opportunity')
+            self.assertEqual(g['normalization'], 'whitespace_collapsed_exact')
+            self.assertTrue(g['reuse_panels'])
+            self.assertEqual(g['reuse_panels'][0]['panel'], 2)
+            self.assertIn(1, g['reuse_panels'][0]['reuse_of_panels'])
+        panels = rep['phrase_cards']['panels']
+        self.assertEqual([p['panel'] for p in panels], [1, 2])
+        self.assertFalse(panels[0]['reuse_options'])
+        panel2 = panels[1]
+        self.assertTrue(panel2['reuse_options'])
+        self.assertEqual(panel2['reuse_of_panels'], [1])
+        self.assertIn('return/reuse', panel2['reuse_reason'])
+        self.assertEqual(panel2['reuse_option_ids'],
+                         [o['id'] for o in panel2['reuse_options']])
+        self.assertTrue(panel2['reuse_shortlist_ids'])
+        for opt in panel2['reuse_options']:
+            self.assertEqual(opt['reuse_of_panel'], 1)
+            self.assertEqual(opt['reuse_from_lines'], [1, 2])
+            self.assertEqual(opt['reuse_target_lines'], [3, 4])
+            self.assertEqual(opt['panel_lines'], [3, 4])
+            self.assertEqual([sg['target_line'] for sg in opt['segments']], [3, 4])
+            if isinstance(opt.get('answer'), dict):
+                self.assertEqual(opt['answer']['placement_after_line'], 4)
+        # literal tags stay unchanged; no invented sections or forced returns
+        self.assertEqual([(x['line'], x['section'], x['role']) for x in rep['lines']],
+                         [(1, 'verse', 'verse'), (2, 'verse', 'verse'),
+                          (3, 'return', 'return'), (4, 'return', 'return')])
+        dumped = json.dumps(rep, ensure_ascii=False).lower()
+        self.assertNotIn('motif_returns', dumped)
+        self.assertNotIn('"chorus"', dumped)
+        self.assertNotIn('choice', dumped)
+        text = W._choice_summary_report(rep, self.bank)
+        self.assertLessEqual(len(text), W.CHOICE_SUMMARY_MAX_CHARS)
+        self.assertIn('literal sections/roles', text)
+        self.assertIn('repeat group 1', text)
+        self.assertIn('return/reuse opportunity', text)
+        self.assertIn('REUSE earlier panel cards', text)
+        self.assertIn('climax_line=3', text)
+        more = W._choice_summary_report(rep, self.bank, show_more=True)
+        self.assertLessEqual(len(more), W.CHOICE_SUMMARY_MAX_CHARS)
+        for oid in panel2['reuse_option_ids']:
+            self.assertIn(oid + ' ', more)
+        summ = W._summary_report(rep)
+        self.assertIn('reading', summ)
+        self.assertEqual(summ['reading']['repeat_groups'][0]['lines'], [1, 3])
+        self.assertTrue(summ['phrase_cards']['panels'][1]['reuse_options'])
+        self.assertIn('reuse_reason', summ['phrase_cards']['panels'][1])
+
+    def test_reading_no_repeat_has_no_false_opportunity_or_cues(self):
+        rep = W.run_worksheet(base_doc(), self.bank)
+        reading = rep['reading']
+        self.assertEqual(reading['repeat_groups'], [])
+        self.assertEqual(
+            [(r['line'], r['section'], r['role']) for r in reading['sections_roles']],
+            [(1, 'verse', 'verse'), (2, 'verse', 'verse')])
+        for cue in ('design_order', 'climax_line', 'calm_line'):
+            self.assertNotIn(cue, reading)
+            self.assertNotIn(cue, rep['header'])
+        for panel in rep['phrase_cards']['panels']:
+            self.assertEqual(panel['reuse_options'], [])
+            self.assertEqual(panel['reuse_option_ids'], [])
+            self.assertIsNone(panel['reuse_reason'])
+        text = W._choice_summary_report(rep, self.bank)
+        self.assertIn('repeat groups=-', text)
+        self.assertNotIn('REUSE earlier panel cards', text)
+        self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
+
     def test_phrase_cards_more_flag_and_schema(self):
         doc = base_doc()
         with tempfile.TemporaryDirectory(prefix='worksheet_more_', dir='/tmp/opencode') as tmp:

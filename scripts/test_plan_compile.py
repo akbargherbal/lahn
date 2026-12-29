@@ -1005,6 +1005,17 @@ class PlanCompileTest(unittest.TestCase):
         self.assertNotIn('V: Ins', base_text)
         self.assertNotIn('V: Vocal', base_text)
 
+    def test_literal_sections_preserved_without_invented_returns(self):
+        p = base_plan()
+        p['lines'][0]['section'] = 'tag'
+        p['lines'][1]['section'] = 'tag'
+        p['lines'][2]['section'] = 'return'
+        text, man = P.compile_plan(p, BANK)
+        self.assertEqual([x['section'] for x in man['lines']],
+                         ['tag', 'tag', 'return'])
+        self.assertEqual(man['plan'].get('motif_returns'), [])
+        self.assertNotIn('chorus', text.lower())
+
     def test_answer_block_natural_start_matches_mapping_and_keeps_vocal_bytes(self):
         plain = base_plan()
         plain['scale_map'] = 'diatonic'

@@ -242,6 +242,57 @@ class PlanAssembleTest(unittest.TestCase):
         self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
                             for i in vbad_text['issues']))
 
+    def test_repeat_reuse_and_new_card_paths_pass_with_literal_sections(self):
+        l1 = 'يَا أَيُّهَا الْمُغْتَابُنَا'
+        l2 = 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا'
+        base = {
+            'title': 'w4 repeats', 'meter': '4/4', 'key': 'D', 'scale_map': 'diatonic',
+            'bpm': 80,
+            'lines': [
+                {'line': 1, 'section': 'verse', 'role': 'verse', 'lyrics': l1},
+                {'line': 2, 'section': 'verse', 'role': 'verse', 'lyrics': l2},
+                {'line': 3, 'section': 'tag', 'role': 'tag', 'lyrics': l1},
+                {'line': 4, 'section': 'tag', 'role': 'tag', 'lyrics': l2},
+            ],
+        }
+
+        def _choices(card: str, n0: int, n1: int) -> dict:
+            return {'lines': [
+                {'line': 1, 'phrase': {'card': card, 'segment': 0, 'start_midi': 57},
+                 'melisma': {'positions': list(range(8, n0))}},
+                {'line': 2, 'phrase': {'card': card, 'segment': 1, 'start_midi': 57},
+                 'melisma': {'positions': list(range(10, n1))}},
+                {'line': 3, 'phrase': {'card': card, 'segment': 0, 'start_midi': 57},
+                 'melisma': {'positions': list(range(8, n0))}},
+                {'line': 4, 'phrase': {'card': card, 'segment': 1, 'start_midi': 57},
+                 'melisma': {'positions': list(range(10, n1))}},
+            ]}
+
+        tdoc = C.load_thresholds(ROOT / 'thresholds.json')
+        paths = {
+            'reuse_same_card': _choices('ref_001:e01', 20, 17),
+            'new_card': _choices('ref_002:e02', 19, 20),
+        }
+        for label, choices in paths.items():
+            with self.subTest(path=label):
+                plan, meta = A.assemble_plan(base, choices, BANK)
+                self.assertTrue(meta['complete'])
+                self.assertNotIn('instrument', plan)
+                self.assertEqual([x['section'] for x in plan['lines']],
+                                 ['verse', 'verse', 'tag', 'tag'])
+                self.assertEqual([x['role'] for x in plan['lines']],
+                                 ['verse', 'verse', 'tag', 'tag'])
+                text, man = PC.compile_plan(plan, BANK)
+                self.assertEqual([x['section'] for x in man['lines']],
+                                 ['verse', 'verse', 'tag', 'tag'])
+                self.assertEqual(man['plan'].get('motif_returns'), [])
+                gate = C.check_score(text, tdoc, gate=True, filename=f'{label}.abc')
+                self.assertEqual(gate['status'], 'accepted')
+                self.assertEqual(gate['exit_code'], 0)
+                vrep = V.verify(text, plan, BANK)
+                self.assertTrue(vrep['pass'], vrep['issues'])
+                self.assertFalse(vrep['summary'].get('invented_sections'))
+
     def test_instrument_header_is_copied_validated_and_actionable(self):
         ch = _choices()
         ch['instrument'] = [
