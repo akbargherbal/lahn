@@ -74,4 +74,54 @@ Fresh-reader rewrite checks:
 
 ## W6 — Full validation and release
 
-TBD in W6.
+### Full suites and focused checks
+
+- `python3 -m unittest discover -s tests -p 'test_*.py'` → **58 tests OK** (118.1 s).
+- `python3 -m unittest discover -s scripts -p 'test_*.py'` → **164 tests OK (1 skipped)** (410.4 s).
+- Focused W1–W3 checks (`test_plan_worksheet`: repeat-span exact panels/reuse, attached answer fields, answer never borrowed/wrong meter, raw duration profile, rich-panel summary cap IDs; `test_plan_compile`: answer block natural start + vocal byte stability, instrument-absent byte identity; `test_verify_provenance`: answer block verify + tamper, instrument alignment + tamper) → **9 tests OK** (47.8 s).
+- `python3 tests/test_skill_docs.py` → **28 tests OK**; `python3 tests/test_install.py` → **10 tests OK**; `python3 tests/test_bank_text.py` → **2 tests OK**; `python3 -m unittest discover -s tests -p 'test_checkpoint_v060.py'` → **7 tests OK**.
+
+### Production install and boundary audit
+
+- `bash install.sh --list` includes `docs/skill/*.md` and the runtime scripts/thresholds/compact bank/refs only; it excludes `docs/skill-philosophy.md`, all development `docs/*.md` outside `docs/skill/`, `bank/README.md`, `refs/README.md`, project tests, build tools, and raw data.
+- Temp `--project` install tests deploy exactly the allowlisted tree (four production docs under `docs/skill/`), reject every development doc/README, and verify installed `$SKILL/` and relative doc paths resolve. Fresh-install smoke runs `retrieve.py`/`review.py` from another project.
+- Development docs and `AGENTS.md` unchanged: `git diff --stat pre-v0.14.0 -- docs/skill-philosophy.md docs/منهج-التكييف-والبنك.md docs/المكتبي-والاسترجاع.md docs/خطة-تصدير-YuE2-والتحقق.md docs/الفاحص-والعتبات.md docs/مثال-كامل.md bank/README.md refs/README.md AGENTS.md` → **empty**.
+- `reports/v013_findings/` unchanged: `git diff --stat pre-v0.14.0 -- reports/v013_findings` → **empty** (only `final_report.md` tracked); no raw sessions, `local_workspace/`, downloaded files, or generated score/worksheet artifacts committed.
+
+### Final exported example-block audit (`SKILL.md`)
+
+| Block | Decision | Unique action or format served |
+|---|---|---|
+| L37–39 scaffold command | keep | Canonical `plan_scaffold.py` invocation; step 1 copyable call |
+| L45–47 retrieve blueprint command | keep | One unique optional blueprint request/brief call; motif uses same tool, `--needs-file` described in prose; reference has other modes |
+| L55–57 worksheet command | keep | Canonical read-only worksheet call with `--summary --brief --compact --out` |
+| L79–84 instrument JSON | keep | One copyable optional `instrument` header list shape (`intro`/`interlude`); attached answer copy shape is the distinct worked-example §2 path |
+| L88–90 assemble command | keep | Canonical manual `choices.json` + scaffold assembly |
+| L96–99 compile + verify commands | keep | Canonical compile/verify pair; brief output contract described inline |
+| L107–109 structural gate command | keep | Canonical `check.py --gate` call |
+| L120–124 export + yue2_check + score gate commands | keep | Canonical export/finish sequence; duplicated quick-path copies removed |
+| Old SKILL: 21-command dump, blueprint/motif/line/phrase/cadence/melisma/breath request snippets, provenance example, phrase choice line, batch request, work-ABC block, repeated gate/export blocks | removed | Duplicated reference/worked-example material or old quick-path structure; canonical work-ABC example lives in `docs/skill/مثال-كامل.md` §3 |
+
+Production-doc example decisions are in the W4 table above; all kept JSON blocks parse, kept commands/paths resolve, and the worked example compiles/passes gate/verifies/exports both vocal-only and with the copied answer block.
+
+### Deterministic before/after Antara worksheet comparison
+
+Same fixed input `local_workspace/v0130_agents_output/dsl_01/lines.json`, same command `python3 scripts/plan_worksheet.py --input lines.json --out worksheet.json --summary --brief --compact` run from two temporary directories: baseline code from tag `pre-v0.14.0` in `/tmp/opencode/lahn-pre-v0.14.0` and release code from `/content/lahn`; both runs ~91 s. No agent run and no `choices.json`.
+
+| Observation | Before (`pre-v0.14.0`) | After (v0.14.0) |
+|---|---|---|
+| Panels / line spans | 8 panels: `[1,2] [3,4,5,6] [7,8,9,10] [11,12,13,14] [15,16,17,18] [19,20,21,22] [23,24,25,26] [27,28]` | 10 panels: `[1,2] [3,4] [5,6,7,8] [9,10,11,12] [13,14,15,16] [17,18] [19,20,21,22] [23,24] [25,26] [27,28]` |
+| Panel options / reuse options | 192 options / 0 reuse options | 240 options / 48 reuse options (panel 2 lines 3–4 reuses panel 1; panel 10 lines 27–28 reuses panel 9) |
+| Attached answers / copyable blocks | 120 answers / 0 `instrument_block` | 150 answers / 150 `instrument_block` |
+| Raw `duration_profile` in full worksheet | 0 options | 240 options |
+| Summary size | 32,794 chars, 399 lines (over 24,000 cap) | 13,541 chars, 175 lines (≤24,000 cap; minimal ID index) |
+| IDs reachable in summary | 79 unique option IDs; all present | 80 unique option IDs; all present, plus reuse and answer IDs (0 missing) |
+| Read-only / no choices | top keys only worksheet/reading; no `choices`/`instrument`; files: `lines.json`, `summary.txt`, `worksheet.json` | same: no `choices`/`instrument`, no `choices.json`, same three files |
+
+The capped Antara summary is the deterministic minimal ID index (full details/previews/duration profiles stay in `worksheet.json`); a normal under-cap summary shows `dn=/sn=/md=` as verified by the focused duration-profile test and production worked example.
+
+### Docs, release, and integrity
+
+- Updated `SKILL.md` frontmatter to `0.14.0`, added the v0.14.0 changelog entry, added decision rows to `docs/DECISIONS.md`, archived the approved plan to `docs/archive/PLAN-v0.14.0.md`, and updated `README.md`/`docs/README.md` indexes/status/installer description.
+- Reread the changed production docs (`docs/skill/*` and `SKILL.md`) and release docs top to bottom; fixed wording/typos and verified no rot/contradiction/confusion remains.
+- Release actions: tag `v0.14.0`, fast-forward `main` from `release/v0.14.0`, push branch/tag/main; verified both `main` and `v0.14.0` point at the release commit. No new agent run, listening claim, beauty claim, or new musical rule.

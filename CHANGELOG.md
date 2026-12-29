@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.14.0 — 2026-12-29
+
+Repeat-aware worksheet panels/reuse, usable optional attached answers without automatic `instrument`, raw duration facts with a truthful 24,000-character summary cap, a production-only docs/example bundle with unchanged development docs, and a fresh-reader `SKILL.md`. The v0.6.0 checkpoint, phrase-first material, scale-aware mapping, structural gate, post-write review separation, bank, thresholds, export contract, and manual choice are unchanged. No new musical rule, threshold, warning, gate, automatic selection, agent experiment, or listening/beauty claim.
+
+### Repeat-span panels and reuse (W1)
+- `scripts/plan_worksheet.py` detects contiguous repeated lyric spans (at least two lines), aligns panel boundaries so each repeated span gets a panel of its exact length, and offers earlier complete cards for the matching later span as optional `reuse_options` matched by target span/ordered lyrics rather than equal parent-panel size. Sections/roles stay literal and new-card choices remain equally valid.
+- On the fixed 28-line Antara input the worksheet now has 10 panels (including dedicated panels for lines 3–4 and 27–28) with reuse offers at panels 2 and 10; both reuse and new-card plans assemble/compile/verify/pass the gate.
+
+### Usable optional attached answers (W2)
+- Each same-track/same-meter answer stays attached to its phrase option and gains a read-only copyable `instrument_block` (`role: answer`, `after_line`, `card`, `start_midi`), with `same_track: true`; the worksheet still writes no `choices.json` and no `instrument`. Omission remains valid and vocal-only output stays byte-identical.
+- The production worked example shows the copied answer block in `choices.json` plus both compiled paths; copied-answer assemble/compile/verify/gate/export are tested, including tampered-card failure.
+
+### Raw duration facts and strict summary cap (W3)
+- Every phrase option carries raw `duration_profile` (`n_notes`, `short16_share` for `durs_16 <= 1`, `median_dur_16`), shown as `dn=/sn=/md=` in normal compact summaries. It is display-only: no label threshold, ranking, filter, shortlist-order change, warning, or gate.
+- The 24,000-character summary cap is enforced for all summaries: compact rendering plus a deterministic minimal ID index that preserves every panel, option, reuse, answer, and line ID before dropping previews/reasons/details; full details always stay in `worksheet.json`. On the fixed Antara input the summary is 13,541 chars (from 32,794) with every option/reuse/answer ID present.
+
+### Production docs bundle and installer boundary (W4)
+- New installed bundle under `docs/skill/`: `دليل-الكتابة.md` (short craft brief), `مرجع-الأدوات.md` (concise on-demand operational reference), `بطاقات-البنك.md` (card/unit/ID reference with a real card example), and `مثال-كامل.md` (verified three-line walkthrough with optional answer path, repeat snippet, raw profile and cap wording).
+- Development docs remain unchanged and repository-only (`docs/skill-philosophy.md`, full `docs/منهج-التكييف-والبنك.md`, `docs/المكتبي-والاسترجاع.md`, `docs/خطة-تصدير-YuE2-والتحقق.md`, `docs/الفاحص-والعتبات.md`, `docs/مثال-كامل.md`, `bank/README.md`, `refs/README.md`). `install.sh` now installs `docs/skill/*.md` and drops dev docs/READMEs; install/doc/bank tests lock the boundary and reject dev metadata. Every exported example block has a recorded keep/shorten/remove decision in `reports/v014_validation.md`.
+
+### Fresh-reader `SKILL.md` rewrite (W5)
+- Rewrote `SKILL.md` from top to bottom as one six-step flow (scaffold → read-only worksheet → manual choices/assemble → compile/verify → structural gate → export/deliver), with fixed/advisory inputs in one home, each rule once where used, commands at their step, and detailed fields on-demand in `docs/skill/مرجع-الأدوات.md`/`--schema`. Removed the old quick-path/tools/method duplication, long command dump, duplicate request snippets, and development governance.
+- Size/structure: 254 → 142 lines, 33,714 → 20,955 chars, 13 → 8 code blocks (`phrase` 24→10, `--gate` 13→5, `review.py` 7→2). Folded in repeat panels/reuse, optional answer block, raw duration profile, strict summary cap, and the plain `natural_start_midi`/style-tag wording without new rules.
+
+### Validation and release (W6)
+- `reports/v014_validation.md` records full suites, focused checks, production install audit, example-block audit, fresh-reader inventory and before/after metrics, deterministic before/after Antara worksheet comparison, and confirmation that `reports/v013_findings/` and development docs are unchanged.
+- `tests`: **58 OK**; `scripts` unittest: **164 OK (1 skipped)**; focused `test_skill_docs.py`: **28 OK**; `test_install.py`: **10 OK**; `test_bank_text.py`: **2 OK**; `test_checkpoint_v060.py`: **7 OK**. No new agent run, generated output, or listening/beauty claim.
+
 ## v0.13.0 — 2026-12-29
 
 Living read-only worksheet from the owner-approved v0.13.0 plan and the v0.12.0 findings. The worksheet now shows complete phrase cards with plain musical description, mapped natural starts, optional same-track answers, and reading/repeat options; it selects nothing. The v0.6.0 checkpoint, phrase-first workflow, scale mapping, structural gate, post-write review separation, thresholds, bank, refs, compiler, and YuE2 export are unchanged. No new composing rule, hidden ranking, warning, gate, or agent experiment.
