@@ -69,6 +69,7 @@ class PlanWorksheetTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tdoc = R.load_thresholds(THRESH)
         cls.bank = R.Bank(BANK_DIR, thresholds_doc=cls.tdoc, split='all')
+        cls.bank.ensure_instrument_cards()
 
     def test_fit_preview_modes(self):
         self.assertEqual(W._fit_preview([1, 2, 3], 3), ('exact', [1, 2, 3], 0, 0))

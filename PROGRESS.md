@@ -1,7 +1,7 @@
 # Progress — v0.13.0 implementation
 
-- **Last item:** W5 worksheet docs and SKILL rewrite; doc guards against hidden taste and forced rules.
-- **Next item:** W6 validation report (focused checks, full suites, deterministic before/after worksheet comparison), release v0.13.0, merge to `main`.
-- **Suite:** W5 `test_skill_docs.py`, `test_bank_text.py`, `test_checkpoint_v060.py` green (worked example compiles and matches).
-- **Open questions:** none blocking. Push to origin times out (network); commits saved locally and bundle kept.
-- **Plan:** `docs/PLAN-v0.13.0.md`.
+- **Last item:** W6 validation/release — full suites green, deterministic before/after worksheet comparison recorded in `reports/v013_validation.md`, version/changelog/decisions/archive updated, release tagged and merged to `main`.
+- **Next item:** none for v0.13.0; optional owner listening trial on a real scored output.
+- **Suite:** `tests` 53 OK; `scripts` 161 OK (1 skipped); focused worksheet 34 OK; docs 23 OK; bank text 2 OK; checkpoint v0.6.0 7 OK.
+- **Open questions:** none blocking. Push to origin times out (network); local release commit/tag/bundle kept at `/tmp/opencode/lahn-v0.13.bundle`.
+- **Plan:** `docs/archive/PLAN-v0.13.0.md` (released).

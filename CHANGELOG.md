@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.13.0 — 2026-12-29
+
+Living read-only worksheet from the owner-approved v0.13.0 plan and the v0.12.0 findings. The worksheet now shows complete phrase cards with plain musical description, mapped natural starts, optional same-track answers, and reading/repeat options; it selects nothing. The v0.6.0 checkpoint, phrase-first workflow, scale mapping, structural gate, post-write review separation, thresholds, bank, refs, compiler, and YuE2 export are unchanged. No new composing rule, hidden ranking, warning, gate, or agent experiment.
+
+### Living phrase cards (W1)
+- `scripts/plan_worksheet.py` adds `phrase_cards`: panels covering 2–4 consecutive input lines with complete phrase-card options (all segments, source/mapped pitches, durations, tokens, `target_line`, `required_melisma_extra`), plain musical labels plus raw values (`density`, `neighbour_share`, `energy`, `melisma_rate`), and a deterministic mixed shortlist of up to 4 options with `why_shown` reasons. The full 24-card pool remains in the worksheet and `more_ids`/`--more` keep every option reachable; the 24 KB choice-summary bound and compact fallbacks still hold. The worksheet stays read-only: it writes no plan/choices and the full JSON contains no `choice`/`choices` key or substring.
+- `--summary`, `--brief`, and `--summary --brief` keep their existing meanings; existing per-line candidate fields remain additive and available.
+
+### Natural starts and same-track answers (W2–W3)
+- `natural_start_midi` is shown for every phrase segment and attached answer using the same diatonic/chromatic mapping path as `plan_compile`, with basis/reason; a missing legacy `scale_map` keeps chromatic previews labeled `scale_map_source: "default_legacy"`. Explicit `start_midi` remains the agent's manual choice and is not auto-filled.
+- Each phrase option attaches an existing same-track, same-meter `answer` instrument card by default (id, bars, notes, rests, shape, mapped natural start, other same-track answer ids) when one exists; otherwise it shows `answer: null` with `answer_reason: "no_same_track_answer"`. It never borrows another track or meter and never writes `instrument`; omission remains valid.
+
+### Reading and repeat opportunities (W4)
+- The read-only `reading` block echoes optional plan cues (`design_order`, `climax_line`, `calm_line` when present) and literal section/role pairs, and reports exact repeated lyrics (whitespace-collapsed) as `return/reuse opportunity` groups.
+- At a repeated panel, the earlier panel's complete card options appear as `reuse_options` with `reuse_of_panel`/from/target line metadata alongside new-card options; both reuse and new-card plans assemble, compile, verify, and pass the gate with literal sections/provenance. No sections, `chorus`, or `motif_returns` are invented and reuse is not forced.
+
+### Docs, worked example, and guards (W5)
+- Rewrote worksheet text in `SKILL.md` (steps 2–3, quick reference) and matching method/retrieval/worked-example passages to one current story in equal or shorter space; no new mandatory step, field duty, command, or musical rule.
+- Updated `docs/مثال-كامل.md` §2 to show `phrase_cards` fields while its embedded plan remains valid and matched to compilation. Added doc guards in `tests/test_skill_docs.py` against experimental `role_fit`/hidden-taste thresholds and forced-instrument/reuse/spacious instructions, plus a guard self-check and optionality assertions.
+
+### Validation and release (W6)
+- `reports/v013_validation.md` records full/focused suites, the v0.6.0 checkpoint, doc guards, deterministic before/after comparison on one fixed four-line poem input (same input for `pre-v0.13.0` and `v0.13.0`), and confirmation that `reports/v012_findings/`, bank, refs, thresholds, gates, and export code are unchanged.
+- `tests`: **53 OK**; `scripts` unittest: **161 OK (1 skipped)**; `test_plan_worksheet.py`: **34 OK**; `test_skill_docs.py`: **23 OK**; `test_bank_text.py`: **2 OK**; `test_checkpoint_v060.py`: **7 OK**.
+
 ## v0.12.0 — 2026-12-28
 
 Cleanup of installed-skill rot from the v0.11.0 audit plus the two truthful-tool defects confirmed by the v0.11.0 investigation. The v0.6.0 checkpoint, phrase-first workflow, scale mapping, structural gate, thresholds, YuE2 export, optional `Ins` behavior, bank data, and post-write review separation remain unchanged. No new composing rules.

@@ -1,7 +1,7 @@
 # Implementation Plan — v0.13.0: a living worksheet (describe the material, show the natural start, attach the same-track answer)
 
 **Date:** 2026-12-29
-**Status:** approved
+**Status:** released
 **Base:** `main` at `6f5f31c`; version 0.12.0
 **Source:** `reports/v012_findings/final_report.md` and its reproducible package `reports/v012_findings/` (experiments 1 and 2, `evaluate.py`, `build_menu.py`, `run1/`, `run2/`)
 > **Approved by the owner on 2026-12-29** to implement and push. The file name and tag use `v0.13.0` as the working name.
