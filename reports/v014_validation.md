@@ -58,7 +58,19 @@ Read as a new agent with no project memory (pre-W5 `SKILL.md`: 254 lines, 33,714
 
 Pre-rewrite metrics: 254 lines, 33,714 chars, 4,451 words, 13 code blocks; repeated key terms (`phrase` 24, `scale_map` 16, `instrument` 22, `--gate` 13, `plan_assemble` 10, `review.py` 7).
 
-Post-rewrite metrics and results: TBD in this section after the rewrite.
+### Post-rewrite result
+
+Rewrote `SKILL.md` as one flow: fixed/advisory input in one home; six ordered steps (scaffold → read-only worksheet → manual choices/assemble → compile/verify → structural gate → export/deliver); commands once at their step; detailed fields on-demand in `docs/skill/مرجع-الأدوات.md` and `--schema`; no quick-path/tool/method copies; no development-governance, version-history, or duplicate request snippets.
+
+Post-rewrite metrics: **142 lines, 20,955 chars, 2,748 words, 8 code blocks** (from 254 lines, 33,714 chars, 4,451 words, 13 code blocks). Repetition counts dropped: `phrase` 24→10, `scale_map` 16→11, `--gate` 13→5, `plan_assemble` 10→7, `review.py` 7→2, `join_lines` 4→2, `melisma.positions` 4→2.
+
+Fresh-reader rewrite checks:
+
+- `python3 tests/test_skill_docs.py` → **28 tests OK** (includes new fresh-reader flow/budget guard: ≤180 lines, ≤30,000 chars, ≤8 code blocks, six flow steps, old duplicate headings absent, one canonical gate/export command, all JSON blocks parse, all `$SKILL/` paths resolve, production-doc links and dev-doc boundary preserved).
+- `python3 tests/test_install.py` → **10 tests OK** (fresh install includes production docs/SKILL and rejects dev docs).
+- `python3 tests/test_bank_text.py` → **2 tests OK**.
+- `python3 -m unittest discover -s tests -p 'test_checkpoint_v060.py'` → **7 tests OK**.
+- Reread rewritten `SKILL.md` top to bottom; fixed wording/typos and kept every required semantic phrase tested by the doc guards.
 
 ## W6 — Full validation and release
 

@@ -157,8 +157,8 @@ class SkillDocsTest(unittest.TestCase):
             "partial_bank",
             "manual_provenance_unverified",
             "motif_returns",
-            "المسار السريع",
-            "أخطاء شائعة تكلّف وقتًا",
+            "المسار من القصيدة إلى السكور",
+            "الأدوات تتحقق وتنفّذ ولا تختار",
             "متوسط طبقة الذروة",
             "سماع المالك",
             "% section:",
@@ -604,7 +604,7 @@ class SkillDocsTest(unittest.TestCase):
         for stale in ("1–3 مقتطفات لكل سكور", "usage_limit_per_score: 3", "1–3/سكور"):
             with self.subTest(bank_stale=stale):
                 self.assertNotIn(stale, bank)
-        for phrase in ("unit_type", "سكربتات مساعدة", "مساعد ميكانيكي", "في الخطة:** `strict`"):
+        for phrase in ("unit_type", "سكربتات مساعدة", "مساعد ميكانيكي", "في الخطة `strict`"):
             with self.subTest(skill_v080=phrase):
                 self.assertIn(phrase, skill)
         self.assertNotIn("شرط التنويع: لا يسيطر قالب واحد", method)
@@ -679,6 +679,33 @@ class SkillDocsTest(unittest.TestCase):
                        "default_legacy"):
             with self.subTest(example_phrase=phrase):
                 self.assertIn(phrase, example)
+
+    def test_v014_skill_fresh_reader_flow_and_budget(self):
+        text = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        lines = text.splitlines()
+        self.assertLessEqual(len(lines), 180)
+        self.assertLessEqual(len(text), 30000)
+        blocks = re.findall(r"^[ \t]*```[^\n]*\n.*?\n^[ \t]*```", text, re.S | re.M)
+        self.assertLessEqual(len(blocks), 8)
+        self.assertEqual(text.count("## المسار من القصيدة إلى السكور"), 1)
+        step_heads = re.findall(r"^### \d\) .+$", text, re.M)
+        self.assertEqual(len(step_heads), 6)
+        for old_heading in ("## المسار السريع", "## طريقة العمل", "## أدواتك",
+                            "## القواعد الصلبة قبل أن تبدأ", "أخطاء شائعة تكلّف وقتًا"):
+            with self.subTest(old_heading=old_heading):
+                self.assertNotIn(old_heading, text)
+        # one canonical command/section per action, not repeated quick-path copies
+        self.assertEqual(text.count('"$SKILL/scripts/check.py" work.abc --gate --compact'), 1)
+        self.assertEqual(text.count('"$SKILL/scripts/yue2_export.py" work.abc -o score.abc'), 1)
+        self.assertEqual(text.count("### 2) شغّل الورقة للقراءة فقط"), 1)
+        self.assertEqual(text.count("### 6) صدّر وسلّم"), 1)
+        for i, block in enumerate(
+                re.finditer(r"^[ \t]*```json\n(.*?)\n^[ \t]*```", text, re.S | re.M), 1):
+            with self.subTest(json_block=i):
+                json.loads(block.group(1))
+        for path in sorted(set(re.findall(r"\$SKILL/([A-Za-z0-9_./-]+)", text))):
+            with self.subTest(skill_path=path):
+                self.assertTrue((BASE / path).is_file(), path)
 
     def test_v014_production_docs_are_clean_and_linked_from_skill(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
