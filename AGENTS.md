@@ -7,6 +7,17 @@
 - Any suggestion, plan or change must agree with the goals in `docs/skill-philosophy.md`. If it contradicts them, give a clear reason backed by evidence (session data, tests or owner listening); do not quietly drift from them.
 - v0.6.0 is the project quality checkpoint (owner trial 7.5–8/10). Keep its winning behavior. Do not weaken or remove phrase-first material, scale-aware mapping, the structural gate, or the separation of post-write review without evidence and owner approval.
 
+## Track 2 authoring sessions (study branch only)
+
+These sessions test the skill ("eat your own dog food"); they are not a request to compose a score by hand.
+
+- Your role is experimenter and skill fixer, not score writer. Use the skill the way an ordinary agent will, watch where it blocks, confuses, or forces long manual work, and fix general blockers on this branch only after owner permission.
+- Do not solve the task for the skill: do not hand-write or hand-tune lines of notes and durations, manually chase metrics, or add polishing that an agent following the skill could not do. If the skill cannot produce a choice or line quickly, record that obstacle and stop; do not fill the gap yourself with extra musical work.
+- This is the methodological failure of the first Track 2 session: it hand-authored a score for 32 minutes and spent tens of millions of tokens, then called the skill successful. That proves only that an expert could solve the task by hand, not that an agent using the skill can.
+- Track time and token cost as evidence. If you are stuck, spending many minutes on manual edits, or doing far more work than a normal agent session, stop and tell the owner plainly.
+- Success means a normal agent reaches an excellent score quickly with the skill, while owner listening still judges the result.
+- Keep `main` untouched. Work only on the study branch, and do not push until the owner approves.
+
 ## How to talk to the owner
 
 - Use plain English: short sentences, everyday words, no jargon. Explain a needed term in the same sentence.
