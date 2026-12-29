@@ -20,6 +20,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 import abclib  # noqa: E402
+import plan_assemble as A  # noqa: E402
 import plan_compile as PC  # noqa: E402
 import plan_worksheet as W  # noqa: E402
 import retrieve as R  # noqa: E402
@@ -659,6 +660,99 @@ class PlanWorksheetTest(unittest.TestCase):
         rep2 = W.run_worksheet(doc, self.bank)
         self.assertEqual(json.dumps(rep, sort_keys=True, ensure_ascii=False),
                          json.dumps(rep2, sort_keys=True, ensure_ascii=False))
+
+    def test_natural_start_parity_with_compiler_and_manual_override(self):
+        doc = dict(base_doc(), scale_map='diatonic')
+        rep = W.run_worksheet(doc, self.bank)
+        panel = rep['phrase_cards']['panels'][0]
+        opt = next(o for o in panel['options']
+                   if all(s.get('natural_start_midi') is not None
+                          and min(s.get('pitches') or [999]) >= rep['header']['min_midi']
+                          and max(s.get('pitches') or [-999]) <= rep['header']['max_midi']
+                          for s in o['segments']))
+        for i, seg in enumerate(opt['segments']):
+            self.assertEqual(seg.get('natural_start_basis'), 'diatonic_mapped')
+            self.assertEqual(seg.get('natural_start_midi'), seg.get('pitches')[0])
+            self.assertEqual(seg.get('natural_start_midi'), seg.get('mapped_pitches')[0])
+            self.assertTrue(seg.get('scale_map', {}).get('applied'))
+        # Legacy per-line phrase rows carry the same mapping truth.
+        row_seg = rep['lines'][0]['phrase'][0]['segments'][0]
+        self.assertIn('natural_start_midi', row_seg)
+        # Compiler parity: using natural starts gives the same mapped starts.
+        lines = []
+        choices = []
+        for i, seg in enumerate(opt['segments']):
+            ldoc = doc['lines'][i]
+            syl = abclib.syllabify_tokens(ldoc['lyrics'])
+            extra = seg['n_notes'] - len(syl)
+            positions = list(range(len(syl) + 1, len(syl) + extra + 1)) if extra else []
+            lines.append({'line': i + 1, 'section': ldoc['section'], 'lyrics': ldoc['lyrics']})
+            choices.append({
+                'line': i + 1,
+                'phrase': {'card': opt['id'], 'segment': i,
+                           'start_midi': seg['natural_start_midi']},
+                'melisma': {'positions': positions},
+            })
+        base = {'title': 'parity', 'meter': '4/4', 'key': 'D', 'scale_map': 'diatonic',
+                'bpm': 80, 'lines': lines}
+        plan, _meta = A.assemble_plan(base, {'lines': choices}, BANK_DIR)
+        _text, man = PC.compile_plan(plan, BANK_DIR)
+        for i, seg in enumerate(opt['segments']):
+            sm = man['lines'][i]['transforms']['scale_map']
+            self.assertEqual(sm.get('requested_start_midi'), seg['natural_start_midi'])
+            self.assertEqual(sm.get('mapped_start_midi'), seg['natural_start_midi'])
+        # Explicit other register is accepted; compiler records requested vs mapped.
+        choice_override = json.loads(json.dumps({'lines': choices}, ensure_ascii=False))
+        natural0 = opt['segments'][0]['natural_start_midi']
+        override_start = natural0 + 2
+        choice_override['lines'][0]['phrase']['start_midi'] = override_start
+        plan2, _meta2 = A.assemble_plan(base, choice_override, BANK_DIR)
+        self.assertEqual(plan2['lines'][0]['phrase']['start_midi'], override_start)
+        _text2, man2 = PC.compile_plan(plan2, BANK_DIR)
+        sm2 = man2['lines'][0]['transforms']['scale_map']
+        self.assertEqual(sm2.get('requested_start_midi'), override_start)
+        self.assertEqual(sm2.get('mapped_start_midi'), natural0)
+        # Summary exposes natural start values.
+        summ = W._summary_report(rep)
+        self.assertIn('phrase_cards', summ)
+        self.assertIn('natural_starts', summ['phrase_cards']['panels'][0]['options'][0])
+        self.assertIn('nat=', W._choice_summary_report(rep, self.bank))
+
+    def test_natural_start_legacy_and_mapping_unavailable(self):
+        # Missing scale_map is honestly labeled legacy chromatic (source first pitch).
+        rep = W.run_worksheet(base_doc(), self.bank)
+        self.assertEqual(rep['header']['scale_map_source'], 'default_legacy')
+        panel = rep['phrase_cards']['panels'][0]
+        self.assertTrue(panel['options'])
+        for opt in panel['options']:
+            for seg in opt['segments']:
+                self.assertEqual(seg['natural_start_basis'], 'chromatic_source')
+                self.assertEqual(seg['natural_start_midi'], seg['source_pitches'][0])
+        text = W._choice_summary_report(rep, self.bank)
+        self.assertIn('default_legacy', text)
+        self.assertIn('nat=', text)
+        self.assertIn('changing it is allowed', text)
+        # Mapping unavailable yields null with a short reason, never a guessed value.
+        card = self.bank.by_id.get(opt['id'])
+        self.assertIsInstance(card, dict)
+        targets = [{'line': 1, 'syllable_count': 8},
+                   {'line': 2, 'syllable_count': 10}]
+        fake_info = {'mode': 'none', 'source_ok': True, 'target_ok': True,
+                     'source_key': 'Fm', 'target_key': 'D'}
+        with mock.patch.object(W.abclib, 'map_pitches_to_scale',
+                               return_value=(None, fake_info)):
+            mapped, info = W._map_segment_pitches(
+                PC._phrase_segments(card)[0], 'Fm', 'diatonic', 'D')
+            self.assertIsNone(mapped)
+            self.assertEqual(info.get('reason'), 'mapping_failed')
+            opt_bad, reason = W._panel_card_option(
+                card, targets, scale_mode='diatonic', target_key='D',
+                refs_dir=ROOT / 'refs', used_set=set())
+        self.assertIsNone(reason)
+        for seg in opt_bad['segments']:
+            self.assertIsNone(seg['natural_start_midi'])
+            self.assertEqual(seg['natural_start_basis'], 'unavailable')
+            self.assertEqual(seg['natural_start_reason'], 'mapping_failed')
 
     def test_phrase_cards_more_flag_and_schema(self):
         doc = base_doc()

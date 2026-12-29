@@ -886,6 +886,11 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
         'pool_rule': PANEL_POOL_RULE,
         'shortlist_rule': PANEL_SHORTLIST_RULE,
         'label_definitions': LABEL_DEFS,
+        'natural_start_note': (
+            'natural_start_midi is the first mapped pitch of each segment under the header '
+            'scale_map (diatonic uses the compiler mapping; chromatic legacy uses source pitch). '
+            'It is a suggested register, changing phrase.start_midi is allowed; the worksheet '
+            'never fills plan values.'),
         'panels': panels_out,
     }
 
@@ -1067,6 +1072,43 @@ def _summary_report(rep: dict) -> dict:
     header = rep.get('header') or {}
     if 'design_order' in header:
         out['design_order'] = header.get('design_order')
+    pc = rep.get('phrase_cards') if isinstance(rep.get('phrase_cards'), dict) else None
+    if pc:
+        panels = []
+        for panel in pc.get('panels') or []:
+            opts = []
+            for opt in panel.get('options') or []:
+                opts.append({
+                    'id': opt.get('id'),
+                    'role': opt.get('role'),
+                    'shape': opt.get('shape'),
+                    'energy': opt.get('energy'),
+                    'energy_label': opt.get('energy_label'),
+                    'density': opt.get('density'),
+                    'density_label': opt.get('density_label'),
+                    'neighbour_share': opt.get('neighbour_share'),
+                    'neighbour_label': opt.get('neighbour_label'),
+                    'melisma_rate': opt.get('melisma_rate'),
+                    'melisma_label': opt.get('melisma_label'),
+                    'source_track_id': opt.get('source_track_id'),
+                    'natural_starts': [sg.get('natural_start_midi')
+                                       for sg in (opt.get('segments') or [])],
+                    'shortlisted': opt.get('shortlisted'),
+                    'why_shown': list(opt.get('why_shown') or []),
+                })
+            panels.append({
+                'panel': panel.get('panel'),
+                'lines': panel.get('lines'),
+                'n_options': panel.get('n_options'),
+                'shortlist_ids': panel.get('shortlist_ids'),
+                'more_ids': panel.get('more_ids'),
+                'options': opts,
+            })
+        out['phrase_cards'] = {
+            'panel_pool_limit': pc.get('panel_pool_limit'),
+            'shortlist_limit': pc.get('shortlist_limit'),
+            'panels': panels,
+        }
     inst = rep.get('instrument')
     if isinstance(inst, dict):
         groups = []
@@ -1782,6 +1824,8 @@ SCHEMA = {
                          'natural_start_midi', 'natural_start_basis', 'natural_start_reason',
                          'scale_map'],
         'labels_are_descriptive_only': True,
+        'natural_start_note': ('natural_start_midi is the mapped first pitch per segment; '
+                               'a suggested register, manual changes remain valid.'),
     },
     'exit_codes': {'0': 'ok', '1': 'invalid input or missing/invalid briefs', '2': 'unavailable'},
 }
