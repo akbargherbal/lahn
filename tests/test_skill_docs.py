@@ -13,6 +13,55 @@ import plan_compile as P  # noqa: E402
 import verify_provenance as V  # noqa: E402
 
 
+V013_INSTALLED_DOCS = (
+    "SKILL.md",
+    "bank/README.md",
+    "docs/skill-philosophy.md",
+    "docs/المكتبي-والاسترجاع.md",
+    "docs/منهج-التكييف-والبنك.md",
+    "docs/خطة-تصدير-YuE2-والتحقق.md",
+    "docs/مثال-كامل.md",
+    "docs/الفاحص-والعتبات.md",
+    "refs/README.md",
+)
+
+V013_FORBIDDEN_PATTERNS = (
+    "role_fit",
+    "spacious_max",
+    "ornament_min",
+    "strong_min",
+    "calm_max",
+    "build_menu.py",
+    "جمال خفي",
+    "جمالي خفي",
+    "ترشيح خفي",
+    "اختيار خفي",
+    "تصفية خفية",
+    "عتبة خفية",
+    "وزن خفي",
+    "استخدم الآلة دائمًا",
+    "استعمل الآلة دائمًا",
+    "يجب استخدام الآلة",
+    "ألزم إعادة",
+    "إعادة إلزامية",
+    "يجب إعادة استعمال البطاقة",
+    "اختر الفسيح دائمًا",
+    "اختر البطاقة الفسيحة",
+    "must use instrument",
+    "always use the instrument",
+    "always choose spacious",
+    "force_reuse",
+    "forced_instrument",
+    "forced_reuse",
+)
+
+
+def _v013_doc_violations(text):
+    low = text.lower()
+    return [pattern for pattern in V013_FORBIDDEN_PATTERNS
+            if pattern.lower() in low]
+
+
 class SkillDocsTest(unittest.TestCase):
     def test_skill_frontmatter_has_release_version(self):
         import re
@@ -511,6 +560,48 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(guide_v090_trace=phrase):
                 self.assertIn(phrase, guide)
 
+
+    def test_v013_doc_guards_no_hidden_taste_or_forced_rules(self):
+        for rel in V013_INSTALLED_DOCS:
+            text = (BASE / rel).read_text(encoding="utf-8")
+            self.assertEqual(
+                _v013_doc_violations(text), [],
+                f"{rel} contains hidden-taste or forced-rule wording")
+        for bad in ("role_fit > 0.5", "جمال خفي", "استخدم الآلة دائمًا",
+                    "force_reuse=True"):
+            with self.subTest(sample=bad):
+                self.assertTrue(_v013_doc_violations(f"before {bad} after"))
+
+    def test_v013_worksheet_docs_story_and_optionality(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ("phrase_cards", "natural_start_midi", "`reading`",
+                       "`answer`", "return/reuse opportunity", "`--more`",
+                       "للقراءة فقط", "لا تختار الأداة شيئًا",
+                       "خط آلة اختياري من البنك", "تركها صحيح",
+                       "بلا إلزام"):
+            with self.subTest(skill_phrase=phrase):
+                self.assertIn(phrase, skill)
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        for phrase in ("`phrase_cards`", "`natural_start_midi`", "`--more`",
+                       "return/reuse opportunity", "no_same_track_answer",
+                       "الوصف **للعرض فقط**", "لا تُفرض إعادة",
+                       "الكتل لا تُجبر ولا تُخفى", "بلا إلزام", "اختياريًا"):
+            with self.subTest(method_phrase=phrase):
+                self.assertIn(phrase, method)
+        retrieval = (BASE / "docs" / "المكتبي-والاسترجاع.md").read_text(encoding="utf-8")
+        for phrase in ("`phrase_cards`", "`natural_start_midi`", "`--more`",
+                       "return/reuse opportunity", "الآلة اختيارية",
+                       "بلا حصة أو عقوبة على تركها", "اختياريًا"):
+            with self.subTest(retrieval_phrase=phrase):
+                self.assertIn(phrase, retrieval)
+        example = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
+        for phrase in ("`phrase_cards`", "`natural_start_midi`", "`--more`",
+                       "return/reuse opportunity", "`answer` اختياري",
+                       "إعادة اللوحة السابقة", "`exact_preference`",
+                       "`fallback_alternative`", "`target_last_midi`",
+                       "default_legacy"):
+            with self.subTest(example_phrase=phrase):
+                self.assertIn(phrase, example)
 
 if __name__ == "__main__":
     unittest.main()

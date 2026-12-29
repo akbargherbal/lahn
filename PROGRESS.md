@@ -1,7 +1,7 @@
 # Progress — v0.13.0 implementation
 
-- **Last item:** W4 reading block, exact repeated-lyrics opportunities, earlier-panel reuse options, literal sections/roles, summary/schema and reuse/new-card gate tests.
-- **Next item:** W5 rewrite worksheet docs and SKILL paragraph; add doc guards.
-- **Suite:** W1–W4 focused worksheet and assemble/compile/verify/check tests green; full suites will run at checkpoints.
+- **Last item:** W5 worksheet docs and SKILL rewrite; doc guards against hidden taste and forced rules.
+- **Next item:** W6 validation report (focused checks, full suites, deterministic before/after worksheet comparison), release v0.13.0, merge to `main`.
+- **Suite:** W5 `test_skill_docs.py`, `test_bank_text.py`, `test_checkpoint_v060.py` green (worked example compiles and matches).
 - **Open questions:** none blocking. Push to origin times out (network); commits saved locally and bundle kept.
 - **Plan:** `docs/PLAN-v0.13.0.md`.
