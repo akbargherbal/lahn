@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.17.0 — 2026-12-30
+
+Fixes verified worksheet diversification, own-poem source leak, worked-example ID leak, and maqam/export defects from the four session-analysis reports. The v0.15.0 quality checkpoint (including the v0.6.0 winning behavior), phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, bank/refs/thresholds, 12-TET scope, and plain OpenCode/compressed claude.ai exports are unchanged.
+
+### Seeded worksheet diversification and own-poem ref exclusion (W1)
+- `scripts/plan_worksheet.py` adds `--seed` / header `seed`; with no seed a random integer is drawn and recorded in `header.seed`. Same seed and input reproduce identical output; different seeds change only tie-break order in the phrase panel pool/shortlist and instrument candidates (via a private tie-break in `retrieve.Librarian.group`, with no score, ranking, filter, warning or gate change). Panel cache keys include seed, excluded refs and used ids.
+- The worksheet normalizes Arabic input lines (strip diacritics/tatweel/punctuation; unify hamza/alef/teh marbuta/yeh forms; collapse whitespace) and matches them against `refs/ref_*.json` `lines[].text` through the shared plain-or-compressed `RefReader`. Matching refs are excluded from phrase pools and all worksheet retrieval (including instrument candidates) and recorded sorted in `header.excluded_refs`. Detection runs on all input lines before `--lines` filtering; summary header shows `seed` and `excluded_refs`.
+- On the report poems: Antara 28 verse lines → `ref_028`, `ref_104`, `ref_106`, `ref_107` excluded; Imru' al-Qais 26 lines → `ref_112` excluded; no excluded ref appears among candidates.
+- Docs updated (`SKILL.md`, `docs/skill/مرجع-الأدوات.md`, `docs/منهج-التكييف-والبنك.md`, `docs/المكتبي-والاسترجاع.md`, `docs/مثال-كامل.md`).
+
+### Unified modal key parsing and export mapping (W2)
+- `scripts/abclib.py` unifies key parsing/normalization: `parse_key_scale` accepts standard and modal spellings (`D Kurd`, `D Nahawand`, `D Hijaz`, `D Ajam`, `Dphr`, trailing punctuation/parentheticals, leading `K:`, underscores); `key_alternations` follows the parsed major/minor class; `read_abc` preserves the full `K:` value for standalone and inline key changes while ignoring trailing ABC attributes; `card_source_key` captures the full K value.
+- `scripts/yue2_export.py` maps modal keys by tonic/mode: `Kurd`/`Nahawand`/`Hijaz`/`Dphr` (and `Phrygian`) → native minor (`D Kurd` → `Dm`, `D# Kurd` → `D#m`), `Ajam` → native major (`D Ajam` → `D`). The sidecar keeps `source.initial_key` (full original), `source.native_key` (mapped) and `key_was_remapped`.
+- Tests: `scripts/test_yue2.py` adds modal parse/export/sidecar/roundtrip cases and `read_abc`/`card_source_key` coverage; `scripts/test_plan_compile.py` adds planner/compiler modal parity.
+
+### Anonymized worked examples and doc guards (W3)
+- Replaced real card/instrument/ref IDs in `docs/skill/مثال-كامل.md`, `docs/مثال-كامل.md`, `SKILL.md`, `docs/skill/مرجع-الأدوات.md`, and `docs/skill/بطاقات-البنك.md` with consistent placeholders (`P1`…`P9` phrase cards, `I1`…`I4` instrument cards, `P10`/`P11` in the dev snippet, generic `ref_NNN:eNN`/`ip:ref_NNN:NNN` shapes). The card-reference JSON is labeled an anonymized shape example; real numbers/workflow results stay truthful.
+- `tests/test_skill_docs.py` maps placeholders to real IDs through an internal fixture for assemble/compile/verify/export tests, anonymizes the displayed verify brief before comparison, and guards production/example docs against real-looking bank card/ref IDs.
+
+### Validation and release (W4)
+- `reports/v017_validation.md` records baseline and final suites, seed/exclusion evidence, modal export end-to-end checks, doc rereads, and release state.
+- Source bank, refs, thresholds, gates, and music logic unchanged; no generated output committed.
+
 ## v0.16.0 — 2026-12-30
 
 Adds a separate claude.ai ZIP export with a compressed runtime bank while keeping the source bank, OpenCode installs, music logic, data, and tool outputs unchanged. The v0.15.0 checkpoint (including the v0.6.0 winning behavior), phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, thresholds, gates, and 12-TET scope are unchanged.

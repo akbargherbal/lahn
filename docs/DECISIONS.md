@@ -148,3 +148,8 @@
 | 2026-12-30 | Runtime scripts use shared standard-library plain-or-compressed readers, prefer plain files, never unpack to disk, and keep outputs identical. | accepted by owner |
 | 2026-12-30 | Move `version` into standard frontmatter `metadata`, keep `name`/`description`, and define `$SKILL` as the folder containing `SKILL.md` with path-substitution wording. | accepted by owner |
 | 2026-12-30 | Claim live claude.ai support only after a real upload and skill smoke run; otherwise report local verification and mark claude.ai as unverified. | accepted by owner |
+| 2026-12-30 | Add seeded tie-break diversification to `plan_worksheet.py` panels and instrument candidates; default random seed recorded in `header.seed`; `--seed`/header `seed` reproduce identical output; no aesthetic ranking/filter/gate. | accepted by owner |
+| 2026-12-30 | Exclude refs whose lines match the input poem after Arabic normalization, from worksheet phrase pools and all retrieval; record `header.excluded_refs`; no agent rule. | accepted by owner |
+| 2026-12-30 | Unify modal key parsing/mapping across planner, compiler and exporter: Kurd/Nahawand/Hijaz/Dphr minor, Ajam major; preserve full `K:` in `read_abc`/`card_source_key`; show remap in sidecar. | accepted by owner |
+| 2026-12-30 | Replace real card/instrument/ref IDs in the worked example and production docs with placeholders; keep numeric verification via internal test mapping; guard docs against real bank IDs. | accepted by owner |
+| 2026-12-30 | Keep usage-ledger/`--ledger` worksheet wiring out of v0.17.0; preserve bank, thresholds, gates, score mapping, phrase-first and v0.15.0/v0.6.0 checkpoints. | accepted by owner |

@@ -1,7 +1,7 @@
 ---
 name: lahn
 metadata:
-  version: "0.16.0"
+  version: "0.17.0"
 description: تلحين الشعر العربي وكتابته بصيغة ABC مع كلمات محاذاة، على مقام ومزاج محددين. استخدمها كلما طُلب لحن أو سكور أو نوتة لقصيدة أو أبيات، أو توليد سكورات غنائية عربية للتدريب، ولو لم تُذكر كلمة "تلحين".
 ---
 
@@ -82,7 +82,7 @@ python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.js
 
 **`full_bank` وسم أصل لا هدف جودة:** لا ترفض تكييفًا (`bank_adapted`) أو مليسما أو تعديلًا للحفاظ عليه؛ حصص `bank_rhythm_share`/`bank_pitch_share`/`bank_note_share` معلومات للبيان. استعمال بطاقات بنكية لكل الأسطر جائز وقد ينجح، لكنه وحده ليس دليل ترتيب قوي؛ ابنِ اختيارك على شكل الأغنية وتنفُّسها وتنوع حركتها وختامها.
 
-في `docs/skill/مثال-كامل.md` معرّفات البطاقات مستبدلة (`P1`…`P9` للمقتطفات و`I1`…`I4` للآلة) وليست أسماء حقيقية؛ لا تنسخها واختر بطاقاتك من الورقة. اكتب اختياراتك في `choices.json`: رأس اختياري (`key`, `scale_map`, `bpm`, `meter`, `title`, `design_order`, `join_lines`, `instrument`, `provenance`, `motif_returns`, `plan`, `post_join_review`) و`lines` قائمة أو كائن بأرقام الأسطر، ولكل سطر `line` ومصدره (`phrase` أو `rhythm`+`contour`(+`cadence`) أو `free`) مع `melisma` و`entry_rest_16`. `join_lines` افتراضي `false`: كل سطر يُغلق في مازورات كاملة بحشو سكتات؛ `true` يتيح إكمال المازورة المفتوحة (آخر سطر يُغلق دائمًا، ولا يضيف أربطة تلقائية) ولا يجتمع مع `instrument`. `instrument` قائمة كتل آلة مستقلة اختيارية، لكل كتلة `role` (`intro`/`interlude`/`outro`/`answer`)، وموضع واحد `before_line` أو `after_line`، و`card` جملة `instrument_phrase` كاملة 1–4 مازورات من `bank/instrument_cards.jsonl`، و`start_midi`، واختياريًا `scale_map`/`notes`/`steps`. مثال كتلة:
+في هذا المثال وهذه الوثائق معرّفات البطاقات مستبدلة (`P1`…`P9` للمقتطفات و`I1`…`I4` للآلة، و`ip:ref_NNN:NNN` للشكل العام) وليست أسماء حقيقية؛ لا تنسخها واختر بطاقاتك من المكتبي/الورقة. اكتب اختياراتك في `choices.json`: رأس اختياري (`key`, `scale_map`, `bpm`, `meter`, `title`, `design_order`, `join_lines`, `instrument`, `provenance`, `motif_returns`, `plan`, `post_join_review`) و`lines` قائمة أو كائن بأرقام الأسطر، ولكل سطر `line` ومصدره (`phrase` أو `rhythm`+`contour`(+`cadence`) أو `free`) مع `melisma` و`entry_rest_16`. `join_lines` افتراضي `false`: كل سطر يُغلق في مازورات كاملة بحشو سكتات؛ `true` يتيح إكمال المازورة المفتوحة (آخر سطر يُغلق دائمًا، ولا يضيف أربطة تلقائية) ولا يجتمع مع `instrument`. `instrument` قائمة كتل آلة مستقلة اختيارية، لكل كتلة `role` (`intro`/`interlude`/`outro`/`answer`)، وموضع واحد `before_line` أو `after_line`، و`card` جملة `instrument_phrase` كاملة 1–4 مازورات من `bank/instrument_cards.jsonl`، و`start_midi`، واختياريًا `scale_map`/`notes`/`steps`. مثال كتلة:
 
 ```json
 {"instrument": [

@@ -1,7 +1,7 @@
 # Implementation Plan — v0.17.0: diversify worksheet material, hide own-poem refs, remove copyable example IDs, and unify maqam key spelling
 
 **Date:** 2026-12-30
-**Status:** approved, in progress
+**Status:** released on 2026-12-30
 **Base:** `main` at `18123fe` (tag `v0.16.0`); release branch `release/v0.17.0`; version 0.16.0 → 0.17.0
 **Source:** owner request of 2026-12-30 after reviewing the four session-analysis reports for Antara and Imru' al-Qais (two sessions each), plus earlier verification of the maqam export defect.
 **One sentence:** Make the worksheet give different material on different runs while keeping a seed for reproducibility, stop offering refs that contain the input poem's own verses, stop publishing copyable real card IDs in the worked example, and make modal key names parse and export consistently.

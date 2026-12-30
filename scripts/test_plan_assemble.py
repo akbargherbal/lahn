@@ -214,15 +214,16 @@ class PlanAssembleTest(unittest.TestCase):
         # explicit attached answer after the panel last line, copied from the
         # worksheet's read-only optional block (worksheet writes no choices/instrument)
         bank_obj = R.Bank(BANK, split='all')
-        ws = W.run_worksheet(base, bank_obj)
+        ws = W.run_worksheet(dict(base, seed=12345), bank_obj)
         self.assertNotIn('instrument', ws)
         self.assertNotIn('choices', ws)
         ws_opt = next(o for p in ws['phrase_cards']['panels'] for o in p['options']
-                      if o.get('id') == 'ref_001:e01')
+                      if isinstance(o.get('answer'), dict))
         block = ws_opt['answer']['instrument_block']
         self.assertEqual(block, {
             'role': 'answer', 'after_line': 2,
-            'card': 'ip:ref_001:005', 'start_midi': 62,
+            'card': ws_opt['answer']['id'],
+            'start_midi': ws_opt['answer']['natural_start_midi'],
         })
         ch_answer = json.loads(json.dumps(choices, ensure_ascii=False))
         ch_answer['instrument'] = [block]
@@ -245,13 +246,15 @@ class PlanAssembleTest(unittest.TestCase):
                   'bank_note_share', 'bank_pitch_share', 'bank_rhythm_share'):
             self.assertEqual(vrep_ans['summary'][k], vrep_plain['summary'][k], k)
         # tampered answer card id in plan or text is reported
+        bad_card = ('ip:ref_001:004' if block['card'] != 'ip:ref_001:004'
+                    else 'ip:ref_001:005')
         bad_plan = json.loads(json.dumps(plan_ans))
-        bad_plan['instrument'][0]['card'] = 'ip:ref_001:004'
+        bad_plan['instrument'][0]['card'] = bad_card
         vbad_plan = V.verify(text_ans, bad_plan, BANK)
         self.assertFalse(vbad_plan['pass'])
         self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
                             for i in vbad_plan['issues']))
-        bad_text = text_ans.replace('card ip:ref_001:005', 'card ip:ref_001:004', 1)
+        bad_text = text_ans.replace(f"card {block['card']}", f"card {bad_card}", 1)
         vbad_text = V.verify(bad_text, plan_ans, BANK)
         self.assertFalse(vbad_text['pass'])
         self.assertTrue(any(i.get('code') == 'instrument_block_mismatch'
