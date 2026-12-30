@@ -15,6 +15,72 @@ import plan_scaffold as S  # noqa: E402
 import verify_provenance as V  # noqa: E402
 
 
+PLACEHOLDER_CARDS = {
+    "P1": "ref_001:e01",
+    "P2": "ref_012:e08",
+    "P3": "ref_016:e04",
+    "P4": "ref_002:e02",
+    "P5": "ref_009:e68",
+    "P6": "ref_011:e10",
+    "P7": "ref_005:e65",
+    "P8": "ref_004:e02",
+    "P9": "ref_014:e01",
+    "P10": "ref_007:e74",
+    "P11": "ref_003:e29",
+    "I1": "ip:ref_004:001",
+    "I2": "ip:ref_001:005",
+    "I3": "ip:ref_003:004",
+    "I4": "ip:ref_001:023",
+}
+REAL_TO_PLACEHOLDER = {v: k for k, v in PLACEHOLDER_CARDS.items()}
+_REAL_ID_RE = re.compile(
+    r"(?:bp:ref_\d+|ct:ref_\d+:L\d+|ip:ref_\d+:\d+|ref_\d+(?::[A-Za-z0-9_]+)?|"
+    r"rt:\d{5}|mt:\d{5}|cd:\d{5}|ml:\d{5}|br:\d+)")
+
+
+def _expand_placeholders(choices):
+    out = json.loads(json.dumps(choices, ensure_ascii=False))
+    for block in out.get("instrument") or []:
+        card = block.get("card")
+        if card in PLACEHOLDER_CARDS:
+            block["card"] = PLACEHOLDER_CARDS[card]
+    for line in out.get("lines") or []:
+        phrase = line.get("phrase")
+        if isinstance(phrase, dict) and phrase.get("card") in PLACEHOLDER_CARDS:
+            phrase["card"] = PLACEHOLDER_CARDS[phrase["card"]]
+    return out
+
+
+def _assert_placeholder_choices(test, choices):
+    for block in choices.get("instrument") or []:
+        with test.subTest(instrument=block.get("card")):
+            test.assertIn(block.get("card"), PLACEHOLDER_CARDS)
+    for line in choices.get("lines") or []:
+        card = (line.get("phrase") or {}).get("card")
+        with test.subTest(line=line.get("line"), card=card):
+            test.assertIn(card, PLACEHOLDER_CARDS)
+
+
+def _anonymize_brief(brief):
+    out = json.loads(json.dumps(brief, ensure_ascii=False))
+    inst = out.get("instrument")
+    if isinstance(inst, dict):
+        for block in inst.get("blocks") or []:
+            card = block.get("card")
+            if card in REAL_TO_PLACEHOLDER:
+                block["card"] = REAL_TO_PLACEHOLDER[card]
+    return out
+
+
+def _real_id_hits(text):
+    hits = []
+    for m in _REAL_ID_RE.finditer(text):
+        if text[m.end():m.end() + 1] == "…":
+            continue
+        hits.append(m.group(0))
+    return hits
+
+
 V013_DEV_DOCS = (
     "bank/README.md",
     "docs/skill-philosophy.md",
@@ -292,7 +358,9 @@ class SkillDocsTest(unittest.TestCase):
 
     def test_worked_example_matches_compiled_plan(self):
         text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
-        choices = _qamar_choices_from_doc(text)
+        choices_doc = _qamar_choices_from_doc(text)
+        _assert_placeholder_choices(self, choices_doc)
+        choices = _expand_placeholders(choices_doc)
         expected = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
                                / "choices.json").read_text(encoding="utf-8"))
         self.assertEqual(choices, expected)
@@ -333,7 +401,7 @@ class SkillDocsTest(unittest.TestCase):
         actual_verify = V.verify(compiled_text, assembled, BASE / "bank")
         self.assertTrue(actual_verify["pass"], actual_verify["issues"])
         brief = V._brief_report(actual_verify)
-        self.assertEqual(json.loads(blocks3[1]), brief)
+        self.assertEqual(json.loads(blocks3[1]), _anonymize_brief(brief))
         self.assertEqual(brief["verified_lines"], 24)
         self.assertEqual(brief["instrument"]["n_blocks"], 4)
         self.assertEqual(brief["instrument"]["verified_blocks"], 4)
@@ -828,7 +896,9 @@ class SkillDocsTest(unittest.TestCase):
             with self.subTest(repo_only=repo_only):
                 self.assertNotIn(repo_only, text)
 
-        choices = _qamar_choices_from_doc(text)
+        choices_doc = _qamar_choices_from_doc(text)
+        _assert_placeholder_choices(self, choices_doc)
+        choices = _expand_placeholders(choices_doc)
         expected = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
                                / "choices.json").read_text(encoding="utf-8"))
         self.assertEqual(choices, expected)
@@ -873,7 +943,7 @@ class SkillDocsTest(unittest.TestCase):
         verify = V.verify(compiled_text, assembled, BASE / "bank")
         self.assertTrue(verify["pass"], verify["issues"])
         brief = V._brief_report(verify)
-        self.assertEqual(json.loads(blocks3[1]), brief)
+        self.assertEqual(json.loads(blocks3[1]), _anonymize_brief(brief))
         self.assertEqual(brief["verified_lines"], 24)
         self.assertEqual(brief["instrument"]["verified_blocks"], 4)
         self.assertTrue(brief["instrument"]["bar_alignment"])
@@ -958,25 +1028,29 @@ class SkillDocsTest(unittest.TestCase):
                 with self.subTest(doc=rel, block=i):
                     json.loads(block.group(1))
 
-    def test_v014_card_reference_example_matches_real_card(self):
+    def test_v014_card_reference_example_is_placeholder_shape(self):
         text = (BASE / "docs" / "skill" / "بطاقات-البنك.md").read_text(encoding="utf-8")
         block = re.search(r"```json\s*\n(.*?)\n```", text, re.S)
         self.assertTrue(block)
         shown = json.loads(block.group(1))
-        card = None
-        for line in (BASE / "bank" / "cards.jsonl").read_text(encoding="utf-8").splitlines():
-            obj = json.loads(line)
-            if obj.get("id") == shown["id"]:
-                card = obj
-                break
-        self.assertIsNotNone(card)
-        for key in ("id", "unit_type", "tier", "ref", "lines"):
-            self.assertEqual(shown[key], card[key], key)
-        for key, value in shown["features"].items():
-            self.assertEqual(card["features"][key], value, key)
-        for handle in shown["adaptation_handles"]:
-            self.assertIn(handle, card["adaptation_handles"])
-        self.assertTrue(card["excerpt"].startswith(shown["excerpt"].split("\n…")[0]))
+        self.assertEqual(shown["id"], "ref_NNN:eNN")
+        self.assertEqual(shown["ref"], "ref_NNN")
+        self.assertEqual(shown["unit_type"], "phrase")
+        self.assertIn("NNN", shown["excerpt"])
+        self.assertTrue(shown["features"])
+        self.assertTrue(shown["adaptation_handles"])
+        self.assertIn("مستبدلة", text)
+
+    def test_production_and_example_docs_have_no_real_bank_ids(self):
+        docs = list(V014_PRODUCTION_DOCS) + ["docs/مثال-كامل.md"]
+        for rel in docs:
+            text = (BASE / rel).read_text(encoding="utf-8")
+            hits = _real_id_hits(text)
+            with self.subTest(doc=rel):
+                self.assertEqual(hits, [],
+                                 f"{rel} exposes real-looking card/ref IDs: {hits[:8]}")
+        # Sanity: the detector would catch a real ID sample.
+        self.assertTrue(_real_id_hits("card ref_001:e01 and ip:ref_004:001"))
 
 
 if __name__ == "__main__":
