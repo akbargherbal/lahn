@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import fnmatch
 import glob
+import gzip
+import io
 import json
 import os
 import re
@@ -21,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -77,9 +80,9 @@ def installed_path_problems(dest: Path) -> list[str]:
     return problems
 
 
-def run_install(*args: str, env: dict | None = None):
+def run_install(*args: str, env: dict | None = None, cwd: Path | None = None):
     cmd = [str(INSTALL), *args] if os.access(INSTALL, os.X_OK) else ['bash', str(INSTALL), *args]
-    return subprocess.run(cmd, cwd=str(BASE), capture_output=True, text=True,
+    return subprocess.run(cmd, cwd=str(cwd or BASE), capture_output=True, text=True,
                           encoding='utf-8', env=env, timeout=300)
 
 
@@ -243,9 +246,128 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(run_install('--project', tmp, '--global').returncode, 2)
             self.assertEqual(run_install('--bogus').returncode, 2)
             self.assertEqual(run_install('--project').returncode, 2)
+            self.assertEqual(run_install('--claude', '--project', tmp).returncode, 2)
+            self.assertEqual(run_install('--claude', '--global').returncode, 2)
+            self.assertEqual(run_install('--claude', '--list').returncode, 2)
+            self.assertEqual(run_install('--out', str(Path(tmp) / 'x.zip')).returncode, 2)
+            self.assertEqual(run_install('--claude', '--out').returncode, 2)
             p = run_install('--help')
             self.assertEqual(p.returncode, 0)
             self.assertIn('bash install.sh --project DIR [--force]', p.stdout)
+            self.assertIn('bash install.sh --claude [--out FILE] [--force]', p.stdout)
+
+    def test_claude_package_layout_limits_and_contents(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
+            out = Path(tmp) / 'lahn.zip'
+            p = run_install('--claude', '--out', str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn('Packaged lahn for claude.ai', p.stdout)
+            self.assertIn('destination: ' + str(out), p.stdout)
+            self.assertIn('refs: 354', p.stdout)
+            self.assertTrue(out.is_file())
+            with zipfile.ZipFile(out) as zf:
+                infos = zf.infolist()
+                names = [i.filename for i in infos]
+                self.assertEqual(names, sorted(names))
+                self.assertEqual(len(infos), 29)
+                self.assertLessEqual(len(infos), 200)
+                self.assertLessEqual(sum(i.file_size for i in infos), 30_000_000)
+                self.assertEqual(names.count('SKILL.md'), 1)
+                self.assertIn('refs.zip', names)
+                self.assertFalse(any(n.startswith('refs/') for n in names))
+                gz_rels = {
+                    'bank/cards.jsonl.gz', 'bank/cards_c.jsonl.gz',
+                    'bank/instrument_cards.jsonl.gz',
+                }
+                self.assertTrue(gz_rels.issubset(names))
+                for plain in ('bank/cards.jsonl', 'bank/cards_c.jsonl',
+                              'bank/instrument_cards.jsonl'):
+                    self.assertNotIn(plain, names)
+                self.assertIn('bank/blueprints.jsonl', names)
+                for rel in FORBIDDEN:
+                    if rel in ('.git', '__pycache__'):
+                        self.assertFalse(any(rel in n.split('/') for n in names), rel)
+                    else:
+                        self.assertNotIn(rel, names)
+                self.assertFalse(any('__pycache__' in n.split('/') or n.endswith('.pyc')
+                                     for n in names))
+                for name in ('cards.jsonl', 'cards_c.jsonl', 'instrument_cards.jsonl'):
+                    data = gzip.decompress(zf.read(f'bank/{name}.gz'))
+                    self.assertEqual(data, (BASE / 'bank' / name).read_bytes(), name)
+                for name in names:
+                    if name in gz_rels or name == 'refs.zip':
+                        continue
+                    self.assertEqual(zf.read(name), (BASE / name).read_bytes(), name)
+                refs_zip = zf.read('refs.zip')
+            with zipfile.ZipFile(io.BytesIO(refs_zip)) as zf:
+                rnames = zf.namelist()
+                self.assertEqual(rnames, sorted(rnames))
+                self.assertEqual(len(rnames), 354)
+                self.assertEqual(len([n for n in rnames if n.endswith('.abc')]), 177)
+                self.assertEqual(len([n for n in rnames if n.endswith('.json')]), 177)
+                for name in rnames:
+                    self.assertNotIn('/', name)
+                    self.assertTrue(name.startswith('ref_'), name)
+                    self.assertEqual(zf.read(name), (BASE / 'refs' / name).read_bytes(), name)
+
+    def test_claude_default_output_needs_force_and_is_deterministic(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
+            cwd = Path(tmp)
+            p = run_install('--claude', cwd=cwd)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            out = cwd / 'lahn.zip'
+            self.assertTrue(out.is_file())
+            self.assertIn('destination: ' + str(out), p.stdout)
+            first = out.read_bytes()
+            second = run_install('--claude', cwd=cwd)
+            self.assertEqual(second.returncode, 1)
+            self.assertIn('--force', second.stderr)
+            self.assertEqual(out.read_bytes(), first)
+            forced = run_install('--claude', '--force', cwd=cwd)
+            self.assertEqual(forced.returncode, 0, forced.stderr)
+            self.assertEqual(out.read_bytes(), first)
+
+    def test_claude_package_runs_compressed_only_from_extracted_copy(self):
+        with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
+            root = Path(tmp)
+            out = root / 'lahn.zip'
+            p = run_install('--claude', '--out', str(out))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            extracted = root / 'extracted'
+            extracted.mkdir()
+            with zipfile.ZipFile(out) as zf:
+                zf.extractall(extracted)
+            self.assertFalse((extracted / 'refs').exists())
+            self.assertFalse((extracted / 'bank' / 'cards.jsonl').exists())
+            self.assertTrue((extracted / 'refs.zip').is_file())
+            work = root / 'work'
+            work.mkdir()
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', LAHN_BANK_CACHE='0')
+            need = {'type': 'line', 'role': 'peak', 'energy': 0.85, 'n_syllables': 14,
+                    'bar_notes': 7, 'meter': '4/4', 'top': 4}
+            rp = subprocess.run(
+                [sys.executable, str(extracted / 'scripts' / 'retrieve.py'),
+                 '--need', json.dumps(need), '--compact'],
+                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                timeout=180, env=env)
+            self.assertEqual(rp.returncode, 0, rp.stderr)
+            self.assertEqual(json.loads(rp.stdout).get('status'), 'ok')
+            dp = subprocess.run(
+                [sys.executable, str(extracted / 'scripts' / 'duration_prior.py'),
+                 '--text', 'يَا أَيُّهَا الْمُغْتَابُنَا', '--compact'],
+                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                timeout=120, env=env)
+            self.assertEqual(dp.returncode, 0, dp.stderr)
+            self.assertEqual(json.loads(dp.stdout).get('status'), 'ok')
+            cp = subprocess.run(
+                [sys.executable, str(extracted / 'scripts' / 'check.py'),
+                 str(EXAMPLE), '--maqam', 'nahawand', '--compact'],
+                cwd=str(work), capture_output=True, text=True, encoding='utf-8',
+                timeout=180, env=env)
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            self.assertEqual(json.loads(cp.stdout).get('status'), 'accepted')
+            self.assertFalse((extracted / '__pycache__').exists())
+            self.assertFalse(any(extracted.rglob('__pycache__')))
 
     def test_fresh_install_smoke_paths_bank_boundary_and_review(self):
         with tempfile.TemporaryDirectory() as tmp:
