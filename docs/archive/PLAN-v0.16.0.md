@@ -1,7 +1,7 @@
 # Implementation Plan — v0.16.0 (working name): add a claude.ai export with a compressed runtime bank while keeping the OpenCode install unchanged
 
 **Date:** 2026-12-30
-**Status:** approved by owner on 2026-12-30
+**Status:** implemented on 2026-12-30 (owner approval pending for the release merge/tag and the live claude.ai upload/run check)
 **Base:** `main` at `d6f639a` (tag `v0.15.0`) plus the uncommitted `AGENTS.md` export-boundary edit from this session; release branch `release/v0.16.0` after approval; version 0.15.0
 **Source:** owner request of 2026-12-30 after claude.ai rejected `lahn.zip` for exceeding 30MB uncompressed, plus the owner rule to document the OpenCode/claude.ai export split in `AGENTS.md`.
 **One sentence:** Add a separate `install.sh --claude` ZIP package whose runtime bank is compressed and read directly by the same tools, while keeping the source bank, OpenCode installs, music logic, data, and tool outputs unchanged.

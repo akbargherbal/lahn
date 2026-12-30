@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.16.0 — 2026-12-30
+
+Adds a separate claude.ai ZIP export with a compressed runtime bank while keeping the source bank, OpenCode installs, music logic, data, and tool outputs unchanged. The v0.15.0 checkpoint (including the v0.6.0 winning behavior), phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, thresholds, gates, and 12-TET scope are unchanged.
+
+### Shared plain-or-compressed runtime readers (W1)
+- `scripts/abclib.py` adds standard-library readers for both runtime layouts: data files prefer the plain file and otherwise read a sibling `.gz`; references prefer a plain `refs/` directory and otherwise read the sibling `refs.zip` (or a direct ZIP path). Archives are read directly, never unpacked or written into the skill folder.
+- Routed bank/ref readers through the helpers: `retrieve.py` (cards, cards C, blueprints, instrument cards, cache fingerprint), `plan_compile.py` (cards/instrument cards), `line_helper.py` (phrase card lookup), `abclib.card_source_key` (refs JSON key), `duration_prior.py` (refs JSON), and `copy_guard.py` (refs ABC). Plain files still win when both exist; custom `--bank`/`--refs` paths work in either layout.
+- New `scripts/test_compressed_layout.py` proves compressed-only parity on fixed data: full card counts/IDs and lazy instrument loading, tier/split retrieval, compressed-source cache fingerprints, plan compilation with instrument, line helper, duration prior, card source key, copy guard, and no writes inside a read-only tree.
+
+### `install.sh --claude` package builder (W2)
+- Added `bash install.sh --claude [--out FILE] [--force]` (default `./lahn.zip`) and repository-only `tools/package_claude.py`. It stages the same runtime allowlist, stores `cards.jsonl`, `cards_c.jsonl`, and `instrument_cards.jsonl` as deterministic `.gz`, puts only runtime `ref_*.abc`/`ref_*.json` at the root of `refs.zip`, and writes `SKILL.md` at the outer ZIP root.
+- Package guard: root `SKILL.md`; no plain bank copies or `refs/` directory; no repository-only files or `__pycache__`/`.pyc`; at most 200 files and 30,000,000 uncompressed entry bytes; deterministic output; existing output requires `--force`.
+- `--project` and `--global` keep the exact plain 382-path v0.15.0 layout (contents from this release's source); tests cover package layout, limits, deterministic rebuild, argument errors, and extracting/running the compressed-only package.
+
+### Frontmatter, invocation, and production docs (W3)
+- `SKILL.md` moves `version` into standard frontmatter `metadata.version` (keeping `name` and `description`) and defines `$SKILL` as the folder containing `SKILL.md`, with path-substitution wording when the shell variable is not set.
+- Production docs (`مرجع-الأدوات.md`, `بطاقات-البنك.md`) now describe the `.gz` and `refs.zip` storage truthfully and say not to unpack it; doc guards updated. `docs/skill-philosophy.md` records v0.15.0 as the current checkpoint preserving v0.6.0 behavior.
+
+### Validation and release prep (W4)
+- `reports/v016_validation.md` records full suites, package limits/metrics, decompressed-byte equality, plain-install allowlist parity, read-only compressed-only end-to-end workflow parity, and the live claude.ai upload/run status (unverified until the owner tests it).
+- Source bank/refs stay plain and unchanged; no generated archive is committed.
+
 ## v0.15.0 — 2026-12-30
 
 Documentation-and-example release from the Qamar Baghdad Track 2 result and owner clarifications: the next-release notes now match the session, the old three-line example is replaced by a **good-way-vs-poor-way** walkthrough (the Qamar score as one good path, not an ideal or standard, against the weaker prior score), `SKILL.md` and production docs present style prompts/tags as negotiable context and cards/worksheet as raw material/menu, and the long-summary fallback keeps compact facts before the pure ID index within the existing 24,000-character cap. The v0.6.0 checkpoint, phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, bank, thresholds, export contract, and 12-TET scope are unchanged. No new musical rule, threshold, gate, automatic choice, copy-guard policy change, agent experiment, or listening/beauty claim.
