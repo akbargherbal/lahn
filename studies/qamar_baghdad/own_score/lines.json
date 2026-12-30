@@ -1,0 +1,176 @@
+{
+  "meter": "4/4",
+  "key": "Dm",
+  "scale_map": "diatonic",
+  "bpm": 80,
+  "lines": [
+    {
+      "line": 1,
+      "section": "intro",
+      "role": "opening",
+      "energy": 0.35,
+      "lyrics": "أَسْتَوْدِعُ اللَّهَ فِي بَغْدَادَ لِي قَمَرًا"
+    },
+    {
+      "line": 2,
+      "section": "intro",
+      "role": "opening",
+      "energy": 0.4,
+      "lyrics": "بِالْكَرْخِ مِنْ فَلَكِ الْأَزْرَارِ مَطْلَعُهُ..."
+    },
+    {
+      "line": 3,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.3,
+      "lyrics": "أَسْتَوْدِعُ اللَّهَ فِي بَغْدَادَ لِي قَمَرًا"
+    },
+    {
+      "line": 4,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.4,
+      "lyrics": "بِالْكَرْخِ مِنْ فَلَكِ الْأَزْرَارِ مَطْلَعُهُ..."
+    },
+    {
+      "line": 5,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.45,
+      "lyrics": "وَدَّعْتُهُ وَبِوُدِّي لَوْ يُوَدِّعُنِي"
+    },
+    {
+      "line": 6,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.5,
+      "lyrics": "صَفْوَ الْحَيَاةِ وَأَنِّي لَا أُوَدِّعُهُ..."
+    },
+    {
+      "line": 7,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.5,
+      "lyrics": "(وَكَمْ) تَشَفَّعَ بِي أَنْ لَا أُفَارِقَهُ"
+    },
+    {
+      "line": 8,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.55,
+      "lyrics": "وَلِلضَّرُورَاتِ حَالٌ لَا تُشَفِّعُهُ..."
+    },
+    {
+      "line": 9,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.6,
+      "lyrics": "وَكَمْ تَشَبَّثَ بِي يَوْمَ الرَّحِيلِ ضُحًى"
+    },
+    {
+      "line": 10,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.55,
+      "lyrics": "وَأَدْمُعِي مُسْتَهِلَّاتٌ وَأَدْمُعُهُ..."
+    },
+    {
+      "line": 11,
+      "section": "chorus",
+      "role": "hook",
+      "energy": 0.85,
+      "lyrics": "أَسْتَوْدِعُ اللَّهَ فِي بَغْدَادَ لِي قَمَرًا"
+    },
+    {
+      "line": 12,
+      "section": "chorus",
+      "role": "hook",
+      "energy": 0.8,
+      "lyrics": "بِالْكَرْخِ مِنْ فَلَكِ الْأَزْرَارِ مَطْلَعُهُ..."
+    },
+    {
+      "line": 13,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.6,
+      "lyrics": "(لَا أَكْذِبُ اللَّهَ) ثَوْبُ الصَّبْرِ مُنْخَرِقٌ عَنِّي"
+    },
+    {
+      "line": 14,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.55,
+      "lyrics": "بِفُرْقَتِهِ لَـٰكِنْ أُرَقِّعُهُ..."
+    },
+    {
+      "line": 15,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.55,
+      "lyrics": "إِنِّي أُوَسِّعُ عُذْرِي فِي جِنَايَتِهِ"
+    },
+    {
+      "line": 16,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.6,
+      "lyrics": "بِالْبَيْنِ عَنْهُ وَجُرْمِي لَا يُوَسِّعُهُ..."
+    },
+    {
+      "line": 17,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.65,
+      "lyrics": "(أُعْطِيتُ مُلْكًا) فَلَمْ أُحْسِنْ سِيَاسَتَهُ"
+    },
+    {
+      "line": 18,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.7,
+      "lyrics": "وَكُلُّ مَنْ لَا يَسُوسُ الْمُلْكَ يُخْلَعُهُ..."
+    },
+    {
+      "line": 19,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.65,
+      "lyrics": "وَمَنْ غَدَا لَابِسًا ثَوْبَ النَّعِيمِ"
+    },
+    {
+      "line": 20,
+      "section": "verse",
+      "role": "verse",
+      "energy": 0.75,
+      "lyrics": "بِلَا شُكْرٍ عَلَيْهِ فَإِنَّ اللَّهَ يَنْزِعُهُ..."
+    },
+    {
+      "line": 21,
+      "section": "chorus",
+      "role": "hook",
+      "energy": 0.95,
+      "lyrics": "أَسْتَوْدِعُ اللَّهَ فِي بَغْدَادَ لِي قَمَرًا"
+    },
+    {
+      "line": 22,
+      "section": "chorus",
+      "role": "hook",
+      "energy": 0.85,
+      "lyrics": "بِالْكَرْخِ مِنْ فَلَكِ الْأَزْرَارِ مَطْلَعُهُ..."
+    },
+    {
+      "line": 23,
+      "section": "outro",
+      "role": "closing",
+      "energy": 0.6,
+      "lyrics": "وَمَنْ غَدَا لَابِسًا ثَوْبَ النَّعِيمِ"
+    },
+    {
+      "line": 24,
+      "section": "outro",
+      "role": "closing",
+      "energy": 0.5,
+      "lyrics": "بِلَا شُكْرٍ عَلَيْهِ فَإِنَّ اللَّهَ يَنْزِعُهُ..."
+    }
+  ]
+}
