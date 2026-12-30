@@ -944,7 +944,7 @@ class SkillDocsTest(unittest.TestCase):
         for rel in ("docs/skill/مرجع-الأدوات.md", "docs/skill/بطاقات-البنك.md"):
             text = (BASE / rel).read_text(encoding="utf-8")
             self.assertIn(".gz", text, rel)
-            self.assertIn("refs.zip", text, rel)
+            self.assertIn("refs.jsonl.gz", text, rel)
             self.assertIn("لا تفكّها", text, rel)
             self.assertNotIn("unzip", text.lower(), rel)
             self.assertNotIn("gunzip", text.lower(), rel)

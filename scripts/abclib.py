@@ -26,7 +26,6 @@ import os
 import re
 import statistics
 import tempfile
-import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -51,7 +50,7 @@ def atomic_write_text(path: str | Path, text: str, encoding: str = 'utf-8') -> N
 
 
 # ---------------------------------------------------------------------------
-# 0) قراءة ملفات التشغيل: العادي أولًا ثم المضغوط (.gz / refs.zip)
+# 0) قراءة ملفات التشغيل: العادي أولًا ثم المضغوط (.gz / refs.jsonl.gz)
 # ---------------------------------------------------------------------------
 def resolve_data_file(path: str | Path) -> Path:
     """Return the actual runtime file for a logical path; a plain file wins."""
@@ -103,74 +102,84 @@ def _resolve_refs_source(refs_dir: str | Path) -> tuple[str, Path]:
     if p.is_dir():
         return 'dir', p
     if p.is_file():
-        return 'zip', p
-    sibling = p.with_name(p.name + '.zip')
+        return 'bundle', p
+    sibling = p.with_name(p.name + '.jsonl.gz')
     if sibling.is_file():
-        return 'zip', sibling
+        return 'bundle', sibling
     return 'dir', p
 
 
+_REF_BUNDLE_CACHE: dict[tuple, dict[str, str]] = {}
+
+
+def _load_refs_bundle(path: Path) -> dict[str, str]:
+    try:
+        st = path.stat()
+    except OSError as exc:
+        raise OSError(f'تعذّر قراءة مراجع مضغوطة {path}: {exc}') from exc
+    ckey = ('bundle', str(path.resolve()), int(st.st_size), int(st.st_mtime_ns))
+    cached = _REF_BUNDLE_CACHE.get(ckey)
+    if cached is not None:
+        return cached
+    entries: dict[str, str] = {}
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                obj = json.loads(line)
+                if not isinstance(obj, dict):
+                    raise ValueError('سطر مراجع ليس كائنًا')
+                name = obj.get('name')
+                text = obj.get('text')
+                if not isinstance(name, str) or not isinstance(text, str):
+                    raise ValueError('حقول name/text غير صالحة في سطر مراجع')
+                if '/' in name or '\\' in name or name.startswith('.') or name in entries:
+                    raise ValueError(f'اسم مرجع غير صالح أو مكرر: {name!r}')
+                entries[name] = text
+    except (OSError, ValueError, EOFError) as exc:
+        raise OSError(f'تعذّر قراءة مراجع مضغوطة {path}: {exc}') from exc
+    _REF_BUNDLE_CACHE[ckey] = entries
+    return entries
+
+
 class RefReader:
-    """Read runtime refs from a plain directory or sibling refs.zip; plain wins."""
+    """Read runtime refs from a plain directory or sibling refs.jsonl.gz; plain wins."""
 
     def __init__(self, refs_dir: str | Path):
         self.requested = Path(refs_dir)
         self.kind, self.path = _resolve_refs_source(self.requested)
-        self._zip = None
+        self._entries: dict[str, str] | None = None
 
     def __enter__(self):
-        if self.kind == 'zip':
-            try:
-                self._zip = zipfile.ZipFile(self.path, 'r')
-            except (OSError, zipfile.BadZipFile) as exc:
-                raise OSError(f'تعذّر فتح مراجع ZIP {self.path}: {exc}') from exc
+        if self.kind == 'bundle':
+            self._entries = _load_refs_bundle(self.path)
         return self
 
     def __exit__(self, exc_type, exc, tb):
-        if self._zip is not None:
-            self._zip.close()
-            self._zip = None
         return False
 
-    def _new_zip(self) -> zipfile.ZipFile:
-        try:
-            return zipfile.ZipFile(self.path, 'r')
-        except (OSError, zipfile.BadZipFile) as exc:
-            raise OSError(f'تعذّر فتح مراجع ZIP {self.path}: {exc}') from exc
+    def _get_entries(self) -> dict[str, str]:
+        if self._entries is None:
+            self._entries = _load_refs_bundle(self.path)
+        return self._entries
 
     def names(self, pattern: str = '*') -> list[str]:
         if self.kind == 'dir':
             if not self.path.is_dir():
                 return []
             return sorted(p.name for p in self.path.glob(pattern) if p.is_file())
-        if self._zip is not None:
-            return sorted(n for n in self._zip.namelist()
-                          if not n.endswith('/') and '/' not in n
-                          and fnmatch.fnmatchcase(n, pattern))
-        with self._new_zip() as zf:
-            return sorted(n for n in zf.namelist()
-                          if not n.endswith('/') and '/' not in n
-                          and fnmatch.fnmatchcase(n, pattern))
+        return sorted(n for n in self._get_entries()
+                      if fnmatch.fnmatchcase(n, pattern))
 
     def read_text(self, name: str, encoding: str = 'utf-8') -> str:
         name = str(name)
         if self.kind == 'dir':
             return (self.path / name).read_text(encoding=encoding)
-
-        def _read(zf: zipfile.ZipFile) -> bytes:
-            try:
-                return zf.read(name)
-            except KeyError as exc:
-                raise FileNotFoundError(f'لا يوجد {name} في {self.path}') from exc
-            except (OSError, zipfile.BadZipFile) as exc:
-                raise OSError(f'تعذّر قراءة {name} من {self.path}: {exc}') from exc
-
-        if self._zip is not None:
-            data = _read(self._zip)
-        else:
-            with self._new_zip() as zf:
-                data = _read(zf)
-        return data.decode(encoding)
+        entries = self._get_entries()
+        if name not in entries:
+            raise FileNotFoundError(f'لا يوجد {name} في {self.path}')
+        return entries[name]
 
     def fingerprint(self, name: str):
         name = str(name)
@@ -184,16 +193,14 @@ class RefReader:
                 return None
             return ('dir', str(p), int(st.st_size), int(st.st_mtime_ns))
         try:
-            zst = self.path.stat()
-            if self._zip is not None:
-                info = self._zip.getinfo(name)
-            else:
-                with self._new_zip() as zf:
-                    info = zf.getinfo(name)
-        except (OSError, KeyError, zipfile.BadZipFile):
+            st = self.path.stat()
+            entries = self._get_entries()
+        except OSError:
             return None
-        return ('zip', str(self.path), int(zst.st_size), int(zst.st_mtime_ns),
-                name, int(info.file_size), int(info.CRC))
+        if name not in entries:
+            return None
+        return ('bundle', str(self.path), int(st.st_size), int(st.st_mtime_ns),
+                name, len(entries[name].encode('utf-8')))
 
 
 # ---------------------------------------------------------------------------

@@ -11,7 +11,7 @@
 
 - The source repository keeps the bank and refs plain and unchanged. Do not compress the source bank to satisfy claude.ai.
 - `install.sh --project` and `--global` are the OpenCode exports: they install the plain runtime files exactly as in v0.15.0 (plain `bank/*.jsonl` and individual `refs/ref_*.abc` / `refs/ref_*.json`).
-- `install.sh --claude` is a separate upload package (`lahn.zip`) for claude.ai. It compresses `cards.jsonl`, `cards_c.jsonl`, and `instrument_cards.jsonl` as `.gz`, and collects only the runtime refs (`ref_*.abc` and `ref_*.json`) at the root of `refs.zip`. This is needed because claude.ai rejects uploads over 30MB uncompressed or more than 200 files.
+- `install.sh --claude` is a separate upload package (`lahn.zip`) for claude.ai. It compresses `cards.jsonl`, `cards_c.jsonl`, and `instrument_cards.jsonl` as `.gz`, and stores only the runtime refs (`ref_*.abc` and `ref_*.json`) in one gzip JSONL data file `refs.jsonl.gz`. This is needed because claude.ai rejects uploads over 30MB uncompressed, more than 200 files, or any ZIP inside the package (a nested `refs.zip` was rejected on upload).
 - Scripts support both layouts through shared readers: read the plain file or directory when present; otherwise read the compressed form. Do not change music logic, data content, or tool output for either export.
 - When changing bank/ref readers, install packaging, or docs, keep both exports working and aligned. Test the plain OpenCode install and the compressed-only Claude package and compare their tool outputs.
 

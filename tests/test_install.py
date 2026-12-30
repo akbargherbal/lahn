@@ -15,7 +15,6 @@ from __future__ import annotations
 import fnmatch
 import glob
 import gzip
-import io
 import json
 import os
 import re
@@ -273,7 +272,8 @@ class InstallTests(unittest.TestCase):
                 self.assertLessEqual(len(infos), 200)
                 self.assertLessEqual(sum(i.file_size for i in infos), 30_000_000)
                 self.assertEqual(names.count('SKILL.md'), 1)
-                self.assertIn('refs.zip', names)
+                self.assertIn('refs.jsonl.gz', names)
+                self.assertFalse(any(n.endswith('.zip') for n in names))
                 self.assertFalse(any(n.startswith('refs/') for n in names))
                 gz_rels = {
                     'bank/cards.jsonl.gz', 'bank/cards_c.jsonl.gz',
@@ -295,20 +295,22 @@ class InstallTests(unittest.TestCase):
                     data = gzip.decompress(zf.read(f'bank/{name}.gz'))
                     self.assertEqual(data, (BASE / 'bank' / name).read_bytes(), name)
                 for name in names:
-                    if name in gz_rels or name == 'refs.zip':
+                    if name in gz_rels or name == 'refs.jsonl.gz':
                         continue
                     self.assertEqual(zf.read(name), (BASE / name).read_bytes(), name)
-                refs_zip = zf.read('refs.zip')
-            with zipfile.ZipFile(io.BytesIO(refs_zip)) as zf:
-                rnames = zf.namelist()
-                self.assertEqual(rnames, sorted(rnames))
-                self.assertEqual(len(rnames), 354)
-                self.assertEqual(len([n for n in rnames if n.endswith('.abc')]), 177)
-                self.assertEqual(len([n for n in rnames if n.endswith('.json')]), 177)
-                for name in rnames:
-                    self.assertNotIn('/', name)
-                    self.assertTrue(name.startswith('ref_'), name)
-                    self.assertEqual(zf.read(name), (BASE / 'refs' / name).read_bytes(), name)
+                refs_bundle = gzip.decompress(zf.read('refs.jsonl.gz')).decode('utf-8')
+            refs = [json.loads(line) for line in refs_bundle.splitlines() if line.strip()]
+            rnames = [r['name'] for r in refs]
+            self.assertEqual(rnames, sorted(rnames))
+            self.assertEqual(len(rnames), 354)
+            self.assertEqual(len([n for n in rnames if n.endswith('.abc')]), 177)
+            self.assertEqual(len([n for n in rnames if n.endswith('.json')]), 177)
+            for item in refs:
+                name = item['name']
+                self.assertNotIn('/', name)
+                self.assertTrue(name.startswith('ref_'), name)
+                self.assertEqual(item['text'].encode('utf-8'),
+                                 (BASE / 'refs' / name).read_bytes(), name)
 
     def test_claude_default_output_needs_force_and_is_deterministic(self):
         with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
@@ -339,7 +341,7 @@ class InstallTests(unittest.TestCase):
                 zf.extractall(extracted)
             self.assertFalse((extracted / 'refs').exists())
             self.assertFalse((extracted / 'bank' / 'cards.jsonl').exists())
-            self.assertTrue((extracted / 'refs.zip').is_file())
+            self.assertTrue((extracted / 'refs.jsonl.gz').is_file())
             work = root / 'work'
             work.mkdir()
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', LAHN_BANK_CACHE='0')

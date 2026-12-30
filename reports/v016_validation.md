@@ -12,42 +12,48 @@
 
 ## W1 — Shared plain-or-compressed runtime readers
 
-- `scripts/abclib.py`: added standard-library helpers `resolve_data_file`, `data_file_exists`, `open_data_text`, `read_data_text`, `data_file_fingerprint`, `data_file_size`, and `RefReader` (`names`, `read_text`, `fingerprint`) with plain precedence, sibling `.gz` / `refs.zip` fallback, and direct ZIP paths. No extraction; no writes inside the skill folder.
+- `scripts/abclib.py`: added standard-library helpers `resolve_data_file`, `data_file_exists`, `open_data_text`, `read_data_text`, `data_file_fingerprint`, `data_file_size`, and `RefReader` (`names`, `read_text`, `fingerprint`) with plain precedence and sibling `.gz` / `refs.jsonl.gz` fallback (direct bundle path accepted). No extraction; no writes inside the skill folder.
 - Routed runtime readers through them: `retrieve.py` (cards, cards C, blueprints, instrument cards, cache enable/fingerprint), `plan_compile.py` (cards/instrument cards), `line_helper.py` (card lookup), `abclib.card_source_key` (refs JSON with ZIP-aware cache fingerprint), `duration_prior.py` (refs JSON), `copy_guard.py` (refs ABC).
 - New `scripts/test_compressed_layout.py` (11 tests) covers helper precedence, compressed-only fixture bytes, full bank counts/IDs and lazy instrument loading, `split=build`, compressed cache invalidation, retrieve CLI parity, plan compile with instrument, line helper, duration prior, card source key, copy guard, and no changes in the compressed tree.
 
 ## W2 — `install.sh --claude` package builder
 
 - Added `--claude [--out FILE] [--force]` (default `./lahn.zip`), rejecting combinations with `--project`/`--global`/`--list` and existing outputs without `--force`; `--project`/`--global` keep the exact plain runtime allowlist.
-- New repository-only `tools/package_claude.py` compresses the three bank files deterministically with gzip (`mtime=0`, level 9), builds runtime-only `refs.zip` at its root, writes the outer ZIP with root `SKILL.md`, and refuses packages over 200 files or 30,000,000 uncompressed entry bytes or containing plain bank copies, `refs/`, `__pycache__`, `.pyc`, or repository-only files.
-- `python3 tests/test_install.py` → **13 OK** (132.9 s): layout, byte equality after decompression, limits, deterministic rebuild, argument errors, plain-install tree unchanged at **382** paths, and extracting/running the compressed-only package.
-- Built package: **29 files**, **9,485,235** uncompressed entry bytes, **8,029,678** archive bytes, **354** refs (177 `.abc` + 177 `.json`). Under both limits.
+- New repository-only `tools/package_claude.py` compresses the three bank files deterministically with gzip (`mtime=0`, level 9), stores only runtime refs as JSON lines in `refs.jsonl.gz` (never a nested ZIP), writes the outer ZIP with root `SKILL.md`, and refuses packages over 200 files, 30,000,000 uncompressed entry bytes, nested `.zip` files, plain bank copies, `refs/`, `__pycache__`, `.pyc`, or repository-only files.
+- `python3 tests/test_install.py` → **13 OK** (88.5 s after the nested-ZIP fix): layout, byte equality after decompression, limits, deterministic rebuild, argument errors, plain-install tree unchanged at **382** paths, and extracting/running the compressed-only package.
+- Built package: **29 files**, **9,245,836** uncompressed entry bytes, **7,797,907** archive bytes, **354** refs (177 `.abc` + 177 `.json`) in `refs.jsonl.gz`. Under both limits; no nested `.zip` file.
 
 ## W3 — Frontmatter, invocation, and production docs
 
 - `SKILL.md` now uses `name: lahn` + `metadata.version: "0.16.0"` (no top-level version), keeps the description, and defines `$SKILL` as the folder containing `SKILL.md` with explicit path-substitution wording. `tests/test_skill_docs.py` guards were updated and extended.
-- Production docs (`docs/skill/مرجع-الأدوات.md`, `docs/skill/بطاقات-البنك.md`) describe logical runtime paths, `.gz` storage, and `refs.zip`, and say not to unpack them. `docs/skill-philosophy.md` records the current v0.15.0 checkpoint preserving v0.6.0.
+- Production docs (`docs/skill/مرجع-الأدوات.md`, `docs/skill/بطاقات-البنك.md`) describe logical runtime paths, `.gz` storage, and `refs.jsonl.gz`, and say not to unpack them. `docs/skill-philosophy.md` records the current v0.15.0 checkpoint preserving v0.6.0.
 
 ## W4 — Read-only compressed-only parity and package checks
 
 Harness: `/tmp/opencode/validate_v016.py` (run against a plain `install.sh --project` copy and the extracted `install.sh --claude` package; both trees set read-only; `PYTHONDONTWRITEBYTECODE=1`, `LAHN_BANK_CACHE=0`).
 
-- Package checks: root `SKILL.md`; no plain bank files; no `refs/` directory; `bank/cards.jsonl.gz`, `bank/cards_c.jsonl.gz`, `bank/instrument_cards.jsonl.gz`; `bank/blueprints.jsonl`; `refs.zip` with 177 + 177 root runtime files; all decompressed bank and ref bytes equal source bytes; all other package files equal source bytes.
+- Package checks: root `SKILL.md`; no plain bank files; no `refs/` directory; no nested `.zip`; `bank/cards.jsonl.gz`, `bank/cards_c.jsonl.gz`, `bank/instrument_cards.jsonl.gz`; `bank/blueprints.jsonl`; `refs.jsonl.gz` with 177 + 177 sorted runtime refs; all decompressed bank and ref bytes equal source bytes; all other package files equal source bytes.
 - Plain OpenCode install: **382 files**, exact v0.15.0 allowlist paths, every installed file byte-equal to the current source file.
 - **18 commands** produced identical return codes and stdout between plain and compressed-only read-only copies: retrieve (vocal line), retrieve (tier C), retrieve (`split=build`), retrieve (instrument), scaffold, worksheet, assemble, compile (with instrument), verify provenance, work structural gate, export, native YuE2 check, score structural gate, review, copy guard, duration prior, line helper `syllabify`, and line helper `adapt-phrase`.
 - **11 generated work files** matched by name and byte content: `plan.json`, `plan_002.json`, `work.abc`, `manifest.json`, `score.abc`, `score.sidecar.json`, `worksheet.json` plus the fixed inputs (the time-varying `.lahn/` tool trace was excluded).
-- Snapshots (bytes, sizes, mtimes) of both skill trees were unchanged before/after; no `__pycache__` was created. All real `$SKILL/scripts/...` paths in docs resolve in the compressed package; logical bank paths resolve through the `.gz` reader and refs through `refs.zip`.
+- Snapshots (bytes, sizes, mtimes) of both skill trees were unchanged before/after; no `__pycache__` was created. All real `$SKILL/scripts/...` paths in docs resolve in the compressed package; logical bank paths resolve through the `.gz` reader and refs through `refs.jsonl.gz`.
 - Generated package copy for the owner's live check: `/tmp/opencode/lahn-v0.16.0.zip` (not committed; regenerate with `bash install.sh --claude --out lahn.zip`).
 
 ### Live claude.ai check
 
-**Unverified — owner-side check pending.** The package layout, limits, local read-only execution, and output parity are verified locally. A real claude.ai upload and one skill smoke run have not been performed in this session; support is not claimed as verified until the owner reports that result.
+**Upload attempted; nested ZIP rejected; fixed package pending upload/run.** The owner uploaded the first `lahn.zip`; the claude.ai screen recognised `lahn` and its `SKILL.md`, but rejected the archive with: «There's another zip file inside this one: refs.zip. Remove it and try again.» The package was changed to store runtime refs in `refs.jsonl.gz` (gzip JSONL data, no nested ZIP) and re-validated locally; a real upload and skill smoke run of the new package are still pending. Support is not claimed as verified until the owner reports that result.
+
+### W5 — Post-upload nested-ZIP fix
+
+- Replaced nested `refs.zip` with the gzip JSONL bundle `refs.jsonl.gz` in `abclib.RefReader`, `tools/package_claude.py`, tests, docs, and package validation; added a package guard rejecting any `.zip` entry inside the outer package.
+- OpenCode/source path unchanged: plain files and directories still win; `install.sh --project`/`--global` still install the exact plain 382-file layout; bank/ref data and tool outputs unchanged.
+- Focused rerun after the fix: `scripts/test_compressed_layout.py` **11 OK** (100.4 s); `tests/test_install.py` **13 OK** (88.5 s); validation harness **18/18 commands** and **11/11 work files** byte-identical; plain install still 382 files matching the current source.
 
 ### Suites
 
-- `python3 -m unittest discover -s tests -p 'test_*.py'` → **62 OK** (138.6 s).
-- `python3 -m unittest discover -s scripts -p 'test_*.py'` → **175 OK (1 skipped)** (630.2 s; the new compressed-layout module has 11 tests and ran in 98.0 s standalone).
-- Focused: `tests/test_install.py` **13 OK** (132.9 s); `scripts/test_compressed_layout.py` **11 OK** (98.0 s).
+- Final post-fix `python3 -m unittest discover -s tests -p 'test_*.py'` → **62 OK** (106.0 s).
+- Final post-fix `python3 -m unittest discover -s scripts -p 'test_*.py'` → **175 OK (1 skipped)** (448.8 s; the new compressed-layout module has 11 tests).
+- Focused post-fix: `tests/test_install.py` **13 OK** (88.5 s); `scripts/test_compressed_layout.py` **11 OK** (100.4 s).
 
 ### Changed-doc reread
 

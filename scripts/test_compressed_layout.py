@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Tests for the compressed runtime layout (bank/*.jsonl.gz + refs.zip).
+"""Tests for the compressed runtime layout (bank/*.jsonl.gz + refs.jsonl.gz).
 
 The source repository keeps the plain bank and refs.  These tests build a
 compressed-only runtime fixture from the same source data and prove that the
@@ -19,7 +19,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,20 +46,25 @@ def _gzip_write(src: Path, dst: Path) -> None:
     dst.write_bytes(gzip.compress(src.read_bytes(), compresslevel=9, mtime=0))
 
 
+def _write_refs_bundle(dst: Path, refs_dir: Path, items: list[tuple[str, str]] | None = None) -> None:
+    if items is None:
+        files = sorted(
+            (p for pattern in REF_GLOBS for p in refs_dir.glob(pattern)),
+            key=lambda p: p.name,
+        )
+        items = [(p.name, p.read_text(encoding='utf-8')) for p in files]
+    data = ''.join(json.dumps({'name': name, 'text': text}, ensure_ascii=False) + '\n'
+                   for name, text in items).encode('utf-8')
+    dst.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))
+
+
 def _make_compressed_runtime(root: Path) -> Path:
     bank = root / 'bank'
     bank.mkdir(parents=True)
     for name in BANK_FILES:
         _gzip_write(ROOT / 'bank' / name, bank / (name + '.gz'))
     shutil.copyfile(ROOT / 'bank' / 'blueprints.jsonl', bank / 'blueprints.jsonl')
-    refs = sorted(
-        (p for pattern in REF_GLOBS for p in (ROOT / 'refs').glob(pattern)),
-        key=lambda p: p.name,
-    )
-    with zipfile.ZipFile(root / 'refs.zip', 'w', compression=zipfile.ZIP_DEFLATED,
-                         compresslevel=9) as zf:
-        for p in refs:
-            zf.writestr(p.name, p.read_bytes())
+    _write_refs_bundle(root / 'refs.jsonl.gz', ROOT / 'refs')
     return root
 
 
@@ -91,16 +95,15 @@ class CompressedHelpersTest(unittest.TestCase):
             self.assertGreater(abclib.data_file_size(plain), 0)
             self.assertEqual(sorted(p.name for p in root.iterdir()), ['data.jsonl.gz'])
 
-    def test_refreader_prefers_plain_dir_then_sibling_or_direct_zip(self):
+    def test_refreader_prefers_plain_dir_then_sibling_or_direct_bundle(self):
         with tempfile.TemporaryDirectory(dir='/tmp/opencode') as tmp:
             root = Path(tmp)
             refs = root / 'refs'
             refs.mkdir()
             (refs / 'ref_001.json').write_text('{"key":"C"}', encoding='utf-8')
             (refs / 'ref_002.abc').write_text('X:1\n', encoding='utf-8')
-            with zipfile.ZipFile(root / 'refs.zip', 'w', compression=zipfile.ZIP_DEFLATED) as zf:
-                zf.writestr('ref_001.json', '{"key":"Dm"}')
-                zf.writestr('ref_003.abc', 'X:2\n')
+            _write_refs_bundle(root / 'refs.jsonl.gz', root / 'refs_missing',
+                               [('ref_001.json', '{"key":"Dm"}'), ('ref_003.abc', 'X:2\n')])
             with abclib.RefReader(root / 'refs') as r:
                 self.assertEqual(r.kind, 'dir')
                 self.assertEqual(r.names('ref_*.json'), ['ref_001.json'])
@@ -109,17 +112,17 @@ class CompressedHelpersTest(unittest.TestCase):
                 self.assertIsNone(r.fingerprint('ref_999.json'))
             shutil.rmtree(refs)
             with abclib.RefReader(root / 'refs') as r:
-                self.assertEqual(r.kind, 'zip')
+                self.assertEqual(r.kind, 'bundle')
                 self.assertEqual(r.names('ref_*.json'), ['ref_001.json'])
                 self.assertEqual(r.names('ref_*.abc'), ['ref_003.abc'])
                 self.assertEqual(r.read_text('ref_001.json'), '{"key":"Dm"}')
                 self.assertIsNotNone(r.fingerprint('ref_001.json'))
                 with self.assertRaises(FileNotFoundError):
                     r.read_text('ref_999.json')
-            with abclib.RefReader(root / 'refs.zip') as r:
-                self.assertEqual(r.kind, 'zip')
+            with abclib.RefReader(root / 'refs.jsonl.gz') as r:
+                self.assertEqual(r.kind, 'bundle')
                 self.assertEqual(r.names(), ['ref_001.json', 'ref_003.abc'])
-            self.assertEqual(sorted(p.name for p in root.iterdir()), ['refs.zip'])
+            self.assertEqual(sorted(p.name for p in root.iterdir()), ['refs.jsonl.gz'])
 
 
 class CompressedParityTest(unittest.TestCase):
@@ -146,13 +149,16 @@ class CompressedParityTest(unittest.TestCase):
         self.assertEqual((self.bank_dir / 'blueprints.jsonl').read_bytes(),
                          (ROOT / 'bank' / 'blueprints.jsonl').read_bytes())
         self.assertFalse(self.refs_dir.exists())
-        with zipfile.ZipFile(self.root / 'refs.zip', 'r') as zf:
-            names = zf.namelist()
+        with gzip.open(self.root / 'refs.jsonl.gz', 'rt', encoding='utf-8') as fh:
+            objs = [json.loads(line) for line in fh if line.strip()]
+        names = [o['name'] for o in objs]
         self.assertEqual(len(names), 354)
         self.assertEqual(len([n for n in names if n.endswith('.abc')]), 177)
         self.assertEqual(len([n for n in names if n.endswith('.json')]), 177)
         self.assertTrue(all('/' not in n and n.startswith('ref_') for n in names))
         self.assertEqual(names, sorted(names))
+        self.assertTrue(all(o['text'].encode('utf-8') ==
+                            (ROOT / 'refs' / o['name']).read_bytes() for o in objs))
 
     def test_bank_counts_ids_and_instrument_lazy_load_match_plain(self):
         plain = R.Bank(ROOT / 'bank', thresholds_doc=self.thresholds, split='all')
