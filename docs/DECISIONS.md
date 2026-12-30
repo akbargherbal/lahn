@@ -153,3 +153,4 @@
 | 2026-12-30 | Unify modal key parsing/mapping across planner, compiler and exporter: Kurd/Nahawand/Hijaz/Dphr minor, Ajam major; preserve full `K:` in `read_abc`/`card_source_key`; show remap in sidecar. | accepted by owner |
 | 2026-12-30 | Replace real card/instrument/ref IDs in the worked example and production docs with placeholders; keep numeric verification via internal test mapping; guard docs against real bank IDs. | accepted by owner |
 | 2026-12-30 | Keep usage-ledger/`--ledger` worksheet wiring out of v0.17.0; preserve bank, thresholds, gates, score mapping, phrase-first and v0.15.0/v0.6.0 checkpoints. | accepted by owner |
+| 2026-12-30 | Add a repo-only plain-Arabic `docs/ai_agent_workflow.md` from user prompt to delivery, archive the two old expectations docs, and fix stale main-doc statements without changing v0.17.0 runtime or version. | accepted by owner |

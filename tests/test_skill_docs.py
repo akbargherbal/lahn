@@ -1041,6 +1041,63 @@ class SkillDocsTest(unittest.TestCase):
         self.assertTrue(shown["adaptation_handles"])
         self.assertIn("مستبدلة", text)
 
+    def test_v017_docs_workflow_guide_and_freshness_guards(self):
+        workflow = (BASE / "docs" / "ai_agent_workflow.md").read_text(encoding="utf-8")
+        for script in ("plan_scaffold.py", "retrieve.py", "plan_worksheet.py",
+                       "plan_assemble.py", "plan_compile.py", "verify_provenance.py",
+                       "check.py", "yue2_export.py", "yue2_check.py",
+                       "review.py", "copy_guard.py"):
+            with self.subTest(workflow_script=script):
+                self.assertIn(script, workflow)
+                self.assertTrue((BASE / "scripts" / script).is_file(), script)
+        for phrase in ("plan.json", "lines.json", "worksheet.json", "choices.json",
+                       "plan_002.json", "work.abc", "score.abc", "score.sidecar.json",
+                       "24,000", "12-TET", "بعد التسليم"):
+            with self.subTest(workflow_phrase=phrase):
+                self.assertIn(phrase, workflow)
+        self.assertEqual(_real_id_hits(workflow), [])
+        self.assertNotIn("docs/ai_agent_workflow.md", (BASE / "SKILL.md").read_text(encoding="utf-8"))
+        root_readme = (BASE / "README.md").read_text(encoding="utf-8")
+        docs_index = (BASE / "docs" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("docs/ai_agent_workflow.md", root_readme)
+        self.assertIn("docs/ai_agent_workflow.md", docs_index)
+
+        for old in ("docs/post_v0130_expectations.md", "docs/post_v0140_expectations.md"):
+            with self.subTest(archived_old_path=old):
+                self.assertFalse((BASE / old).exists(), old)
+                self.assertTrue((BASE / "docs" / "archive" / Path(old).name).is_file())
+        for stale in ("`docs/post_v0130_expectations.md`",
+                      "`docs/post_v0140_expectations.md`"):
+            with self.subTest(index_stale_path=stale):
+                self.assertNotIn(stale, docs_index)
+
+        method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
+        self.assertNotIn("عند التجاوز تُقصّر المعاينات ثم تُحذف قبل الحقول", method)
+        for phrase in ("فهرس معرّفات يحمل رسالة", "التفاصيل الكاملة تبقى في `worksheet.json`"):
+            self.assertIn(phrase, method)
+
+        export = (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8")
+        self.assertNotIn("وهذا المستند.`", export)
+        self.assertIn("أما هذا المستند فمرجع تطوير في المستودع فقط", export)
+        self.assertNotIn("قائمة ما قبل التصدير (محدثة v0.6.0)", export)
+
+        inventory = (BASE / "docs" / "data-inventory.md").read_text(encoding="utf-8")
+        self.assertNotIn("فصل بوابة الوكيل عن مراجعة خط الإنتاج (**محطة التوقف الحالية**)", inventory)
+        self.assertNotIn("ثم التحزيم (6)", inventory)
+        self.assertIn("إعادة كتابة `SKILL.md` (**محطة التوقف الحالية**)", inventory)
+        self.assertIn("**الإصدار الحالي**", inventory)
+
+        order = [root_readme.index(f"`v0.{n}.0`:")
+                 for n in (13, 14, 15, 16, 17)]
+        self.assertEqual(order, sorted(order))
+        self.assertNotIn("التحزيم (6)", root_readme)
+
+        listed = subprocess.check_output(
+            ["bash", str(BASE / "install.sh"), "--list"], text=True,
+            encoding="utf-8").splitlines()
+        self.assertNotIn("docs/ai_agent_workflow.md", listed)
+        self.assertFalse(any("post_v01" in item for item in listed))
+
     def test_production_and_example_docs_have_no_real_bank_ids(self):
         docs = list(V014_PRODUCTION_DOCS) + ["docs/مثال-كامل.md"]
         for rel in docs:

@@ -1,7 +1,7 @@
 # Implementation Plan — docs-v0.17.0: plain-language agent workflow and main-docs freshness
 
 **Date:** 2026-12-30
-**Status:** approved (owner request in chat)
+**Status:** completed (archived 2026-12-30)
 **Base:** `main` at `b21987c` (tag `v0.17.0`); version 0.17.0 unchanged
 **Source:** Owner request: add a file like `ai_agent_workflow.md` explaining how the agent produces a score from the user prompt to delivery for a newcomer, and make the main docs match v0.17.0.
 **One sentence:** Add one plain-Arabic walkthrough of the agent's work and remove stale or contradictory wording from the main docs, without changing the skill, runtime behavior, bank, thresholds, gates, or version.
@@ -114,11 +114,11 @@ W0 is always baseline and branch. The last one is always verification, merge and
 
 ## 8. Definition of done
 
-- [ ] W1: `docs/ai_agent_workflow.md` explains prompt → delivery in plain Arabic with scripts at each stage, linked from `README.md` and `docs/README.md`.
-- [ ] W2: stale statements fixed, old expectations archived, changed docs reread top to bottom.
-- [ ] W3: doc guards added and all `tests` pass; `install.sh --list` excludes the new dev doc.
-- [ ] Plan archived in `docs/archive/`; `PROGRESS.md` current; decision row recorded.
-- [ ] `docs/v0.17.0-freshness` merged into `main`, all commits pushed, `main`/origin verified.
+- [x] W1: `docs/ai_agent_workflow.md` explains prompt → delivery in plain Arabic with scripts at each stage, linked from `README.md` and `docs/README.md`.
+- [x] W2: stale statements fixed, old expectations archived, changed docs reread top to bottom.
+- [x] W3: doc guards added and all `tests` pass; `install.sh --list` excludes the new dev doc.
+- [x] Plan archived in `docs/archive/`; `PROGRESS.md` current; decision row recorded.
+- [x] `docs/v0.17.0-freshness` merged into `main`, all commits pushed, `main`/origin verified.
 
 ## 9. Decision rows
 

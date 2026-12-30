@@ -9,10 +9,10 @@
 ## مثال الطلب
 
 ```text
-@@lahn Given the lyrics and style @@path/to/lyrics+style / Write the ABC Score
+@lahn Given the lyrics and style @path/to/lyrics+style / Write the ABC Score
 ```
 
-قد يكتب المستخدم `@@lahn` كما في المثال؛ في محرر OpenCode قد تستدعي `@` الواحدة ملفًا أو مهارة، فلا يتغير معنى الرحلة. المهم أن الطلب يذكر المهارة (`lahn`) والقصيدة والأسلوب والمخرج المطلوب (سكور ABC). نص القصيدة موجود في ملف `lyrics+style` الذي يشير إليه الطلب.
+الطلب يذكر المهارة (`lahn`) والقصيدة والأسلوب والمخرج المطلوب (سكور ABC). نص القصيدة موجود في ملف `lyrics+style` الذي يشير إليه الطلب.
 
 ## من يفعل ماذا
 
