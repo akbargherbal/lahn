@@ -140,3 +140,4 @@
 | 2026-12-30 | Present bank cards as raw material and the worksheet as a menu rather than a form, with positive non-mandatory encouragement for breathing/character; preserve phrase-first, optional instrument/reuse, and v0.6.0 checkpoint. | accepted by owner |
 | 2026-12-30 | Keep production-line `copy_guard` policy unresolved; accept that 100% bank-note use alone is not a quality verdict; document the own score's limits honestly. | accepted by owner |
 | 2026-12-30 | Improve the long-worksheet summary fallback readability within the existing 24,000-character cap without changing selection, gates, thresholds, or full worksheet authority. | accepted by owner |
+| 2026-12-30 | Treat v0.15.0 as the current project quality checkpoint (owner trial 8.5/10), preserving the v0.6.0 winning behavior; later releases may not weaken its phrase-first/gate behavior without evidence and owner approval. | accepted by owner |
