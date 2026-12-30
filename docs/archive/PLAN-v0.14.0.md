@@ -3,7 +3,7 @@
 **Date:** 2026-12-29
 **Status:** approved
 **Base:** `main` at `062820d`; version 0.13.0
-**Source:** `reports/v013_findings/final_report.md`, `docs/post_v0130_expectations.md`, the two v0.13.0 Antara runs (`dsl_01`, `dsl_02`), and the owner request of 2026-12-29 (fresh-reader `SKILL.md` check and production-docs/example audit)
+**Source:** `reports/v013_findings/final_report.md`, `docs/archive/post_v0130_expectations.md`, the two v0.13.0 Antara runs (`dsl_01`, `dsl_02`), and the owner request of 2026-12-29 (fresh-reader `SKILL.md` check and production-docs/example audit)
 > **Approved by the owner on 2026-12-29** to implement and push to GitHub. The file name and tag use `v0.14.0` as the working name.
 **One sentence:** Fix the v0.13.0 worksheet defects that the Antara runs exposed and make the exported skill a lean, coherent production instruction set — a fresh-reader rewrite of `SKILL.md` and a separate production docs/example bundle that keeps development philosophy in the repository only — without adding a musical rule, threshold, gate, automatic choice, or bank/export change.
 
