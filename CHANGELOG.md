@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.15.0 — 2026-12-30
+
+Documentation-and-example release from the Qamar Baghdad Track 2 result and owner clarifications: the next-release notes now match the session, the old three-line example is replaced by a **good-way-vs-poor-way** walkthrough (the Qamar score as one good path, not an ideal or standard, against the weaker prior score), `SKILL.md` and production docs present style prompts/tags as negotiable context and cards/worksheet as raw material/menu, and the long-summary fallback keeps compact facts before the pure ID index within the existing 24,000-character cap. The v0.6.0 checkpoint, phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, bank, thresholds, export contract, and 12-TET scope are unchanged. No new musical rule, threshold, gate, automatic choice, copy-guard policy change, agent experiment, or listening/beauty claim.
+
+### Next-release notes (W1)
+- Rewrote `docs/ملاحظات-الإصدار-القادم.md` from the Track 2 result and owner clarifications: style prompt as generator-oriented, negotiable context with writer tradeoffs; tags as guidance; only Arabic verses fixed; adding music between verses encouraged; cards as raw material and worksheet as a menu; good-way-vs-poor-way example decision; 240.0 s, 406 Vocal, 88 Ins/11 bars (~13.7%), 4 blocks including answer after line 2, 24/24 natural starts, final D4, owner listening 8.5/10; both scores 100% bank notes and passing gates; copy-guard policy unresolved; corrected long-summary finding; removed stale Track 2 / old-example / `--brief` claims.
+
+### Coherent `SKILL.md` and production docs (W2)
+- Rewrote `SKILL.md` top-to-bottom as one instruction set (143 lines, 31,569 chars, 6 step headings, 8 code blocks): prompt/tags negotiable, only Arabic verses fixed, worksheet as library not form, positive optional breathing/character, style prompt/tags not an instrument trigger; internal repetition clarified as musical form while reuse stays optional. Removed overlaps, stale wording, and contradictions.
+- Aligned `docs/skill/دليل-الكتابة.md` (added cards-as-raw-material, prompt/tags, positive breathing, advisory common-mistakes list), `docs/skill/بطاقات-البنك.md` (menu wording, `full_bank` provenance not quality, prompt/tags, optional instrument options), and `docs/skill/مرجع-الأدوات.md` (summary fallback, prompt/tags wording, optionality).
+
+### Good-way-vs-poor-way Qamar example (W3)
+- Replaced the old three-line example in `docs/skill/مثال-كامل.md` and `docs/مثال-كامل.md` with the 24-line «قمر بغداد» walkthrough: scaffold (`4/4`, `Dm`, `80`, climax 21, calm 3), worksheet/reading notes, full embedded `choices.json` (24 lines, 4 instrument blocks, 9 cards, 70 melisma positions), assemble/compile/verify/gate/export commands with verified results, and the good-vs-poor contrast (`own_score` vs `dsl_02`: 240.0 vs 210.0 s, 406/88 vs 380/46 notes, 4 vs 3 blocks/no answer, 24/24 vs 2/24 natural starts, D4 vs A3, no in-session review loop vs loop). Frames the good score honestly as one good way with limits (100% bank cards, one card per line, second shaping pass), not perfect or a standard.
+- Removed old example strings/cards; updated production-tool phrase schema example and development method/index wording.
+
+### Tests, references, and guards (W4)
+- Updated `tests/test_skill_docs.py` to extract embedded Qamar choices, match `studies/qamar_baghdad/own_score/choices.json`, scaffold/assemble/compile/verify/gate/export against the current bank, assert the embedded summaries/briefs and key decisions (24/24 natural starts, 9 cards, 70 melismas, 4 blocks incl. answer after line 2, final D4, 406/88/80/240.0), and guard good-vs-poor framing, limits, old-example absence, and production-doc cleanliness.
+- Updated `README.md` and `docs/README.md` example descriptions. `test_checkpoint_v060.py` unchanged.
+
+### Optional long-summary readability fallback (W5, owner-approved)
+- `scripts/plan_worksheet.py` now tries a deterministic intermediate fallback before the pure ID index when the normal/compact summary exceeds the 24,000-character cap: explicit explanation header, compact one-line facts for shortlisted/reuse options and answers, all option/reuse/answer/line IDs preserved, then pure ID index with an explicit cap-reason message if even that cannot fit. No selection, ranking, threshold, warning, gate, or full-worksheet authority change. On the 24-line Qamar input the summary is 22,581 chars with compact facts and every ID; `scripts/test_plan_worksheet.py` covers rich multi-panel determinism, IDs, facts, and the explicit minimal fallback.
+- Updated summary wording in `SKILL.md`, `docs/skill/مرجع-الأدوات.md`, and the next-release notes.
+
+### Validation and release (W6)
+- `reports/v015_validation.md` records full suites, example end-to-end runs, W5 summary check, doc rereads, and release state.
+- `tests`: **58 OK**; `scripts` unittest: **164 OK (1 skipped)**; `test_skill_docs.py`: **28 OK**; `test_install.py`: **10 OK**; `test_bank_text.py`: **2 OK**; `test_checkpoint_v060.py`: **7 OK**. No new agent run, generated output, listening/beauty claim, or copy-guard policy change.
+
 ## v0.14.0 — 2026-12-29
 
 Repeat-aware worksheet panels/reuse, usable optional attached answers without automatic `instrument`, raw duration facts with a truthful 24,000-character summary cap, a production-only docs/example bundle with unchanged development docs, and a fresh-reader `SKILL.md`. The v0.6.0 checkpoint, phrase-first material, scale-aware mapping, structural gate, post-write review separation, bank, thresholds, export contract, and manual choice are unchanged. No new musical rule, threshold, warning, gate, automatic selection, agent experiment, or listening/beauty claim.
