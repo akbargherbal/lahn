@@ -108,6 +108,39 @@ def _v013_doc_violations(text):
             if pattern.lower() in low]
 
 
+OLD_EXAMPLE_STRINGS = (
+    "يا أيها المغتابنا",
+    "المغتابنا",
+    "مئزر",
+    "جهلا بنا",
+    "ref_037:e01",
+    "ref_004:e26",
+    "مثال توضيحي قصير",
+    "rt:01030",
+    "ct:ref_147:L14",
+    "G4A2B4=c4",
+)
+
+
+def _qamar_choices_from_doc(text):
+    section = text.split("## 2)", 1)[1].split("## 3)", 1)[0]
+    blocks = re.findall(r"```json\s*\n(.*?)\n```", section, re.S)
+    if not blocks:
+        raise AssertionError("no embedded choices JSON block in section 2")
+    return json.loads(blocks[0])
+
+
+def _assert_good_vs_poor_framing(test, text):
+    for phrase in ("الطريق الجيد", "الطريق الضعيف", "dsl_02",
+                   "لا مثالًا كاملًا", "معيار", "100%"):
+        with test.subTest(framing_phrase=phrase):
+            test.assertIn(phrase, text)
+    for phrase in ("المثال المثالي", "السكور المثالي", "الطريق المثالي",
+                   "نموذج مثالي", "المعيار المعتمد", "يجب نسخ"):
+        with test.subTest(bad_framing=phrase):
+            test.assertNotIn(phrase, text)
+
+
 def _v014_production_doc_violations(text):
     found = list(_v013_doc_violations(text))
     if re.search(r"(?<![A-Za-z0-9])v\d+\.\d+", text):
@@ -206,16 +239,28 @@ class SkillDocsTest(unittest.TestCase):
         p = BASE / "docs" / "مثال-كامل.md"
         self.assertTrue(p.is_file())
         text = p.read_text(encoding="utf-8")
-        for phrase in ["plan_scaffold.py", "plan_worksheet.py", "plan_compile.py",
-                       "verify_provenance.py", "yue2_export.py", "check.py",
-                       "--compare", "melisma.positions", "target_last_midi",
-                       "work.abc", "score.abc", "full_bank", "duration_prior"]:
+        for phrase in ["plan_scaffold.py", "plan_worksheet.py", "plan_assemble.py",
+                       "plan_compile.py", "verify_provenance.py", "yue2_export.py",
+                       "yue2_check.py", "check.py", "--compare", "melisma.positions",
+                       "target_last_midi", "work.abc", "score.abc", "full_bank",
+                       "duration_prior", "blueprint_brief.json", "motif_brief.json",
+                       "partial_bank_lines", "bank_note_share", "exact_preference",
+                       "fallback_alternative", "default_legacy", "phrase_cards",
+                       "natural_start_midi", "`answer` اختياري", "إعادة اللوحة السابقة",
+                       "return/reuse opportunity", "duration_profile", "short16_share",
+                       "instrument_block", "--more", "24,000", "240.0", "406", "88",
+                       "24/24", "2/24", "D4", "A3", "70", "44"]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
-        self.assertIn('"phrase": {"card": "ref_037:e01", "segment": 0, "start_midi": 57}', text)
-        self.assertIn('"template": [2,1,2,2,2,1,2,1,3]', text)
-        self.assertIn("G4A2B4=c4^A4^G2=G4=A2^G6|", text)
-
+        for phrase in OLD_EXAMPLE_STRINGS:
+            with self.subTest(old_example=phrase):
+                self.assertNotIn(phrase, text)
+        _assert_good_vs_poor_framing(self, text)
+        self.assertIn("100% بطاقات بنكية", text)
+        self.assertIn("حدود الطريق الجيد", text)
+        self.assertIn("12-TET", text)
+        self.assertIn("copy_guard", text)
+        self.assertIn("start_midi", text)
     def test_doc_rot_cleanup_and_melisma_index_base(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         method = (BASE / "docs" / "منهج-التكييف-والبنك.md").read_text(encoding="utf-8")
@@ -238,43 +283,68 @@ class SkillDocsTest(unittest.TestCase):
 
     def test_worked_example_matches_compiled_plan(self):
         text = (BASE / "docs" / "مثال-كامل.md").read_text(encoding="utf-8")
-        self.assertNotIn("legacy/no-phrase", text)
-        self.assertIn('"phrase_lines": 2', text)
-        self.assertIn('"phrase_line_share": 0.6666666666666666', text)
+        choices = _qamar_choices_from_doc(text)
+        expected = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
+                               / "choices.json").read_text(encoding="utf-8"))
+        self.assertEqual(choices, expected)
+        self.assertEqual(len(choices["lines"]), 24)
+        self.assertEqual(len(choices["instrument"]), 4)
+
+        poem = (BASE / "studies" / "qamar_baghdad" / "poem.txt").read_text(encoding="utf-8")
+        plan = S.scaffold_from_text(
+            poem, meter="4/4", key="Dm", bpm=80,
+            title="أستودع الله في بغداد", climax_line=21, calm_line=3)
+        committed_plan = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
+                                     / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan, committed_plan)
+        assembled, meta = A.assemble_plan(plan, choices, BASE / "bank")
+        self.assertEqual(meta["status"], "ok")
+        self.assertTrue(meta["complete"])
+        compiled_text, manifest = P.compile_plan(assembled, BASE / "bank")
+        summary = manifest["summary"]
+        self.assertEqual(summary["n_lines"], 24)
+        self.assertEqual(summary["full_bank_lines"], 24)
+        self.assertEqual(summary["partial_bank_lines"], 0)
+        self.assertEqual(summary["free_lines"], 0)
+        self.assertEqual(summary["phrase_lines"], 24)
+        self.assertEqual(summary["bank_note_share"], 1.0)
+        self.assertEqual(summary["nominal_duration_s"], 237.0)
+        self.assertEqual(summary["total_ticks_32"], 2528)
+        self.assertEqual(summary["rest_share_estimate"], 0.1872)
+        self.assertEqual(summary["trailing_padding_share"], 0.1258)
+        inst = manifest["instrument"]["summary"]
+        self.assertEqual(inst["n_blocks"], 4)
+        self.assertEqual(inst["n_bars"], 11)
+        self.assertEqual(inst["n_notes"], 88)
+        self.assertEqual(inst["bank_note_share"], 1.0)
 
         section3 = text.split("## 3)", 1)[1].split("## 4)", 1)[0]
-        plan_blocks = re.findall(r"```json\s*\n(.*?)\n```", section3, re.S)
-        self.assertTrue(plan_blocks)
-        plan = json.loads(plan_blocks[0])
-        self.assertEqual(plan.get("scale_map"), "diatonic")
-        self.assertEqual(plan["lines"][0]["phrase"]["card"], "ref_037:e01")
-        self.assertEqual(plan["lines"][1]["phrase"]["segment"], 1)
-
-        compiled_text, manifest = P.compile_plan(plan, BASE / "bank")
-        self.assertEqual(manifest["summary"]["phrase_lines"], 2)
-        self.assertAlmostEqual(manifest["summary"]["phrase_line_share"], 2 / 3)
-        self.assertEqual(manifest["summary"]["full_bank_lines"], 2)
-        self.assertEqual(manifest["summary"]["free_lines"], 1)
-        self.assertEqual(manifest["summary"]["rest_share_estimate"], 0.3229)
-
-        summary_sec = text.split("من ملخص البيان:", 1)[1]
-        summary_blocks = re.findall(r"```json\s*\n(.*?)\n```", summary_sec, re.S)
-        self.assertTrue(summary_blocks)
-        self.assertEqual(json.loads(summary_blocks[0]), manifest["summary"])
-
-        brief_sec = text.split("ناتج `--brief --compact`:", 1)[1]
-        brief_blocks = re.findall(r"```json\s*\n(.*?)\n```", brief_sec, re.S)
-        self.assertTrue(brief_blocks)
-        actual_verify = V.verify(compiled_text, plan, BASE / "bank")
+        blocks3 = re.findall(r"```json\s*\n(.*?)\n```", section3, re.S)
+        self.assertEqual(json.loads(blocks3[0]), summary)
+        actual_verify = V.verify(compiled_text, assembled, BASE / "bank")
         self.assertTrue(actual_verify["pass"], actual_verify["issues"])
-        self.assertEqual(json.loads(brief_blocks[0]),
-                         V._brief_report(actual_verify))
+        brief = V._brief_report(actual_verify)
+        self.assertEqual(json.loads(blocks3[1]), brief)
+        self.assertEqual(brief["verified_lines"], 24)
+        self.assertEqual(brief["instrument"]["n_blocks"], 4)
+        self.assertEqual(brief["instrument"]["verified_blocks"], 4)
 
-        abc_sec = text.split("`work.abc` الناتج:", 1)[1]
-        abc_blocks = re.findall(r"```\n(.*?)\n```", abc_sec, re.S)
-        self.assertTrue(abc_blocks)
-        self.assertEqual(abc_blocks[0] + "\n", compiled_text)
-
+        worksheet = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
+                                / "worksheet.json").read_text(encoding="utf-8"))
+        natural = {}
+        for panel in worksheet["phrase_cards"]["panels"]:
+            for opt in panel["options"] + panel.get("reuse_options", []):
+                for seg in opt.get("segments", []):
+                    natural[(opt["id"], seg["segment"])] = seg["natural_start_midi"]
+        matched = 0
+        for line in choices["lines"]:
+            ph = line["phrase"]
+            if natural.get((ph["card"], ph["segment"])) == ph["start_midi"]:
+                matched += 1
+        self.assertEqual(matched, 24)
+        self.assertEqual(len({line["phrase"]["card"] for line in choices["lines"]}), 9)
+        self.assertEqual(sum(len(line["melisma"]["positions"])
+                             for line in choices["lines"]), 70)
     def test_v031_clarity_terms(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         for phrase in ["exact_preference", "bank_note_share", "16 وحدة = مازورة 4/4",
@@ -727,168 +797,135 @@ class SkillDocsTest(unittest.TestCase):
                        "plan_compile.py", "verify_provenance.py", "yue2_export.py",
                        "yue2_check.py", "check.py", "--compare", "melisma.positions",
                        "duration_profile", "short16_share", "instrument_block",
-                       "24,000", "REUSE earlier panel cards", "work.abc",
-                       "score.abc", "full_bank", "free_lines"):
+                       "24,000", "work.abc", "score.abc", "full_bank", "free_lines",
+                       "return/reuse opportunity", "reuse_options", "natural_start_midi",
+                       "طريقًا جيدًا", "طريقًا ضعيفًا", "dsl_02", "24/24", "2/24",
+                       "240.0", "406", "88", "70", "44", "D4", "A3", "12-TET",
+                       "copy_guard"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
+        for phrase in OLD_EXAMPLE_STRINGS:
+            with self.subTest(old_example=phrase):
+                self.assertNotIn(phrase, text)
+        for phrase in ("المثال المثالي", "السكور المثالي", "الطريق المثالي",
+                       "نموذج مثالي", "المعيار المعتمد", "يجب نسخ"):
+            with self.subTest(bad_framing=phrase):
+                self.assertNotIn(phrase, text)
+        self.assertIn("لا مثالًا كاملًا", text)
+        self.assertIn("ليس معيارًا", text)
+        self.assertIn("100% مادة بنكية", text)
+        self.assertIn("لا تُمنع بها بطاقة", text)
+        # Production example must stay free of repo-only paths/studies details.
+        for repo_only in ("studies/", "own_score", "agent_sessions", "comparison.md"):
+            with self.subTest(repo_only=repo_only):
+                self.assertNotIn(repo_only, text)
 
-        poem_match = re.search(r"^```\n(\[Verse 1.*?)\n```$", text, re.S | re.M)
-        self.assertTrue(poem_match)
-        poem = poem_match.group(1) + "\n"
+        choices = _qamar_choices_from_doc(text)
+        expected = json.loads((BASE / "studies" / "qamar_baghdad" / "own_score"
+                               / "choices.json").read_text(encoding="utf-8"))
+        self.assertEqual(choices, expected)
+        self.assertEqual(len(choices["lines"]), 24)
+        self.assertEqual(len(choices["instrument"]), 4)
+        self.assertEqual([b["role"] for b in choices["instrument"]],
+                         ["intro", "answer", "interlude", "outro"])
+        self.assertEqual(choices["instrument"][1]["after_line"], 2)
+        self.assertEqual(choices["instrument"][2]["after_line"], 10)
 
-        section0 = text.split("## 0)", 1)[1].split("## 1)", 1)[0]
-        scaffold_cmd = re.search(r"plan_scaffold\.py(.*)", section0).group(1)
-        for flag in ("--meter 4/4", "--key D", "--bpm 110",
-                     '--title "مثال توضيحي قصير"'):
-            self.assertIn(flag, scaffold_cmd)
-
-        section1 = text.split("## 1)", 1)[1].split("## 2)", 1)[0]
-        blocks1 = re.findall(r"```json\s*\n(.*?)\n```", section1, re.S)
-        self.assertGreaterEqual(len(blocks1), 2)
-        lines_request = json.loads(blocks1[0])
-        option_excerpt = json.loads(blocks1[1])
-
-        base = S.scaffold_from_text(poem, meter="4/4", key="D", bpm=110,
-                                    title="مثال توضيحي قصير")
-        self.assertEqual([(l["line"], l["section"], l["role"]) for l in base["lines"]],
-                         [(l["line"], l["section"], l["role"])
-                          for l in lines_request["lines"]])
-
-        with tempfile.TemporaryDirectory(prefix="prod_example_", dir="/tmp/opencode") as tmp:
-            td = Path(tmp)
-            lines_path = td / "lines.json"
-            lines_path.write_text(json.dumps(lines_request, ensure_ascii=False), encoding="utf-8")
-            wp = subprocess.run(
-                [sys.executable, str(BASE / "scripts" / "plan_worksheet.py"),
-                 "--input", str(lines_path), "--out", str(td / "worksheet.json"),
-                 "--summary", "--brief", "--compact"],
-                capture_output=True, text=True, encoding="utf-8", timeout=180)
-            self.assertEqual(wp.returncode, 0, wp.stderr or wp.stdout)
-            self.assertLessEqual(len(wp.stdout), 24000)
-            worksheet = json.loads((td / "worksheet.json").read_text(encoding="utf-8"))
-            option = next(o for p in worksheet["phrase_cards"]["panels"]
-                          for o in p["options"] if o["id"] == "ref_004:e26")
-            self.assertEqual(option["duration_profile"], option_excerpt["duration_profile"])
-            self.assertEqual(option["answer"]["id"], option_excerpt["answer"]["id"])
-            self.assertIs(option["answer"]["same_track"], True)
-            self.assertEqual(option["answer"]["instrument_block"],
-                             option_excerpt["answer"]["instrument_block"])
-
-        section2 = text.split("## 2) الاختيار والدمج", 1)[1].split("## 3)", 1)[0]
-        blocks = re.findall(r"```json\s*\n(.*?)\n```", section2, re.S)
-        self.assertGreaterEqual(len(blocks), 2)
-        choices = json.loads(blocks[0])
-        snippet = json.loads(blocks[1])
-        self.assertEqual(choices["lines"][0]["phrase"]["card"], "ref_004:e26")
-        self.assertEqual(choices["lines"][1]["phrase"]["segment"], 1)
-        self.assertEqual(choices["lines"][2]["rhythm"]["template"], [2,1,2,2,2,1,2,1,3])
-        self.assertEqual(choices["lines"][2]["contour"]["steps"], [2,2,1,-2,-2,-1,2,-1])
-        self.assertEqual(snippet, {"instrument": [{
-            "role": "answer", "after_line": 2,
-            "card": "ip:ref_004:005", "start_midi": 69}]})
-
-        assembled, meta = A.assemble_plan(base, choices, BASE / "bank")
+        poem = (BASE / "studies" / "qamar_baghdad" / "poem.txt").read_text(encoding="utf-8")
+        plan = S.scaffold_from_text(
+            poem, meter="4/4", key="Dm", bpm=80,
+            title="أستودع الله في بغداد", climax_line=21, calm_line=3)
+        assembled, meta = A.assemble_plan(plan, choices, BASE / "bank")
         self.assertEqual(meta["status"], "ok")
         self.assertTrue(meta["complete"])
-        self.assertEqual(assembled["title"], "مثال توضيحي قصير")
-        self.assertNotIn("instrument", assembled)
-        self.assertNotIn("instrument", choices)
         compiled_text, manifest = P.compile_plan(assembled, BASE / "bank")
         summary = manifest["summary"]
-        self.assertEqual(summary["phrase_lines"], 2)
-        self.assertEqual(summary["full_bank_lines"], 2)
-        self.assertEqual(summary["free_lines"], 1)
-        self.assertEqual(summary["nominal_duration_s"], 13.09)
-        self.assertEqual(summary["rest_share_estimate"], 0.2188)
-        self.assertEqual(summary["total_ticks_32"], 192)
-        self.assertEqual(manifest.get("instrument"), None)
+        self.assertEqual(summary["n_lines"], 24)
+        self.assertEqual(summary["full_bank_lines"], 24)
+        self.assertEqual(summary["free_lines"], 0)
+        self.assertEqual(summary["nominal_duration_s"], 237.0)
+        self.assertEqual(summary["total_ticks_32"], 2528)
+        self.assertEqual(summary["rest_share_estimate"], 0.1872)
+
+        section3 = text.split("## 3)", 1)[1].split("## 4)", 1)[0]
+        blocks3 = re.findall(r"```json\s*\n(.*?)\n```", section3, re.S)
+        self.assertGreaterEqual(len(blocks3), 2)
+        shown_summary = json.loads(blocks3[0])
+        for key in ("n_lines", "full_bank_lines", "partial_bank_lines", "free_lines",
+                    "phrase_lines", "phrase_line_share", "bpm", "nominal_duration_s",
+                    "total_ticks_32", "rest_share_estimate", "trailing_padding_share"):
+            self.assertEqual(shown_summary[key], summary[key], key)
+        inst_summary = manifest["instrument"]["summary"]
+        self.assertEqual(shown_summary["instrument_blocks"], inst_summary["n_blocks"])
+        self.assertEqual(shown_summary["instrument_bars"], inst_summary["n_bars"])
+        self.assertEqual(shown_summary["instrument_notes"], inst_summary["n_notes"])
+        self.assertEqual((shown_summary["instrument_blocks"], shown_summary["instrument_bars"],
+                          shown_summary["instrument_notes"]), (4, 11, 88))
+
         verify = V.verify(compiled_text, assembled, BASE / "bank")
         self.assertTrue(verify["pass"], verify["issues"])
         brief = V._brief_report(verify)
-        self.assertEqual(brief["verified_lines"], 3)
-        self.assertEqual(brief["verified_share"], 1.0)
+        self.assertEqual(json.loads(blocks3[1]), brief)
+        self.assertEqual(brief["verified_lines"], 24)
+        self.assertEqual(brief["instrument"]["verified_blocks"], 4)
+        self.assertTrue(brief["instrument"]["bar_alignment"])
 
-        brief_sec = text.split("## 3) الترجمة والتحقق", 1)[1].split("## 4)", 1)[0]
-        json_blocks = re.findall(r"```json\s*\n(.*?)\n```", brief_sec, re.S)
-        self.assertTrue(json_blocks)
-        self.assertEqual(json.loads(json_blocks[0]), brief)
-        abc_match = re.search(r"^```\n(X:1\n.*?)\n^```$", brief_sec, re.S | re.M)
-        self.assertTrue(abc_match)
-        self.assertEqual(abc_match.group(1) + "\n", compiled_text)
-
-        choices_answer = dict(choices)
-        choices_answer["instrument"] = snippet["instrument"]
-        assembled_answer, meta_answer = A.assemble_plan(base, choices_answer, BASE / "bank")
-        self.assertTrue(meta_answer["complete"])
-        ins_text, ins_manifest = P.compile_plan(assembled_answer, BASE / "bank")
-        ins_summary = ins_manifest["summary"]
-        self.assertEqual(ins_summary["nominal_duration_s"], 15.27)
-        self.assertEqual(ins_summary["total_ticks_32"], 224)
-        ins_block_summary = ins_manifest["instrument"]["summary"]
-        self.assertEqual(ins_block_summary["n_blocks"], 1)
-        self.assertEqual(ins_block_summary["n_bars"], 1)
-        self.assertEqual(ins_block_summary["n_notes"], 9)
-        self.assertIn("V: Ins", ins_text)
-        ins_verify = V.verify(ins_text, assembled_answer, BASE / "bank")
-        self.assertTrue(ins_verify["pass"], ins_verify["issues"])
-        self.assertEqual(ins_verify["instrument"]["verified_blocks"], 1)
-        self.assertEqual(ins_verify["instrument"]["verified_share"], 1.0)
-        self.assertEqual(ins_verify["instrument"]["n_notes"], 9)
-
-        with tempfile.TemporaryDirectory(prefix="prod_example_", dir="/tmp/opencode") as tmp:
+        with tempfile.TemporaryDirectory(prefix="prod_qamar_", dir="/tmp/opencode") as tmp:
             td = Path(tmp)
-            for label, p, abc_text in (("plain", assembled, compiled_text),
-                                       ("answer", assembled_answer, ins_text)):
-                plan_path = td / f"{label}.json"
-                work_path = td / f"{label}.abc"
-                plan_path.write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
-                work_path.write_text(abc_text, encoding="utf-8")
-                cp = subprocess.run(
-                    [sys.executable, str(BASE / "scripts" / "check.py"),
-                     str(work_path), "--gate", "--compact"],
-                    capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
-                gate = json.loads(cp.stdout)
-                self.assertEqual(gate.get("status"), "accepted")
-                self.assertEqual(gate.get("exit_code"), 0)
-                vp = subprocess.run(
-                    [sys.executable, str(BASE / "scripts" / "verify_provenance.py"),
-                     "--work", str(work_path), "--plan", str(plan_path),
-                     "--brief", "--compact"],
-                    capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(vp.returncode, 0, vp.stderr or vp.stdout)
-                self.assertTrue(json.loads(vp.stdout).get("pass"))
+            plan_path = td / "plan_002.json"
+            work_path = td / "work.abc"
+            plan_path.write_text(json.dumps(assembled, ensure_ascii=False), encoding="utf-8")
+            work_path.write_text(compiled_text, encoding="utf-8")
+            cp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "check.py"),
+                 str(work_path), "--gate", "--compact"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            gate = json.loads(cp.stdout)
+            self.assertEqual(gate.get("status"), "accepted")
+            self.assertEqual(gate.get("exit_code"), 0)
+            self.assertEqual(gate.get("n_bars"), 79)
+            self.assertEqual(gate.get("duration_s"), 237.0)
+            vp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "verify_provenance.py"),
+                 "--work", str(work_path), "--plan", str(plan_path),
+                 "--brief", "--compact"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(vp.returncode, 0, vp.stderr or vp.stdout)
+            self.assertTrue(json.loads(vp.stdout).get("pass"))
 
-                score_path = td / f"{label}.score.abc"
-                sidecar_path = td / f"{label}.sidecar.json"
-                ep = subprocess.run(
-                    [sys.executable, str(BASE / "scripts" / "yue2_export.py"),
-                     str(work_path), "-o", str(score_path),
-                     "--sidecar", str(sidecar_path)],
-                    capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(ep.returncode, 0, ep.stderr or ep.stdout)
-                yp = subprocess.run(
-                    [sys.executable, str(BASE / "scripts" / "yue2_check.py"),
-                     str(score_path), "--compact"],
-                    capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(yp.returncode, 0, yp.stderr or yp.stdout)
-                ycheck = json.loads(yp.stdout)
-                self.assertTrue(ycheck.get("ok"))
-                self.assertEqual(ycheck["summary"]["voices"]["Vocal"]["notes"], 36)
-                if label == "answer":
-                    self.assertEqual(ycheck["summary"]["voices"]["Ins"]["notes"], 9)
-                    self.assertEqual(ycheck["summary"]["voices"]["Vocal"]["measures"], 8)
-                else:
-                    self.assertEqual(ycheck["summary"]["voices"]["Ins"]["notes"], 0)
-                    self.assertEqual(ycheck["summary"]["voices"]["Vocal"]["measures"], 7)
-                sp = subprocess.run(
-                    [sys.executable, str(BASE / "scripts" / "check.py"),
-                     str(score_path), "--gate", "--compact",
-                     "--sidecar", str(sidecar_path), "--maqam", "Ajam"],
-                    capture_output=True, text=True, encoding="utf-8", timeout=120)
-                self.assertEqual(sp.returncode, 0, sp.stderr or sp.stdout)
-                self.assertEqual(json.loads(sp.stdout).get("status"), "accepted")
-
+            score_path = td / "score.abc"
+            sidecar_path = td / "score.sidecar.json"
+            ep = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "yue2_export.py"),
+                 str(work_path), "-o", str(score_path),
+                 "--sidecar", str(sidecar_path)],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(ep.returncode, 0, ep.stderr or ep.stdout)
+            yp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "yue2_check.py"),
+                 str(score_path), "--compact"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(yp.returncode, 0, yp.stderr or yp.stdout)
+            ycheck = json.loads(yp.stdout)
+            self.assertTrue(ycheck.get("ok"))
+            voices = ycheck["summary"]["voices"]
+            self.assertEqual(voices["Vocal"]["notes"], 406)
+            self.assertEqual(voices["Ins"]["notes"], 88)
+            self.assertEqual(voices["Vocal"]["measures"], 80)
+            self.assertEqual(ycheck["summary"]["nominal_duration_seconds"], 240.0)
+            sidecar = json.loads(sidecar_path.read_text(encoding="utf-8"))
+            self.assertEqual(sidecar["notes"][-1]["midi"], 62)
+            sp = subprocess.run(
+                [sys.executable, str(BASE / "scripts" / "check.py"),
+                 str(score_path), "--gate", "--compact",
+                 "--sidecar", str(sidecar_path), "--maqam", "Nahawand"],
+                capture_output=True, text=True, encoding="utf-8", timeout=120)
+            self.assertEqual(sp.returncode, 0, sp.stderr or sp.stdout)
+            score_gate = json.loads(sp.stdout)
+            self.assertEqual(score_gate.get("status"), "accepted")
+            self.assertEqual(score_gate.get("n_bars"), 80)
+            self.assertEqual(score_gate.get("duration_s"), 240.0)
     def test_v014_production_doc_json_examples_parse(self):
         for rel in ("docs/skill/بطاقات-البنك.md", "docs/skill/مرجع-الأدوات.md",
                     "docs/skill/مثال-كامل.md"):
