@@ -1980,12 +1980,165 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     )
         return '\n'.join(out) + '\n'
 
+    def build_fallback(fact_level: int = 1) -> str:
+        """ID-complete fallback that keeps compact facts for shortlisted/reuse options.
+
+        fact_level 0 = pure ID index, 1 = compact facts for shortlist + reuse
+        shortlist, 2 = same with fewer fields.  The pure index remains the last
+        resort when even one compact fact line per shortlisted option cannot fit.
+        """
+        header = rep.get('header') or {}
+        if fact_level <= 0:
+            out = [
+                f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
+                '# minimal id index: normal/compact summary exceeded the cap; details and previews omitted to stay under the cap; full worksheet stays in --out worksheet.json (use --lines/--more for details)',
+                '# *shortlisted=1; id>ans = option id and optional attached answer id',
+            ]
+        else:
+            out = [
+                f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
+                '# shortened to stay under the cap: compact facts for shortlisted/reuse options and answers, then all IDs; full details/previews stay in --out worksheet.json (use --lines/--more for details)',
+                '# facts are display-only (no threshold/ranking/automatic choice); *shortlisted=1; id>ans = option id and optional attached answer id',
+            ]
+
+        def fact_line(opt: dict) -> str:
+            segs = opt.get('segments') or []
+            starts = [sg.get('natural_start_midi') for sg in segs]
+            bits = [
+                '    - ' + str(opt.get('id')),
+                'r=' + _fmt_value(opt.get('role')),
+                'sh=' + _fmt_value(opt.get('shape')),
+                'e=' + _fmt_value(opt.get('energy')),
+            ]
+            if fact_level >= 1:
+                bits.extend([
+                    'den=' + _fmt_value(opt.get('density')),
+                    'nb=' + _fmt_value(opt.get('neighbour_share')),
+                ])
+            bits.extend([
+                'dn=' + _fmt_value((opt.get('duration_profile') or {}).get('n_notes')),
+                'sn=' + _fmt_value((opt.get('duration_profile') or {}).get('short16_share')),
+                'md=' + _fmt_value((opt.get('duration_profile') or {}).get('median_dur_16')),
+                'mel=' + _fmt_value(opt.get('melisma_rate')),
+                'nat=' + _fmt_value(starts),
+            ])
+            ans = opt.get('answer')
+            if isinstance(ans, dict):
+                bits.extend([
+                    'ans=' + _fmt_value(ans.get('id')),
+                    'ans_after=' + _fmt_value(ans.get('placement_after_line')),
+                    'ans_bars=' + _fmt_value(ans.get('n_bars')),
+                    'ans_rest=' + _fmt_value(ans.get('rest_share')),
+                    'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
+                ])
+            else:
+                bits.append('ans=-')
+            if opt.get('reuse_of_panel') is not None:
+                bits.extend([
+                    'reuse_from=' + _fmt_value(opt.get('reuse_of_panel')),
+                    'reuse_lines=' + _fmt_value(opt.get('reuse_target_lines')),
+                ])
+            return ' '.join(bits)
+
+        out.append(
+            '# header: '
+            f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
+            f"scale_map={_fmt_value(header.get('scale_map'))} "
+            f"bpm={_fmt_value(header.get('bpm'))} "
+            f"design_order={_fmt_value(header.get('design_order'))}")
+        out.append(f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}")
+        reading = rep.get('reading') if isinstance(rep.get('reading'), dict) else None
+        if reading:
+            out.append('# reading: literal tags; reuse and new-card paths both valid')
+            rgs = reading.get('repeat_groups') or []
+            if rgs:
+                for g in rgs:
+                    out.append(
+                        f"# repeat group {_fmt_value(g.get('group'))} "
+                        f"lines={_fmt_value(g.get('lines'))} (reuse optional)")
+            else:
+                out.append('# repeat groups=-')
+        pc = rep.get('phrase_cards') if isinstance(rep.get('phrase_cards'), dict) else None
+        if pc:
+            out.append(
+                f"# panels={len(pc.get('panels') or [])} "
+                f"pool_limit={_fmt_value(pc.get('panel_pool_limit'))} "
+                f"shortlist_limit={_fmt_value(pc.get('shortlist_limit'))}")
+            for panel in pc.get('panels') or []:
+                opts = panel.get('options') or []
+                short_ids = [str(x) for x in (panel.get('shortlist_ids') or [])]
+                short_set = set(short_ids)
+                by_id = {str(o.get('id')): o for o in opts}
+                lines_txt = ','.join(str(x) for x in (panel.get('lines') or []))
+                out.append(
+                    f"PANEL {_fmt_value(panel.get('panel'))} lines={lines_txt} "
+                    f"n={_fmt_value(panel.get('n_options'))} "
+                    f"matching={_fmt_value(panel.get('n_matching_by_features'))}")
+                if fact_level > 0:
+                    for oid in short_ids:
+                        opt = by_id.get(oid)
+                        if opt is not None:
+                            out.append(fact_line(opt))
+                refs = []
+                for opt in opts:
+                    ref = _option_ref(opt)
+                    if str(opt.get('id')) in short_set:
+                        ref = '*' + ref
+                    refs.append(ref)
+                if refs:
+                    out.append('  options=' + ','.join(refs))
+                reuse_opts = panel.get('reuse_options') or []
+                if reuse_opts:
+                    rby = {str(o.get('id')): o for o in reuse_opts}
+                    rshort = [str(x) for x in (panel.get('reuse_shortlist_ids') or [])]
+                    rshort_set = set(rshort)
+                    out.append(
+                        '  REUSE from_panels='
+                        + _fmt_value(panel.get('reuse_of_panels'))
+                        + ' lines=' + _fmt_value(
+                            panel.get('reuse_target_lines')
+                            if panel.get('reuse_target_lines') is not None
+                            else reuse_opts[0].get('reuse_target_lines')))
+                    if fact_level > 0:
+                        fact_ids = rshort if fact_level >= 2 else [
+                            str(o.get('id')) for o in reuse_opts]
+                        for rid in fact_ids:
+                            ropt = rby.get(rid)
+                            if ropt is not None:
+                                out.append(fact_line(ropt))
+                    rrefs = []
+                    for opt in reuse_opts:
+                        ref = _option_ref(opt)
+                        if str(opt.get('id')) in rshort_set:
+                            ref = '*' + ref
+                        rrefs.append(ref)
+                    out.append('  reuse_options=' + ','.join(rrefs))
+        for line in rep.get('lines') or []:
+            out.append(
+                f"L{_fmt_value(line.get('line'))} "
+                f"{_fmt_value(line.get('section'))}/{_fmt_value(line.get('role'))} "
+                f"syl={_fmt_value(line.get('syllable_count'))} n={_fmt_value(line.get('n_notes'))}")
+            for kind, label in (('phrase', 'P'), ('rhythm', 'R'),
+                                ('contour', 'C'), ('cadence', 'D')):
+                rows = line.get(kind) or []
+                if rows:
+                    out.append(f"  {label}=" + ','.join(str(r.get('id')) for r in rows))
+        inst = rep.get('instrument')
+        if isinstance(inst, dict):
+            out.append(
+                f"# instrument (opt-in) roles={_fmt_value(inst.get('roles'))} "
+                f"n={_fmt_value(inst.get('n_candidates'))}")
+            for g in inst.get('groups') or []:
+                ids = [str(c.get('id')) for c in (g.get('candidates') or [])]
+                out.append(f"I {_fmt_value(g.get('role'))}=" + ','.join(ids))
+        return '\n'.join(out) + '\n'
+
     def build_minimal() -> str:
         """Deterministic ID-complete fallback when normal/compact summaries exceed the cap."""
         header = rep.get('header') or {}
         out = [
             f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
-            '# minimal id index: full details and previews stay in --out worksheet.json',
+            '# minimal id index: normal/compact summary exceeded the cap; details and previews omitted to stay under the cap; full worksheet stays in --out worksheet.json (use --lines/--more for details)',
             '# *shortlisted=1; id>ans = option id and optional attached answer id',
         ]
         out.append(
@@ -2070,6 +2223,13 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
         text = build(0, compact=level)
         if len(text) <= max_chars:
             return text
+    # Before dropping to the pure ID index, try compact one-line facts for the
+    # shortlisted/reuse options and their attached answers.  Everything stays
+    # deterministic and every ID remains present in the options/lines lines.
+    for fact_level in (1, 2):
+        fallback = build_fallback(fact_level)
+        if len(fallback) <= max_chars:
+            return fallback
     minimal = build_minimal()
     if len(minimal) <= max_chars:
         return minimal

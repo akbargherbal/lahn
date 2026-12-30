@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -1087,6 +1088,8 @@ class PlanWorksheetTest(unittest.TestCase):
                 for idx, o in enumerate(panel['options'][:8]):
                     ro = json.loads(json.dumps(o, ensure_ascii=False))
                     ro['id'] = f'r{pi}:{idx}'
+                    ro['reuse_of_panel'] = 1
+                    ro['reuse_target_lines'] = [2 * pi - 1, 2 * pi]
                     ra = ro.get('answer')
                     if isinstance(ra, dict):
                         ra['id'] = f'r{pi}:a{idx}'
@@ -1117,8 +1120,29 @@ class PlanWorksheetTest(unittest.TestCase):
                 self.assertIn(oid, text, (show_more, oid))
             self.assertEqual(
                 text, W._choice_summary_report(rich, self.bank, show_more=show_more))
-        self.assertIn('minimal id index',
-                      W._choice_summary_report(rich, self.bank, show_more=True))
+            # The readable intermediate fallback keeps compact facts for
+            # shortlisted/reuse options and answers before the pure ID index.
+            self.assertIn('shortened to stay under the cap', text)
+            self.assertNotIn('minimal id index', text)
+            self.assertIn('r=opening', text)
+            self.assertIn('dn=37', text)
+            self.assertIn('ans=p1:ip:ref_001:005', text)
+            self.assertIn('reuse_from=1', text)
+            self.assertIn('ans=r2:a0', text)
+            for panel in panels:
+                for oid in panel['shortlist_ids']:
+                    self.assertRegex(text, rf'(?m)^    - {re.escape(oid)} .*dn=')
+            for panel in panels:
+                for oid in panel.get('reuse_shortlist_ids') or []:
+                    self.assertRegex(text, rf'(?m)^    - {re.escape(oid)} .*reuse_from=')
+        # With a tiny cap even the compact facts cannot fit: the pure ID index
+        # still keeps every ID and says explicitly why detail was dropped.
+        tiny = W._choice_summary_report(rich, self.bank, max_chars=12000)
+        self.assertLessEqual(len(tiny), 12000)
+        self.assertIn('minimal id index', tiny)
+        self.assertIn('exceeded the cap', tiny)
+        for oid in all_ids:
+            self.assertIn(oid, tiny)
 
     def test_phrase_cards_more_flag_and_schema(self):
         doc = base_doc()

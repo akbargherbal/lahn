@@ -57,7 +57,7 @@ python3 "$SKILL/scripts/retrieve.py" --need '{"type":"blueprint","n_lines":28,"n
 python3 "$SKILL/scripts/plan_worksheet.py" --input lines.json --out worksheet.json --summary --brief --compact
 ```
 
-الورقة **للقراءة فقط**: لا تكتب خطة ولا `choices.json` ولا `instrument`، ولا تختار الأداة شيئًا. ملخص `--summary --brief` مهيكل بسقف 24,000 حرف: عند تجاوزه يُختصر العرض ثم يُستعمل فهرس مختصر حتمي يحفظ كل معرّف لوحة وخيار وإعادة وجواب وسطر. في المدخلات الطويلة قد يظهر هذا الفهرس حتى مع `--brief`؛ لا تفسّر الاختيار منه وحده، واقرأ `worksheet.json` أو اطلب `--lines 5,9`/`--more` للتفاصيل. التفاصيل الكاملة تبقى في `worksheet.json` عبر `--out`، ولا يُخفى مرشح. `--lines 5,9` أو `5-9` يعيد أسطرًا محددة، و`--instrument intro,interlude,outro,answer` يضيف قسم `instrument` منفصلًا. `--summary` وحده يبقي ملخصًا قديمًا فيه `candidate_total_note_units_16`، و`--brief` وحده صفوف مختصرة.
+الورقة **للقراءة فقط**: لا تكتب خطة ولا `choices.json` ولا `instrument`، ولا تختار الأداة شيئًا. ملخص `--summary --brief` مهيكل بسقف 24,000 حرف: عند تجاوزه يُختصر العرض أولًا، ثم تُعرض حقائق مختصرة للخيارات القصيرة/الإعادة وأجوبتها مع كل المعرّفات، وإن لم يتسع ففهرس معرّفات يحمل رسالة تشرح سبب التقصير. التفاصيل الكاملة تبقى في `worksheet.json` عبر `--out`، ولا يُخفى مرشح. في المدخلات الطويلة قد يظهر الملخص المختصر حتى مع `--brief`؛ لا تفسّر الاختيار من المعرّفات وحدها، واقرأ `worksheet.json` أو اطلب `--lines 5,9`/`--more` للتفاصيل. `--lines 5,9` أو `5-9` يعيد أسطرًا محددة، و`--instrument intro,interlude,outro,answer` يضيف قسم `instrument` منفصلًا. `--summary` وحده يبقي ملخصًا قديمًا فيه `candidate_total_note_units_16`، و`--brief` وحده صفوف مختصرة.
 
 **ما تعرضه الورقة:**
 
