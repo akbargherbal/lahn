@@ -21,7 +21,9 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import random
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -147,6 +149,16 @@ def _int_value(v, label: str, *, minimum: int | None = None, maximum: int | None
         raise WorksheetError(f'{label} يجب أن يكون >= {minimum}.')
     if maximum is not None and n > maximum:
         raise WorksheetError(f'{label} يجب أن يكون <= {maximum}.')
+    return n
+
+
+def _seed_value(v, label: str = 'seed') -> int:
+    if isinstance(v, bool) or not isinstance(v, (int, str)):
+        raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.')
+    try:
+        n = int(v.strip()) if isinstance(v, str) else int(v)
+    except (TypeError, ValueError) as exc:
+        raise WorksheetError(f'{label} يجب أن يكون عددًا صحيحًا.') from exc
     return n
 
 
@@ -416,14 +428,14 @@ LABEL_DEFS = {
                 'labels': ['مقاطع واضحة قليلة الميليسما', 'بعض الميليسما', 'مليسما كثيرة']},
 }
 PANEL_POOL_RULE = (
-    'greedy mixed pool: deterministic coverage of source_track, role, energy band, '
-    'shape, melisma label and parsed density/neighbour labels; bank order is the tie-break. '
+    'seeded greedy mixed pool: covers source_track, role, energy band, shape, melisma label '
+    'and parsed density/neighbour labels; seeded shuffle order is the tie-break. '
     'No aesthetic score or role_fit threshold; descriptors are display-only.'
 )
 PANEL_SHORTLIST_RULE = (
-    'deterministic greedy shortlist from the panel pool: pick the option adding the most '
-    'new values of source_track/role/energy/shape/density/neighbour; pool order is the tie-break. '
-    'Reasons are recorded in why_shown; the rest stay in the full worksheet and --more.'
+    'seeded greedy shortlist from the panel pool: pick the option adding the most '
+    'new values of source_track/role/energy/shape/density/neighbour; seeded order is the '
+    'tie-break. Reasons are recorded in why_shown; the rest stay in the full worksheet and --more.'
 )
 
 
@@ -690,6 +702,79 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
 
 def _norm_lyrics(text) -> str:
     return ' '.join(str(text or '').split())
+
+
+_AR_POEM_TRANS = str.maketrans({
+    'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا',
+    'ؤ': 'و', 'ئ': 'ي', 'ة': 'ه', 'ى': 'ي',
+})
+_REF_LINE_INDEX_CACHE: dict[tuple, dict[str, set[str]]] = {}
+
+
+def _norm_poem_line(text) -> str:
+    """Normalize an Arabic verse line for own-poem source matching."""
+    s = unicodedata.normalize('NFKC', str(text or ''))
+    kept = []
+    for ch in s:
+        if ch == '\u0640':  # tatweel
+            continue
+        if unicodedata.category(ch).startswith('M'):  # diacritics/combining marks
+            continue
+        kept.append(ch)
+    s = ''.join(kept).translate(_AR_POEM_TRANS).lower()
+    s = ''.join(ch if (ch.isalnum() or ch.isspace()) else ' ' for ch in s)
+    return ' '.join(s.split())
+
+
+def _ref_line_index(refs_dir: Path) -> dict[str, set[str]]:
+    """Build/cached normalized-line -> ref-id index for plain or compressed refs."""
+    try:
+        with abclib.RefReader(refs_dir) as refs:
+            names = refs.names('ref_*.json')
+            fp = tuple((name, refs.fingerprint(name)) for name in names)
+    except OSError:
+        return {}
+    cached = _REF_LINE_INDEX_CACHE.get(fp)
+    if cached is not None:
+        return cached
+    index: dict[str, set[str]] = {}
+    try:
+        with abclib.RefReader(refs_dir) as refs:
+            for name in names:
+                rid = name[:-5] if name.endswith('.json') else name
+                try:
+                    doc = json.loads(refs.read_text(name, encoding='utf-8'))
+                except (OSError, ValueError):
+                    continue
+                if not isinstance(doc, dict):
+                    continue
+                for ln in doc.get('lines') or []:
+                    if not isinstance(ln, dict):
+                        continue
+                    norm = _norm_poem_line(ln.get('text'))
+                    if norm:
+                        index.setdefault(norm, set()).add(rid)
+    except OSError:
+        return {}
+    _REF_LINE_INDEX_CACHE[fp] = index
+    return index
+
+
+def _own_poem_refs(lines_in: list, refs_dir: Path) -> list[str]:
+    """Return sorted ref ids whose stored lines match any input lyric line."""
+    norms = set()
+    for ldoc in lines_in or []:
+        if isinstance(ldoc, dict):
+            norm = _norm_poem_line(ldoc.get('lyrics'))
+            if norm:
+                norms.add(norm)
+    if not norms:
+        return []
+    index = _ref_line_index(refs_dir)
+    found: set[str] = set()
+    for norm in norms:
+        found.update(index.get(norm, ()))
+    return sorted(found)
 
 
 def _build_reading(p_infos: list[dict], cues: dict | None = None) -> dict:
@@ -1002,16 +1087,20 @@ def _full_signature(opt: dict) -> list[tuple[str, object]]:
 def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
                       target_key: str, refs_dir: Path, tiers,
                       used_set: set[str], meter=None, scale_source: str = 'input',
-                      answer_index: dict | None = None) -> tuple[list[dict], int, str]:
-    """Deterministic mixed pool of complete phrase-card options for a panel."""
+                      answer_index: dict | None = None, seed: int = 0,
+                      excluded_refs: set[str] | None = None) -> tuple[list[dict], int, str]:
+    """Seeded mixed pool of complete phrase-card options for a panel."""
     allowed = None
     if tiers is not None and tiers != '':
         vals = tiers if isinstance(tiers, (list, tuple)) else str(tiers).split(',')
         allowed = {str(x).strip().upper() for x in vals if str(x).strip()}
+    excluded = set(excluded_refs or ())
     total_syl = sum(int(t['syllable_count']) for t in targets)
     n_lines = len(targets)
     candidates = []
     for idx, card in enumerate(bank.by_type.get('phrase', [])):
+        if card.get('ref') in excluded:
+            continue
         feat = card.get('features') or {}
         card_n_lines = feat.get('n_lines') or card.get('n_lines')
         try:
@@ -1033,20 +1122,23 @@ def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
         if not R.tier_allowed('phrase', tier, feat, card=card, strict_c=strict_c):
             continue
         candidates.append((idx, card, feat))
+    # Seed only changes the tie-break order; gains and eligibility stay untouched.
+    rng = random.Random(f'{seed}:panel_pool')
+    rng.shuffle(candidates)
     covered: set[tuple[str, object]] = set()
     selected: list[dict] = []
     rejected: set[str] = set()
     selected_ids: set[str] = set()
     while len(selected) < PANEL_POOL_LIMIT:
         best = None
-        for idx, card, feat in candidates:
+        for pos, (_orig_idx, card, feat) in enumerate(candidates):
             cid = str(card.get('id'))
             if cid in rejected or cid in selected_ids:
                 continue
             sig = _cheap_signature(card, feat)
             gain = sum(1 for dim in sig if dim not in covered
                        and dim[1] is not None and dim[1] != '')
-            key = (gain, -idx)
+            key = (gain, -pos)
             if best is None or key > best[0]:
                 best = (key, card, feat, sig)
         if best is None:
@@ -1070,10 +1162,14 @@ def _build_panel_pool(targets: list[dict], bank: R.Bank, *, scale_mode: str,
 
 
 def _select_panel_shortlist(options: list[dict],
-                            limit: int = PANEL_SHORTLIST_LIMIT) -> list[str]:
+                            limit: int = PANEL_SHORTLIST_LIMIT,
+                            seed: int = 0) -> list[str]:
     remaining = list(range(len(options)))
     covered: set[tuple[str, object]] = set()
     chosen_ids: list[str] = []
+    order = list(range(len(options)))
+    random.Random(f'{seed}:panel_shortlist').shuffle(order)
+    rank = {i: pos for pos, i in enumerate(order)}
     for opt in options:
         opt['shortlisted'] = False
         opt['why_shown'] = []
@@ -1084,7 +1180,7 @@ def _select_panel_shortlist(options: list[dict],
             sig = _full_signature(opt)
             added = [dim for dim in sig
                      if dim not in covered and dim[1] is not None and dim[1] != '']
-            key = (len(added), -i)
+            key = (len(added), -rank.get(i, i))
             if best is None or key > best[0]:
                 best = (key, pos, i, added, sig)
         if best is None:
@@ -1196,7 +1292,8 @@ def _panel_groups(p_infos: list[dict]) -> list[list[dict]]:
     return groups
 
 def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
-                     tiers, meter=None, scale_source: str = 'input') -> tuple:
+                     tiers, meter=None, scale_source: str = 'input',
+                     seed: int = 0, excluded_refs=(), used_set=()) -> tuple:
     if isinstance(tiers, (list, tuple)):
         tkey = tuple(str(x).strip().upper() for x in tiers)
     elif tiers is None or tiers == '':
@@ -1204,14 +1301,17 @@ def _panel_cache_key(targets: list[dict], scale_mode: str, target_key: str,
     else:
         tkey = tuple(x.strip().upper() for x in str(tiers).split(',') if x.strip())
     return (tuple((int(t['line']), int(t['syllable_count'])) for t in targets),
-            scale_mode, target_key, tkey, str(meter), scale_source)
+            scale_mode, target_key, tkey, str(meter), scale_source,
+            int(seed), tuple(sorted(str(x) for x in (excluded_refs or ()))),
+            tuple(sorted(str(x) for x in (used_set or ()))))
 
 
 def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
                         target_key: str, refs_dir: Path, tiers,
                         used_set: set[str], meter=None,
                         scale_source: str = 'input',
-                        reading: dict | None = None) -> dict:
+                        reading: dict | None = None,
+                        seed: int = 0, excluded_refs=None) -> dict:
     panels_out = []
     answer_index = _instrument_answer_index(bank)
     cache = getattr(bank, '_ws_panel_cache', None)
@@ -1221,17 +1321,21 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
             bank._ws_panel_cache = cache
         except Exception:  # noqa: BLE001
             cache = {}
+    excluded_tuple = tuple(sorted(str(x) for x in (excluded_refs or ())))
     for pi, group in enumerate(_panel_groups(p_infos), start=1):
         targets = group
         cache_key = _panel_cache_key(targets, scale_mode, target_key, tiers,
-                                     meter=meter, scale_source=scale_source)
+                                     meter=meter, scale_source=scale_source,
+                                     seed=seed, excluded_refs=excluded_tuple,
+                                     used_set=used_set)
         cached = cache.get(cache_key)
         if cached is None:
             options, n_matching, pool_rule = _build_panel_pool(
                 targets, bank, scale_mode=scale_mode, target_key=target_key,
                 refs_dir=refs_dir, tiers=tiers, used_set=set(),
-                meter=meter, scale_source=scale_source, answer_index=answer_index)
-            shortlist_ids = _select_panel_shortlist(options)
+                meter=meter, scale_source=scale_source, answer_index=answer_index,
+                seed=seed, excluded_refs=set(excluded_tuple))
+            shortlist_ids = _select_panel_shortlist(options, seed=seed)
             cached = {
                 'options': options,
                 'n_matching_by_features': n_matching,
@@ -1835,6 +1939,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             f"scale_map={_fmt_value(header.get('scale_map'))} "
             f"scale_map_source={_fmt_value(header.get('scale_map_source'))} "
             f"bpm={_fmt_value(header.get('bpm'))} "
+            f"seed={_fmt_value(header.get('seed'))} "
+            f"excluded_refs={_fmt_value(header.get('excluded_refs'))} "
             f"design_order={_fmt_value(header.get('design_order'))}",
             f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}",
         ]
@@ -2045,6 +2151,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
             f"scale_map={_fmt_value(header.get('scale_map'))} "
             f"bpm={_fmt_value(header.get('bpm'))} "
+            f"seed={_fmt_value(header.get('seed'))} "
+            f"excluded_refs={_fmt_value(header.get('excluded_refs'))} "
             f"design_order={_fmt_value(header.get('design_order'))}")
         out.append(f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}")
         reading = rep.get('reading') if isinstance(rep.get('reading'), dict) else None
@@ -2146,6 +2254,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
             f"scale_map={_fmt_value(header.get('scale_map'))} "
             f"bpm={_fmt_value(header.get('bpm'))} "
+            f"seed={_fmt_value(header.get('seed'))} "
+            f"excluded_refs={_fmt_value(header.get('excluded_refs'))} "
             f"design_order={_fmt_value(header.get('design_order'))}")
         out.append(f"# lines={len(rep.get('lines') or [])} status={_fmt_value(rep.get('status'))}")
         reading = rep.get('reading') if isinstance(rep.get('reading'), dict) else None
@@ -2298,17 +2408,22 @@ def _instrument_row(c: dict) -> dict:
 
 
 def _instrument_section(bank: R.Bank, roles: list[str], top_override=None,
-                        tiers=None, used=None) -> dict:
+                        tiers=None, used=None, seed: int = 0,
+                        exclude_refs=None) -> dict:
     """قسم خيارات الآلة الاختياري (لا يختار بطاقة)."""
     lib = R.Librarian(bank)
     groups = []
     total = 0
+    excluded = list(exclude_refs or [])
     for role in roles:
         need = {'type': 'instrument', 'role': role}
         if tiers:
             need['tiers'] = tiers
         if used:
             need['used'] = list(used)
+        if excluded:
+            need['exclude_refs'] = list(excluded)
+        need['_seed'] = f'{seed}:instrument:{role}'
         try:
             resp = lib.retrieve(need, top_override=top_override)
         except R.NeedError as exc:
@@ -2374,7 +2489,8 @@ def _line_number_of(ldoc, idx: int) -> int:
 def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
                   independent: bool = False, brief_info: dict | None = None,
                   lines_filter: list[int] | None = None,
-                  instrument_roles: list[str] | None = None) -> dict:
+                  instrument_roles: list[str] | None = None,
+                  seed=None, excluded_refs=None) -> dict:
     if not isinstance(doc, dict):
         raise WorksheetError('المدخل يجب أن يكون كائن JSON (dict).')
     meter = str(doc.get('meter') or '4/4').replace(' ', '')
@@ -2401,6 +2517,16 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
     lines_in = doc.get('lines')
     if not isinstance(lines_in, list) or not lines_in:
         raise WorksheetError('lines يجب أن تكون قائمة غير فارغة.')
+    if seed is not None:
+        seed_val = _seed_value(seed)
+    elif doc.get('seed') is not None:
+        seed_val = _seed_value(doc.get('seed'))
+    else:
+        seed_val = random.SystemRandom().randrange(0, 2 ** 31)
+    if excluded_refs is None:
+        excluded_refs_out = _own_poem_refs(lines_in, ROOT / 'refs')
+    else:
+        excluded_refs_out = sorted({str(x) for x in excluded_refs})
 
     raw_scale_map = doc.get('scale_map')
     if raw_scale_map is None or not str(raw_scale_map).strip():
@@ -2418,6 +2544,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'scale_map_source': scale_source, 'bpm': bpm,
         'min_midi': min_midi, 'max_midi': max_midi,
         'exact_len': exact_preference,
+        'seed': seed_val,
+        'excluded_refs': list(excluded_refs_out),
         'default_section': doc.get('default_section'),
     }
     plan_block = doc.get('plan') if isinstance(doc.get('plan'), dict) else {}
@@ -2456,6 +2584,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         used_set = set(used_line)
         seen_line = [] if independent else list(accum_seen)
         base = {'top': top, 'used': used_line, 'seen': seen_line}
+        if excluded_refs_out:
+            base['exclude_refs'] = list(excluded_refs_out)
         tiers = p.get('tiers') if p.get('tiers') is not None else header_tiers
         if tiers is not None:
             base['tiers'] = tiers
@@ -2588,6 +2718,8 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
             'scale_map_source': scale_source, 'bpm': bpm,
             'min_midi': min_midi, 'max_midi': max_midi,
             'exact_len': exact_preference,
+            'seed': seed_val,
+            'excluded_refs': list(excluded_refs_out),
         }, **({k: header[k] for k in ('design_order', 'climax_line', 'calm_line')
               if k in header}),
             **({'briefs': brief_info['briefs'],
@@ -2600,13 +2732,15 @@ def run_worksheet(doc: dict, bank: R.Bank, *, top_override=None,
         'phrase_cards': _build_phrase_cards(
             panel_targets, bank, scale_mode=scale_mode, target_key=key,
             refs_dir=ROOT / 'refs', tiers=header_tiers, used_set=panel_used,
-            meter=meter, scale_source=scale_source, reading=reading),
+            meter=meter, scale_source=scale_source, reading=reading,
+            seed=seed_val, excluded_refs=excluded_refs_out),
         'reading': reading,
     }
     if instrument_roles:
         rep['instrument'] = _instrument_section(
             bank, list(instrument_roles), top_override=top_override,
-            tiers=doc.get('tiers'), used=header_used)
+            tiers=doc.get('tiers'), used=header_used, seed=seed_val,
+            exclude_refs=excluded_refs_out)
     return rep
 
 
@@ -2630,10 +2764,11 @@ SCHEMA = {
     'cli_flags': ['--input', '--blueprint-brief', '--motif-brief', '--allow-missing-briefs',
                   '--lines', '--summary', '--brief', '--out', '--compact', '--top', '--tiers',
                   '--independent', '--no-exact-preference', '--bank', '--thresholds', '--schema',
-                  '--instrument', '--more'],
+                  '--instrument', '--more', '--seed'],
     'input_header_keys': ['meter', 'key', 'scale_map', 'bpm', 'min_midi', 'max_midi',
                           'exact_len', 'used', 'tiers', 'default_section', 'briefs',
-                          'design_order', 'climax_line', 'calm_line'],
+                          'design_order', 'climax_line', 'calm_line', 'seed'],
+    'header_output_keys': ['seed', 'excluded_refs'],
     'input_line_keys': ['line', 'section', 'lyrics', 'role', 'energy', 'prev_end_midi',
                         'target_last_midi', 'melisma', 'melisma_count', 'used', 'top',
                         'tiers', 'shape', 'entry', 'end_move', 'final_long', 'melisma_end'],
@@ -2736,6 +2871,8 @@ def main(argv=None) -> int:
     ap.add_argument('--thresholds', default=str(ROOT / 'thresholds.json'),
                     help='ملف thresholds.json للترتيب/الحيوية')
     ap.add_argument('--top', default=None, help='عدد المرشحين لكل نوع لكل سطر (3–5)')
+    ap.add_argument('--seed', default=None,
+                    help='بذرة اختيار عشوائية حتمية للورقة (عدد صحيح)؛ نفس البذرة والمدخل يعيدان نفس المخرج')
     ap.add_argument('--tiers', default=None, help='فلتر طبقات البطاقات: A/B/C أو قائمة بفواصل')
     ap.add_argument('--independent', action='store_true',
                     help='لا تورّث seen بين الأسطر')
@@ -2796,6 +2933,9 @@ def main(argv=None) -> int:
         top_override = None
         if args.top is not None:
             top_override = _int_value(args.top, '--top', minimum=1)
+        own_refs = None
+        if isinstance(doc.get('lines'), list):
+            own_refs = _own_poem_refs(doc.get('lines'), ROOT / 'refs')
         lines_filter = None
         if args.lines is not None:
             lines_filter = _parse_lines_spec(args.lines)
@@ -2826,7 +2966,8 @@ def main(argv=None) -> int:
         rep = run_worksheet(doc, bank, top_override=top_override,
                             independent=args.independent, brief_info=brief_info,
                             lines_filter=lines_filter,
-                            instrument_roles=instrument_roles)
+                            instrument_roles=instrument_roles,
+                            seed=args.seed, excluded_refs=own_refs)
         full_rep = rep
         if args.brief and not args.summary:
             rep = _brief_report(rep)

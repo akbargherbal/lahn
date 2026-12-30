@@ -52,6 +52,7 @@ import json
 import math
 import os
 import pickle
+import random
 import re
 import sys
 import tempfile
@@ -2028,7 +2029,11 @@ class Librarian:
                     self._score_cache.popitem(last=False)
             else:
                 self._score_cache.move_to_end(cache_key)
-        for c in self.bank.by_type.get(unit_type, []):
+        cards = self.bank.by_type.get(unit_type, [])
+        if need.get('_seed') is not None:
+            cards = list(cards)
+            random.Random(str(need.get('_seed'))).shuffle(cards)
+        for c in cards:
             if self._excluded(c, need, used_info) or not self._hard_filter(c, unit_type, need):
                 continue
             cid = c.get('id')

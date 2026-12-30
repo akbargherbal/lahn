@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import contextlib
+import gzip
 import hashlib
 import io
 import json
@@ -33,7 +34,7 @@ THRESH = ROOT / 'thresholds.json'
 def base_doc() -> dict:
     return {
         'meter': '4/4', 'key': 'D', 'bpm': 80,
-        'min_midi': 40, 'max_midi': 96, 'used': [],
+        'min_midi': 40, 'max_midi': 96, 'used': [], 'seed': 12345,
         'lines': [
             {
                 'line': 1, 'section': 'verse', 'role': 'verse', 'energy': 0.55,
@@ -251,6 +252,103 @@ class PlanWorksheetTest(unittest.TestCase):
         for line in r1['lines']:
             self.assertTrue(line['rhythm'] and line['contour'] and line['cadence'])
             self.assertNotIn('plan_line', line)
+
+    def test_seed_diversification_is_reproducible_and_recorded(self):
+        doc = base_doc()
+        r1 = W.run_worksheet(doc, self.bank, instrument_roles=['intro', 'outro'])
+        self.assertEqual(r1['header']['seed'], 12345)
+        self.assertEqual(r1['header']['excluded_refs'],
+                         ['ref_037', 'ref_038', 'ref_039', 'ref_040', 'ref_041'])
+        p1 = r1['phrase_cards']['panels'][0]
+        # Same seed and input reproduce identical output after a different run.
+        r_other = W.run_worksheet(dict(doc, seed=54321), self.bank,
+                                  instrument_roles=['intro', 'outro'])
+        self.assertEqual(r_other['header']['seed'], 54321)
+        p_other = r_other['phrase_cards']['panels'][0]
+        self.assertNotEqual(p1['shortlist_ids'], p_other['shortlist_ids'])
+        self.assertNotEqual([o['id'] for o in p1['options']],
+                            [o['id'] for o in p_other['options']])
+        self.assertNotEqual(
+            [[c['id'] for c in g['candidates']] for g in r1['instrument']['groups']],
+            [[c['id'] for c in g['candidates']] for g in r_other['instrument']['groups']])
+        r1_again = W.run_worksheet(doc, self.bank, instrument_roles=['intro', 'outro'])
+        self.assertEqual(json.dumps(r1, sort_keys=True, ensure_ascii=False),
+                         json.dumps(r1_again, sort_keys=True, ensure_ascii=False))
+        # No seed in header: a random seed is drawn and recorded; fixing it reruns identically.
+        no_seed = json.loads(json.dumps(doc, ensure_ascii=False))
+        no_seed.pop('seed', None)
+        r_random = W.run_worksheet(no_seed, self.bank)
+        seed = r_random['header']['seed']
+        self.assertIsInstance(seed, int)
+        r_fixed = W.run_worksheet(dict(no_seed, seed=seed), self.bank)
+        self.assertEqual(json.dumps(r_random, sort_keys=True, ensure_ascii=False),
+                         json.dumps(r_fixed, sort_keys=True, ensure_ascii=False))
+        # CLI --seed overrides header seed and is recorded; bad seed is rejected.
+        with tempfile.TemporaryDirectory(prefix='worksheet_seed_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            inp = td / 'input.json'
+            inp.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+            cp = _run_cli('--input', str(inp), '--seed', '777', '--compact',
+                          '--allow-missing-briefs')
+            self.assertEqual(cp.returncode, 0, cp.stderr or cp.stdout)
+            self.assertEqual(json.loads(cp.stdout)['header']['seed'], 777)
+            bad = _run_cli('--input', str(inp), '--seed', 'abc', '--compact',
+                           '--allow-missing-briefs')
+            self.assertEqual(bad.returncode, 1)
+            schema = json.loads(_run_cli('--schema').stdout)
+            self.assertIn('--seed', schema['cli_flags'])
+            self.assertIn('seed', schema['input_header_keys'])
+            self.assertIn('excluded_refs', schema['header_output_keys'])
+
+    def test_own_poem_refs_normalized_excluded_and_compressed_layout(self):
+        doc = base_doc()
+        # Input without diacritics/punctuation still matches the bank refs.
+        plain = json.loads(json.dumps(doc, ensure_ascii=False))
+        plain['lines'][0]['lyrics'] = 'يا ايها المغتابنا!'
+        plain['lines'][1]['lyrics'] = 'جهلا بنا وولدت عبدا'
+        plain['lines'][1].pop('melisma', None)
+        rep = W.run_worksheet(plain, self.bank, instrument_roles=['intro', 'answer'])
+        self.assertEqual(rep['header']['excluded_refs'],
+                         ['ref_037', 'ref_038', 'ref_039', 'ref_040', 'ref_041'])
+        excluded = set(rep['header']['excluded_refs'])
+        for panel in rep['phrase_cards']['panels']:
+            for opt in panel['options'] + panel.get('reuse_options', []):
+                self.assertNotIn(opt.get('ref'), excluded)
+                self.assertFalse(any(str(opt.get('id')).startswith(f'{r}:') for r in excluded))
+        for line in rep['lines']:
+            for kind in ('phrase', 'rhythm', 'contour', 'cadence'):
+                for row in line[kind]:
+                    self.assertNotIn(row.get('ref'), excluded)
+        for g in rep['instrument']['groups']:
+            for c in g['candidates']:
+                self.assertFalse(any(str(c['id']).startswith(f'ip:{r}:') for r in excluded))
+        # Neutral lyrics not in the bank: no exclusions.
+        neutral = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+            'min_midi': 40, 'max_midi': 96, 'used': [], 'seed': 1,
+            'lines': [
+                {'line': 1, 'section': 'verse', 'lyrics': 'سَطْرٌ جَدِيدٌ لَيْسَ مِنْ نَصِّ الْبَنْكِ'},
+                {'line': 2, 'section': 'verse', 'lyrics': 'سَطْرٌ ثَانٍ مُخْتَلِفٌ تَمَامًا هُنَا'},
+            ],
+        }
+        rep_n = W.run_worksheet(neutral, self.bank)
+        self.assertEqual(rep_n['header']['excluded_refs'], [])
+        # Normalization unifies hamza/alef/teh marbuta/yeh and strips marks/punctuation.
+        self.assertEqual(W._norm_poem_line('أَإِآٱ مُدَرَّسَةٌ، مَبْنًى!'),
+                         W._norm_poem_line('اااا مدرسه مبني'))
+        # Compressed refs layout (refs.jsonl.gz) works for own-poem matching.
+        with tempfile.TemporaryDirectory(prefix='own_poem_refs_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            entry = {
+                'id': 'ref_999', 'lines': [{'text': 'سَطْرٌ فَرِيدٌ جِدًّا لِاخْتِبَارِ الْقَارِئِ'}],
+            }
+            with gzip.open(td / 'refs.jsonl.gz', 'wt', encoding='utf-8') as fh:
+                fh.write(json.dumps({'name': 'ref_999.json',
+                                     'text': json.dumps(entry, ensure_ascii=False)},
+                                    ensure_ascii=False) + '\n')
+            found = W._own_poem_refs(
+                [{'lyrics': 'سطر فريد جدا لاختبار القارئ!'}], td / 'refs')
+            self.assertEqual(found, ['ref_999'])
 
     def test_cli_exit_codes_out_and_brief(self):
         with tempfile.TemporaryDirectory(prefix='worksheet_', dir='/tmp/opencode') as tmp:
@@ -1055,7 +1153,7 @@ class PlanWorksheetTest(unittest.TestCase):
         names = [x[0] for x in W._full_signature(panel['options'][0])]
         self.assertNotIn('duration_profile', names)
         self.assertEqual(panel['shortlist_ids'],
-                         ['ref_001:e01', 'ref_004:e26', 'ref_003:e29', 'ref_002:e02'])
+                         ['ref_094:e08', 'ref_051:e20', 'ref_043:e36', 'ref_157:e01'])
         text = W._choice_summary_report(rep, self.bank)
         self.assertIn('# card duration raw facts: dn=notes', text)
         self.assertIn('sn=', text)
@@ -1126,7 +1224,10 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertNotIn('minimal id index', text)
             self.assertIn('r=opening', text)
             self.assertIn('dn=37', text)
-            self.assertIn('ans=p1:ip:ref_001:005', text)
+            first_ans = next(
+                o['answer']['id'] for o in panels[0]['options']
+                if o['id'] in panels[0]['shortlist_ids'] and isinstance(o.get('answer'), dict))
+            self.assertIn(f'ans={first_ans}', text)
             self.assertIn('reuse_from=1', text)
             self.assertIn('ans=r2:a0', text)
             for panel in panels:
