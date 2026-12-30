@@ -19,7 +19,7 @@ Adds a separate claude.ai ZIP export with a compressed runtime bank while keepin
 - Production docs (`مرجع-الأدوات.md`, `بطاقات-البنك.md`) now describe the `.gz` and `refs.jsonl.gz` storage truthfully and say not to unpack it; doc guards updated. `docs/skill-philosophy.md` records v0.15.0 as the current checkpoint preserving v0.6.0 behavior.
 
 ### Validation and release prep (W4)
-- `reports/v016_validation.md` records full suites, package limits/metrics, decompressed-byte equality, plain-install allowlist parity, read-only compressed-only end-to-end workflow parity, and the live claude.ai upload/run status (unverified until the owner tests it).
+- `reports/v016_validation.md` records full suites, package limits/metrics, decompressed-byte equality, plain-install allowlist parity, read-only compressed-only end-to-end workflow parity, and the live claude.ai upload/run check (the rebuilt package with `refs.jsonl.gz` was uploaded to claude.ai by the owner and confirmed working).
 - Source bank/refs stay plain and unchanged; no generated archive is committed.
 
 ## v0.15.0 — 2026-12-30

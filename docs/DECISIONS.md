@@ -144,6 +144,7 @@
 | 2026-12-30 | Add a separate claude.ai ZIP export; keep the source bank and OpenCode installs plain as in v0.15.0. | accepted by owner |
 | 2026-12-30 | `install.sh --claude` builds `lahn.zip` with three `.gz` bank files and runtime-only `refs.jsonl.gz`; fail if the package exceeds 200 files or 30,000,000 uncompressed bytes. | accepted by owner |
 | 2026-12-30 | After claude.ai rejected a nested `refs.zip` on upload, package runtime refs as one gzip JSONL data file `refs.jsonl.gz` instead of any nested ZIP. | accepted by owner |
+| 2026-12-30 | Live claude.ai upload/run is verified: owner uploaded the rebuilt `lahn.zip` (`refs.jsonl.gz`) to claude.ai and confirmed it works. | accepted by owner |
 | 2026-12-30 | Runtime scripts use shared standard-library plain-or-compressed readers, prefer plain files, never unpack to disk, and keep outputs identical. | accepted by owner |
 | 2026-12-30 | Move `version` into standard frontmatter `metadata`, keep `name`/`description`, and define `$SKILL` as the folder containing `SKILL.md` with path-substitution wording. | accepted by owner |
 | 2026-12-30 | Claim live claude.ai support only after a real upload and skill smoke run; otherwise report local verification and mark claude.ai as unverified. | accepted by owner |

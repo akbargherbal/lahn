@@ -41,7 +41,7 @@ Harness: `/tmp/opencode/validate_v016.py` (run against a plain `install.sh --pro
 
 ### Live claude.ai check
 
-**Upload attempted; nested ZIP rejected; fixed package pending upload/run.** The owner uploaded the first `lahn.zip`; the claude.ai screen recognised `lahn` and its `SKILL.md`, but rejected the archive with: «There's another zip file inside this one: refs.zip. Remove it and try again.» The package was changed to store runtime refs in `refs.jsonl.gz` (gzip JSONL data, no nested ZIP) and re-validated locally; a real upload and skill smoke run of the new package are still pending. Support is not claimed as verified until the owner reports that result.
+**Verified by owner on the rebuilt package (2026-12-30).** The first `lahn.zip` was recognised as `lahn` with its `SKILL.md` but rejected with: «There's another zip file inside this one: refs.zip. Remove it and try again.» The package was changed to store runtime refs in `refs.jsonl.gz` (gzip JSONL data, no nested ZIP) and re-validated locally. The owner then uploaded the rebuilt `lahn.zip` to claude.ai and confirmed that it works; live claude.ai upload/run support is confirmed.
 
 ### W5 — Post-upload nested-ZIP fix
 
@@ -61,4 +61,4 @@ Harness: `/tmp/opencode/validate_v016.py` (run against a plain `install.sh --pro
 
 ### Release state
 
-- Version `0.16.0` in metadata, changelog, root README, and docs index; plan archived at `docs/archive/PLAN-v0.16.0.md`; decision rows added to `docs/DECISIONS.md`; source bank and refs unchanged (plain). Release branch commits are pushed; merge into `main`, tag `v0.16.0`, and the owner's live claude.ai check remain pending owner approval.
+- Version `0.16.0` in metadata, changelog, root README, and docs index; plan archived at `docs/archive/PLAN-v0.16.0.md`; decision rows added to `docs/DECISIONS.md`; source bank and refs unchanged (plain). Release branch `release/v0.16.0` merged into `main`, tag `v0.16.0` created, and both pushed; owner's live claude.ai upload/run check confirmed; no generated archive committed.
