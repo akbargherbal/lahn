@@ -152,17 +152,26 @@ def _v014_production_doc_violations(text):
     return found
 
 
+def _frontmatter_version(front: str) -> str | None:
+    meta = re.search(r"^metadata:\s*\n((?:[ \t]+[^\n]*(?:\n|$))*)", front, re.M)
+    if not meta:
+        return None
+    m = re.search(r'^[ \t]+version:\s*"?([0-9][^"\s]*)"?\s*$', meta.group(1), re.M)
+    return m.group(1) if m else None
+
+
 class SkillDocsTest(unittest.TestCase):
     def test_skill_frontmatter_has_release_version(self):
-        import re
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]
-        m = re.search(r'^version:\s*"?([0-9][^"\s]*)"?\s*$', front, re.M)
-        self.assertTrue(m, "SKILL.md frontmatter must carry a version field")
+        self.assertIsNone(re.search(r'^version:', front, re.M),
+                          "SKILL.md must not use a top-level version field")
+        version = _frontmatter_version(front)
+        self.assertTrue(version, "SKILL.md frontmatter must carry metadata.version")
         changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
         latest = re.search(r'^## v([^\s—]+)', changelog, re.M)
         self.assertTrue(latest, "CHANGELOG.md must have a version heading")
-        self.assertEqual(m.group(1), latest.group(1))
+        self.assertEqual(version, latest.group(1))
 
     def test_input_contract_terms(self):
         text = (BASE / "SKILL.md").read_text(encoding="utf-8")
@@ -623,12 +632,11 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("scripts/tool_trace.py", listed)
 
     def test_v070_docs_index_versions_links_and_stale_removal(self):
-        import re
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]
-        m = re.search(r'^version:\s*"?([0-9][^"\s]*)"?\s*$', front, re.M)
-        self.assertTrue(m)
-        version = m.group(1)
+        version = _frontmatter_version(front)
+        self.assertTrue(version)
+        self.assertIsNone(re.search(r'^version:', front, re.M))
         docs_index = (BASE / "docs" / "README.md").read_text(encoding="utf-8")
         root_readme = (BASE / "README.md").read_text(encoding="utf-8")
         changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -926,6 +934,21 @@ class SkillDocsTest(unittest.TestCase):
             self.assertEqual(score_gate.get("status"), "accepted")
             self.assertEqual(score_gate.get("n_bars"), 80)
             self.assertEqual(score_gate.get("duration_s"), 240.0)
+    def test_v016_frontmatter_and_compressed_layout_wording(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---", 2)[1]
+        self.assertIsNone(re.search(r'^version:', front, re.M))
+        self.assertTrue(_frontmatter_version(front))
+        self.assertIn("`$SKILL` في الأوامر هو المجلد الذي يحتوي `SKILL.md`", skill)
+        self.assertIn("استبدل `$SKILL` بمسار ذلك المجلد فعليًا", skill)
+        for rel in ("docs/skill/مرجع-الأدوات.md", "docs/skill/بطاقات-البنك.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            self.assertIn(".gz", text, rel)
+            self.assertIn("refs.zip", text, rel)
+            self.assertIn("لا تفكّها", text, rel)
+            self.assertNotIn("unzip", text.lower(), rel)
+            self.assertNotIn("gunzip", text.lower(), rel)
+
     def test_v014_production_doc_json_examples_parse(self):
         for rel in ("docs/skill/بطاقات-البنك.md", "docs/skill/مرجع-الأدوات.md",
                     "docs/skill/مثال-كامل.md"):
