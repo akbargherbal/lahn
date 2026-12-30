@@ -704,7 +704,7 @@ def _bank_cache_enabled(files: list[Path]) -> bool:
     if os.environ.get('LAHN_CACHE_DIR'):
         return True
     try:
-        return sum(p.stat().st_size for p in files if p.exists()) >= 1_000_000
+        return sum(abclib.data_file_size(p) for p in files) >= 1_000_000
     except OSError:
         return False
 
@@ -745,13 +745,13 @@ class Bank:
 
         bp_file = self.bank_dir / 'blueprints.jsonl'
         cards_file = self.bank_dir / 'cards.jsonl'
-        if not cards_file.exists():
+        if not abclib.data_file_exists(cards_file):
             raise FileNotFoundError(f'ملف البطاقات غير موجود: {cards_file}')
         card_files = [cards_file]
         cards_c = self.bank_dir / 'cards_c.jsonl'
-        if cards_c.exists():
+        if abclib.data_file_exists(cards_c):
             card_files.append(cards_c)
-        fingerprint_paths = card_files + ([bp_file] if bp_file.exists() else [])
+        fingerprint_paths = card_files + ([bp_file] if abclib.data_file_exists(bp_file) else [])
         cache_path = None
         fp_extra = ''
         if allowed_refs is not None:
@@ -761,11 +761,9 @@ class Bank:
             h = hashlib.sha256()
             h.update(f'v{_BANK_CACHE_VERSION}|{split}|{fp_extra}|{self.bank_dir.resolve()}'.encode('utf-8'))
             for p in fingerprint_paths:
-                try:
-                    st = p.stat()
-                    h.update(f'|{p.name}:{st.st_size}:{st.st_mtime_ns}'.encode('utf-8'))
-                except OSError:
-                    pass
+                fstat = abclib.data_file_fingerprint(p)
+                if fstat is not None:
+                    h.update(f'|{fstat[0]}:{fstat[1]}:{fstat[2]}'.encode('utf-8'))
             cache_path = _bank_cache_dir() / f'bank-v{_BANK_CACHE_VERSION}-{h.hexdigest()}.pkl'
             fp = h.hexdigest()
             try:
@@ -782,8 +780,8 @@ class Bank:
             except Exception:  # noqa: BLE001 - stale/corrupt cache falls back to parsing
                 pass
 
-        if bp_file.exists():
-            with bp_file.open(encoding='utf-8') as fh:
+        if abclib.data_file_exists(bp_file):
+            with abclib.open_data_text(bp_file) as fh:
                 for line in fh:
                     if not line.strip():
                         continue
@@ -802,7 +800,7 @@ class Bank:
                         ]
 
         for cf in card_files:
-            with cf.open(encoding='utf-8') as fh:
+            with abclib.open_data_text(cf) as fh:
                 for line in fh:
                     if not line.strip():
                         continue
@@ -849,9 +847,9 @@ class Bank:
             return
         self._instrument_loaded = True
         path = self.bank_dir / 'instrument_cards.jsonl'
-        if not path.exists():
+        if not abclib.data_file_exists(path):
             return
-        with path.open(encoding='utf-8') as fh:
+        with abclib.open_data_text(path) as fh:
             for line in fh:
                 if not line.strip():
                     continue

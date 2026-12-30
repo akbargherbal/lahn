@@ -328,11 +328,11 @@ def cmd_format_line(args) -> int:
 
 def _load_card(card_id: str, bank_dir: Path) -> dict:
     paths = [bank_dir / 'cards.jsonl']
-    if (bank_dir / 'cards_c.jsonl').exists():
+    if abclib.data_file_exists(bank_dir / 'cards_c.jsonl'):
         paths.append(bank_dir / 'cards_c.jsonl')
     for path in paths:
         try:
-            fh = path.open(encoding='utf-8')
+            fh = abclib.open_data_text(path)
         except OSError as exc:
             raise HelperError(f'تعذّر فتح البنك: {exc}') from exc
         with fh:

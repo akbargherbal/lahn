@@ -100,16 +100,17 @@ def _line_signatures(text: str) -> list[dict]:
 
 
 def build_reference_index(refs_dir: Path | str = ROOT / 'refs') -> list[dict]:
-    refs_dir = Path(refs_dir)
     index = []
-    for p in sorted(refs_dir.glob('ref_*.abc')):
-        try:
-            text = p.read_text(encoding='utf-8')
-        except OSError:
-            continue
-        for sig in _line_signatures(text):
-            sig['ref'] = p.stem
-            index.append(sig)
+    with abclib.RefReader(Path(refs_dir)) as refs:
+        for name in refs.names('ref_*.abc'):
+            try:
+                text = refs.read_text(name, encoding='utf-8')
+            except OSError:
+                continue
+            ref_id = Path(name).stem
+            for sig in _line_signatures(text):
+                sig['ref'] = ref_id
+                index.append(sig)
     return index
 
 

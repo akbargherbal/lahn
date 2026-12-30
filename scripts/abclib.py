@@ -18,12 +18,15 @@
 from __future__ import annotations
 
 import bisect
+import fnmatch
+import gzip
 import json
 import math
 import os
 import re
 import statistics
 import tempfile
+import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -45,6 +48,152 @@ def atomic_write_text(path: str | Path, text: str, encoding: str = 'utf-8') -> N
         except OSError:
             pass
         raise
+
+
+# ---------------------------------------------------------------------------
+# 0) قراءة ملفات التشغيل: العادي أولًا ثم المضغوط (.gz / refs.zip)
+# ---------------------------------------------------------------------------
+def resolve_data_file(path: str | Path) -> Path:
+    """Return the actual runtime file for a logical path; a plain file wins."""
+    p = Path(path)
+    if p.is_file():
+        return p
+    if not p.name.endswith('.gz'):
+        gz = p.with_name(p.name + '.gz')
+        if gz.is_file():
+            return gz
+    return p
+
+
+def data_file_exists(path: str | Path) -> bool:
+    return resolve_data_file(path).is_file()
+
+
+def open_data_text(path: str | Path, encoding: str = 'utf-8'):
+    """Open a logical runtime file as text; plain wins, otherwise read .gz directly."""
+    actual = resolve_data_file(path)
+    if actual.name.endswith('.gz') and actual.is_file():
+        return gzip.open(actual, 'rt', encoding=encoding)
+    return actual.open('r', encoding=encoding)
+
+
+def read_data_text(path: str | Path, encoding: str = 'utf-8') -> str:
+    with open_data_text(path, encoding=encoding) as fh:
+        return fh.read()
+
+
+def data_file_fingerprint(path: str | Path) -> tuple[str, int, int] | None:
+    actual = resolve_data_file(path)
+    try:
+        if not actual.is_file():
+            return None
+        st = actual.stat()
+    except OSError:
+        return None
+    return (actual.name, int(st.st_size), int(st.st_mtime_ns))
+
+
+def data_file_size(path: str | Path) -> int:
+    fp = data_file_fingerprint(path)
+    return fp[1] if fp else 0
+
+
+def _resolve_refs_source(refs_dir: str | Path) -> tuple[str, Path]:
+    p = Path(refs_dir)
+    if p.is_dir():
+        return 'dir', p
+    if p.is_file():
+        return 'zip', p
+    sibling = p.with_name(p.name + '.zip')
+    if sibling.is_file():
+        return 'zip', sibling
+    return 'dir', p
+
+
+class RefReader:
+    """Read runtime refs from a plain directory or sibling refs.zip; plain wins."""
+
+    def __init__(self, refs_dir: str | Path):
+        self.requested = Path(refs_dir)
+        self.kind, self.path = _resolve_refs_source(self.requested)
+        self._zip = None
+
+    def __enter__(self):
+        if self.kind == 'zip':
+            try:
+                self._zip = zipfile.ZipFile(self.path, 'r')
+            except (OSError, zipfile.BadZipFile) as exc:
+                raise OSError(f'تعذّر فتح مراجع ZIP {self.path}: {exc}') from exc
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if self._zip is not None:
+            self._zip.close()
+            self._zip = None
+        return False
+
+    def _new_zip(self) -> zipfile.ZipFile:
+        try:
+            return zipfile.ZipFile(self.path, 'r')
+        except (OSError, zipfile.BadZipFile) as exc:
+            raise OSError(f'تعذّر فتح مراجع ZIP {self.path}: {exc}') from exc
+
+    def names(self, pattern: str = '*') -> list[str]:
+        if self.kind == 'dir':
+            if not self.path.is_dir():
+                return []
+            return sorted(p.name for p in self.path.glob(pattern) if p.is_file())
+        if self._zip is not None:
+            return sorted(n for n in self._zip.namelist()
+                          if not n.endswith('/') and '/' not in n
+                          and fnmatch.fnmatchcase(n, pattern))
+        with self._new_zip() as zf:
+            return sorted(n for n in zf.namelist()
+                          if not n.endswith('/') and '/' not in n
+                          and fnmatch.fnmatchcase(n, pattern))
+
+    def read_text(self, name: str, encoding: str = 'utf-8') -> str:
+        name = str(name)
+        if self.kind == 'dir':
+            return (self.path / name).read_text(encoding=encoding)
+
+        def _read(zf: zipfile.ZipFile) -> bytes:
+            try:
+                return zf.read(name)
+            except KeyError as exc:
+                raise FileNotFoundError(f'لا يوجد {name} في {self.path}') from exc
+            except (OSError, zipfile.BadZipFile) as exc:
+                raise OSError(f'تعذّر قراءة {name} من {self.path}: {exc}') from exc
+
+        if self._zip is not None:
+            data = _read(self._zip)
+        else:
+            with self._new_zip() as zf:
+                data = _read(zf)
+        return data.decode(encoding)
+
+    def fingerprint(self, name: str):
+        name = str(name)
+        if self.kind == 'dir':
+            p = self.path / name
+            try:
+                if not p.is_file():
+                    return None
+                st = p.stat()
+            except OSError:
+                return None
+            return ('dir', str(p), int(st.st_size), int(st.st_mtime_ns))
+        try:
+            zst = self.path.stat()
+            if self._zip is not None:
+                info = self._zip.getinfo(name)
+            else:
+                with self._new_zip() as zf:
+                    info = zf.getinfo(name)
+        except (OSError, KeyError, zipfile.BadZipFile):
+            return None
+        return ('zip', str(self.path), int(zst.st_size), int(zst.st_mtime_ns),
+                name, int(info.file_size), int(info.CRC))
 
 
 # ---------------------------------------------------------------------------
@@ -335,7 +484,7 @@ def map_steps_to_scale(steps: list[int], first_pitch: int | None = 60,
     return mapped_steps, info
 
 
-_REF_SOURCE_KEY_CACHE: dict[tuple[str, int, int], str | None] = {}
+_REF_SOURCE_KEY_CACHE: dict[tuple, str | None] = {}
 
 
 def clear_source_key_cache() -> None:
@@ -355,16 +504,18 @@ def card_source_key(card: dict, refs_dir: str | Path | None = None) -> str | Non
             return m.group(1).strip()
     ref = card.get('ref')
     if ref and refs_dir:
-        p = Path(refs_dir) / f'{ref}.json'
+        name = f'{ref}.json'
         try:
-            st = p.stat()
-            ckey = (str(p), int(st.st_mtime_ns), int(st.st_size))
-            if ckey in _REF_SOURCE_KEY_CACHE:
-                return _REF_SOURCE_KEY_CACHE[ckey]
-            doc = json.loads(p.read_text(encoding='utf-8'))
-            key = str(doc['key']).strip() if doc.get('key') else None
-            _REF_SOURCE_KEY_CACHE[ckey] = key
-            return key
+            with RefReader(refs_dir) as refs:
+                ckey = refs.fingerprint(name)
+                if ckey is None:
+                    return None
+                if ckey in _REF_SOURCE_KEY_CACHE:
+                    return _REF_SOURCE_KEY_CACHE[ckey]
+                doc = json.loads(refs.read_text(name, encoding='utf-8'))
+                key = str(doc['key']).strip() if doc.get('key') else None
+                _REF_SOURCE_KEY_CACHE[ckey] = key
+                return key
         except (OSError, ValueError):
             pass
     return None

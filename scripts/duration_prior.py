@@ -23,6 +23,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 import tool_trace  # noqa: E402
 
+import abclib  # noqa: E402
+
 VERSION = 1
 
 # أحرف العربية (بما فيها الألف المقصورة/الممدودة والهمزات) نطاقات يونيكود.
@@ -94,34 +96,35 @@ def _ref_lyrics_text(doc: dict) -> str:
 def load_prior(refs_dir: str | Path | None = None) -> dict:
     """يبني توزيعات المدة والـBPM من ملفات refs/ref_*.json."""
     refs_path = Path(refs_dir or (ROOT / 'refs'))
-    files = sorted(refs_path.glob('ref_*.json'))
-    if not files:
-        raise FileNotFoundError(f'لا توجد ملفات مراجع في {refs_path}')
-    rates: list[float] = []
-    bpms: list[float] = []
-    durations: list[float] = []
-    for path in files:
-        try:
-            doc = json.loads(path.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            continue
-        try:
-            dur = float(doc.get('duration_s'))
-        except (TypeError, ValueError):
-            continue
-        if dur <= 0:
-            continue
-        chars = count_arabic_chars(_ref_lyrics_text(doc))
-        if chars <= 0:
-            continue
-        rates.append(chars / dur)
-        durations.append(dur)
-        try:
-            bpm = float(doc.get('bpm'))
-        except (TypeError, ValueError):
-            bpm = None
-        if bpm and bpm > 0:
-            bpms.append(bpm)
+    with abclib.RefReader(refs_path) as refs:
+        files = refs.names('ref_*.json')
+        if not files:
+            raise FileNotFoundError(f'لا توجد ملفات مراجع في {refs_path}')
+        rates: list[float] = []
+        bpms: list[float] = []
+        durations: list[float] = []
+        for name in files:
+            try:
+                doc = json.loads(refs.read_text(name, encoding='utf-8'))
+            except (OSError, ValueError):
+                continue
+            try:
+                dur = float(doc.get('duration_s'))
+            except (TypeError, ValueError):
+                continue
+            if dur <= 0:
+                continue
+            chars = count_arabic_chars(_ref_lyrics_text(doc))
+            if chars <= 0:
+                continue
+            rates.append(chars / dur)
+            durations.append(dur)
+            try:
+                bpm = float(doc.get('bpm'))
+            except (TypeError, ValueError):
+                bpm = None
+            if bpm and bpm > 0:
+                bpms.append(bpm)
     if len(rates) < 2:
         raise ValueError('عدد المراجع الصالحة أقل من 2')
     rates.sort()

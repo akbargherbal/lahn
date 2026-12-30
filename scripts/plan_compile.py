@@ -86,15 +86,15 @@ def _load_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict]:
     if not card_ids:
         return {}
     paths = [bank_dir / 'cards.jsonl']
-    if (bank_dir / 'cards_c.jsonl').exists():
+    if abclib.data_file_exists(bank_dir / 'cards_c.jsonl'):
         paths.append(bank_dir / 'cards_c.jsonl')
     for path in paths:
-        if not path.exists():
+        if not abclib.data_file_exists(path):
             raise OSError(f'تعذّر فتح البنك: {path}')
     cards: dict[str, dict] = {}
     ids = sorted(card_ids)
     for path in paths:
-        with path.open(encoding='utf-8') as fh:
+        with abclib.open_data_text(path) as fh:
             for line in fh:
                 if not line.strip() or not any(cid in line for cid in ids):
                     continue
@@ -116,11 +116,11 @@ def _load_instrument_cards(card_ids: set[str], bank_dir: Path) -> dict[str, dict
     if not card_ids:
         return {}
     path = bank_dir / 'instrument_cards.jsonl'
-    if not path.exists():
+    if not abclib.data_file_exists(path):
         raise OSError(f'ملف بطاقات الآلة غير موجود: {path}')
     cards: dict[str, dict] = {}
     ids = sorted(card_ids)
-    with path.open(encoding='utf-8') as fh:
+    with abclib.open_data_text(path) as fh:
         for line in fh:
             if not line.strip() or not any(cid in line for cid in ids):
                 continue
