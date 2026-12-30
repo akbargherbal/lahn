@@ -307,18 +307,19 @@ _MAJOR_FIFTHS = {'C': 0, 'G': 1, 'D': 2, 'A': 3, 'E': 4, 'B': 5,
 _PC_TO_NAMES = {0: ['C'], 1: ['C#', 'Db'], 2: ['D'], 3: ['D#', 'Eb'],
                 4: ['E'], 5: ['F'], 6: ['F#', 'Gb'], 7: ['G'],
                 8: ['G#', 'Ab'], 9: ['A'], 10: ['A#', 'Bb'], 11: ['B']}
-_KEY_RE = re.compile(r'^([A-G])([#b]?)(m|min|minor|maj|major)?$')
+_MAJOR_INTERVALS = [0, 2, 4, 5, 7, 9, 11]
+_KEY_RE = re.compile(
+    r'^([A-Ga-g])([#b]?)(m|min|minor|maj|major|kurd|nahawand|hijaz|ajam|phr|phrygian)?$',
+    re.I)
 
 
 def key_alternations(key: str) -> dict[str, int]:
-    """إشارات المفتاح لكل حرف: {'B': -1, ...} لـ Dm/Gm/Fm/Bbm/D#m ..."""
-    k = (key or 'C').strip().split()[0] if key else 'C'
-    m = _KEY_RE.match(k)
-    if not m:
+    """إشارات المفتاح لكل حرف: {'B': -1, ...} لـ Dm/Gm/Fm/Bbm/D#m أو D Kurd/Dphr."""
+    info = parse_key_scale(key)
+    if not info:
         return {}
-    tonic, acc, mode = m.groups()
-    pc = (BASE[tonic] + (1 if acc == '#' else -1 if acc == 'b' else 0)) % 12
-    is_major = (mode is None) or mode.startswith('maj')
+    pc = info['tonic_pc']
+    is_major = info.get('intervals') == _MAJOR_INTERVALS
     major_pc = pc if is_major else (pc + 3) % 12
     n = 0
     for nm in _PC_TO_NAMES.get(major_pc, []):
@@ -355,48 +356,95 @@ _SCALE_MODES = {
     'حجاز': [0, 1, 4, 5, 7, 8, 10],
     'kurd': [0, 1, 3, 5, 7, 8, 10],
     'كرد': [0, 1, 3, 5, 7, 8, 10],
+    'phr': [0, 1, 3, 5, 7, 8, 10],
+    'phrygian': [0, 1, 3, 5, 7, 8, 10],
+    'فريجي': [0, 1, 3, 5, 7, 8, 10],
 }
+_MODE_CANON = {'phr': 'kurd', 'phrygian': 'kurd', 'فريجي': 'kurd'}
 _KEY_TOKEN_RE = re.compile(r'^([A-Ga-g])([#b]?)$')
 
 
-def parse_key_scale(key: str | None) -> dict | None:
-    """Parse a key like D, Dm, F#m, D major, D Ajam, D Nahawand.
+def _key_parts(raw) -> tuple[str, str, list[str]] | None:
+    """Split a key field into (tonic, suffix, rest-tokens), ignoring K:/punctuation."""
+    s = str(raw or '').strip()
+    if not s:
+        return None
+    s = re.sub(r'^K\s*:\s*', '', s, flags=re.I).strip()
+    if not s:
+        return None
+    s = s.replace('_', ' ')
+    tokens = s.split()
+    if not tokens:
+        return None
+    first = tokens[0].strip(':,;.()[]{}')
+    m = re.match(r'^([A-Ga-g])([#b]?)(.*)$', first)
+    if not m:
+        return None
+    root = m.group(1).upper()
+    acc = m.group(2) or ''
+    suffix = (m.group(3) or '').strip(':,;.()[]{}').strip().lower()
+    rest = []
+    for tok in tokens[1:]:
+        t = tok.strip(':,;.()[]{}').strip().lower()
+        if t:
+            rest.append(t)
+    return root + acc, suffix, rest
 
-    Returns {'key', 'tonic_pc', 'mode', 'intervals', 'pitch_classes'} or None.
+
+def parse_key_scale(key: str | None) -> dict | None:
+    """Parse standard or modal keys like D, Dm, F#m, D major, D Ajam, D Kurd, Dphr.
+
+    Returns {'key', 'tonic', 'tonic_pc', 'mode', 'intervals', 'pitch_classes'} or None.
     """
     if not key:
         return None
     raw = str(key).strip()
     if not raw:
         return None
-    parts = raw.replace('_', ' ').split()
-    tonic_tok = None
-    mode_tok = ''
-    if len(parts) == 1:
-        m = re.match(r'^([A-Ga-g])([#b]?)(m|min|minor|maj|major)?$', parts[0])
-        if not m:
-            return None
-        tonic_tok = m.group(1) + (m.group(2) or '')
-        mode_tok = (m.group(3) or '').lower()
-    elif len(parts) >= 2:
-        m = _KEY_TOKEN_RE.match(parts[0])
-        if not m:
-            return None
-        tonic_tok = m.group(1) + (m.group(2) or '')
-        mode_tok = ' '.join(parts[1:]).strip().lower()
-    if mode_tok not in _SCALE_MODES:
+    parts = _key_parts(raw)
+    if parts is None:
         return None
+    tonic_tok, suffix, rest = parts
+    candidates = ([suffix] if suffix else []) + rest
+    if not candidates:
+        mode_key = ''
+    else:
+        mode_key = None
+        for cand in candidates:
+            norm = _MODE_CANON.get(cand, cand)
+            if norm in _SCALE_MODES:
+                mode_key = norm
+                break
+        if mode_key is None:
+            return None
     m = _KEY_TOKEN_RE.match(tonic_tok)
     if not m:
         return None
-    pc = (BASE[m.group(1).upper()] + (1 if m.group(2) == '#' else -1 if m.group(2) == 'b' else 0)) % 12
-    ivs = _SCALE_MODES[mode_tok]
+    pc = (BASE[m.group(1)] + (1 if m.group(2) == '#' else -1 if m.group(2) == 'b' else 0)) % 12
+    ivs = _SCALE_MODES[mode_key]
     return {
-        'key': raw, 'tonic_pc': pc,
-        'mode': mode_tok or 'major',
+        'key': raw, 'tonic': tonic_tok, 'tonic_pc': pc,
+        'mode': mode_key or 'major',
         'intervals': list(ivs),
         'pitch_classes': sorted({(pc + iv) % 12 for iv in ivs}),
     }
+
+
+def normalize_key_field(raw) -> str:
+    """Return a clean ABC K: value, preserving modal mode tokens but dropping noise."""
+    s = str(raw or '').strip()
+    if not s:
+        return 'C'
+    s = re.sub(r'^K\s*:\s*', '', s, flags=re.I).strip()
+    if not s:
+        return 'C'
+    if parse_key_scale(s) is not None:
+        s = ' '.join(s.split())
+        s = re.sub(r'\s*[:,;]+\s*$', '', s)
+        return s or 'C'
+    # Fall back to the first token for fields with extra ABC attributes (e.g. clef=).
+    tok = s.replace('_', ' ').split()[0].strip(':,;.()[]{}')
+    return tok or 'C'
 
 
 def target_scale_pcs(key: str | None) -> set[int] | None:
@@ -506,9 +554,9 @@ def card_source_key(card: dict, refs_dir: str | Path | None = None) -> str | Non
         return str(card['key']).strip()
     if card.get('unit_type') == 'phrase':
         excerpt = card.get('excerpt') or ''
-        m = re.search(r'^K:\s*(\S+)', str(excerpt), re.M)
+        m = re.search(r'^K:\s*([^\r\n]+)', str(excerpt), re.M)
         if m:
-            return m.group(1).strip()
+            return normalize_key_field(m.group(1))
     ref = card.get('ref')
     if ref and refs_dir:
         name = f'{ref}.json'
@@ -819,7 +867,7 @@ def read_abc(text: str, voice: str | None = None, strict: bool = True,
                 if bar_buf:
                     # مفتاح جديد داخل مازورة عبر حقل مستقل: مسموح نظريًا لكن ننبه
                     warnings.append(f'سطر {last_line_no}: K: تغيّر بعد نغمات في نفس المازورة')
-                key = val.split()[0] if val else 'C'
+                key = normalize_key_field(val)
                 key_events.append((tick, key))
                 acc_state = {}
                 if initial_key is None:
@@ -865,7 +913,7 @@ def read_abc(text: str, voice: str | None = None, strict: bool = True,
                 ins = s[i + 1:j].strip()
                 i = j + 1
                 if ins.startswith('K:'):
-                    key = ins[2:].strip().split()[0] if ins[2:].strip() else 'C'
+                    key = normalize_key_field(ins[2:])
                     key_events.append((tick, key))
                     acc_state = {}
                     if initial_key is None:

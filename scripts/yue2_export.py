@@ -74,17 +74,33 @@ class ExportError(ValueError):
 # ---------------------------------------------------------------------------
 def native_key(raw_key: str) -> str:
     """Map a Lahn/modal key spelling to a standard native major/minor key."""
-    raw = str(raw_key or 'C').strip().split()[0]
-    raw = raw.split(':')[0]
+    raw = str(raw_key or 'C').strip()
+    if not raw:
+        return 'C'
+    raw = re.sub(r'^K\s*:\s*', '', raw, flags=re.I).strip()
+    norm = abclib.normalize_key_field(raw)
     if raw in _NATIVE_KEYS:
         return raw
-    m = _MODE_RE.match(raw)
+    if norm in _NATIVE_KEYS:
+        return norm
+    info = abclib.parse_key_scale(raw)
+    text = raw.replace('_', ' ').strip()
+    first = text.split()[0] if text else 'C'
+    first = first.strip(':,;.()[]{}')
+    m = _MODE_RE.match(first)
     if not m:
         return 'C'
-    root, mode_raw = m.group(1), m.group(2).lower().strip(':')
-    major_modes = {'', 'maj', 'major', 'ion', 'ionian', 'lyd', 'lydian',
-                   'mix', 'mixolydian', 'ajam'}
-    is_minor = mode_raw not in major_modes
+    root = m.group(1)
+    suffix = (m.group(2) or '').strip(':,;.()[]{}').lower()
+    if info is not None:
+        is_minor = info.get('intervals') != [0, 2, 4, 5, 7, 9, 11]
+    else:
+        rest = [t.strip(':,;.()[]{}').strip().lower() for t in text.split()[1:]]
+        rest = [t for t in rest if t]
+        mode_raw = suffix or ' '.join(rest)
+        major_modes = {'', 'maj', 'major', 'ion', 'ionian', 'lyd', 'lydian',
+                       'mix', 'mixolydian', 'ajam', 'عجم'}
+        is_minor = mode_raw not in major_modes
     cand = root + ('m' if is_minor else '')
     if cand in _NATIVE_KEYS:
         return cand

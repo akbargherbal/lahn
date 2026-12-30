@@ -835,6 +835,40 @@ class PlanCompileTest(unittest.TestCase):
         self.assertIsNone(out)
         self.assertEqual(info['mode'], 'none')
 
+    def test_modal_key_spelling_parity_in_planner_compiler(self):
+        for key in ('D Kurd', 'D Nahawand', 'D Hijaz', 'D Ajam', 'Dphr',
+                    'D Kurd :', 'D Kurd (Phrygian)', 'K:D Kurd'):
+            with self.subTest(key=key):
+                info = abclib.parse_key_scale(key)
+                self.assertIsNotNone(info)
+                self.assertEqual(info['tonic_pc'], 2)
+        self.assertEqual(abclib.parse_key_scale('D Kurd')['intervals'],
+                         abclib.parse_key_scale('Dphr')['intervals'])
+        self.assertEqual(abclib.parse_key_scale('D Ajam')['intervals'],
+                         abclib.parse_key_scale('D major')['intervals'])
+        self.assertEqual(abclib.key_alternations('D Kurd'), abclib.key_alternations('Dm'))
+        self.assertEqual(abclib.key_alternations('Dphr'), abclib.key_alternations('Dm'))
+        self.assertEqual(abclib.key_alternations('D Ajam'), abclib.key_alternations('D'))
+
+        def compile_key(key):
+            pl = base_plan()
+            pl['lines'] = [pl['lines'][0]]
+            pl['key'] = key
+            pl['scale_map'] = 'diatonic'
+            return P.compile_plan(pl, BANK)
+
+        text_k, man_k = compile_key('D Kurd')
+        text_p, man_p = compile_key('Dphr')
+        self.assertIn('K:D Kurd', text_k)
+        self.assertIn('K:Dphr', text_p)
+        self.assertTrue(man_k['lines'][0]['transforms']['scale_map'].get('applied'))
+        self.assertEqual(man_k['lines'][0]['pitches'], man_p['lines'][0]['pitches'])
+        text_n, man_n = compile_key('D Nahawand')
+        text_m, man_m = compile_key('Dm')
+        self.assertIn('K:D Nahawand', text_n)
+        self.assertTrue(man_n['lines'][0]['transforms']['scale_map'].get('applied'))
+        self.assertEqual(man_n['lines'][0]['pitches'], man_m['lines'][0]['pitches'])
+
     def phrase_plan(self, durs_override=None):
         pl = {
             'title': 'phrase test', 'meter': '4/4', 'key': 'D',

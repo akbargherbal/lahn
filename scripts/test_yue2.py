@@ -123,6 +123,80 @@ def main() -> int:
         native.count('M:3/4') == 2
         and sum(1 for line in nlines if line == 'K:G') == 2)
 
+    # Modal spellings must parse, preserve full K: in work ABC, and map to
+    # the standard native key by mode (Kurd/Nahawand/Hijaz minor, Ajam major).
+    modal_cases = [
+        ('D Kurd', 'Dm'),
+        ('D Nahawand', 'Dm'),
+        ('D Hijaz', 'Dm'),
+        ('D Ajam', 'D'),
+        ('Dphr', 'Dm'),
+        ('D# Kurd', 'D#m'),
+        ('D Kurd (Phrygian)', 'Dm'),
+    ]
+    modal_bad = []
+    modal_parsed_bad = []
+    for raw_key, expected in modal_cases:
+        if abclib.parse_key_scale(raw_key) is None:
+            modal_parsed_bad.append(raw_key)
+        modal_src = (
+            'X:1\nT:Modal\nM:4/4\nL:1/16\nQ:1/4=90\n'
+            f'K:{raw_key}\nC4 D4 E4 F4 |\nw: a b c d\n'
+        )
+        try:
+            modal_native, modal_side = yue2_export.export_score(modal_src)
+            modal_parsed = abclib.read_abc(modal_src, strict=True, require_lyrics=True)
+            modal_expected_midis = [int(e['midi']) for e in modal_parsed['events']]
+            modal_got_midis = [int(n[1]) for n in yue2_abc.parse(modal_native).voices['Vocal'].notes]
+            header_key = modal_native.splitlines()[7]
+            ok = (
+                header_key == f'K:{expected}'
+                and modal_side['source']['initial_key'] == abclib.normalize_key_field(raw_key)
+                and modal_side['source']['native_key'] == expected
+                and modal_side['source']['key_was_remapped'] is True
+                and modal_got_midis == modal_expected_midis
+            )
+            if not ok:
+                modal_bad.append({
+                    'key': raw_key, 'expected': expected, 'header': header_key,
+                    'source': modal_side['source'], 'got': modal_got_midis,
+                    'want': modal_expected_midis,
+                })
+        except Exception as exc:  # noqa: BLE001
+            modal_bad.append({'key': raw_key, 'error': f'{type(exc).__name__}: {exc}'})
+    add('modal_keys_parse_planner_vocabulary', not modal_parsed_bad,
+        bad=modal_parsed_bad)
+    add('modal_keys_export_as_native_key_with_sidecar_remap',
+        not modal_bad, bad=modal_bad)
+    add('modal_parse_and_alternations_agree',
+        abclib.key_alternations('D Kurd') == abclib.key_alternations('Dm') == {'B': -1}
+        and abclib.key_alternations('Dphr') == {'B': -1}
+        and abclib.key_alternations('D Nahawand') == {'B': -1}
+        and abclib.key_alternations('D Hijaz') == {'B': -1}
+        and abclib.key_alternations('D Ajam') == abclib.key_alternations('D') == {'F': 1, 'C': 1}
+        and abclib.parse_key_scale('D Kurd')['intervals'] == abclib.parse_key_scale('Dphr')['intervals']
+        and abclib.parse_key_scale('K:D Kurd')['tonic_pc'] == 2
+        and abclib.parse_key_scale('D Kurd :')['mode'] == 'kurd'
+        and abclib.parse_key_scale('D Kurd (Phrygian)')['mode'] == 'kurd'
+        and abclib.parse_key_scale('D Ajam')['intervals'] == [0, 2, 4, 5, 7, 9, 11],
+        alt_kurd=abclib.key_alternations('D Kurd'),
+        alt_ajam=abclib.key_alternations('D Ajam'))
+    read_k = abclib.read_abc(
+        'X:1\nT:K\nM:4/4\nL:1/16\nQ:1/4=90\nK:D Kurd\nC4 D4 E4 F4 |\nw: a b c d\n',
+        strict=True, require_lyrics=True)
+    inline_k = abclib.read_abc(
+        'X:1\nT:K\nM:4/4\nL:1/16\nQ:1/4=90\nK:C\nC4 [K:D Kurd] D4 E4 F4 |\nw: a b c d\n',
+        strict=True, require_lyrics=True)
+    add('read_abc_preserves_full_modal_key',
+        read_k.get('initial_key') == 'D Kurd'
+        and inline_k.get('key_events') == [(0, 'C'), (8, 'D Kurd')],
+        standalone=read_k.get('initial_key'), inline=inline_k.get('key_events'))
+    add('card_source_key_preserves_modal_key',
+        abclib.card_source_key({'unit_type': 'phrase',
+                                'excerpt': 'X:1\nT:t\nK:D Kurd\nC4 |'}) == 'D Kurd'
+        and abclib.card_source_key({'unit_type': 'phrase',
+                                    'excerpt': 'X:1\nT:t\nK:Dphr\nC4 |'}) == 'Dphr')
+
     # Exact sounding-event equivalence (tied/split pieces merged by native parser).
     score = yue2_abc.parse(native)
     src_events = source_parsed['events']
