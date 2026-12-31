@@ -555,12 +555,19 @@ ANSWER_PICK_RULE = (
     'deterministic pick among same-track same-meter answer cards: fewest bars, '
     'then most notes, then highest rest_share, then card id ascending; no aesthetic score'
 )
+ANSWER_OPTIONS_RULE = (
+    'answer_options lists up to three distinct bar lengths from that same ordering '
+    '(shortest, middle, longest where lengths differ); each item is optional and removable '
+    'with its own ready instrument_block; no aesthetic score'
+)
 ANSWER_POLICY = (
     'Attach only an existing answer-role instrument card from the same source_track and '
     'same meter; never borrow from another track and never invent or lengthen an answer. '
     'The answer is optional and removable, shown after the panel last line with an exact '
     'instrument_block entry to copy into the top-level instrument list if wanted; the '
-    'worksheet never writes instrument or fills any plan value. After any block, give the '
+    'worksheet never writes instrument or fills any plan value. answer_options, when '
+    'present, lists up to three distinct-length optional answer cards, each with its own '
+    'ready instrument_block; pick one or none. After any block, give the '
     'next sung line a handover: either the card already has trailing_rest_16 > 0, or set '
     'entry_rest_16 > 0 on that line; length and shape are the writer\'s musical decision.'
 )
@@ -606,33 +613,9 @@ def _instrument_answer_index(bank: R.Bank) -> dict:
     return index
 
 
-def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
-                              scale_mode: str, target_key: str,
-                              scale_source: str) -> None:
-    opt['answer'] = None
-    opt['answer_reason'] = None
-    opt['answer_note'] = ANSWER_POLICY
-    track = opt.get('source_track_id')
-    track_list = list((answer_index or {}).get(str(track)) or [])
-    eligible: list[tuple[dict, dict]] = []
-    for card in track_list:
-        try:
-            data = PC._instrument_card_timeline(card, 0)
-        except Exception:  # noqa: BLE001
-            continue
-        if str(data.get('meter')) != str(meter):
-            continue
-        eligible.append((card, data))
-    if not eligible:
-        opt['answer_reason'] = 'no_same_track_answer'
-        return
-    eligible.sort(key=lambda item: (
-        int(item[1].get('n_bars') or 0),
-        -int(item[1].get('n_notes') or 0),
-        -float(item[1].get('rest_share') or 0.0),
-        str(item[0].get('id') or ''),
-    ))
-    card, data = eligible[0]
+def _answer_entry(card: dict, data: dict, *, track, eligible_ids: list[str],
+                  placement_after, scale_mode: str, target_key: str,
+                  scale_source: str) -> dict:
     feat = card.get('features') or {}
     mids = [int(e['midi']) for e in (data.get('events') or [])]
     src_key = data.get('key') or feat.get('key') or abclib.card_source_key(card, None)
@@ -655,8 +638,8 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
         energy_f = round(float(energy), 4) if energy is not None else None
     except (TypeError, ValueError):
         energy_f = None
-    other_ids = sorted(str(c.get('id')) for c, _d in eligible[1:])
-    placement_after = (opt.get('panel_lines') or [None])[-1]
+    own_id = str(card.get('id'))
+    other_ids = sorted(i for i in eligible_ids if i != own_id)
     instrument_block = None
     if natural is not None and placement_after is not None:
         instrument_block = {
@@ -666,7 +649,7 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
             'start_midi': int(natural),
         }
     trailing_rest_16 = _trailing_rest_16(data)
-    opt['answer'] = {
+    return {
         'id': card.get('id'),
         'type': card.get('unit_type') or 'instrument_phrase',
         'tier': card.get('tier'),
@@ -703,12 +686,69 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
             'reason': minfo.get('reason'),
         },
         'other_same_track_answer_ids': other_ids,
-        'n_same_track_compatible_answers': len(eligible),
+        'n_same_track_compatible_answers': len(eligible_ids),
         'placement_after_line': placement_after,
         'instrument_block': instrument_block,
         'optional': True,
         'pick_rule': ANSWER_PICK_RULE,
     }
+
+
+def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
+                              scale_mode: str, target_key: str,
+                              scale_source: str) -> None:
+    opt['answer'] = None
+    opt['answer_options'] = []
+    opt['answer_reason'] = None
+    opt['answer_note'] = ANSWER_POLICY
+    track = opt.get('source_track_id')
+    track_list = list((answer_index or {}).get(str(track)) or [])
+    eligible: list[tuple[dict, dict]] = []
+    for card in track_list:
+        try:
+            data = PC._instrument_card_timeline(card, 0)
+        except Exception:  # noqa: BLE001
+            continue
+        if str(data.get('meter')) != str(meter):
+            continue
+        eligible.append((card, data))
+    if not eligible:
+        opt['answer_reason'] = 'no_same_track_answer'
+        return
+    eligible.sort(key=lambda item: (
+        int(item[1].get('n_bars') or 0),
+        -int(item[1].get('n_notes') or 0),
+        -float(item[1].get('rest_share') or 0.0),
+        str(item[0].get('id') or ''),
+    ))
+    eligible_ids = [str(c.get('id')) for c, _d in eligible]
+    lengths = sorted({int(d.get('n_bars') or 0) for _c, d in eligible})
+    if len(lengths) >= 3:
+        pick_lengths = [lengths[0], lengths[(len(lengths) - 1) // 2], lengths[-1]]
+    else:
+        pick_lengths = list(lengths)
+    chosen: list[tuple[dict, dict]] = []
+    seen_ids: set[str] = set()
+    for n_bars in pick_lengths:
+        for card, data in eligible:
+            if int(data.get('n_bars') or 0) != n_bars:
+                continue
+            cid = str(card.get('id'))
+            if cid in seen_ids:
+                continue
+            chosen.append((card, data))
+            seen_ids.add(cid)
+            break
+    placement_after = (opt.get('panel_lines') or [None])[-1]
+    entries = [
+        _answer_entry(
+            card, data, track=track, eligible_ids=eligible_ids,
+            placement_after=placement_after, scale_mode=scale_mode,
+            target_key=target_key, scale_source=scale_source)
+        for card, data in chosen
+    ]
+    opt['answer'] = entries[0]
+    opt['answer_options'] = entries
 
 
 def _norm_lyrics(text) -> str:
@@ -881,10 +921,11 @@ def _attach_panel_reuse(panels_out: list[dict], p_infos: list[dict],
                     sg['required_melisma_extra'] = (
                         int(sg.get('n_notes') or 0) - sylls.get(ln, 0))
                 copy_opt['already_used'] = copy_opt.get('id') in (used_set or set())
-                if isinstance(copy_opt.get('answer'), dict):
-                    copy_opt['answer']['placement_after_line'] = int(cur_lines[-1])
-                    if isinstance(copy_opt['answer'].get('instrument_block'), dict):
-                        copy_opt['answer']['instrument_block']['after_line'] = int(cur_lines[-1])
+                for ans in ([copy_opt.get('answer')] if isinstance(copy_opt.get('answer'), dict) else []) + [
+                        a for a in (copy_opt.get('answer_options') or []) if isinstance(a, dict)]:
+                    ans['placement_after_line'] = int(cur_lines[-1])
+                    if isinstance(ans.get('instrument_block'), dict):
+                        ans['instrument_block']['after_line'] = int(cur_lines[-1])
                 copy_opt['reuse_of_panel'] = src.get('panel')
                 copy_opt['reuse_from_lines'] = list(src_lines)
                 copy_opt['reuse_target_lines'] = list(cur_lines)
@@ -1392,6 +1433,7 @@ def _build_phrase_cards(p_infos: list[dict], bank: R.Bank, *, scale_mode: str,
             'It is a suggested register, changing phrase.start_midi is allowed; the worksheet '
             'never fills plan values.'),
         'answer_pick_rule': ANSWER_PICK_RULE,
+        'answer_options_rule': ANSWER_OPTIONS_RULE,
         'answer_policy': ANSWER_POLICY,
         'panels': panels_out,
     }
@@ -1610,6 +1652,17 @@ def _summary_report(rep: dict) -> dict:
                         'other_same_track_answer_ids': (
                             (opt.get('answer') or {}).get('other_same_track_answer_ids')),
                     } if isinstance(opt.get('answer'), dict) else None),
+                    'answer_options': [
+                        {
+                            'id': a.get('id'),
+                            'n_bars': a.get('n_bars'),
+                            'n_notes': a.get('n_notes'),
+                            'rest_share': a.get('rest_share'),
+                            'trailing_rest_16': a.get('trailing_rest_16'),
+                            'instrument_block': a.get('instrument_block'),
+                        }
+                        for a in (opt.get('answer_options') or [])
+                    ],
                     'answer_reason': opt.get('answer_reason'),
                 })
             reuse_opts = []
@@ -1643,6 +1696,7 @@ def _summary_report(rep: dict) -> dict:
             'panel_pool_limit': pc.get('panel_pool_limit'),
             'shortlist_limit': pc.get('shortlist_limit'),
             'answer_pick_rule': pc.get('answer_pick_rule'),
+            'answer_options_rule': pc.get('answer_options_rule'),
             'answer_policy': pc.get('answer_policy'),
             'panels': panels,
         }
@@ -1781,7 +1835,41 @@ def _choice_candidate_line(kind: str, row: dict, bank, preview_limit: int) -> st
     return '    - ' + ' '.join(base)
 
 
-def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> str:
+def _answer_opts_summary(opt: dict, *, detail: bool = True,
+                         include_block: bool = True) -> str | None:
+    answers = [a for a in (opt.get('answer_options') or []) if isinstance(a, dict)]
+    if len(answers) < 2:
+        return None
+    rows = []
+    for a in answers:
+        row = {'id': a.get('id'), 'bars': a.get('n_bars'), 'tr': a.get('trailing_rest_16')}
+        if detail:
+            row.update({
+                'notes': a.get('n_notes'),
+                'rest': a.get('rest_share'),
+                'shape': a.get('shape'),
+                'nat': a.get('natural_start_midi'),
+            })
+        if include_block:
+            row['ins_block'] = a.get('instrument_block')
+        rows.append(row)
+    return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
+
+
+def _answer_opts_compact(opt: dict) -> str | None:
+    answers = [a for a in (opt.get('answer_options') or []) if isinstance(a, dict)]
+    if len(answers) < 2:
+        return None
+    parts = []
+    for a in answers[1:]:
+        parts.append(
+            f"{_fmt_value(a.get('n_bars'))}:{_fmt_value(a.get('id'))}:"
+            f"{_fmt_value(a.get('natural_start_midi'))}:{_fmt_value(a.get('trailing_rest_16'))}")
+    return ','.join(parts) or None
+
+
+def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True,
+                       include_answer_opts: bool = True) -> str:
     segs = opt.get('segments') or []
     seg_bits = []
     for sg in segs:
@@ -1844,6 +1932,9 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
             'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
             'ans_other=' + _fmt_value(ans.get('other_same_track_answer_ids')),
         ])
+        opts_txt = _answer_opts_summary(opt) if include_answer_opts else None
+        if opts_txt:
+            base.append('ans_opts=' + opts_txt)
     else:
         base.append('ans=-')
         base.append('ans_reason=' + _fmt_value(opt.get('answer_reason')))
@@ -1917,6 +2008,10 @@ def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
         else:
             other = ans.get('other_same_track_answer_ids') or []
             bits.append('ans_other_n=' + str(len(other)))
+        opts_txt = _answer_opts_summary(opt, detail=(level == 1),
+                                        include_block=(level == 1))
+        if opts_txt:
+            bits.append('ans_opts=' + opts_txt)
     else:
         bits.append('ans=-')
         if level <= 2:
@@ -1936,7 +2031,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             return oid + '>' + str(ans.get('id'))
         return oid
 
-    def build(preview_limit: int, compact: int = 0) -> str:
+    def build(preview_limit: int, compact: int = 0,
+              include_answer_opts: bool = True) -> str:
         header = rep.get('header') or {}
         out = [
             f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
@@ -1946,7 +2042,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             'R len=src/req units pv; C st=src/req rg=near ed=out pv; D cv v f ir seg',
             '# card duration raw facts: dn=notes sn=share(durs_16<=1) md=median(durs_16); '
             'display-only, no threshold/ranking/warning',
-            '# more/reuse_more lists option ids; id>ans attaches that option\'s answer id',
+            '# more/reuse_more lists option ids; id>ans attaches that option\'s answer id; '
+            'ans_opts lists up to three distinct-length optional answers with ready ins_block',
             '# header: '
             f"meter={_fmt_value(header.get('meter'))} key={_fmt_value(header.get('key'))} "
             f"scale_map={_fmt_value(header.get('scale_map'))} "
@@ -2000,8 +2097,10 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 f"panels={len(pc.get('panels') or [])}; --more prints every pooled option"
             )
             out.append(
-                '# answer ans= is the optional same-track same-meter answer card shown after '
-                'the panel last line; ans=- means no same-track answer available. '
+                '# answer ans= is the shortest optional same-track same-meter answer card shown '
+                'after the panel last line; ans=- means no same-track answer available. '
+                'ans_opts (when present) lists up to three distinct-length optional answers '
+                '(short/middle/long), each with its own ready ins_block; pick one or none. '
                 'ins_block is the exact entry to copy into "instrument" in choices.json if wanted '
                 '(omission is valid); the worksheet never writes instrument. '
                 'Handover after any instrument block before singing: ans_tr>0 (or tr>0 on an '
@@ -2026,7 +2125,9 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     opt = by_id.get(str(oid))
                     if opt is not None:
                         out.append(_panel_option_line_compact(opt, compact) if compact
-                                   else _panel_option_line(opt, preview_limit, show_why=True))
+                                   else _panel_option_line(
+                                       opt, preview_limit, show_why=True,
+                                       include_answer_opts=include_answer_opts))
                 if not show_more and more_ids:
                     out.append('  more[%d]=%s' % (
                         len(more_ids),
@@ -2050,7 +2151,9 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                         ropt = rby.get(rid)
                         if ropt is not None:
                             out.append(_panel_option_line_compact(ropt, compact) if compact
-                                       else _panel_option_line(ropt, preview_limit, show_why=True))
+                                       else _panel_option_line(
+                                           ropt, preview_limit, show_why=True,
+                                           include_answer_opts=include_answer_opts))
                     if not show_more:
                         shown_r = set(str(x) for x in rids)
                         rmore_show = [str(o.get('id')) for o in reuse_opts
@@ -2105,7 +2208,7 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     )
         return '\n'.join(out) + '\n'
 
-    def build_fallback(fact_level: int = 1) -> str:
+    def build_fallback(fact_level: int = 1, include_answer_opts: bool = True) -> str:
         """ID-complete fallback that keeps compact facts for shortlisted/reuse options.
 
         fact_level 0 = pure ID index, 1 = compact facts for shortlist + reuse
@@ -2123,7 +2226,9 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
             out = [
                 f"# choice summary (read-only; full worksheet in --out); cap={CHOICE_SUMMARY_MAX_CHARS}",
                 '# shortened to stay under the cap: compact facts for shortlisted/reuse options and answers, then all IDs; full details/previews stay in --out worksheet.json (use --lines/--more for details)',
-                '# facts are display-only (no threshold/ranking/automatic choice); *shortlisted=1; id>ans = option id and optional attached answer id',
+                '# facts are display-only (no threshold/ranking/automatic choice); *shortlisted=1; id>ans = option id and optional attached answer id'
+                + ('; ans_opts=additional answer bars:id:nat:tr (ready blocks in full worksheet)'
+                   if include_answer_opts else ''),
             ]
 
         def fact_line(opt: dict) -> str:
@@ -2157,6 +2262,10 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     'ans_tr=' + _fmt_value(ans.get('trailing_rest_16')),
                     'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
                 ])
+                if include_answer_opts and opt.get('reuse_of_panel') is None:
+                    opts_txt = _answer_opts_compact(opt)
+                    if opts_txt:
+                        bits.append('ans_opts=' + opts_txt)
             else:
                 bits.append('ans=-')
             if opt.get('reuse_of_panel') is not None:
@@ -2345,8 +2454,15 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 out.append(f"I {_fmt_value(g.get('role'))}=" + ','.join(ids))
         return '\n'.join(out) + '\n'
 
-    for limit in _CHOICE_PREVIEW_LIMITS:
-        text = build(limit)
+    for include_answer_opts in (True, False):
+        for limit in _CHOICE_PREVIEW_LIMITS:
+            if limit <= 0:
+                continue
+            text = build(limit, include_answer_opts=include_answer_opts)
+            if len(text) <= max_chars:
+                return text
+    for include_answer_opts in (True, False):
+        text = build(0, include_answer_opts=include_answer_opts)
         if len(text) <= max_chars:
             return text
     for level in (1, 2, 3):
@@ -2357,9 +2473,10 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
     # shortlisted/reuse options and their attached answers.  Everything stays
     # deterministic and every ID remains present in the options/lines lines.
     for fact_level in (1, 2):
-        fallback = build_fallback(fact_level)
-        if len(fallback) <= max_chars:
-            return fallback
+        for include_answer_opts in (True, False):
+            fallback = build_fallback(fact_level, include_answer_opts=include_answer_opts)
+            if len(fallback) <= max_chars:
+                return fallback
     minimal = build_minimal()
     if len(minimal) <= max_chars:
         return minimal
@@ -2853,13 +2970,13 @@ SCHEMA = {
                         'metrics_basis', 'scale_mode', 'source_key', 'target_key', 'n_lines',
                         'n_notes', 'n_syllables', 'panel_lines', 'segments', 'already_used',
                         'shortlisted', 'why_shown', 'why_in_pool', 'answer',
-                        'answer_reason', 'answer_note'],
+                        'answer_options', 'answer_reason', 'answer_note'],
         'segment_keys': ['segment', 'target_line', 'n_notes', 'source_n_syllables',
                          'required_melisma_extra', 'feasible_for_line', 'source_tokens',
                          'source_pitches', 'mapped_pitches', 'pitches', 'durs_16',
                          'natural_start_midi', 'natural_start_basis', 'natural_start_reason',
                          'scale_map'],
-        'option_answer_keys': ['answer', 'answer_reason', 'answer_note'],
+        'option_answer_keys': ['answer', 'answer_options', 'answer_reason', 'answer_note'],
         'answer_keys': ['id', 'type', 'tier', 'ref', 'role', 'same_track',
                         'source_track_id', 'n_bars', 'n_notes', 'n_rests', 'rest_share',
                         'trailing_rest_16',
@@ -2871,6 +2988,7 @@ SCHEMA = {
                         'other_same_track_answer_ids', 'n_same_track_compatible_answers',
                         'placement_after_line', 'instrument_block', 'optional', 'pick_rule'],
         'answer_pick_rule': ANSWER_PICK_RULE,
+        'answer_options_rule': ANSWER_OPTIONS_RULE,
         'answer_policy': ANSWER_POLICY,
         'panel_keys': ['panel', 'lines', 'start_line', 'end_line', 'n_lines',
                        'n_matching_by_features', 'n_options', 'pool_limited',

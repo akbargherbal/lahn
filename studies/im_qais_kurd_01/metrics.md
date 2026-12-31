@@ -84,3 +84,21 @@ Settings and model-provider note are in `experiments/w3_handover.md`; full metri
 | Tool trace | 17 calls, 1 failed, 1 probe, 80.37 s | 21 calls, 0 failed, 61.21 s | 13 calls, 0 failed, 66.17 s |
 
 The paired `main` control on the same DeepSeek provider still cuts both transitions (`gap_16=[0,0]`, `entry_rest_16=[0,0]`). Both W3 repeats kept all transitions non-cut (0 of 4 zero-gap) using both available paths: a trailing rest inside the chosen instrument card, or `entry_rest_16` on the next sung line. Density and variety remain for W4–W7: longest vocal-only stretch did not improve in these two runs.
+
+## W4 answer options — `studies/im_qais_kurd_01/experiments/w4_run1/` and `w4_run2/`
+
+Settings and change details are in `experiments/w4_answers.md`; full metrics are in each run's `metrics.json`.
+
+| Measure | W4 run 1 | W4 run 2 |
+|---|---:|---:|
+| Total bars / BPM / duration | 82 bars / 80 BPM / 246.00 s | 87 bars / 80 BPM / 261.00 s |
+| Instrument blocks | 3 | 4 |
+| Instrument bars / share | 10 / 82 = **12.20%** | 9 / 87 = **10.34%** |
+| Block lengths (bars) | `[3, 4, 3]` | `[3, 2, 2, 2]` |
+| Transitions / zero `gap_16` | 2 / **0** | 3 / **0** |
+| `gap_16` after blocks | `[4, 2]` | `[6, 4, 6]` |
+| Answer blocks | 1 block, **4 bars**, after line 6 | 2 blocks, **2 bars** after line 2 and **2 bars** after line 10 |
+| Longest instrument-free stretch | **56 bars = 168.00 s** | **49 bars = 147.00 s** |
+| Tool trace | 23 calls, 0 failed, 45.56 s | 11 calls, 0 failed, 55.21 s |
+
+Both repeats chose longer answers than the 1-bar answers in W1–W3; run 2 directly chose a 2-bar alternate from `answer_options` instead of the primary 1-bar card. Sparse distribution remains for W5–W6.

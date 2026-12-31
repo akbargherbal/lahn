@@ -913,11 +913,35 @@ class PlanWorksheetTest(unittest.TestCase):
                 self.assertEqual((other.get('features') or {}).get('meter'), '4/4')
         for opt in without:
             self.assertEqual(opt.get('answer_reason'), 'no_same_track_answer')
+            self.assertEqual(opt.get('answer_options'), [])
+        for opt in with_ans:
+            answers = opt.get('answer_options') or []
+            self.assertGreaterEqual(len(answers), 1)
+            self.assertEqual(answers[0].get('id'), opt['answer'].get('id'))
+            self.assertEqual([a.get('n_bars') for a in answers],
+                             sorted({a.get('n_bars') for a in answers}))
+            for a in answers:
+                self.assertTrue(a.get('same_track'))
+                self.assertEqual(a.get('source_track_id'), opt.get('source_track_id'))
+                self.assertEqual(a.get('meter'), '4/4')
+                self.assertEqual(a.get('placement_after_line'), panel.get('end_line'))
+                block = a.get('instrument_block')
+                self.assertEqual(block, {
+                    'role': 'answer',
+                    'after_line': panel.get('end_line'),
+                    'card': a.get('id'),
+                    'start_midi': a.get('natural_start_midi'),
+                })
         text = W._choice_summary_report(rep, self.bank)
         shown_ans = [o for o in with_ans if o.get('shortlisted')]
         self.assertTrue(shown_ans)
         for opt in shown_ans:
             self.assertIn(opt['answer']['id'], text)
+            for a in opt.get('answer_options') or []:
+                self.assertIn(a['id'], text)
+                if len(opt.get('answer_options') or []) >= 2:
+                    self.assertIn(json.dumps(a['instrument_block'], ensure_ascii=False,
+                                             separators=(',', ':')), text)
         self.assertIn('ans_bars=', text)
         self.assertIn('ans_nat=', text)
         self.assertIn('ans_tr=', text)
@@ -931,9 +955,12 @@ class PlanWorksheetTest(unittest.TestCase):
         more_text = W._choice_summary_report(rep, self.bank, show_more=True)
         for opt in with_ans:
             self.assertIn(opt['answer']['id'], more_text)
+            for a in opt.get('answer_options') or []:
+                self.assertIn(a['id'], more_text)
         summ = W._summary_report(rep)
         self.assertIn('phrase_cards', summ)
         self.assertIn('answer', summ['phrase_cards']['panels'][0]['options'][0])
+        self.assertIn('answer_options', summ['phrase_cards']['panels'][0]['options'][0])
         self.assertIn('instrument_block',
                       summ['phrase_cards']['panels'][0]['options'][0]['answer'])
         self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
@@ -954,6 +981,7 @@ class PlanWorksheetTest(unittest.TestCase):
             answer_index={'some-other-track': [ans_card]}, meter='4/4')
         self.assertIsNone(reason)
         self.assertIsNone(opt['answer'])
+        self.assertEqual(opt['answer_options'], [])
         self.assertEqual(opt['answer_reason'], 'no_same_track_answer')
         # same track but incompatible meter -> honest null with meter reason
         opt2, _ = W._panel_card_option(
@@ -961,13 +989,56 @@ class PlanWorksheetTest(unittest.TestCase):
             refs_dir=ROOT / 'refs', used_set=set(),
             answer_index={str(card.get('source_track_id')): [ans_card]}, meter='3/8')
         self.assertIsNone(opt2['answer'])
+        self.assertEqual(opt2['answer_options'], [])
         self.assertEqual(opt2['answer_reason'], 'no_same_track_answer')
         # direct call with no answer index also does not invent an answer
         opt3, _ = W._panel_card_option(
             card, targets, scale_mode='diatonic', target_key='D',
             refs_dir=ROOT / 'refs', used_set=set(), meter='4/4')
         self.assertIsNone(opt3['answer'])
+        self.assertEqual(opt3['answer_options'], [])
         self.assertEqual(opt3['answer_reason'], 'no_same_track_answer')
+
+    def test_answer_options_span_distinct_lengths_and_stay_same_track(self):
+        idx = W._instrument_answer_index(self.bank)
+        track = None
+        for candidate_track, cards in idx.items():
+            lengths = set()
+            for card in cards:
+                try:
+                    data = PC._instrument_card_timeline(card, 0)
+                except Exception:  # noqa: BLE001
+                    continue
+                if str(data.get('meter')) == '4/4':
+                    lengths.add(int(data.get('n_bars') or 0))
+            if len(lengths) >= 3:
+                track = candidate_track
+                break
+        self.assertIsNotNone(track)
+        opt = {'id': 'test:option', 'source_track_id': track, 'panel_lines': [1, 2]}
+        W._attach_same_track_answer(
+            opt, answer_index=idx, meter='4/4', scale_mode='diatonic',
+            target_key='D', scale_source='input')
+        options = opt.get('answer_options') or []
+        self.assertEqual(len(options), 3)
+        bars = [a.get('n_bars') for a in options]
+        self.assertEqual(bars, sorted(set(bars)))
+        self.assertEqual(options[0].get('id'), opt['answer'].get('id'))
+        for answer in options:
+            card = self.bank.by_id.get(answer['id'])
+            self.assertIsInstance(card, dict)
+            data = PC._instrument_card_timeline(card, 0)
+            self.assertEqual(answer.get('source_track_id'), track)
+            self.assertEqual(answer.get('meter'), '4/4')
+            self.assertEqual(answer.get('n_bars'), data.get('n_bars'))
+            self.assertEqual(answer.get('placement_after_line'), 2)
+            self.assertEqual(answer.get('instrument_block'), {
+                'role': 'answer',
+                'after_line': 2,
+                'card': answer.get('id'),
+                'start_midi': answer.get('natural_start_midi'),
+            })
+            self.assertNotIn(answer['id'], answer.get('other_same_track_answer_ids') or [])
 
     def test_reading_repeat_reuse_cues_and_literal_sections(self):
         doc = {
@@ -1029,6 +1100,9 @@ class PlanWorksheetTest(unittest.TestCase):
             if isinstance(opt.get('answer'), dict):
                 self.assertEqual(opt['answer']['placement_after_line'], 4)
                 self.assertEqual(opt['answer']['instrument_block']['after_line'], 4)
+            for a in opt.get('answer_options') or []:
+                self.assertEqual(a['placement_after_line'], 4)
+                self.assertEqual(a['instrument_block']['after_line'], 4)
         # literal tags stay unchanged; no invented sections or forced returns
         self.assertEqual([(x['line'], x['section'], x['role']) for x in rep['lines']],
                          [(1, 'verse', 'verse'), (2, 'verse', 'verse'),
@@ -1162,6 +1236,8 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertNotIn('duration_profile', names)
         self.assertEqual(panel['shortlist_ids'],
                          ['ref_094:e08', 'ref_051:e20', 'ref_043:e36', 'ref_157:e01'])
+        self.assertIn('answer_options', W.SCHEMA['phrase_cards']['option_keys'])
+        self.assertIn('answer_options_rule', W.SCHEMA['phrase_cards'])
         text = W._choice_summary_report(rep, self.bank)
         self.assertIn('# card duration raw facts: dn=notes', text)
         self.assertIn('sn=', text)
