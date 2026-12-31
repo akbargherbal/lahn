@@ -1,0 +1,57 @@
+{
+ "title": "وليلٍ كموج البحر",
+ "meter": "4/4",
+ "key": "D Kurd",
+ "scale_map": "diatonic",
+ "bpm": 84,
+ "plan": {
+  "mood": "night terror, solemn, grim solitude; tarab lament over a dark Kurd landscape",
+  "climax_line": 19,
+  "calm_line": 2,
+  "motif_card": "ref_123:e46",
+  "motif_return_lines": [21, 22, 23, 24],
+  "join_breaths": []
+ },
+ "motif_returns": [
+  {"lines": [7, 21]},
+  {"lines": [8, 22]},
+  {"lines": [9, 23]},
+  {"lines": [10, 24]}
+ ],
+ "instrument": [
+  {"role": "intro", "before_line": 1, "card": "ip:yt_MbfEAOU4KjI:001", "start_midi": 65},
+  {"role": "answer", "after_line": 10, "card": "ip:yt_rlxEW1UqPWY:004", "start_midi": 67},
+  {"role": "interlude", "after_line": 14, "card": "ip:yt_c9CXSbWIpMs:010", "start_midi": 65},
+  {"role": "answer", "after_line": 18, "card": "ip:ref_072:005", "start_midi": 75},
+  {"role": "answer", "after_line": 24, "card": "ip:ref_123:008", "start_midi": 72},
+  {"role": "outro", "after_line": 26, "card": "ip:yt_UeL9kJ4uGyY:016", "start_midi": 74}
+ ],
+ "lines": [
+  {"line": 1, "phrase": {"card": "ref_132:e01", "segment": 0, "start_midi": 57}, "melisma": {"positions": [2, 7, 8, 14]}, "entry_rest_16": 0},
+  {"line": 2, "phrase": {"card": "ref_132:e01", "segment": 1, "start_midi": 63}, "melisma": {"positions": [3, 10, 13, 15, 19]}, "entry_rest_16": 0},
+  {"line": 3, "phrase": {"card": "ref_032:e29", "segment": 0, "start_midi": 75}, "melisma": {"positions": [7, 9, 11, 14, 15]}, "entry_rest_16": 0},
+  {"line": 4, "phrase": {"card": "ref_032:e29", "segment": 1, "start_midi": 74}, "melisma": {"positions": [8, 11, 12, 15]}, "entry_rest_16": 0},
+  {"line": 5, "phrase": {"card": "ref_171:e29", "segment": 0, "start_midi": 82}, "melisma": {"positions": [3, 4, 12, 13, 15]}, "entry_rest_16": 0},
+  {"line": 6, "phrase": {"card": "ref_171:e29", "segment": 1, "start_midi": 77}, "melisma": {"positions": [2, 6, 8, 12, 14, 18, 21]}, "entry_rest_16": 0},
+  {"line": 7, "phrase": {"card": "ref_123:e46", "segment": 0, "start_midi": 69}, "melisma": {"positions": [11, 13]}, "entry_rest_16": 0},
+  {"line": 8, "phrase": {"card": "ref_123:e46", "segment": 1, "start_midi": 74}, "melisma": {"positions": [2, 9, 16]}, "entry_rest_16": 0},
+  {"line": 9, "phrase": {"card": "ref_123:e46", "segment": 2, "start_midi": 69}, "melisma": {"positions": [8, 10, 13, 16]}, "entry_rest_16": 0},
+  {"line": 10, "phrase": {"card": "ref_123:e46", "segment": 3, "start_midi": 72}, "melisma": {"positions": [6]}, "entry_rest_16": 0},
+  {"line": 11, "phrase": {"card": "ref_144:e40", "segment": 0, "start_midi": 62}, "melisma": {"positions": [7, 15]}, "entry_rest_16": 0},
+  {"line": 12, "phrase": {"card": "ref_144:e40", "segment": 1, "start_midi": 65}, "melisma": {"positions": [4, 8]}, "entry_rest_16": 0},
+  {"line": 13, "phrase": {"card": "ref_144:e40", "segment": 2, "start_midi": 67}, "melisma": {"positions": [7, 16]}, "entry_rest_16": 0},
+  {"line": 14, "phrase": {"card": "ref_144:e40", "segment": 3, "start_midi": 75}, "melisma": {"positions": [4, 9, 12, 17]}, "entry_rest_16": 0},
+  {"line": 15, "phrase": {"card": "ref_072:e37", "segment": 0, "start_midi": 75}, "melisma": {"positions": [6]}, "entry_rest_16": 0},
+  {"line": 16, "phrase": {"card": "ref_072:e37", "segment": 1, "start_midi": 77}, "melisma": {"positions": [4, 9, 13, 16]}, "entry_rest_16": 0},
+  {"line": 17, "phrase": {"card": "ref_072:e37", "segment": 2, "start_midi": 75}, "melisma": {"positions": [4, 8, 10]}, "entry_rest_16": 0},
+  {"line": 18, "phrase": {"card": "ref_072:e37", "segment": 3, "start_midi": 77}, "melisma": {"positions": [5, 8, 9, 13]}, "entry_rest_16": 0},
+  {"line": 19, "phrase": {"card": "ref_174:e49", "segment": 0, "start_midi": 81}, "melisma": {"positions": [2, 3, 7, 8, 10, 13, 14, 16, 20, 24, 25, 26, 27]}, "entry_rest_16": 0},
+  {"line": 20, "phrase": {"card": "ref_174:e49", "segment": 1, "start_midi": 74}, "melisma": {"positions": [2, 7, 9, 13, 17]}, "entry_rest_16": 0},
+  {"line": 21, "phrase": {"card": "ref_123:e46", "segment": 0, "start_midi": 69}, "melisma": {"positions": [11, 13]}, "entry_rest_16": 0},
+  {"line": 22, "phrase": {"card": "ref_123:e46", "segment": 1, "start_midi": 74}, "melisma": {"positions": [2, 9, 16]}, "entry_rest_16": 0},
+  {"line": 23, "phrase": {"card": "ref_123:e46", "segment": 2, "start_midi": 69}, "melisma": {"positions": [8, 10, 13, 16]}, "entry_rest_16": 0},
+  {"line": 24, "phrase": {"card": "ref_123:e46", "segment": 3, "start_midi": 72}, "melisma": {"positions": [6]}, "entry_rest_16": 0},
+  {"line": 25, "phrase": {"card": "ref_076:e32", "segment": 0, "start_midi": 69}, "melisma": {"positions": [2, 3, 12, 14, 18]}, "entry_rest_16": 0},
+  {"line": 26, "phrase": {"card": "ref_076:e32", "segment": 1, "start_midi": 63}, "melisma": {"positions": [5, 8, 13, 15, 19]}, "entry_rest_16": 0}
+ ]
+}

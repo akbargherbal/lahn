@@ -1,0 +1,209 @@
+X:1
+T:وليلٍ كموج البحر
+M:4/4
+L:1/32
+Q:1/4=84
+K:D Kurd
+% provenance: motif returns [7, 21]: line 7 start=69 end=70 rhythm=explicit(none) contour=explicit(none) cadence=none; line 21 start=69 end=70 rhythm=explicit(none) contour=explicit(none) cadence=none
+% provenance: motif returns [8, 22]: line 8 start=74 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none; line 22 start=74 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none
+% provenance: motif returns [9, 23]: line 9 start=69 end=74 rhythm=explicit(none) contour=explicit(none) cadence=none; line 23 start=69 end=74 rhythm=explicit(none) contour=explicit(none) cadence=none
+% provenance: motif returns [10, 24]: line 10 start=72 end=81 rhythm=explicit(none) contour=explicit(none) cadence=none; line 24 start=72 end=81 rhythm=explicit(none) contour=explicit(none) cadence=none
+% section: intro
+% provenance: instrument 0: intro before_line 1; card ip:yt_MbfEAOU4KjI:001 (tier C, start 62, scale_map Fm→D Kurd snapped 2) [tier C; yt_MbfEAOU4KjI] — bank
+V: Vocal
+Z|Z|Z|Z|
+V: Ins
+z28D2D2|D2A,4F,2D,4d2A2c2G4_E2C4c2G2|D2B,4F,2D,4d2B2_E2C4A,2_E,4_e2c2|D2A,4F,2D,4d2A2c2G4_E2C4c2G2|
+% provenance: line 1: phrase ref_132:e01 seg 0/1 (start 57, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 18 snapped 0; register first 57 last 67; explicit_edits none
+V: Vocal
+A,4D4_E4F4F4F4D8|D4_E4F4F4A4A12|F4G4A4A4G16|
+w: وَ _ لَيْ لٍ كَ مَوْ _ _ جِ الْبَحْ رِ أَرْ خَى _ سُ دُو لَ هُ
+V: Ins
+Z|Z|Z|
+% provenance: line 2: phrase ref_132:e01 seg 1/1 (start 63, scale_map Dm→D Kurd snapped 2) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 19 snapped 2; register first 63 last 62; explicit_edits none
+V: Vocal
+_E4E4D4C4D4E8E4|_E4D4D4D4C4D4D4E4|_E4D4D4D8z12|
+w: عَ لَ _ يَّ بِ أَنْ وَا عِ الْهُ _ مُو مِ _ لِ _ يَبْ تَ لِي... _
+V: Ins
+Z|Z|Z|
+% section: verse
+% provenance: line 3: phrase ref_032:e29 seg 0/1 (start 75, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 19 snapped 0; register first 75 last 74; explicit_edits none
+V: Vocal
+_e4e4f4g8g4f4e4|d4d4_e4e4d4c4c4c4|d4_e4e4d8z12|
+w: وَ لَيْ لٍ كَ مَوْ جِ _ الْبَحْ _ رِ _ أَرْ خَى _ _ سُ دُو لَ هُ
+V: Ins
+Z|Z|Z|
+% provenance: line 4: phrase ref_032:e29 seg 1/1 (start 74, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 18 snapped 0; register first 74 last 70; explicit_edits none
+V: Vocal
+d4d4_e4f4f8e4e4|d4f4_e4e4d4c4B4c4|d4c4B8z16|
+w: عَ لَ يَّ بِ أَنْ وَا عِ _ الْهُ مُو _ _ مِ لِ _ يَبْ تَ لِي...
+V: Ins
+Z|Z|Z|
+% provenance: line 5: phrase ref_171:e29 seg 0/1 (start 82, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 19 snapped 0; register first 82 last 69; explicit_edits none
+V: Vocal
+b8g4g4_e8e4e4-|_e4g4g4g8b8g2g2-|g2_e4d4c4B4c4B4A6-|A10z22|
+w: فَ قُلْ _ _ تُ لَ هُ لَ مَّا تَ مَ _ _ طَّى _ بِ صُلْ بِ هِ
+V: Ins
+Z|Z|Z|Z|
+% provenance: line 6: phrase ref_171:e29 seg 1/1 (start 77, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 21 snapped 0; register first 77 last 72; explicit_edits none
+V: Vocal
+f8f4_e4e2f4d2d8|f4f4d4_e4d4f4d4d4|g12_e4e4d4d4c4-|c4z28|
+w: وَ _ أَرْ دَ فَ _ أَعْ _ جَا زًا وَ _ نَا _ ءَ بِ كَلْ _ كَ لِ... _
+V: Ins
+Z|Z|Z|Z|
+% section: chorus
+% provenance: line 7: phrase ref_123:e46 seg 0/3 (start 69, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 16 snapped 0; register first 69 last 70; explicit_edits none
+V: Vocal
+A4A6A6A4f8f4|A8A4A6f6_e4e4|d8c4c4B2z14|
+w: أَ لَا أَ يُّ هَا ٱلَّيۡ لُ الطَّ وِي لُ _ أَ _ لَا انْجَ لِ
+V: Ins
+Z|Z|Z|
+% provenance: line 8: phrase ref_123:e46 seg 1/3 (start 74, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 17 snapped 0; register first 74 last 69; explicit_edits none
+V: Vocal
+d4_e4e2e6d4e8d4-|d4_e4d4c4B6c6B4|d4c2B4A4z18|
+w: بِ _ صُبْ حٍ وَ مَا الْإِصْ بَا _ حُ مِنْ كَ بِ أَمْ ثَ _ لِ...
+V: Ins
+Z|Z|Z|
+% provenance: line 9: phrase ref_123:e46 seg 2/3 (start 69, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 18 snapped 0; register first 69 last 74; explicit_edits none
+V: Vocal
+A4a6a6a4b8g4-|g4a4f4f4_e4d4d4d4|_e4e4d4f4d4z12|
+w: فَ يَا لَ كَ مِنْ لَيْ لٍ _ كَ _ أَ نَّ _ نُ جُو _ مَ هُ
+V: Ins
+Z|Z|Z|
+% provenance: line 10: phrase ref_123:e46 seg 3/3 (start 72, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 15 snapped 0; register first 72 last 81; explicit_edits none
+V: Vocal
+c4_e6e6d4e8e4|d4d8f4g6g6g4|b8a4a16z4|
+w: بِ كُ لِّ مُ غَا _ رِ الْفَتْ لِ شُ دَّتْ بِ يَذْ بُ لِ...
+V: Ins
+Z|Z|Z|
+% section: answer
+% provenance: instrument 1: answer after_line 10; card ip:yt_rlxEW1UqPWY:004 (tier C, start 67, scale_map Dm→D Kurd) [tier C; yt_rlxEW1UqPWY] — bank
+V: Vocal
+Z|Z|Z|Z|
+V: Ins
+z30G2|A2G2G4c6B2A2G2A4A4z2G2|A2G2G4c6B2A4z10G2|A2G2G4c6B2A2G2A4A4z4|
+% section: verse
+% provenance: line 11: phrase ref_144:e40 seg 0/3 (start 62, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 16 snapped 0; register first 62 last 69; explicit_edits none
+V: Vocal
+D4_E4F8F4F8F4|_E4G4F2F4F8F4F4G2-|G6A4A8z14|
+w: كَ أَ نَّ الثُّ رَ يَّا _ عُ لِّ قَتْ فِي مَ صَا مِ _ هَا
+V: Ins
+Z|Z|Z|
+% provenance: line 12: phrase ref_144:e40 seg 1/3 (start 65, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 16 snapped 0; register first 65 last 69; explicit_edits none
+V: Vocal
+F4F4G8A4B8B4|A4B4A2A4A8G4F6-|F2G8B4A4z14|
+w: بِ أَمْ رَا _ سِ كَ تَّا _ نٍ إِ لَى صُ مِّ جَنْ دَ لِ...
+V: Ins
+Z|Z|Z|
+% provenance: line 13: phrase ref_144:e40 seg 2/3 (start 67, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 16 snapped 0; register first 67 last 72; explicit_edits none
+V: Vocal
+G4A4B8B4B8B4|A4c8d4d8_e4f4|g8_e4d4c2z14|
+w: وَ قِرْ بَ ةِ أَقْ وَا _ مٍ جَ عَلْ تُ عِ صَا مَ هَا _
+V: Ins
+Z|Z|Z|
+% provenance: line 14: phrase ref_144:e40 seg 3/3 (start 75, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 18 snapped 0; register first 75 last 69; explicit_edits none
+V: Vocal
+_e4f4e4d4d4f8e4|d4d4d4c4_e4d4c4B4|c8B4A4z16|
+w: عَ لَى كَا _ هِ لٍ مِ نِّي _ ذَ لُو _ لٍ مُ رَ حَّ _ لِ...
+V: Ins
+Z|Z|Z|
+% section: interlude
+% provenance: instrument 2: interlude after_line 14; card ip:yt_c9CXSbWIpMs:010 (tier C, start 69, scale_map Bbm→D Kurd snapped 6) [tier C; yt_c9CXSbWIpMs] — bank
+V: Vocal
+Z|Z|Z|
+V: Ins
+A8z2A2B2c2A6B2A2A2c2d2|A6A2A2A2B2c2A2A2B2c2A2A2d4|A6A2A2A2B2c2A2A2A2B2A2A2c2d2|
+% section: verse
+% provenance: line 15: phrase ref_072:e37 seg 0/3 (start 75, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 15 snapped 0; register first 75 last 69; explicit_edits none
+V: Vocal
+_e2e4e4e4e2g2f4e4e4d2-|d2d6_e2d4B4A4z10|
+w: وَ وَا دٍ كَ جَوْ _ فِ الْعَيْ رِ قَفْ رٍ قَ طَعْ تُ هُ
+V: Ins
+Z|Z|
+% provenance: line 16: phrase ref_072:e37 seg 1/3 (start 77, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 18 snapped 0; register first 77 last 75; explicit_edits none
+V: Vocal
+f2f4f2_e2d4e4f6e6f2|f2_e2d4e2f4a2g2g2e2z10|
+w: بِ هِ الذِّئْ _ بُ يَعْ وِي كَالْ _ خَ لِي عِ _ الْمُ عَ _ يَّ لِ...
+V: Ins
+Z|Z|
+% provenance: line 17: phrase ref_072:e37 seg 2/3 (start 75, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 17 snapped 0; register first 75 last 74; explicit_edits none
+V: Vocal
+_e2e4e4d2e2e4e4d2e6d2|d2c2c4B2d6_e2d8z6|
+w: فَ قُلْ تُ _ لَ هُ لَ _ مَّا _ عَ وَى إِ نَّ شَأْ نَ نَا
+V: Ins
+Z|Z|
+% provenance: line 18: phrase ref_072:e37 seg 3/3 (start 77, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 18 snapped 0; register first 77 last 75; explicit_edits none
+V: Vocal
+f2f4a4a4a2g2g2f2_e4f4f2|g2f2f4d2f6g2_e4z10|
+w: قَ لِي لُ الْغِ _ نَى إِنْ _ _ كُنْ تَ لَ _ مَّا تَ مَ وَّ لِ...
+V: Ins
+Z|Z|
+% section: answer
+% provenance: instrument 3: answer after_line 18; card ip:ref_072:005 (tier A, start 75, scale_map Dm→D Kurd snapped 3) — bank
+V: Vocal
+Z|Z|
+V: Ins
+z16_e2z14|A2A2A2c2c2c2_e2e2e2g2g2g2a2a2a2z2|
+% section: verse
+% provenance: line 19: phrase ref_174:e49 seg 0/1 (start 81, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/27n; melisma 13; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 27 snapped 0; register first 81 last 72; explicit_edits none
+V: Vocal
+a4g4a4a2a8a4f4f2-|f2f4_e4e8f4e4d4d2-|d2A4A8A4B4B4B4c2-|c2d8_e2c2d4c4z10|
+w: كِ _ _ لَا نَا إِ _ _ ذَا _ مَا نَا _ _ لَ _ شَيْ ئًا أَ _ فَا تَ هُ _ _ _ _
+V: Ins
+Z|Z|Z|Z|
+% provenance: line 20: phrase ref_174:e49 seg 1/1 (start 74, scale_map D#m→D Kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map D#m→D Kurd mapped 19 snapped 0; register first 74 last 69; explicit_edits none
+V: Vocal
+d4_e4e8e4e8e4|d4c4d4c4c4B4d8|c4B4A4c4B4A8z4|
+w: وَ _ مَنْ يَحْ تَ رِثْ _ حَرْ _ ثِي وَ حَرْ _ ثَ كَ يَهْ _ زَ لِ...
+V: Ins
+Z|Z|Z|
+% section: chorus
+% provenance: line 21: phrase ref_123:e46 seg 0/3 (start 69, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 16 snapped 0; register first 69 last 70; explicit_edits none
+V: Vocal
+A4A6A6A4f8f4|A8A4A6f6_e4e4|d8c4c4B2z14|
+w: أَ لَا أَ يُّ هَا ٱلَّيۡ لُ الطَّ وِي لُ _ أَ _ لَا انْجَ لِ
+V: Ins
+Z|Z|Z|
+% provenance: line 22: phrase ref_123:e46 seg 1/3 (start 74, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 17 snapped 0; register first 74 last 69; explicit_edits none
+V: Vocal
+d4_e4e2e6d4e8d4-|d4_e4d4c4B6c6B4|d4c2B4A4z18|
+w: بِ _ صُبْ حٍ وَ مَا الْإِصْ بَا _ حُ مِنْ كَ بِ أَمْ ثَ _ لِ...
+V: Ins
+Z|Z|Z|
+% provenance: line 23: phrase ref_123:e46 seg 2/3 (start 69, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 18 snapped 0; register first 69 last 74; explicit_edits none
+V: Vocal
+A4a6a6a4b8g4-|g4a4f4f4_e4d4d4d4|_e4e4d4f4d4z12|
+w: فَ يَا لَ كَ مِنْ لَيْ لٍ _ كَ _ أَ نَّ _ نُ جُو _ مَ هُ
+V: Ins
+Z|Z|Z|
+% provenance: line 24: phrase ref_123:e46 seg 3/3 (start 72, scale_map Dm→D Kurd) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→D Kurd mapped 15 snapped 0; register first 72 last 81; explicit_edits none
+V: Vocal
+c4_e6e6d4e8e4|d4d8f4g6g6g4|b8a4a16z4|
+w: بِ كُ لِّ مُ غَا _ رِ الْفَتْ لِ شُ دَّتْ بِ يَذْ بُ لِ...
+V: Ins
+Z|Z|Z|
+% section: answer
+% provenance: instrument 4: answer after_line 24; card ip:ref_123:008 (tier A, start 72, scale_map Dm→D Kurd) — bank
+V: Vocal
+Z|
+V: Ins
+z8c2c4d2_e2c4c2c4z4|
+% section: outro
+% provenance: line 25: phrase ref_076:e32 seg 0/1 (start 69, scale_map Gm→D Kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Gm→D Kurd mapped 19 snapped 0; register first 69 last 67; explicit_edits none
+V: Vocal
+A2A2G2F2F2G4A4A4A4A2A2A2|A2A2G2G4A2G2G2z16|
+w: كِ _ _ لَا نَا إِ ذَا مَا نَا لَ شَيْ _ ئًا _ أَ فَا تَ _ هُ
+V: Ins
+Z|Z|
+% provenance: line 26: phrase ref_076:e32 seg 1/1 (start 63, scale_map Gm→D Kurd) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Gm→D Kurd mapped 19 snapped 0; register first 63 last 62; explicit_edits none
+V: Vocal
+_E2G4G4A2G2G2B4G2G4E4E2|_E2E2D2F4G2G2F4D4z10|
+w: وَ مَنْ يَحْ تَ _ رِثْ حَرْ _ ثِي وَ حَرْ ثَ _ كَ _ يَهْ زَ لِ... _
+V: Ins
+Z|Z|
+% section: outro
+% provenance: instrument 5: outro after_line 26; card ip:yt_UeL9kJ4uGyY:016 (tier C, start 74, scale_map Bbm→D Kurd) [tier C; yt_UeL9kJ4uGyY] — bank
+V: Vocal
+Z|Z|Z|
+V: Ins
+d4_e4c6d4c2B4d4d4|c4B4z6G2A4B2c2B4A2d2-|d4d4d4_e4d4d4d4z4|

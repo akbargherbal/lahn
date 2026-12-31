@@ -1,0 +1,285 @@
+{
+  "directory": "/tmp/opencode/im_qais_kurd_01_w3_vision_3",
+  "source_file": "work.abc",
+  "meter": "4/4",
+  "bpm": 76.0,
+  "bar_seconds": 3.1579,
+  "total_bars": 85,
+  "duration_s": 268.42,
+  "n_vocal_lines": 26,
+  "n_vocal_notes": 470,
+  "instrument_blocks": 5,
+  "instrument_bars": 10,
+  "instrument_bar_share": 0.1176,
+  "instrument_share_percent": 11.76,
+  "block_lengths_bars": [
+    2,
+    1,
+    2,
+    2,
+    3
+  ],
+  "block_durations_s": [
+    6.32,
+    3.16,
+    6.32,
+    6.32,
+    9.47
+  ],
+  "blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:ref_072:001",
+      "n_bars": 2,
+      "n_notes": 5,
+      "rest_share": 0.375,
+      "bar_range": [
+        1,
+        2
+      ],
+      "start_tick_32": 24.0,
+      "end_tick_32": 64.0,
+      "start_bar": 1,
+      "end_bar": 2,
+      "duration_s": 6.32,
+      "next_vocal_start_tick_32": 64.0,
+      "gap_ticks_32": 0.0,
+      "gap_16": 0.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 4
+      },
+      "slot": 4,
+      "card": "ip:ref_099:004",
+      "n_bars": 1,
+      "n_notes": 6,
+      "rest_share": 0.625,
+      "bar_range": [
+        14,
+        14
+      ],
+      "start_tick_32": 434.0,
+      "end_tick_32": 446.0,
+      "start_bar": 14,
+      "end_bar": 14,
+      "duration_s": 3.16,
+      "next_vocal_start_tick_32": 456.0,
+      "gap_ticks_32": 10.0,
+      "gap_16": 5.0,
+      "next_line": 5,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "interlude",
+      "placement": {
+        "after_line": 10
+      },
+      "slot": 10,
+      "card": "ip:ref_035:005",
+      "n_bars": 2,
+      "n_notes": 19,
+      "rest_share": 0.125,
+      "bar_range": [
+        31,
+        32
+      ],
+      "start_tick_32": 960.0,
+      "end_tick_32": 1024.0,
+      "start_bar": 31,
+      "end_bar": 32,
+      "duration_s": 6.32,
+      "next_vocal_start_tick_32": 1032.0,
+      "gap_ticks_32": 8.0,
+      "gap_16": 4.0,
+      "next_line": 11,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "interlude",
+      "placement": {
+        "after_line": 18
+      },
+      "slot": 18,
+      "card": "ip:ref_170:002",
+      "n_bars": 2,
+      "n_notes": 17,
+      "rest_share": 0.1562,
+      "bar_range": [
+        59,
+        60
+      ],
+      "start_tick_32": 1860.0,
+      "end_tick_32": 1920.0,
+      "start_bar": 59,
+      "end_bar": 60,
+      "duration_s": 6.32,
+      "next_vocal_start_tick_32": 1928.0,
+      "gap_ticks_32": 8.0,
+      "gap_16": 4.0,
+      "next_line": 19,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "outro",
+      "placement": {
+        "after_line": 26
+      },
+      "slot": 26,
+      "card": "ip:ref_107:014",
+      "n_bars": 3,
+      "n_notes": 25,
+      "rest_share": 0.1667,
+      "bar_range": [
+        83,
+        85
+      ],
+      "start_tick_32": 2624.0,
+      "end_tick_32": 2704.0,
+      "start_bar": 83,
+      "end_bar": 85,
+      "duration_s": 9.47,
+      "next_vocal_start_tick_32": null,
+      "gap_ticks_32": null,
+      "gap_16": null,
+      "next_line": null,
+      "next_line_entry_rest_16": null
+    }
+  ],
+  "transitions": 4,
+  "zero_gap_transitions": 1,
+  "transition_gaps_16": [
+    0.0,
+    5.0,
+    4.0,
+    4.0
+  ],
+  "transition_next_lines": [
+    1,
+    5,
+    11,
+    19
+  ],
+  "transition_entry_rest_16": [
+    0,
+    4,
+    4,
+    4
+  ],
+  "longest_vocal_only": {
+    "start_bar": 33,
+    "end_bar": 58,
+    "bars": 26,
+    "seconds": 82.11
+  },
+  "vocal_only_runs": [
+    {
+      "start_bar": 3,
+      "end_bar": 13,
+      "bars": 11,
+      "seconds": 34.74
+    },
+    {
+      "start_bar": 15,
+      "end_bar": 30,
+      "bars": 16,
+      "seconds": 50.53
+    },
+    {
+      "start_bar": 33,
+      "end_bar": 58,
+      "bars": 26,
+      "seconds": 82.11
+    },
+    {
+      "start_bar": 61,
+      "end_bar": 82,
+      "bars": 22,
+      "seconds": 69.47
+    }
+  ],
+  "intro_blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:ref_072:001",
+      "n_bars": 2,
+      "n_notes": 5,
+      "rest_share": 0.375,
+      "bar_range": [
+        1,
+        2
+      ],
+      "start_tick_32": 24.0,
+      "end_tick_32": 64.0,
+      "start_bar": 1,
+      "end_bar": 2,
+      "duration_s": 6.32,
+      "next_vocal_start_tick_32": 64.0,
+      "gap_ticks_32": 0.0,
+      "gap_16": 0.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 0
+    }
+  ],
+  "answer_blocks": [
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 4
+      },
+      "slot": 4,
+      "card": "ip:ref_099:004",
+      "n_bars": 1,
+      "n_notes": 6,
+      "rest_share": 0.625,
+      "bar_range": [
+        14,
+        14
+      ],
+      "start_tick_32": 434.0,
+      "end_tick_32": 446.0,
+      "start_bar": 14,
+      "end_bar": 14,
+      "duration_s": 3.16,
+      "next_vocal_start_tick_32": 456.0,
+      "gap_ticks_32": 10.0,
+      "gap_16": 5.0,
+      "next_line": 5,
+      "next_line_entry_rest_16": 4
+    }
+  ],
+  "manifest_summary": {
+    "n_blocks": 5,
+    "n_bars": 10,
+    "n_notes": 72,
+    "rest_share": 0.2437
+  },
+  "tool_trace": {
+    "calls": 20,
+    "total_tool_duration_ms": 36414,
+    "failed_calls": 0,
+    "probes": 1,
+    "by_script": {
+      "plan_scaffold.py": 1,
+      "plan_worksheet.py": 1,
+      "retrieve.py": 2,
+      "plan_assemble.py": 2,
+      "plan_compile.py": 2,
+      "check.py": 8,
+      "verify_provenance.py": 2,
+      "yue2_export.py": 1,
+      "yue2_check.py": 1
+    }
+  }
+}

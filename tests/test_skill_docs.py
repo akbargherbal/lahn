@@ -1098,6 +1098,27 @@ class SkillDocsTest(unittest.TestCase):
         self.assertNotIn("docs/ai_agent_workflow.md", listed)
         self.assertFalse(any("post_v01" in item for item in listed))
 
+    def test_v019_vision_note_before_tools_docs(self):
+        marker = "**قبل الأرقام: تكوّن تصوّرًا للأغنية واكتبه.**"
+        for rel in ("SKILL.md", "docs/ai_agent_workflow.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                self.assertEqual(text.count(marker), 1)
+                pos = text.index(marker)
+                self.assertIn("plan_scaffold.py", text[pos:])
+                self.assertLess(pos, text.index("### 1) ", pos))
+                line = next(l for l in text.splitlines() if marker in l)
+                self.assertIsNone(re.search(r"\d", line))
+            for phrase in ("بعد قراءة القصيدة والمهارة", "أول سكربت من أدوات الخطة أو الورقة",
+                           "اكتب في ردّك ملاحظة قصيرة بلغتك", "لا تكتفِ بالتفكير الداخلي",
+                           "كيف تُفتح الأغنية", "نَفَس أو مساحة", "أين ذروتها",
+                           "كيف تنغلق", "الآلة أو الصمت",
+                           "الخيار الآمن الصالح يبقى متاحًا", "اتخذ القرار وسمّه",
+                           "الأدوات والبنك يخدمان ذلك القرار", "لا قالب ولا طول ثابت",
+                           "تبقى مع الجلسة"):
+                with self.subTest(doc=rel, phrase=phrase):
+                    self.assertIn(phrase, line)
+
     def test_production_and_example_docs_have_no_real_bank_ids(self):
         docs = list(V014_PRODUCTION_DOCS) + ["docs/مثال-كامل.md"]
         for rel in docs:

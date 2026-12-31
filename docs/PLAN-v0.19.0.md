@@ -90,7 +90,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Pass rule:** The capability works deterministically, the ordinary agent uses it when its own written vision calls for it, and the kept version improves the targeted measure without a new rule or regression. If the agent does not choose it, or it only adds fields/complexity, revert it completely.
 **Decision:** Record keep or revert with evidence. **Deferred until after W3:** W1 showed the core vision is executable now, and W2's own pass rule needs the ordinary agent's written vision (introduced in W3) to call for the blocked capability; doing W2 first risks repeating W5 (unused capability). Revisit only if W3's notes ask for a chosen vocal phrase played instrumentally or a longer single played block.
 **Done when:** The selected capability is either kept with tests/evidence or reverted cleanly; plan and `PROGRESS.md` updated.
-**Result:** _pending_
+**Result (2026-12-31):** **Skipped after W3.** Neither kept W3-b note asked for a blocked capability: both asked for short bank answers and a monophonic light instrument line (run 3: five blocks `[2,1,2,2,3]`; run 4: four blocks `[2,2,3,2]`), all executable with the current pipeline. No note asked for a longer single block or a chosen vocal phrase played instrumentally. The W1 capability table stays as reference if W4/W5 evidence calls for W2 later.
 
 ### W3 — Free vision note before tools (P1, conditional on pipeline being able to honor it)
 
@@ -100,7 +100,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Pass rule:** The note appears before tools, at least one poem-specific decision in the score matches it, the score still passes all checks, and there is no large cost regression or mechanical recipe. If the note is written and then ignored, or adds no useful effect, revert the instruction and record that. A kept change still needs owner listening before release; no fixed "15–20 seconds" or "instrument before chorus" result is required.
 **Decision:** Keep only with evidence and no regression; otherwise revert. If reverted, do not stack a second paragraph in the same place; record the exact failed wording.
 **Done when:** Result and evidence in the plan, `PROGRESS.md`, and an experiment note; commit says keep or revert.
-**Result:** _pending_
+**Result (2026-12-31):** W3 complete; **kept W3-b**. W3-a failed because run 2 wrote no visible note (run 1 wrote it only after read/`--help` tools). The replacement wording asks after reading the poem and skill, before the first plan/worksheet script, for a visible note in the reply and says not to keep it only in internal thinking. Two W3-b runs (same model/prompt/settings, 18:19–18:28 UTC) wrote visible notes at 5.2 s and 4.5 s, before any skill script (first script at 8.0 s / 6.8 s; first `plan_scaffold.py --source` at 14.2 s / 12.0 s), and followed multiple claims: run 3 returned the opening phrase in the closing, returned the full chorus, placed the peak at the wolf address (`climax_line` 18), and used five bank blocks `[2,1,2,2,3]`; run 4 matched its four-block light monophonic plan `[2,2,3,2]` (intro, answer after first verse, interlude after first chorus, outro), peak at the wolf address (`climax_line` 20), and closing on D4. Both pass provenance/gate/YuE2. Literal note: the pre-registered phrase "before the first tool call" is not met because reading the poem/skill uses read tools; the operative plan requirement is before any numeric scaffold/worksheet, which both met. Cost: 20 and 13 tool calls / 36.4 s and 35.8 s tool time / 307.5 s and 213.4 s wall vs baseline 17 / 16.79 s / 279.6 s; the extra tool time is one `plan_worksheet.py` call (28.5–30.2 s). Movement to listen for in W5: instrument share 11.76% and 11.69% vs 18.99% baseline, run 4 longest vocal-only 38 bars/120 s vs 27/90 s baseline (run 3 26/82.1 s), run 3 has an interlude after line 18 before chorus 2, run 4 does not. No quota or numeric rule added. Evidence: `studies/im_qais_kurd_01/experiments/w3_vision_note.md` and `w3_vision_3/`, `w3_vision_4/` (plus failed `w3_vision_1/`, `w3_vision_2/`); suites after edit: `tests` 65 OK, `scripts` 179 OK (1 skipped).
 
 ### W4 — Remaining candidates from the notes, only if evidence calls for them (P2, conditional)
 
@@ -177,8 +177,8 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 
 - [ ] W0 baseline recorded and study branch clean with plan and `PROGRESS.md` current.
 - [x] W1 capability table recorded with exact support/limit/block evidence for every vision item.
-- [ ] W2 either kept with deterministic and replay evidence, or skipped/reverted with recorded reason.
-- [ ] W3 kept with written-note/decision evidence and no regression, or reverted with the failed wording recorded.
+- [x] W2 either kept with deterministic and replay evidence, or skipped/reverted with recorded reason.
+- [x] W3 kept with written-note/decision evidence and no regression, or reverted with the failed wording recorded.
 - [ ] W4 items each have a recorded keep/revert/skip decision; no unused code.
 - [ ] W5 cross-case check, export parity, and owner listening decision recorded.
 - [ ] Full suites are green and changed docs are reread with no rot, contradiction, or confusion.

@@ -1,0 +1,21 @@
+{
+ "events_start_ms": 1798741503014,
+ "events_end_ms": 1798741716380,
+ "wall_s": 213.4,
+ "first_tool": {
+  "tool": "skill",
+  "t_ms": 281
+ },
+ "first_script": {
+  "t_ms": 6764,
+  "command": "sed -n '1,260p' .opencode/skills/lahn/scripts/plan_scaffold.py"
+ },
+ "first_scaffold": {
+  "t_ms": 12039,
+  "command": "python3 .opencode/skills/lahn/scripts/plan_scaffold.py --source kurd_im_qais_night_wolf.txt --meter 4/4 --key \"D Kurd\" --bpm 84 --climax-line 20 --calm-line 15 --title \"وليل كموج البحر\" --out plan.jso"
+ },
+ "first_text": {
+  "t_ms": 4491,
+  "len": 534
+ }
+}

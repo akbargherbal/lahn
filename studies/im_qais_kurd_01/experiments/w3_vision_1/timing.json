@@ -1,0 +1,21 @@
+{
+ "events_start_ms": 1798740527383,
+ "events_end_ms": 1798740772497,
+ "wall_s": 245.1,
+ "first_tool": {
+  "tool": "skill",
+  "t_ms": 381
+ },
+ "first_script": {
+  "t_ms": 3489,
+  "command": "ls -la .opencode/skills/lahn .opencode/skills/lahn/scripts && python3 .opencode/skills/lahn/scripts/plan_scaffold.py --help"
+ },
+ "first_scaffold": {
+  "t_ms": 12109,
+  "command": "python3 .opencode/skills/lahn/scripts/plan_scaffold.py --source poem.txt --meter 4/4 --key \"D Kurd\" --bpm 84 --title \"وليلٍ كموج البحر\" --climax-line 19 --calm-line 2 --out plan.json --compact"
+ },
+ "first_text": {
+  "t_ms": 10283,
+  "len": 315
+ }
+}
