@@ -1,0 +1,118 @@
+X:1
+T:
+M:4/4
+L:1/32
+Q:1/4=76
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Dm
+% intro
+V: Vocal
+Z|Z|Z|Z|
+V: Ins
+z16D16-|D16_E8G8-|G8F4_E4F12A,4|D4A,4_E4A,4F4A,4_E4A,4|
+% intro
+V: Vocal
+A,4D4_E4F4F4F4D8|D4_E4F4F4A4A12|F4G4A4A4G16|_E4_E4D4C4D4_E8_E4|
+V: Ins
+Z|Z|Z|Z|
+% intro
+V: Vocal
+_E4D4D4D4C4D4D4_E4|_E4D4D4D8z12|
+V: Ins
+Z|Z|
+% verse
+V: Vocal
+A4d8d4d4d8_e4-|_e4g4f4f4_e4d4d4c4|c4B4c4B4B2z12z2|c4_e8_e4d4d8c4-|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+c4c8d4_e8c8|B4B8A4A16-|A16z16|c2_e4_e4_e2_e4d4_e4d2f2_e2d2|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+d2c4d4_e4d4z12z2|A2f4f4f2g4f2_e2_e4d2d4c2|c2B4_e4_e4d4z12z2|
+V: Ins
+Z|Z|Z|
+% chorus
+V: Vocal
+A4A6A6A4f8f4|A8A4A6f6_e4_e4|d8c4c4B2z12z2|d4_e4_e2_e6d4_e8d4-|
+V: Ins
+Z|Z|Z|Z|
+% chorus
+V: Vocal
+d4_e4d4c4B6c6B4|d4c2B4A4z16z2|A4a6a6a4b8g4-|g4a4f4f4_e4d4d4d4|
+V: Ins
+Z|Z|Z|Z|
+% chorus
+V: Vocal
+_e4_e4d4f4d4z12|c4_e6_e6d4_e8_e4|d4d8f4g6g6g4|b8a4a16z4|
+V: Ins
+Z|Z|Z|Z|
+% interlude
+V: Vocal
+Z|Z|Z|Z|
+V: Ins
+z4A4d4_e4f4A4_e4f4|z4A4d4_e4f4A4_e4f4|z4B4g4a4b4a2b2g4f4|_e32|
+% verse
+V: Vocal
+z8c2c4_e4d2c4c4c4|d2_e4c4B2A4B2A8z6|A2B2c6_e2f4f2_e2f4f4_e4|d2_e4d2d2c2c2c4c2B4z8|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+f2_e4_e4d2_e4d2c2_e4d2d4c2-|c2A2c4B2A4z16z2|A2f4f2_e2f4a6f4_e2_e4d2|c2c4c2c2B2z16z4|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+A2d4d2d2d4_e4f4f4f4a2|a2g2f2_e4d2f2_e4c4z8z2|_e2_e4g4f2f2_e2_e2d2_e4d2d2c2B2|B4d4_e4g2a16z2|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+a2a4f2f2_e2f4_e4d4d2_e4d2|d4_e2g4f2f2_e8z8z2|_e2_e4g4g2a4b4a2g4g2f4|_e6_e2g4b2a2a2z12z2|
+V: Ins
+Z|Z|Z|Z|
+% verse
+V: Vocal
+g2g6f2_e6_e4_e6g6|_e4g2a6c'4b4a4a4z4|a4g2a6d4_e4f4f4d4|_e4g8f4_e4d4_e8|
+V: Ins
+Z|Z|Z|Z|
+% chorus
+V: Vocal
+A4A6A6A4f8f4|A8A4A6f6_e4_e4|d8c4c4B2z12z2|d4_e4_e2_e6d4_e8d4-|
+V: Ins
+Z|Z|Z|Z|
+% chorus
+V: Vocal
+d4_e4d4c4B6c6B4|d4c2B4A4z16z2|A4a6a6a4b8g4-|g4a4f4f4_e4d4d4d4|
+V: Ins
+Z|Z|Z|Z|
+% chorus
+V: Vocal
+_e4_e4d4f4d4z12|c4_e6_e6d4_e8_e4|d4d8f4g6g6g4|b8a4a16z4|
+V: Ins
+Z|Z|Z|Z|
+% outro
+V: Vocal
+A4B4A4B4c8B4A4|A8A4G4G8F4A4|A8c8A4c4B4B4-|B4z24z4|
+V: Ins
+Z|Z|Z|Z|
+% outro
+V: Vocal
+c4d8d4c4d4c4B4|_e8d2c2c8c4c4d4-|d4_e4g12f4_e4_e4|d32-|
+V: Ins
+Z|Z|Z|Z|
+% outro
+V: Vocal
+d32-|d32|Z|Z|
+V: Ins
+Z|Z|f12_e4d8z4C2C2|D4D4z4D2C2D4D4z4A4|
+% outro
+V: Vocal
+Z|Z|Z|
+V: Ins
+f12_e4d8z4C2C2|D4D4z24|Z|

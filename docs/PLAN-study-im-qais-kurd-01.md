@@ -99,6 +99,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 **Pass rule:** At least one observable change is measurable: zero-gap transitions decrease, or the agent chooses a card ending/entry rest with a recorded reason and the transition is no longer cut. No new gate failure, no mechanical identical rest in every line, and no extra manual work. If the metric barely moves and the answer is uncertain, repeat once before deciding.
 **Decision:** If the cut entry clearly improves, keep and skip W3. If it does not, revert W2 (or record the exact wording that failed) and run W3.
 **Done when:** Result and evidence are written here and in `PROGRESS.md`; commit says keep or revert.
+**Result (2026-12-31):** W2 **reverted**. Two repeats on the same settings (`w2_run1`, `w2_run2`; details in `studies/im_qais_kurd_01/experiments/w2_handover.md`): run 1 set `entry_rest_16=4` only on line 11 after the interlude (gaps `[0,4]`, intro still cut; longest instrument-free 42 bars / 132.6 s; 27 tool calls / 143.1 s), run 2 set all entry rests to 0 (gaps `[0,1,0]`, the `1` from a trailing card rest; intro and interlude still cut; 42 bars / 140.0 s; 14 calls / 89.1 s). Zero-gap transitions were 1/2 and 2/3 vs W1 baseline 2/3, with the intro cut in both repeats. Gates and provenance passed. `SKILL.md` reverted; doc tests 31 OK. The field already works in syntax; the problem is salience at the handover point, so W3 tests a small visible mechanism there.
 
 ### W3 — Minimal handover mechanism, only if W2 fails (P1)
 
