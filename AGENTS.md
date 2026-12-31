@@ -7,6 +7,20 @@
 - Any suggestion, plan or change must agree with the goals in `docs/skill-philosophy.md`. If it contradicts them, give a clear reason backed by evidence (session data, tests or owner listening); do not quietly drift from them.
 - v0.15.0 is the current project quality checkpoint. Keep its winning behavior. It preserves the v0.6.0 checkpoint (owner trial 7.5–8/10); do not weaken or remove phrase-first material, scale-aware mapping, the structural gate, or the separation of post-write review without evidence and owner approval.
 
+## Study branch: just-in-time skill repair (`study/im-qais-kurd-01`)
+
+This branch is an experiment, not a release. It tests whether the v0.17.0 skill can be repaired on the known case `im_qais_kurd_01` without guessing the final fix in advance.
+
+- Work only on `study/im-qais-kurd-01`; keep `main` clean as the v0.17.0 comparison baseline. Do not merge or release without owner approval.
+- Follow the living plan `docs/PLAN-study-im-qais-kurd-01.md`. It is a decision tree of hypotheses, not a frozen feature list. Update it after every experiment with the result and the keep/revert decision.
+- Use `im_qais_kurd_01` as the study case. Use the skill the way an ordinary agent will; do not hand-compose or hand-tune its score, notes, durations, or choices to make a check pass.
+- Change one cause at a time. State the hypothesis, baseline measure, smallest change, and pass/fail rule before editing. Run focused tests, replay the case, compare the same measures, and record exact evidence before deciding.
+- Keep only a change with measured benefit and no regression. Revert a change that gives no useful effect, adds complexity without evidence, or causes regression. Do not keep unused code "for later".
+- Separate deterministic tool behavior from stochastic agent behavior. One run is not proof; repeat borderline results and record the model, prompt, settings, time, and tool usage.
+- Preserve the v0.15.0 and v0.17.0 checkpoints, instrument optionality, the structural gate, YuE2 output, and both plain/compressed export layouts. Do not change the bank, add instrument quotas, add musical-quality gates, or open accompaniment under vocals (constraint 3) on this branch.
+- Push only the study branch after each checkpoint, never `main`. If a push fails, keep committing and save a local bundle.
+- Stop for the owner only when a decision cannot be settled by the experiment, or when owner listening is needed. Do not bundle questions.
+
 ## Exports: OpenCode vs claude.ai
 
 - The source repository keeps the bank and refs plain and unchanged. Do not compress the source bank to satisfy claude.ai.
