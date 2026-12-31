@@ -71,7 +71,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Change:** Create `study/v0.19-vision` from clean `main` at v0.18.0 and commit this living plan. Update `PROGRESS.md` with the branch, plan location, and first experiment. Do not change the skill, code, bank, or tests.
 **Tests:** Run the full `tests` and `scripts` suites on the branch and record exact command, result, and time here and in `PROGRESS.md`.
 **Done when:** The plan is committed on the study branch, tests are recorded green, and the branch is pushed (or a local bundle is saved if push fails).
-**Result:** _pending_
+**Result (2026-12-31):** W0 complete. Plan committed on `study/v0.19-vision` and pushed. On the branch: `python3 -m unittest discover -s tests -p 'test_*.py'` → **64 OK** (101.4 s); `python3 -m unittest discover -s scripts -p 'test_*.py'` → **179 OK (1 skipped)** (347.2 s). No skill, code, bank, or test edits.
 
 ### W1 — Capability self-test: write a vision and try to execute it by hand (P0)
 
