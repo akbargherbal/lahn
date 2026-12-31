@@ -1,0 +1,18 @@
+The score is written to `score.abc`, with its lyrics, alignment, and provenance in `score.sidecar.json`.
+
+**Musical shape**
+- **Key / meter / tempo:** D minor (Maqam Kurd color), 4/4, ♩ = 72.
+- **Vocal line:** 26 lines, all from bank phrases (no free composition): an arch from the low, bare opening through the rising third verse into the repeated high chorus, then a low return of the opening melody for the outro.
+- **Instrumental line (`Ins`):** one monophonic clean-guitar line with 5 bank blocks — 4-bar intro, 2-bar answer, 4-bar interlude, 2-bar answer, 3-bar outro. The outro guitar is placed two octaves below its mapped register to close low on D3.
+- **No free improvisation** was used; all musical material is bank-derived, with manual lyric adaptation, melisma placement, breaths, and register choices.
+
+**Checks**
+- `verify_provenance.py`: `pass: true`, 26/26 vocal lines and 5/5 instrument blocks verified, `manual_provenance_unverified: false`.
+- `check.py --gate` on `work.abc`: accepted, exit code 0.
+- `yue2_check.py` on `score.abc`: `ok: true`, 0 errors, 0 warnings, exit code 0.
+- `check.py --gate --sidecar score.sidecar.json --maqam "Kurd"` on `score.abc`: accepted, exit code 0.
+- **Final duration:** 266.67 seconds (4:26.67), 80 bars, 437 vocal notes and 111 instrument notes.
+
+The style prompt asks for extensive symphonic-metal, choir, and layered instrumentation, but the deliverable is restricted to one vocal line and one monophonic `Ins` line, so the score follows the darker tarab/solemn direction with clean guitar rather than encoding those layers.
+
+ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة.

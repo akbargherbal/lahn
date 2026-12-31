@@ -139,3 +139,21 @@ Settings and wording are in `experiments/w6_distribution.md`; full metrics are i
 | Tool trace | 9 calls, 0 failed, 46.48 s | 29 calls, 1 failed, 118.28 s |
 
 Both repeats spread the instrument across the song with varied lengths/positions (6 blocks each); longest vocal-only stretch improved to 28 and 24 bars, and run 2 reached 20.88% instrument share with zero cut transitions. Run 2 added a manual provenance note (`manual_provenance_unverified: true`), not a gate failure.
+
+## W7 clearer example label — kept label only (`studies/im_qais_kurd_01/experiments/w7_run1/`, `w7_run2/`)
+
+Details are in `experiments/w7_example.md`; full metrics are in each run's `metrics.json`.
+
+| Measure | W7 run 1 | W7 run 2 |
+|---|---:|---:|
+| Total bars / BPM / duration | 69 bars / 70 BPM / 236.57 s | 79 bars / 72 BPM / 263.33 s |
+| Instrument blocks | 6 | 5 |
+| Instrument bars / share | 13 / 69 = **18.84%** | 15 / 79 = **18.99%** |
+| Block lengths (bars) | `[2, 1, 2, 2, 4, 2]` | `[4, 2, 4, 2, 3]` |
+| Transitions / zero `gap_16` | 5 / **0** | 4 / **0** |
+| `gap_16` after blocks | `[9, 2, 4, 4, 10]` | `[4, 6, 4, 6]` |
+| Intro | 2 bars = 6.86 s | 4 bars = 13.33 s |
+| Longest instrument-free stretch | **16 bars = 54.86 s** | **27 bars = 90.00 s** |
+| Tool trace | 17 calls, 0 failed, 19.53 s | 17 calls, 2 failed, 16.79 s |
+
+Both repeats kept varied block counts/lengths/positions and did not copy the example's four-block recipe; instrument share stayed near W6 (18.8–19.0%), zero cut transitions in both, and provenance/gate/YuE2 passed. Only the clearer label was kept; no contrast example was added.

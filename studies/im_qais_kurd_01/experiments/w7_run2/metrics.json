@@ -1,0 +1,309 @@
+{
+  "directory": "/tmp/opencode/im_qais_kurd_01_w7_label_2",
+  "source_file": "work.abc",
+  "meter": "4/4",
+  "bpm": 72.0,
+  "bar_seconds": 3.3333,
+  "total_bars": 79,
+  "duration_s": 263.33,
+  "n_vocal_lines": 26,
+  "n_vocal_notes": 451,
+  "instrument_blocks": 5,
+  "instrument_bars": 15,
+  "instrument_bar_share": 0.1899,
+  "instrument_share_percent": 18.99,
+  "block_lengths_bars": [
+    4,
+    2,
+    4,
+    2,
+    3
+  ],
+  "block_durations_s": [
+    13.33,
+    6.67,
+    13.33,
+    6.67,
+    10.0
+  ],
+  "blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:yt_MbfEAOU4KjI:001",
+      "n_bars": 4,
+      "n_notes": 38,
+      "rest_share": 0.2188,
+      "bar_range": [
+        1,
+        4
+      ],
+      "start_tick_32": 28.0,
+      "end_tick_32": 128.0,
+      "start_bar": 1,
+      "end_bar": 4,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 136.0,
+      "gap_ticks_32": 8.0,
+      "gap_16": 4.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 2
+      },
+      "slot": 2,
+      "card": "ip:ref_132:008",
+      "n_bars": 2,
+      "n_notes": 14,
+      "rest_share": 0.125,
+      "bar_range": [
+        12,
+        13
+      ],
+      "start_tick_32": 356.0,
+      "end_tick_32": 412.0,
+      "start_bar": 12,
+      "end_bar": 13,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 424.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 3,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "interlude",
+      "placement": {
+        "after_line": 10
+      },
+      "slot": 10,
+      "card": "ip:yt_pUnEijzCb1c:008",
+      "n_bars": 4,
+      "n_notes": 39,
+      "rest_share": 0.0,
+      "bar_range": [
+        32,
+        35
+      ],
+      "start_tick_32": 992.0,
+      "end_tick_32": 1120.0,
+      "start_bar": 32,
+      "end_bar": 35,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 1128.0,
+      "gap_ticks_32": 8.0,
+      "gap_16": 4.0,
+      "next_line": 11,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 14
+      },
+      "slot": 14,
+      "card": "ip:ref_144:009",
+      "n_bars": 2,
+      "n_notes": 12,
+      "rest_share": 0.25,
+      "bar_range": [
+        48,
+        49
+      ],
+      "start_tick_32": 1512.0,
+      "end_tick_32": 1560.0,
+      "start_bar": 48,
+      "end_bar": 49,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 1572.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 15,
+      "next_line_entry_rest_16": 2
+    },
+    {
+      "role": "outro",
+      "placement": {
+        "after_line": 26
+      },
+      "slot": 26,
+      "card": "ip:yt_7Rx6wDS286s:017",
+      "n_bars": 3,
+      "n_notes": 8,
+      "rest_share": 0.0,
+      "bar_range": [
+        77,
+        79
+      ],
+      "start_tick_32": 2432.0,
+      "end_tick_32": 2528.0,
+      "start_bar": 77,
+      "end_bar": 79,
+      "duration_s": 10.0,
+      "next_vocal_start_tick_32": null,
+      "gap_ticks_32": null,
+      "gap_16": null,
+      "next_line": null,
+      "next_line_entry_rest_16": null
+    }
+  ],
+  "transitions": 4,
+  "zero_gap_transitions": 0,
+  "transition_gaps_16": [
+    4.0,
+    6.0,
+    4.0,
+    6.0
+  ],
+  "transition_next_lines": [
+    1,
+    3,
+    11,
+    15
+  ],
+  "transition_entry_rest_16": [
+    4,
+    4,
+    4,
+    2
+  ],
+  "longest_vocal_only": {
+    "start_bar": 50,
+    "end_bar": 76,
+    "bars": 27,
+    "seconds": 90.0
+  },
+  "vocal_only_runs": [
+    {
+      "start_bar": 5,
+      "end_bar": 11,
+      "bars": 7,
+      "seconds": 23.33
+    },
+    {
+      "start_bar": 14,
+      "end_bar": 31,
+      "bars": 18,
+      "seconds": 60.0
+    },
+    {
+      "start_bar": 36,
+      "end_bar": 47,
+      "bars": 12,
+      "seconds": 40.0
+    },
+    {
+      "start_bar": 50,
+      "end_bar": 76,
+      "bars": 27,
+      "seconds": 90.0
+    }
+  ],
+  "intro_blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:yt_MbfEAOU4KjI:001",
+      "n_bars": 4,
+      "n_notes": 38,
+      "rest_share": 0.2188,
+      "bar_range": [
+        1,
+        4
+      ],
+      "start_tick_32": 28.0,
+      "end_tick_32": 128.0,
+      "start_bar": 1,
+      "end_bar": 4,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 136.0,
+      "gap_ticks_32": 8.0,
+      "gap_16": 4.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 4
+    }
+  ],
+  "answer_blocks": [
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 2
+      },
+      "slot": 2,
+      "card": "ip:ref_132:008",
+      "n_bars": 2,
+      "n_notes": 14,
+      "rest_share": 0.125,
+      "bar_range": [
+        12,
+        13
+      ],
+      "start_tick_32": 356.0,
+      "end_tick_32": 412.0,
+      "start_bar": 12,
+      "end_bar": 13,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 424.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 3,
+      "next_line_entry_rest_16": 4
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 14
+      },
+      "slot": 14,
+      "card": "ip:ref_144:009",
+      "n_bars": 2,
+      "n_notes": 12,
+      "rest_share": 0.25,
+      "bar_range": [
+        48,
+        49
+      ],
+      "start_tick_32": 1512.0,
+      "end_tick_32": 1560.0,
+      "start_bar": 48,
+      "end_bar": 49,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 1572.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 15,
+      "next_line_entry_rest_16": 2
+    }
+  ],
+  "manifest_summary": {
+    "n_blocks": 5,
+    "n_bars": 15,
+    "n_notes": 111,
+    "rest_share": 0.1083
+  },
+  "tool_trace": {
+    "calls": 17,
+    "total_tool_duration_ms": 16786,
+    "failed_calls": 2,
+    "probes": 0,
+    "by_script": {
+      "plan_scaffold.py": 1,
+      "plan_worksheet.py": 3,
+      "plan_assemble.py": 2,
+      "plan_compile.py": 2,
+      "check.py": 5,
+      "verify_provenance.py": 2,
+      "yue2_export.py": 1,
+      "yue2_check.py": 1
+    }
+  }
+}
