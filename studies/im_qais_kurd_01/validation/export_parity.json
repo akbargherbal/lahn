@@ -1,0 +1,101 @@
+[
+ {
+  "name": "retrieve",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 6016,
+  "len_compressed": 6016
+ },
+ {
+  "name": "plan_compile work.abc",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "equal=True",
+  "len_plain": 14429,
+  "len_compressed": 14429
+ },
+ {
+  "name": "plan_compile manifest",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "equal=True",
+  "len_plain": 89851,
+  "len_compressed": 89851
+ },
+ {
+  "name": "verify_provenance",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 1574,
+  "len_compressed": 1574
+ },
+ {
+  "name": "check gate work",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 259,
+  "len_compressed": 259
+ },
+ {
+  "name": "yue2_export score.abc",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "equal=True",
+  "len_plain": 2662,
+  "len_compressed": 2662
+ },
+ {
+  "name": "yue2_export sidecar",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "equal=True",
+  "len_plain": 74496,
+  "len_compressed": 74496
+ },
+ {
+  "name": "yue2_check",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 620,
+  "len_compressed": 620
+ },
+ {
+  "name": "check gate score",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 261,
+  "len_compressed": 261
+ },
+ {
+  "name": "review",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "json_equal=True",
+  "len_plain": 50957,
+  "len_compressed": 50957
+ },
+ {
+  "name": "instrument-free compile",
+  "ok": true,
+  "rc_plain": 0,
+  "rc_compressed": 0,
+  "detail": "equal=True",
+  "len_plain": 433,
+  "len_compressed": 433
+ }
+]

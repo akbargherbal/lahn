@@ -1,0 +1,5518 @@
+{
+ "format": "lahn-plan-manifest-v2",
+ "plan": {
+  "title": "ألا ليت شعري",
+  "meter": "4/4",
+  "key": "D Hijaz",
+  "bpm": 72,
+  "min_midi": 40,
+  "max_midi": 96,
+  "n_lines": 28,
+  "provenance": [],
+  "provenance_generated": [
+   "motif returns [13, 23]: line 13 start=75 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none; line 23 start=75 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none",
+   "motif returns [14, 24]: line 14 start=78 end=79 rhythm=explicit(none) contour=explicit(none) cadence=none; line 24 start=78 end=79 rhythm=explicit(none) contour=explicit(none) cadence=none",
+   "motif returns [15, 25]: line 15 start=78 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none; line 25 start=78 end=69 rhythm=explicit(none) contour=explicit(none) cadence=none",
+   "motif returns [16, 26]: line 16 start=81 end=79 rhythm=explicit(none) contour=explicit(none) cadence=none; line 26 start=81 end=79 rhythm=explicit(none) contour=explicit(none) cadence=none"
+  ],
+  "provenance_manual_unverified": false,
+  "motif_returns": [
+   {
+    "lines": [
+     13,
+     23
+    ],
+    "facts": [
+     {
+      "line": 13,
+      "section": "chorus",
+      "start_midi": 75,
+      "end_midi": 69,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 23,
+      "section": "chorus",
+      "start_midi": 75,
+      "end_midi": 69,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     }
+    ],
+    "note": ""
+   },
+   {
+    "lines": [
+     14,
+     24
+    ],
+    "facts": [
+     {
+      "line": 14,
+      "section": "chorus",
+      "start_midi": 78,
+      "end_midi": 79,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 24,
+      "section": "chorus",
+      "start_midi": 78,
+      "end_midi": 79,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     }
+    ],
+    "note": ""
+   },
+   {
+    "lines": [
+     15,
+     25
+    ],
+    "facts": [
+     {
+      "line": 15,
+      "section": "chorus",
+      "start_midi": 78,
+      "end_midi": 69,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 25,
+      "section": "chorus",
+      "start_midi": 78,
+      "end_midi": 69,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     }
+    ],
+    "note": ""
+   },
+   {
+    "lines": [
+     16,
+     26
+    ],
+    "facts": [
+     {
+      "line": 16,
+      "section": "chorus",
+      "start_midi": 81,
+      "end_midi": 79,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     },
+     {
+      "line": 26,
+      "section": "chorus",
+      "start_midi": 81,
+      "end_midi": 79,
+      "rhythm": "explicit(none)",
+      "contour": "explicit(none)",
+      "cadence": "none",
+      "components": {
+       "rhythm": "none",
+       "contour": "none",
+       "cadence": "none",
+       "phrase": "bank"
+      }
+     }
+    ],
+    "note": ""
+   }
+  ],
+  "design": {
+   "mood": "longing, nostalgic, elegiac; slow tarab delivery in Maqam Hijaz",
+   "climax_line": 23,
+   "calm_line": 27,
+   "motif_card": "ref_089:e31",
+   "motif_return_lines": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "join_breaths": []
+  },
+  "post_join_review": []
+ },
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_004:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     12
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_004:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_004:e01",
+     "tier": "A",
+     "ref": "ref_004",
+     "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 1: phrase ref_004:e01 seg 0/1 (start 57, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 16 snapped 0; register first 57 last 63; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 63,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "أَ",
+    "لَا",
+    "لَيْ",
+    "تَ",
+    "شِعْ",
+    "رِي",
+    "_",
+    "هَلْ",
+    "أَ",
+    "بِي",
+    "تَ",
+    "_",
+    "نَّ",
+    "لَيْ",
+    "لَ",
+    "ةً"
+   ],
+   "pitches": [
+    57,
+    62,
+    62,
+    63,
+    66,
+    66,
+    66,
+    66,
+    66,
+    63,
+    62,
+    66,
+    66,
+    63,
+    63,
+    63
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "06897fd560929f7e8da67f9d836bf2cacc808dc06e23dba671f26bf3a7992627",
+   "block_sha256": "453b98f4230c9b5f9556e8f908211c11908e6ffdf0b44d6fbe92efd2465a24b2"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_004:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 63,
+     "mapped_start_midi": 63
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_004:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 63
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_004:e01",
+     "tier": "A",
+     "ref": "ref_004",
+     "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 2: phrase ref_004:e01 seg 1/1 (start 63, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 14 snapped 0; register first 63 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 63,
+     "last_midi": 69,
+     "requested_start_midi": 63,
+     "mapped_start_midi": 63,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "بِ",
+    "جَنْ",
+    "بِ",
+    "الْغَ",
+    "ضَى",
+    "أُزْ",
+    "جِي",
+    "الْقِ",
+    "لَا",
+    "صَ",
+    "النَّ",
+    "وَا",
+    "جِ",
+    "يَا..."
+   ],
+   "pitches": [
+    63,
+    63,
+    66,
+    67,
+    67,
+    67,
+    67,
+    66,
+    67,
+    66,
+    66,
+    67,
+    70,
+    69
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    24
+   ],
+   "music_sha256": "7f2223d45775c75b162330e19abe9ee998356fd992e61af1e0015b96825ba4f5",
+   "block_sha256": "bdd110142b9e44ae11a62d6abdbf92a2f88cb5847065d9ccbb40b19ab90e771e"
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_107:e17"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     2,
+     7,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_107:e17",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_107:e17",
+     "tier": "A",
+     "ref": "ref_107",
+     "source_track_id": "982e3dca-3146-43b6-9c73-e2a810c128a6",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 3: phrase ref_107:e17 seg 0/1 (start 72, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 17 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "أَ",
+    "_",
+    "لَا",
+    "لَيْ",
+    "تَ",
+    "شِعْ",
+    "_",
+    "رِي",
+    "هَلْ",
+    "أَ",
+    "بِي",
+    "تَ",
+    "نَّ",
+    "لَيْ",
+    "_",
+    "لَ",
+    "ةً"
+   ],
+   "pitches": [
+    72,
+    74,
+    75,
+    75,
+    79,
+    75,
+    74,
+    74,
+    72,
+    70,
+    74,
+    74,
+    72,
+    72,
+    70,
+    72,
+    69
+   ],
+   "durs_16": [
+    1,
+    1,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "3a458a8c3f6d0be4998bb919772810a237208cffc1b36e4c39664c16f85af99e",
+   "block_sha256": "f12e4b513d1d59c4c04875dceba1ca19af853fe6d64cc004b3bea4969667d354"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_107:e17"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     12,
+     13,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_107:e17",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_107:e17",
+     "tier": "A",
+     "ref": "ref_107",
+     "source_track_id": "982e3dca-3146-43b6-9c73-e2a810c128a6",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 4: phrase ref_107:e17 seg 1/1 (start 69, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 18 snapped 0; register first 69 last 70; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 70,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "بِ",
+    "جَنْ",
+    "بِ",
+    "الْغَ",
+    "ضَى",
+    "أُزْ",
+    "_",
+    "جِي",
+    "الْقِ",
+    "لَا",
+    "صَ",
+    "_",
+    "_",
+    "النَّ",
+    "_",
+    "وَا",
+    "جِ",
+    "يَا..."
+   ],
+   "pitches": [
+    69,
+    70,
+    69,
+    69,
+    74,
+    74,
+    74,
+    78,
+    75,
+    75,
+    74,
+    72,
+    69,
+    69,
+    70,
+    69,
+    72,
+    70
+   ],
+   "durs_16": [
+    1,
+    1,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "85c265afc2e05d516b3cdbe8ac0865d4ad598861e98719d712a6b32103874868",
+   "block_sha256": "0056e8e42975d8e5b9c0a9bfbe0777c57fc91ab7a75f91eb952bcf103fdd356e"
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_084:e46"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     9,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_084:e46",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_084:e46",
+     "tier": "A",
+     "ref": "ref_084",
+     "source_track_id": "57012957-7e5f-4d68-9a74-965b8f811e43",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 5: phrase ref_084:e46 seg 0/3 (start 69, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 17 snapped 0; register first 69 last 70; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 70,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "فَ",
+    "لَيْ",
+    "تَ",
+    "الْغَ",
+    "ضَى",
+    "لَمْ",
+    "_",
+    "يَقْ",
+    "_",
+    "طَ",
+    "عِ",
+    "الرَّكْ",
+    "بُ",
+    "عَرْ",
+    "ضَ",
+    "هُ",
+    "_"
+   ],
+   "pitches": [
+    69,
+    69,
+    74,
+    74,
+    75,
+    78,
+    74,
+    74,
+    69,
+    69,
+    69,
+    69,
+    69,
+    70,
+    72,
+    72,
+    70
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "c6600258b39ab804c762ed6ebb5fe7e7f5eb1180df6583c6955ef0b59470ea71",
+   "block_sha256": "261b04921ff1d63830698ed21a327871a57fc52ff5f7c988391883a8a649ed93"
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_084:e46"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     5,
+     8,
+     13,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_084:e46",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_084:e46",
+     "tier": "A",
+     "ref": "ref_084",
+     "source_track_id": "57012957-7e5f-4d68-9a74-965b8f811e43",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 6: phrase ref_084:e46 seg 1/3 (start 72, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 18 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "وَ",
+    "لَيْ",
+    "تَ",
+    "الْغَ",
+    "_",
+    "ضَى",
+    "مَا",
+    "_",
+    "شَى",
+    "الرِّ",
+    "كَا",
+    "بَ",
+    "_",
+    "لَ",
+    "يَا",
+    "لِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    72,
+    72,
+    75,
+    75,
+    75,
+    74,
+    74,
+    72,
+    74,
+    75,
+    74,
+    72,
+    70,
+    70,
+    74,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    4,
+    4,
+    2,
+    2,
+    1,
+    2,
+    4,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "16274ff845e8e3e47d7e469a36601f43216b2492c5da29b1f5f2af27032a9a5b",
+   "block_sha256": "78cfe786c023aa7c548524eed253240577a8761dc3225529eb8a5c764597e571"
+  },
+  {
+   "line": 7,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_084:e46"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     10,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_084:e46",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_084:e46",
+     "tier": "A",
+     "ref": "ref_084",
+     "source_track_id": "57012957-7e5f-4d68-9a74-965b8f811e43",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 7: phrase ref_084:e46 seg 2/3 (start 78, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 17 snapped 0; register first 78 last 75; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 75,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "لَ",
+    "قَدْ",
+    "_",
+    "كَا",
+    "نَ",
+    "فِي",
+    "أَهْ",
+    "لِ",
+    "الْغَ",
+    "_",
+    "_",
+    "ضَى",
+    "لَوْ",
+    "دَ",
+    "نَا",
+    "الْغَ",
+    "ضَى"
+   ],
+   "pitches": [
+    78,
+    78,
+    75,
+    74,
+    74,
+    74,
+    78,
+    75,
+    74,
+    74,
+    74,
+    72,
+    74,
+    74,
+    78,
+    75,
+    75
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2
+   ],
+   "music_sha256": "5cc985e50bba2ef9ba7c6e6c94f75dad317239607e10c8e2a75bf4bc5aac3dc1",
+   "block_sha256": "85b664e6f1369858d3c6b887c50b76b5118c1f8bf8301ffefb1989c9ad9a2856"
+  },
+  {
+   "line": 8,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_084:e46"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     2,
+     8,
+     12,
+     15,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_084:e46",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_084:e46",
+     "tier": "A",
+     "ref": "ref_084",
+     "source_track_id": "57012957-7e5f-4d68-9a74-965b8f811e43",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 8: phrase ref_084:e46 seg 3/3 (start 72, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 19 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "مَ",
+    "_",
+    "زَا",
+    "رٌ",
+    "وَ",
+    "لَ",
+    "كِ",
+    "_",
+    "نَّ",
+    "الْغَ",
+    "ضَى",
+    "_",
+    "لَيْ",
+    "سَ",
+    "_",
+    "دَا",
+    "نِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    72,
+    75,
+    74,
+    75,
+    75,
+    75,
+    74,
+    72,
+    74,
+    75,
+    74,
+    72,
+    72,
+    70,
+    74,
+    74,
+    72,
+    69,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    1
+   ],
+   "music_sha256": "7e0726960b80a4807a6565d16dce2b814e1081ebc3b9d511c5fa883939db4559",
+   "block_sha256": "81621fa0919a1b0850ebd1d81337cae9993e100f60261da185c94d00e66dda73"
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_060:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     4,
+     8,
+     11,
+     14,
+     16,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_060:e25",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_060:e25",
+     "tier": "A",
+     "ref": "ref_060",
+     "source_track_id": "0d7261f9-ef35-4896-a62b-06c2420b69cc",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 9: phrase ref_060:e25 seg 0/3 (start 72, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/20n; melisma 6; entry_rest 4 (explicit); scale_map Dm→D Hijaz mapped 20 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 20
+    },
+    "melisma": {
+     "positions": 6
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 20,
+   "tokens": [
+    "فَ",
+    "يَا",
+    "زَيْ",
+    "_",
+    "دُ",
+    "عَ",
+    "لِّلْ",
+    "_",
+    "نِي",
+    "بِ",
+    "_",
+    "مَنْ",
+    "يَسْ",
+    "_",
+    "كُ",
+    "_",
+    "نُ",
+    "الْغَ",
+    "_",
+    "ضَى"
+   ],
+   "pitches": [
+    72,
+    74,
+    75,
+    74,
+    74,
+    72,
+    72,
+    70,
+    72,
+    70,
+    70,
+    74,
+    70,
+    70,
+    70,
+    74,
+    72,
+    70,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "e007d783f030a9896cf43e0382c3d310eb66e4e8396f26a31d440446d4eeb895",
+   "block_sha256": "c9f413add2e4efc9225ec1a9d96b048ab1294049d6b8cf27b1c4c3fc49f077b5"
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_060:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     2,
+     4,
+     10,
+     11,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_060:e25",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_060:e25",
+     "tier": "A",
+     "ref": "ref_060",
+     "source_track_id": "0d7261f9-ef35-4896-a62b-06c2420b69cc",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 10: phrase ref_060:e25 seg 1/3 (start 78, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 19 snapped 0; register first 78 last 72; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 72,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "وَ",
+    "_",
+    "إِنْ",
+    "_",
+    "لَمْ",
+    "يَ",
+    "كُنْ",
+    "يَا",
+    "زَيْ",
+    "_",
+    "_",
+    "دُ",
+    "إِ",
+    "لَّا",
+    "_",
+    "أَ",
+    "مَا",
+    "نِ",
+    "يَا..."
+   ],
+   "pitches": [
+    78,
+    75,
+    74,
+    74,
+    78,
+    74,
+    74,
+    75,
+    75,
+    74,
+    74,
+    78,
+    75,
+    74,
+    72,
+    72,
+    70,
+    74,
+    72
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "5e1fcac8331baa7ed689bea16713c3ce9e9015f73a41eb702e57b0e30511e14d",
+   "block_sha256": "0668c636a3ffb84f37fb8a8c60178a86e6fc0baeeca3673c8031d397071ec18d"
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_060:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     2,
+     4,
+     7,
+     9,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_060:e25",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 75
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_060:e25",
+     "tier": "A",
+     "ref": "ref_060",
+     "source_track_id": "0d7261f9-ef35-4896-a62b-06c2420b69cc",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 11: phrase ref_060:e25 seg 2/3 (start 75, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 19 snapped 0; register first 75 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 75,
+     "last_midi": 69,
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "أُ",
+    "_",
+    "حِ",
+    "_",
+    "بُّ",
+    "الْغَ",
+    "_",
+    "ضَى",
+    "_",
+    "وَال",
+    "دِّمْ",
+    "ثَ",
+    "حُ",
+    "_",
+    "بًّا",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "مَا"
+   ],
+   "pitches": [
+    75,
+    74,
+    74,
+    72,
+    72,
+    75,
+    72,
+    72,
+    72,
+    75,
+    72,
+    72,
+    72,
+    70,
+    70,
+    70,
+    74,
+    72,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2
+   ],
+   "music_sha256": "3304810fb54e42d5adf5aa4beb06eff1ee96626e919b512ae128ac9476608f8e",
+   "block_sha256": "f226e39c316afe7cc017305c187675fddd2d76a1d07e8e5997501f5c881894ea"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_060:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     5,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_060:e25",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_060:e25",
+     "tier": "A",
+     "ref": "ref_060",
+     "source_track_id": "0d7261f9-ef35-4896-a62b-06c2420b69cc",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 12: phrase ref_060:e25 seg 3/3 (start 69, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 16 snapped 0; register first 69 last 75; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 75,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "إِ",
+    "زَا",
+    "ذَا",
+    "الْغَ",
+    "_",
+    "ضَى",
+    "وَال",
+    "دِّمْ",
+    "ثِ",
+    "أَهْ",
+    "لِي",
+    "وَ",
+    "مَا",
+    "لِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    69,
+    70,
+    72,
+    72,
+    70,
+    69,
+    69,
+    70,
+    72,
+    74,
+    74,
+    75,
+    78,
+    79,
+    79,
+    75
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    4,
+    4,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "41b70de0c3e17891378d81dc2c80ff67709b541ad6fafa0bed0540ddf7ae0b87",
+   "block_sha256": "626451f3aca299980b147b148cb172550485963651df02ec607e1de65da8e031"
+  },
+  {
+   "line": 13,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     6,
+     13,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 75
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 13: phrase ref_089:e31 seg 0/3 (start 75, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 17 snapped 0; register first 75 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 75,
+     "last_midi": 69,
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "أَ",
+    "لَا",
+    "لَيْ",
+    "تَ",
+    "شِعْ",
+    "_",
+    "رِي",
+    "هَلْ",
+    "أَ",
+    "بِي",
+    "تَ",
+    "نَّ",
+    "_",
+    "لَيْ",
+    "لَ",
+    "ةً",
+    "_"
+   ],
+   "pitches": [
+    75,
+    75,
+    78,
+    75,
+    75,
+    74,
+    74,
+    72,
+    75,
+    74,
+    75,
+    74,
+    72,
+    74,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "e63b3144dcd588e3f68c6f251c5aa6929290926f302d9a41c8caeb7aa36a43fa",
+   "block_sha256": "8eadc1a4459934fe0d6a5e3f1d2fa3106e8254734fb39eb1b2f699dd2ddaddf9"
+  },
+  {
+   "line": 14,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     11,
+     12,
+     14,
+     16,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 14: phrase ref_089:e31 seg 1/3 (start 78, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/20n; melisma 6; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 20 snapped 0; register first 78 last 79; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 20
+    },
+    "melisma": {
+     "positions": 6
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 79,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 20,
+   "tokens": [
+    "بِ",
+    "جَنْ",
+    "بِ",
+    "الْغَ",
+    "ضَى",
+    "أُزْ",
+    "_",
+    "جِي",
+    "الْقِ",
+    "لَا",
+    "_",
+    "_",
+    "صَ",
+    "_",
+    "النَّ",
+    "_",
+    "وَا",
+    "_",
+    "جِ",
+    "يَا..."
+   ],
+   "pitches": [
+    78,
+    75,
+    69,
+    74,
+    74,
+    75,
+    75,
+    74,
+    75,
+    75,
+    74,
+    74,
+    74,
+    75,
+    78,
+    79,
+    79,
+    79,
+    81,
+    79
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "1f9eea9e106a25f637e0915e403e85b682a018bc60c540714ddee63a9637344c",
+   "block_sha256": "cc8f4450a59acf10fdd721057746adc0c3b9c9f5c9ba075621c6f412b62fa68c"
+  },
+  {
+   "line": 15,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     12,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 15: phrase ref_089:e31 seg 2/3 (start 78, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 17 snapped 0; register first 78 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 69,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "فَ",
+    "لَيْ",
+    "تَ",
+    "_",
+    "الْغَ",
+    "ضَى",
+    "لَمْ",
+    "يَقْ",
+    "طَ",
+    "عِ",
+    "الرَّكْ",
+    "_",
+    "بُ",
+    "_",
+    "عَرْ",
+    "ضَ",
+    "هُ"
+   ],
+   "pitches": [
+    78,
+    79,
+    78,
+    75,
+    75,
+    75,
+    75,
+    75,
+    74,
+    75,
+    74,
+    72,
+    70,
+    74,
+    70,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "music_sha256": "4761dcb721317f45182bae1f9cf3482147779d3dcae9821212f4aa6c610013bc",
+   "block_sha256": "8d7c9785a8738208ccb9997f4b15e6a540b59a261852a875cd55b804a1fae090"
+  },
+  {
+   "line": 16,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     4,
+     5,
+     8,
+     14,
+     16,
+     21
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 81,
+     "mapped_start_midi": 81
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 81
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 16: phrase ref_089:e31 seg 3/3 (start 81, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 21 snapped 0; register first 81 last 79; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 21
+    },
+    "melisma": {
+     "positions": 7
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 81,
+     "last_midi": 79,
+     "requested_start_midi": 81,
+     "mapped_start_midi": 81,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "tokens": [
+    "وَ",
+    "لَيْ",
+    "_",
+    "_",
+    "_",
+    "تَ",
+    "الْغَ",
+    "_",
+    "ضَى",
+    "مَا",
+    "شَى",
+    "الرِّ",
+    "كَا",
+    "_",
+    "بَ",
+    "_",
+    "لَ",
+    "يَا",
+    "لِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    81,
+    84,
+    84,
+    82,
+    82,
+    82,
+    81,
+    81,
+    81,
+    79,
+    78,
+    78,
+    79,
+    78,
+    75,
+    75,
+    75,
+    82,
+    81,
+    79,
+    79
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "music_sha256": "ef86141191bbc3dd61904b39bd1f6e2966c3b1d3d768b52c000ff800fa435f81",
+   "block_sha256": "e44f30a02c680e4ef6a16a778ce9f9de28c4567819a9003ccd7d28337e1f5849"
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_131:e34"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     9,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 63,
+     "mapped_start_midi": 63
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_131:e34",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 63
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_131:e34",
+     "tier": "A",
+     "ref": "ref_131",
+     "source_track_id": "91d8da7f-5d9d-4ee2-8d79-0be4e52740bd",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 17: phrase ref_131:e34 seg 0/3 (start 63, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 16 snapped 0; register first 63 last 74; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 63,
+     "last_midi": 74,
+     "requested_start_midi": 63,
+     "mapped_start_midi": 63,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "أَ",
+    "لَمْ",
+    "تَ",
+    "رَ",
+    "نِي",
+    "بِعْ",
+    "تُ",
+    "الضَّ",
+    "_",
+    "لَا",
+    "لَ",
+    "ةَ",
+    "بِالْ",
+    "هُ",
+    "_",
+    "دَى"
+   ],
+   "pitches": [
+    63,
+    69,
+    69,
+    70,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    70,
+    72,
+    74,
+    74
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    4,
+    2,
+    1,
+    3,
+    4,
+    2,
+    2,
+    4,
+    1,
+    1,
+    4
+   ],
+   "music_sha256": "c66977679c0c7ba9e40e6d505b9bf405b6e638140187d3b1bfe6b107a1df4bde",
+   "block_sha256": "a71ef341042a2e7b5115faf73111d20d0fa0a84d1489bafbec566cfe19a881f2"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_131:e34"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     2,
+     7,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 70,
+     "mapped_start_midi": 70
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_131:e34",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 70
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_131:e34",
+     "tier": "A",
+     "ref": "ref_131",
+     "source_track_id": "91d8da7f-5d9d-4ee2-8d79-0be4e52740bd",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 18: phrase ref_131:e34 seg 1/3 (start 70, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 17 snapped 0; register first 70 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 70,
+     "last_midi": 69,
+     "requested_start_midi": 70,
+     "mapped_start_midi": 70,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "وَ",
+    "_",
+    "أَصْ",
+    "بَحْ",
+    "تُ",
+    "فِي",
+    "_",
+    "جَيْ",
+    "شِ",
+    "ابْنِ",
+    "_",
+    "عَ",
+    "فَّا",
+    "نَ",
+    "غَا",
+    "زِ",
+    "يَا..."
+   ],
+   "pitches": [
+    70,
+    75,
+    74,
+    72,
+    74,
+    75,
+    72,
+    72,
+    74,
+    70,
+    74,
+    72,
+    70,
+    70,
+    74,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    4
+   ],
+   "music_sha256": "9e9740a36c9c4ffdfcc6dbe440b6f92da753b0a962dd647164d5485c39ef66e4",
+   "block_sha256": "6035d4305472f34e166d7aebebf10c4d8f1efa55a16385eba31f1d9e4e6e9c01"
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_131:e34"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     5,
+     10,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 1,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 76,
+       "snapped_to": 75,
+       "degree": 6,
+       "mapped_midi": 70
+      }
+     ],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_131:e34",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_131:e34",
+     "tier": "A",
+     "ref": "ref_131",
+     "source_track_id": "91d8da7f-5d9d-4ee2-8d79-0be4e52740bd",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 19: phrase ref_131:e34 seg 2/3 (start 69, scale_map Gm→D Hijaz snapped 1) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 17 snapped 1; register first 69 last 75; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 1,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 75,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "دَ",
+    "عَا",
+    "نِي",
+    "الْهَ",
+    "_",
+    "وَى",
+    "مِنْ",
+    "أَهْ",
+    "لِ",
+    "_",
+    "أَوْ",
+    "دَ",
+    "وَ",
+    "صُحْ",
+    "_",
+    "بَ",
+    "تِي"
+   ],
+   "pitches": [
+    69,
+    69,
+    75,
+    75,
+    78,
+    75,
+    75,
+    74,
+    75,
+    74,
+    72,
+    72,
+    70,
+    72,
+    74,
+    74,
+    75
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    1,
+    3,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    4
+   ],
+   "music_sha256": "7d8f81c672d9c2a2914629a2647a8c077fe4c3bf1d032669c0769adfe9a31e87",
+   "block_sha256": "ad7e67aab157534959180fa24ffd1a0c0fe74f08e4fc89b702fb3004ac219711"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_131:e34"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     10
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_131:e34",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_131:e34",
+     "tier": "A",
+     "ref": "ref_131",
+     "source_track_id": "91d8da7f-5d9d-4ee2-8d79-0be4e52740bd",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 20: phrase ref_131:e34 seg 3/3 (start 72, scale_map Gm→D Hijaz) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Gm→D Hijaz mapped 15 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "بِ",
+    "ذِي",
+    "الطَّ",
+    "بَ",
+    "سَيْ",
+    "نِ",
+    "فَالْ",
+    "تَ",
+    "فَ",
+    "_",
+    "تُّ",
+    "وَ",
+    "رَا",
+    "ئِ",
+    "يَا..."
+   ],
+   "pitches": [
+    72,
+    74,
+    75,
+    74,
+    74,
+    72,
+    74,
+    75,
+    74,
+    70,
+    70,
+    70,
+    74,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2
+   ],
+   "music_sha256": "e2e4b34581688c4a745b4edc7601057e5b2bad1089a2fbb137258fd2868af50b",
+   "block_sha256": "e65c9058c3875039930e3db083fac7b3c7eed197545c741728b7643598019880"
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_134:e26"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     2,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_134:e26",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_134:e26",
+     "tier": "A",
+     "ref": "ref_134",
+     "source_track_id": "83b06886-ddc6-4c02-a184-3abac266f40f",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 21: phrase ref_134:e26 seg 0/1 (start 78, scale_map Fm→D Hijaz) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map Fm→D Hijaz mapped 16 snapped 0; register first 78 last 75; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 75,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "أَ",
+    "_",
+    "جَبْ",
+    "تُ",
+    "الْهَ",
+    "وَى",
+    "لَ",
+    "مَّا",
+    "دَ",
+    "عَا",
+    "_",
+    "نِي",
+    "بِ",
+    "زَفْ",
+    "رَ",
+    "ةٍ"
+   ],
+   "pitches": [
+    78,
+    74,
+    74,
+    74,
+    75,
+    78,
+    78,
+    75,
+    74,
+    74,
+    72,
+    72,
+    70,
+    72,
+    74,
+    75
+   ],
+   "durs_16": [
+    12,
+    2,
+    4,
+    2,
+    2,
+    4,
+    6,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4
+   ],
+   "music_sha256": "320762d1bee2aa301e15b7affb8c73659ba6d8025cf273e3a5b1c8970b037578",
+   "block_sha256": "63918f2c20d2bcd13644f2ebfdb99af9d84aa13050535bd5fb37c681e78a4bd9"
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_134:e26"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     5,
+     6,
+     9,
+     13
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_134:e26",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_134:e26",
+     "tier": "A",
+     "ref": "ref_134",
+     "source_track_id": "83b06886-ddc6-4c02-a184-3abac266f40f",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 22: phrase ref_134:e26 seg 1/1 (start 72, scale_map Fm→D Hijaz) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Fm→D Hijaz mapped 18 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "تَ",
+    "قَ",
+    "نَّعْ",
+    "تُ",
+    "_",
+    "_",
+    "مِنْ",
+    "هَا",
+    "_",
+    "أَنْ",
+    "أُ",
+    "لَا",
+    "_",
+    "مَ",
+    "رِ",
+    "دَا",
+    "ئِ",
+    "يَا..."
+   ],
+   "pitches": [
+    72,
+    72,
+    75,
+    74,
+    74,
+    74,
+    72,
+    72,
+    75,
+    75,
+    74,
+    74,
+    72,
+    70,
+    74,
+    74,
+    72,
+    69
+   ],
+   "durs_16": [
+    2,
+    4,
+    4,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "8aaf29acdbfc570a5eb9341bda9dc489762edcae97553c9e66c19dba843b0c8c",
+   "block_sha256": "3a45a52e3ebf3788ab45c740baf4770d153ffbe6803bd3f74796e06941d9daad"
+  },
+  {
+   "line": 23,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     6,
+     13,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 75
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 23: phrase ref_089:e31 seg 0/3 (start 75, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 17 snapped 0; register first 75 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 75,
+     "last_midi": 69,
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "أَ",
+    "لَا",
+    "لَيْ",
+    "تَ",
+    "شِعْ",
+    "_",
+    "رِي",
+    "هَلْ",
+    "أَ",
+    "بِي",
+    "تَ",
+    "نَّ",
+    "_",
+    "لَيْ",
+    "لَ",
+    "ةً",
+    "_"
+   ],
+   "pitches": [
+    75,
+    75,
+    78,
+    75,
+    75,
+    74,
+    74,
+    72,
+    75,
+    74,
+    75,
+    74,
+    72,
+    74,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "e63b3144dcd588e3f68c6f251c5aa6929290926f302d9a41c8caeb7aa36a43fa",
+   "block_sha256": "99eea4d4778777d46eca58e3187b559b13c42454709a0c7faa39a7d686ebfe3d"
+  },
+  {
+   "line": 24,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     11,
+     12,
+     14,
+     16,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 24: phrase ref_089:e31 seg 1/3 (start 78, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/20n; melisma 6; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 20 snapped 0; register first 78 last 79; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 20
+    },
+    "melisma": {
+     "positions": 6
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 20,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 79,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 20,
+   "tokens": [
+    "بِ",
+    "جَنْ",
+    "بِ",
+    "الْغَ",
+    "ضَى",
+    "أُزْ",
+    "_",
+    "جِي",
+    "الْقِ",
+    "لَا",
+    "_",
+    "_",
+    "صَ",
+    "_",
+    "النَّ",
+    "_",
+    "وَا",
+    "_",
+    "جِ",
+    "يَا..."
+   ],
+   "pitches": [
+    78,
+    75,
+    69,
+    74,
+    74,
+    75,
+    75,
+    74,
+    75,
+    75,
+    74,
+    74,
+    74,
+    75,
+    78,
+    79,
+    79,
+    79,
+    81,
+    79
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "1f9eea9e106a25f637e0915e403e85b682a018bc60c540714ddee63a9637344c",
+   "block_sha256": "7d34754d963c042b7b441b9275c5d10a29ccefdb76a1696e49563b915d5a87c8"
+  },
+  {
+   "line": 25,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     4,
+     12,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 78
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 25: phrase ref_089:e31 seg 2/3 (start 78, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 17 snapped 0; register first 78 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 78,
+     "last_midi": 69,
+     "requested_start_midi": 78,
+     "mapped_start_midi": 78,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "فَ",
+    "لَيْ",
+    "تَ",
+    "_",
+    "الْغَ",
+    "ضَى",
+    "لَمْ",
+    "يَقْ",
+    "طَ",
+    "عِ",
+    "الرَّكْ",
+    "_",
+    "بُ",
+    "_",
+    "عَرْ",
+    "ضَ",
+    "هُ"
+   ],
+   "pitches": [
+    78,
+    79,
+    78,
+    75,
+    75,
+    75,
+    75,
+    75,
+    74,
+    75,
+    74,
+    72,
+    70,
+    74,
+    70,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "music_sha256": "4761dcb721317f45182bae1f9cf3482147779d3dcae9821212f4aa6c610013bc",
+   "block_sha256": "f554c5a2e2ae4eef7c0523cc21754d5e279cc7ec67c43cb590beaec1ad93b134"
+  },
+  {
+   "line": 26,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_089:e31"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     4,
+     5,
+     8,
+     14,
+     16,
+     21
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 81,
+     "mapped_start_midi": 81
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_089:e31",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 81
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_089:e31",
+     "tier": "A",
+     "ref": "ref_089",
+     "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 26: phrase ref_089:e31 seg 3/3 (start 81, scale_map Dm→D Hijaz) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 0 (explicit); scale_map Dm→D Hijaz mapped 21 snapped 0; register first 81 last 79; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 21
+    },
+    "melisma": {
+     "positions": 7
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 81,
+     "last_midi": 79,
+     "requested_start_midi": 81,
+     "mapped_start_midi": 81,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "tokens": [
+    "وَ",
+    "لَيْ",
+    "_",
+    "_",
+    "_",
+    "تَ",
+    "الْغَ",
+    "_",
+    "ضَى",
+    "مَا",
+    "شَى",
+    "الرِّ",
+    "كَا",
+    "_",
+    "بَ",
+    "_",
+    "لَ",
+    "يَا",
+    "لِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    81,
+    84,
+    84,
+    82,
+    82,
+    82,
+    81,
+    81,
+    81,
+    79,
+    78,
+    78,
+    79,
+    78,
+    75,
+    75,
+    75,
+    82,
+    81,
+    79,
+    79
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "music_sha256": "ef86141191bbc3dd61904b39bd1f6e2966c3b1d3d768b52c000ff800fa435f81",
+   "block_sha256": "4f88e77d703c55ef945c3181ae5914635ae3403b137d209f1892263bc8f6c478"
+  },
+  {
+   "line": 27,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_086:e56"
+   },
+   "transforms": {
+    "entry_rest_16": 8,
+    "melisma_positions": [
+     12,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Bm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_086:e56",
+    "entry_rest": {
+     "value": 8,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 62
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_086:e56",
+     "tier": "A",
+     "ref": "ref_086",
+     "source_track_id": "272ac238-23d6-4d57-a35c-f0b53049e9d9",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 27: phrase ref_086:e56 seg 0/1 (start 62, scale_map Bm→D Hijaz) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 8 (explicit); scale_map Bm→D Hijaz mapped 16 snapped 0; register first 62 last 58; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 8,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Bm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 62,
+     "last_midi": 58,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "أَ",
+    "جَبْ",
+    "تُ",
+    "الْهَ",
+    "وَى",
+    "لَ",
+    "مَّا",
+    "دَ",
+    "عَا",
+    "نِي",
+    "بِ",
+    "_",
+    "زَفْ",
+    "_",
+    "رَ",
+    "ةٍ"
+   ],
+   "pitches": [
+    62,
+    66,
+    66,
+    66,
+    66,
+    63,
+    63,
+    62,
+    62,
+    60,
+    62,
+    62,
+    60,
+    60,
+    60,
+    58
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "1d084a30641d41c4f91b701651b265c239d28a286a7bacc3b862a36f51c9a42c",
+   "block_sha256": "eb3eaa479da276ac2067f558eedf9b1725b2df55adba8e4a1ac84511e60712aa"
+  },
+  {
+   "line": 28,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank_adapted"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_086:e56"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     11,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Bm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60
+    },
+    "phrase_fit_effect": {
+     "steps": {
+      "mode": "manual",
+      "source_len": 15,
+      "target_len": 15,
+      "changed": true,
+      "added": 0,
+      "removed": 0,
+      "changed_count": 3,
+      "changed_share": 0.2,
+      "l1_change_share": 0.3043,
+      "similarity": 0.6957,
+      "light_adaptation": true
+     },
+     "durs": {
+      "mode": "manual",
+      "source_len": 16,
+      "target_len": 16,
+      "changed": true,
+      "added": 0,
+      "removed": 0,
+      "changed_count": 3,
+      "changed_share": 0.1875,
+      "l1_change_share": 0.2174,
+      "similarity": 0.7826,
+      "light_adaptation": true
+     },
+     "light_adaptation": true
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_086:e56",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 60
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_086:e56",
+     "tier": "A",
+     "ref": "ref_086",
+     "source_track_id": "272ac238-23d6-4d57-a35c-f0b53049e9d9",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 28: phrase ref_086:e56 seg 1/1 (start 60, scale_map Bm→D Hijaz, adapted light) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 0 (explicit); scale_map Bm→D Hijaz mapped 16 snapped 0; register first 60 last 62; explicit_edits phrase.notes, phrase.durs_16",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Bm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 60,
+     "last_midi": 62,
+     "requested_start_midi": 60,
+     "mapped_start_midi": 60,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [
+     "phrase.notes",
+     "phrase.durs_16"
+    ],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "تَ",
+    "قَ",
+    "نَّعْ",
+    "تُ",
+    "مِنْ",
+    "هَا",
+    "أَنْ",
+    "أُ",
+    "لَا",
+    "مَ",
+    "_",
+    "رِ",
+    "دَا",
+    "ئِ",
+    "يَا...",
+    "_"
+   ],
+   "pitches": [
+    60,
+    63,
+    66,
+    67,
+    67,
+    72,
+    72,
+    72,
+    74,
+    70,
+    72,
+    70,
+    70,
+    69,
+    67,
+    62
+   ],
+   "durs_16": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "d40fb13629c0d378bce9cf199d70b0009d197b0ce5c3a022c6c92ee0496dc166",
+   "block_sha256": "69ae81604fea843c79a2cd285f965911724e049ad4fb6bb19c2e3ad11da5d5c0"
+  }
+ ],
+ "summary": {
+  "n_lines": 28,
+  "full_bank_lines": 28,
+  "partial_bank_lines": 0,
+  "free_lines": 0,
+  "full_bank_line_share": 1.0,
+  "partial_bank_line_share": 0.0,
+  "free_line_share": 0.0,
+  "phrase_lines": 28,
+  "phrase_line_share": 1.0,
+  "bank_rhythm_share": 1.0,
+  "bank_pitch_share": 1.0,
+  "bank_note_share": 1.0,
+  "mean_line_bank_note_share": 1.0,
+  "bpm": 72.0,
+  "total_ticks_32": 2944,
+  "beats_quarters": 368.0,
+  "nominal_duration_s": 306.67,
+  "rest_share_estimate": 0.2404,
+  "trailing_padding_ticks_32": 308,
+  "trailing_padding_share": 0.1046,
+  "fit_cycle_counts": {
+   "rhythm": 0,
+   "contour": 0,
+   "any": 0,
+   "n_lines": 28
+  }
+ },
+ "warnings": [],
+ "instrument": {
+  "blocks": [
+   {
+    "index": 0,
+    "role": "intro",
+    "placement": {
+     "before_line": 1
+    },
+    "slot": 0,
+    "card": "ip:ref_031:001",
+    "tier": "A",
+    "ref": "ref_031",
+    "source_track_id": "6f712976-9538-4cbb-a591-ffac5154dac3",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 19,
+    "rest_share": 0.2812,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     63,
+     66,
+     69,
+     66,
+     63,
+     66,
+     69,
+     70,
+     58,
+     62,
+     67,
+     69,
+     70,
+     70,
+     69,
+     67,
+     66,
+     63
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 0: intro before_line 1; card ip:ref_031:001 (tier A, start 62, scale_map Dm→D Hijaz) — bank",
+    "adaptation": {
+     "role": "intro",
+     "placement": {
+      "before_line": 1
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 19,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 63,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 1,
+    "role": "answer",
+    "placement": {
+     "after_line": 2
+    },
+    "slot": 2,
+    "card": "ip:ref_004:005",
+    "tier": "A",
+    "ref": "ref_004",
+    "source_track_id": "a9ae9827-5204-45bb-bea4-9c1535333ae4",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 1,
+    "bar_ticks_32": 32,
+    "n_notes": 9,
+    "rest_share": 0.4375,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     69,
+     70,
+     72,
+     74,
+     75,
+     78,
+     79,
+     81,
+     82
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 9,
+     "snapped_notes": 1,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 73,
+       "snapped_to": 72,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 1: answer after_line 2; card ip:ref_004:005 (tier A, start 69, scale_map Dm→D Hijaz snapped 1) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 2
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 9,
+      "snapped_notes": 1,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 69,
+      "last_midi": 82,
+      "requested_start_midi": 69,
+      "mapped_start_midi": 69
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 2,
+    "role": "interlude",
+    "placement": {
+     "after_line": 12
+    },
+    "slot": 12,
+    "card": "ip:ref_028:017",
+    "tier": "A",
+    "ref": "ref_028",
+    "source_track_id": "504d6b9f-7a4a-4da8-999f-da5bfe65240f",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 15,
+    "rest_share": 0.1875,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     69,
+     69,
+     69,
+     69,
+     78,
+     75,
+     74,
+     72,
+     70,
+     69,
+     70,
+     78,
+     74,
+     78,
+     79
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 2: interlude after_line 12; card ip:ref_028:017 (tier A, start 69, scale_map Dm→D Hijaz) — bank",
+    "adaptation": {
+     "role": "interlude",
+     "placement": {
+      "after_line": 12
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 15,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 69,
+      "last_midi": 79,
+      "requested_start_midi": 69,
+      "mapped_start_midi": 69
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 3,
+    "role": "answer",
+    "placement": {
+     "after_line": 16
+    },
+    "slot": 16,
+    "card": "ip:ref_089:005",
+    "tier": "A",
+    "ref": "ref_089",
+    "source_track_id": "7a38d7b6-72ce-4363-a79d-ab30da93bd06",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 3,
+    "bar_ticks_32": 32,
+    "n_notes": 23,
+    "rest_share": 0.3542,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     75,
+     62,
+     62,
+     63,
+     62,
+     62,
+     62,
+     62,
+     62,
+     62,
+     62,
+     66,
+     63,
+     62,
+     60,
+     62,
+     57,
+     62,
+     63,
+     66,
+     67,
+     69,
+     70
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 23,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 75,
+     "mapped_start_midi": 75
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 3: answer after_line 16; card ip:ref_089:005 (tier A, start 75, scale_map Dm→D Hijaz) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 16
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 23,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 75,
+      "last_midi": 70,
+      "requested_start_midi": 75,
+      "mapped_start_midi": 75
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 4,
+    "role": "answer",
+    "placement": {
+     "after_line": 22
+    },
+    "slot": 22,
+    "card": "ip:ref_134:008",
+    "tier": "A",
+    "ref": "ref_134",
+    "source_track_id": "83b06886-ddc6-4c02-a184-3abac266f40f",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 2,
+    "bar_ticks_32": 32,
+    "n_notes": 9,
+    "rest_share": 0.4375,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     74,
+     72,
+     74,
+     69,
+     69,
+     74,
+     74,
+     72,
+     69
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 9,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 4: answer after_line 22; card ip:ref_134:008 (tier A, start 74, scale_map Fm→D Hijaz) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 22
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Fm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 9,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 74,
+      "last_midi": 69,
+      "requested_start_midi": 74,
+      "mapped_start_midi": 74
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 5,
+    "role": "outro",
+    "placement": {
+     "after_line": 28
+    },
+    "slot": 28,
+    "card": "ip:ref_025:023",
+    "tier": "A",
+    "ref": "ref_025",
+    "source_track_id": "99dd0dab-38a5-48cf-b97b-c5d4d9e06f8a",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 3,
+    "bar_ticks_32": 32,
+    "n_notes": 21,
+    "rest_share": 0.25,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     62,
+     62,
+     62,
+     62,
+     62,
+     60,
+     62,
+     62,
+     62,
+     62,
+     62,
+     62,
+     67,
+     66,
+     63,
+     60,
+     62,
+     62,
+     60,
+     62
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "D Hijaz",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "octave_align": -1,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 5: outro after_line 28; card ip:ref_025:023 (tier A, start 62, scale_map Dm→D Hijaz) — bank",
+    "adaptation": {
+     "role": "outro",
+     "placement": {
+      "after_line": 28
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "D Hijaz",
+      "mapped_notes": 21,
+      "snapped_notes": 0,
+      "octave_align": -1
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 62,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   }
+  ],
+  "summary": {
+   "n_blocks": 6,
+   "n_bars": 17,
+   "n_notes": 96,
+   "bank_blocks": 6,
+   "bank_adapted_blocks": 0,
+   "explicit_blocks": 0,
+   "bank_note_share": 1.0,
+   "adapted_note_share": 0.0,
+   "explicit_note_share": 0.0,
+   "rest_share": 0.2941
+  }
+ }
+}

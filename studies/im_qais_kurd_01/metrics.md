@@ -157,3 +157,21 @@ Details are in `experiments/w7_example.md`; full metrics are in each run's `metr
 | Tool trace | 17 calls, 0 failed, 19.53 s | 17 calls, 2 failed, 16.79 s |
 
 Both repeats kept varied block counts/lengths/positions and did not copy the example's four-block recipe; instrument share stayed near W6 (18.8–19.0%), zero cut transitions in both, and provenance/gate/YuE2 passed. Only the clearer label was kept; no contrast example was added.
+
+## W9 cross-case — `dsl_hijaz_01` (`studies/im_qais_kurd_01/validation/dsl_hijaz_01/`)
+
+Detailed report and checks: `validation/dsl_hijaz_01/report.md`; full metrics: `baseline_metrics.json` and `branch_metrics.json`.
+
+| Measure | v0.17.0 baseline | Study branch |
+|---|---:|---:|
+| Total bars / BPM / duration | 86 bars / 76 BPM / 271.58 s | 92 bars / 72 BPM / 306.67 s |
+| Instrument blocks | 4 | 6 |
+| Instrument bars / share | 10 / 86 = **11.63%** | 17 / 92 = **18.48%** |
+| Block lengths (bars) | `[4, 1, 3, 2]` | `[4, 1, 4, 3, 2, 3]` |
+| Transitions / zero `gap_16` | 3 / **3** | 5 / **1** |
+| `gap_16` after blocks | `[0, 0, 0]` | `[6, 3, 8, 0, 2]` |
+| Intro | 4 bars = 12.63 s | 4 bars = 13.33 s |
+| Longest instrument-free stretch | **34 bars = 107.37 s** | **30 bars = 100.00 s** |
+| Tool trace | 16 calls, 0 failed, 95.65 s | 15 calls, 0 failed, 19.18 s |
+
+The kept branch behavior transferred to a second poem/maqam: more and longer blocks spread across the song, fewer cut transitions, shorter longest vocal-only stretch, cheaper tool use; provenance 28/28, gates, and YuE2 all passed. One answer after line 16 still has `gap_16=0`, and `entry_rest_16` was not used (handover came from trailing rests in chosen cards).

@@ -1,0 +1,372 @@
+{
+  "directory": "/tmp/opencode/dsl_hijaz_01_w9_1",
+  "source_file": "work.abc",
+  "meter": "4/4",
+  "bpm": 72.0,
+  "bar_seconds": 3.3333,
+  "total_bars": 92,
+  "duration_s": 306.67,
+  "n_vocal_lines": 28,
+  "n_vocal_notes": 509,
+  "instrument_blocks": 6,
+  "instrument_bars": 17,
+  "instrument_bar_share": 0.1848,
+  "instrument_share_percent": 18.48,
+  "block_lengths_bars": [
+    4,
+    1,
+    4,
+    3,
+    2,
+    3
+  ],
+  "block_durations_s": [
+    13.33,
+    3.33,
+    13.33,
+    10.0,
+    6.67,
+    10.0
+  ],
+  "blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:ref_031:001",
+      "n_bars": 4,
+      "n_notes": 19,
+      "rest_share": 0.2812,
+      "bar_range": [
+        1,
+        4
+      ],
+      "start_tick_32": 24.0,
+      "end_tick_32": 116.0,
+      "start_bar": 1,
+      "end_bar": 4,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 128.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 2
+      },
+      "slot": 2,
+      "card": "ip:ref_004:005",
+      "n_bars": 1,
+      "n_notes": 9,
+      "rest_share": 0.4375,
+      "bar_range": [
+        10,
+        10
+      ],
+      "start_tick_32": 296.0,
+      "end_tick_32": 314.0,
+      "start_bar": 10,
+      "end_bar": 10,
+      "duration_s": 3.33,
+      "next_vocal_start_tick_32": 320.0,
+      "gap_ticks_32": 6.0,
+      "gap_16": 3.0,
+      "next_line": 3,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "interlude",
+      "placement": {
+        "after_line": 12
+      },
+      "slot": 12,
+      "card": "ip:ref_028:017",
+      "n_bars": 4,
+      "n_notes": 15,
+      "rest_share": 0.1875,
+      "bar_range": [
+        41,
+        44
+      ],
+      "start_tick_32": 1280.0,
+      "end_tick_32": 1392.0,
+      "start_bar": 41,
+      "end_bar": 44,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 1408.0,
+      "gap_ticks_32": 16.0,
+      "gap_16": 8.0,
+      "next_line": 13,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 16
+      },
+      "slot": 16,
+      "card": "ip:ref_089:005",
+      "n_bars": 3,
+      "n_notes": 23,
+      "rest_share": 0.3542,
+      "bar_range": [
+        53,
+        55
+      ],
+      "start_tick_32": 1688.0,
+      "end_tick_32": 1760.0,
+      "start_bar": 53,
+      "end_bar": 55,
+      "duration_s": 10.0,
+      "next_vocal_start_tick_32": 1760.0,
+      "gap_ticks_32": 0.0,
+      "gap_16": 0.0,
+      "next_line": 17,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 22
+      },
+      "slot": 22,
+      "card": "ip:ref_134:008",
+      "n_bars": 2,
+      "n_notes": 9,
+      "rest_share": 0.4375,
+      "bar_range": [
+        75,
+        76
+      ],
+      "start_tick_32": 2392.0,
+      "end_tick_32": 2428.0,
+      "start_bar": 75,
+      "end_bar": 76,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 2432.0,
+      "gap_ticks_32": 4.0,
+      "gap_16": 2.0,
+      "next_line": 23,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "outro",
+      "placement": {
+        "after_line": 28
+      },
+      "slot": 28,
+      "card": "ip:ref_025:023",
+      "n_bars": 3,
+      "n_notes": 21,
+      "rest_share": 0.25,
+      "bar_range": [
+        90,
+        92
+      ],
+      "start_tick_32": 2848.0,
+      "end_tick_32": 2932.0,
+      "start_bar": 90,
+      "end_bar": 92,
+      "duration_s": 10.0,
+      "next_vocal_start_tick_32": null,
+      "gap_ticks_32": null,
+      "gap_16": null,
+      "next_line": null,
+      "next_line_entry_rest_16": null
+    }
+  ],
+  "transitions": 5,
+  "zero_gap_transitions": 1,
+  "transition_gaps_16": [
+    6.0,
+    3.0,
+    8.0,
+    0.0,
+    2.0
+  ],
+  "transition_next_lines": [
+    1,
+    3,
+    13,
+    17,
+    23
+  ],
+  "transition_entry_rest_16": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "longest_vocal_only": {
+    "start_bar": 11,
+    "end_bar": 40,
+    "bars": 30,
+    "seconds": 100.0
+  },
+  "vocal_only_runs": [
+    {
+      "start_bar": 5,
+      "end_bar": 9,
+      "bars": 5,
+      "seconds": 16.67
+    },
+    {
+      "start_bar": 11,
+      "end_bar": 40,
+      "bars": 30,
+      "seconds": 100.0
+    },
+    {
+      "start_bar": 45,
+      "end_bar": 52,
+      "bars": 8,
+      "seconds": 26.67
+    },
+    {
+      "start_bar": 56,
+      "end_bar": 74,
+      "bars": 19,
+      "seconds": 63.33
+    },
+    {
+      "start_bar": 77,
+      "end_bar": 89,
+      "bars": 13,
+      "seconds": 43.33
+    }
+  ],
+  "intro_blocks": [
+    {
+      "role": "intro",
+      "placement": {
+        "before_line": 1
+      },
+      "slot": 0,
+      "card": "ip:ref_031:001",
+      "n_bars": 4,
+      "n_notes": 19,
+      "rest_share": 0.2812,
+      "bar_range": [
+        1,
+        4
+      ],
+      "start_tick_32": 24.0,
+      "end_tick_32": 116.0,
+      "start_bar": 1,
+      "end_bar": 4,
+      "duration_s": 13.33,
+      "next_vocal_start_tick_32": 128.0,
+      "gap_ticks_32": 12.0,
+      "gap_16": 6.0,
+      "next_line": 1,
+      "next_line_entry_rest_16": 0
+    }
+  ],
+  "answer_blocks": [
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 2
+      },
+      "slot": 2,
+      "card": "ip:ref_004:005",
+      "n_bars": 1,
+      "n_notes": 9,
+      "rest_share": 0.4375,
+      "bar_range": [
+        10,
+        10
+      ],
+      "start_tick_32": 296.0,
+      "end_tick_32": 314.0,
+      "start_bar": 10,
+      "end_bar": 10,
+      "duration_s": 3.33,
+      "next_vocal_start_tick_32": 320.0,
+      "gap_ticks_32": 6.0,
+      "gap_16": 3.0,
+      "next_line": 3,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 16
+      },
+      "slot": 16,
+      "card": "ip:ref_089:005",
+      "n_bars": 3,
+      "n_notes": 23,
+      "rest_share": 0.3542,
+      "bar_range": [
+        53,
+        55
+      ],
+      "start_tick_32": 1688.0,
+      "end_tick_32": 1760.0,
+      "start_bar": 53,
+      "end_bar": 55,
+      "duration_s": 10.0,
+      "next_vocal_start_tick_32": 1760.0,
+      "gap_ticks_32": 0.0,
+      "gap_16": 0.0,
+      "next_line": 17,
+      "next_line_entry_rest_16": 0
+    },
+    {
+      "role": "answer",
+      "placement": {
+        "after_line": 22
+      },
+      "slot": 22,
+      "card": "ip:ref_134:008",
+      "n_bars": 2,
+      "n_notes": 9,
+      "rest_share": 0.4375,
+      "bar_range": [
+        75,
+        76
+      ],
+      "start_tick_32": 2392.0,
+      "end_tick_32": 2428.0,
+      "start_bar": 75,
+      "end_bar": 76,
+      "duration_s": 6.67,
+      "next_vocal_start_tick_32": 2432.0,
+      "gap_ticks_32": 4.0,
+      "gap_16": 2.0,
+      "next_line": 23,
+      "next_line_entry_rest_16": 0
+    }
+  ],
+  "manifest_summary": {
+    "n_blocks": 6,
+    "n_bars": 17,
+    "n_notes": 96,
+    "rest_share": 0.2941
+  },
+  "tool_trace": {
+    "calls": 15,
+    "total_tool_duration_ms": 19178,
+    "failed_calls": 0,
+    "probes": 2,
+    "by_script": {
+      "plan_scaffold.py": 2,
+      "plan_worksheet.py": 1,
+      "retrieve.py": 2,
+      "plan_assemble.py": 2,
+      "plan_compile.py": 2,
+      "verify_provenance.py": 1,
+      "check.py": 2,
+      "yue2_export.py": 1,
+      "yue2_check.py": 1,
+      "review.py": 1
+    }
+  }
+}

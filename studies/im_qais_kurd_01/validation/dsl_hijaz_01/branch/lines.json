@@ -1,0 +1,207 @@
+{
+ "meter": "4/4",
+ "key": "D Hijaz",
+ "scale_map": "diatonic",
+ "bpm": 72,
+ "climax_line": 23,
+ "calm_line": 27,
+ "seed": 17,
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً",
+   "energy": 0.35
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "بِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...",
+   "energy": 0.38
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً",
+   "energy": 0.45
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "بِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...",
+   "energy": 0.48
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ",
+   "energy": 0.55
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...",
+   "energy": 0.6
+  },
+  {
+   "line": 7,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "لَقَدْ كَانَ فِي أَهْلِ الْغَضَى لَوْ دَنَا الْغَضَى",
+   "energy": 0.62
+  },
+  {
+   "line": 8,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "مَزَارٌ وَلَكِنَّ الْغَضَى لَيْسَ دَانِيَا...",
+   "energy": 0.66
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَيَا زَيْدُ عَلِّلْنِي بِمَنْ يَسْكُنُ الْغَضَى",
+   "energy": 0.68
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَإِنْ لَمْ يَكُنْ يَا زَيْدُ إِلَّا أَمَانِيَا...",
+   "energy": 0.7
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أُحِبُّ الْغَضَى وَالدِّمْثَ حُبًّا كَأَنَّمَا",
+   "energy": 0.72
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "إِزَا ذَا الْغَضَى وَالدِّمْثِ أَهْلِي وَمَالِيَا...",
+   "energy": 0.74
+  },
+  {
+   "line": 13,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً",
+   "energy": 0.9
+  },
+  {
+   "line": 14,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...",
+   "energy": 0.92
+  },
+  {
+   "line": 15,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "فَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ",
+   "energy": 0.9
+  },
+  {
+   "line": 16,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "وَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...",
+   "energy": 0.9
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَلَمْ تَرَنِي بِعْتُ الضَّلَالَةَ بِالْهُدَى",
+   "energy": 0.58
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَأَصْبَحْتُ فِي جَيْشِ ابْنِ عَفَّانَ غَازِيَا...",
+   "energy": 0.62
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "دَعَانِي الْهَوَى مِنْ أَهْلِ أَوْدَ وَصُحْبَتِي",
+   "energy": 0.68
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "بِذِي الطَّبَسَيْنِ فَالْتَفَتُّ وَرَائِيَا...",
+   "energy": 0.7
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "أَجَبْتُ الْهَوَى لَمَّا دَعَانِي بِزَفْرَةٍ",
+   "energy": 0.76
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "تَقَنَّعْتُ مِنْهَا أَنْ أُلَامَ رِدَائِيَا...",
+   "energy": 0.8
+  },
+  {
+   "line": 23,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "أَلَا لَيْتَ شِعْرِي هَلْ أَبِيتَنَّ لَيْلَةً",
+   "energy": 0.95
+  },
+  {
+   "line": 24,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِجَنْبِ الْغَضَى أُزْجِي الْقِلَاصَ النَّوَاجِيَا...",
+   "energy": 0.95
+  },
+  {
+   "line": 25,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "فَلَيْتَ الْغَضَى لَمْ يَقْطَعِ الرَّكْبُ عَرْضَهُ",
+   "energy": 0.93
+  },
+  {
+   "line": 26,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "وَلَيْتَ الْغَضَى مَاشَى الرِّكَابَ لَيَالِيَا...",
+   "energy": 0.93
+  },
+  {
+   "line": 27,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "أَجَبْتُ الْهَوَى لَمَّا دَعَانِي بِزَفْرَةٍ",
+   "energy": 0.35
+  },
+  {
+   "line": 28,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "تَقَنَّعْتُ مِنْهَا أَنْ أُلَامَ رِدَائِيَا...",
+   "energy": 0.32
+  }
+ ]
+}

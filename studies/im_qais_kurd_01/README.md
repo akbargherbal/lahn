@@ -17,3 +17,6 @@ Files:
 - `baseline_metrics.json` — full metric record for the frozen historic baseline.
 - `replay_baseline_v0170/` — W1 fresh baseline replay on unchanged v0.17.0 skill, with `run_record.md` and compact artifacts.
 - `experiments/` — experiment replays after W1 (one folder per experiment).
+- `validation/` — W9 cross-case `dsl_hijaz_01` baseline/branch artifacts and plain-vs-compressed export parity record.
+- `blind_listening/` — anonymized A/B files (`A.mp3`, `B.mp3`), instructions, answer template, and hidden `blind_map.json` for the owner.
+- `handoff.md` — W9 summary: kept/reverted changes, evidence, and the owner listening question.

@@ -1,0 +1,13 @@
+{
+ "seed": "lahn-w9-im-qais-2026-12-31",
+ "note": "لا تفتح هذا الملف قبل إرسال إجاباتك؛ A/B عمياء.",
+ "poem": "وليل كموج البحر",
+ "A": "branch",
+ "B": "baseline",
+ "A_file": "A.mp3",
+ "B_file": "B.mp3",
+ "A_source": "studies/im_qais_kurd_01/experiments/w7_run2/score.abc",
+ "B_source": "studies/v0170_sessions/im_qais_kurd_01/score.abc",
+ "duration_A_s": 264.23,
+ "duration_B_s": 264.97
+}

@@ -1,7 +1,7 @@
 # Implementation Plan — study/im-qais-kurd-01: repair cut entries and sparse instrument use one experiment at a time
 
 **Date:** 2026-12-31
-**Status:** active study plan — experiments update this file after every run
+**Status:** experiments complete — waiting on owner blind listening before any promotion decision
 **Base:** `main` at `f8f9805`; study branch `study/im-qais-kurd-01`; no release version
 **Source:** `reports/post-v0170-review.md`, owner request of 2026-12-31, and the frozen case archive `studies/v0170_sessions/im_qais_kurd_01/`
 **One sentence:** Test the report's suspected causes on one known score, changing one thing at a time and keeping only changes that improve the result without weakening the skill.
@@ -164,6 +164,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 **Change:** Run the kept branch on at least one more case archived under `studies/v0170_sessions/` and compare with its v0.17.0 baseline; check all gates, provenance, exports, and runtime. Produce a short comparison of baseline vs branch for `im_qais_kurd_01` and an anonymized listening pair for the owner. Record which changes were kept and which were reverted, with the evidence. Do not merge into `main`.
 **Tests:** Full `tests` and `scripts` suites, plain/compressed export parity, targeted gates/provenance/export checks on all replayed cases.
 **Done when:** Owner has listened and answered whether to promote the kept changes into a future release plan; `PROGRESS.md` and this plan are current; branch is pushed.
+**Result so far (2026-12-31, waiting on owner listening):** Cross-case `dsl_hijaz_01` replayed on `deepseek/deepseek-flash` with the same settings/prompt as W3–W7 and compared with its frozen v0.17.0 baseline: blocks 4→6, instrument share 11.63%→**18.48%**, block lengths `[4,1,3,2]`→`[4,1,4,3,2,3]`, zero-gap transitions 3/3→**1/5**, longest vocal-only 34→**30 bars** (107.37→100.00 s), tool calls 16→15 (95.65→19.18 s); provenance 28/28, gate, YuE2 native check all passed (`studies/im_qais_kurd_01/validation/dsl_hijaz_01/report.md`). Plain vs compressed exports: 11/11 checks equal, including compile, manifest, provenance, work/native gates, YuE2 export/check, review, and instrument-free compile (`validation/export_parity.md`), extracted compressed package ran without plain files or `__pycache__`. Full suites on the final kept skill/docs/code state: `tests` 64 OK (42.3 s), `scripts` 179 OK (167.1 s), `test_skill_docs.py` 31 OK (1.2 s). Anonymized blind pair (`A.mp3`/`B.mp3` from archived baseline and W7 run 2), answer template, hidden map, and plain-language summary are in `studies/im_qais_kurd_01/blind_listening/` and `studies/im_qais_kurd_01/handoff.md`. **Not yet done:** owner listens and answers whether to promote kept changes (W3, W4, W6, W7) into a future release plan; no merge or release before that answer.
 
 ## 5. Housekeeping: checkpoints, pushes, resume
 
@@ -212,13 +213,13 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 
 ## 8. Definition of done
 
-- [ ] Every workstream W0–W9 is either completed with evidence or explicitly skipped by its condition.
-- [ ] Every experiment has a hypothesis, before/after measurement, keep/revert decision, and updated plan/PROGRESS record.
-- [ ] Every kept change has focused tests and the full `tests` + `scripts` suites are green.
-- [ ] Plain/compressed exports still agree; instrument-free plans are unchanged byte-for-byte.
-- [ ] No bank edit, no instrument quota, no new gate rule, no accompaniment under vocals, and no `join_lines` change.
-- [ ] The case has a fresh baseline and modified replay; owner listening compares them blind.
-- [ ] Branch is pushed; `main` is untouched; handoff notes say what future release work should carry forward.
+- [x] Every workstream W0–W9 is either completed with evidence or explicitly skipped by its condition. (W9 prepared; owner listening is the one open step.)
+- [x] Every experiment has a hypothesis, before/after measurement, keep/revert decision, and updated plan/PROGRESS record.
+- [x] Every kept change has focused tests and the full `tests` + `scripts` suites are green.
+- [x] Plain/compressed exports still agree; instrument-free plans are unchanged byte-for-byte.
+- [x] No bank edit, no instrument quota, no new gate rule, no accompaniment under vocals, and no `join_lines` change.
+- [ ] The case has a fresh baseline and modified replay; owner listening compares them blind. (Pair is ready; waiting on the owner's answer.)
+- [x] Branch is pushed; `main` is untouched; handoff notes say what future release work should carry forward.
 
 ## 9. Decision rows
 
