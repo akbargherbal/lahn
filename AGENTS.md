@@ -12,7 +12,7 @@
 The `study/im-qais-kurd-01` experiment is finished and merged into `main` as v0.18.0. Its plan is archived at `docs/archive/PLAN-v0.18.0.md`; keep its evidence and keep/revert decisions.
 
 - Work on a separate study branch for v0.19 (for example `study/v0.19-vision`) created from `main`; keep `main` clean at v0.18.0. Do not merge or release without owner approval.
-- Start v0.19 planning from `docs/ملاحظات-الإصدار-القادم.md` and the still-open listening questions Q2–Q12 in `studies/im_qais_kurd_01/listening_questions_after_real_generation.md`. Ask them one at a time; do not bundle questions.
+- Start v0.19 planning from `docs/ملاحظات-الإصدار-القادم.md` and the completed listening answers Q1–Q12 in `studies/im_qais_kurd_01/listening_questions_after_real_generation.md`. Ask the owner one question at a time when new listening feedback is needed; do not bundle questions.
 - Use `im_qais_kurd_01` as the study case when testing v0.19 ideas. Use the skill the way an ordinary agent will; do not hand-compose or hand-tune its score, notes, durations, or choices to make a check pass.
 - Change one cause at a time. State the hypothesis, baseline measure, smallest change, and pass/fail rule before editing. Run focused tests, replay the case, compare the same measures, and record exact evidence before deciding.
 - Keep only a change with measured benefit and no regression. Revert a change that gives no useful effect, adds complexity without evidence, or causes regression. Do not keep unused code "for later".
