@@ -56,7 +56,7 @@ Measured on 2026-12-31 on `main` at `f8f9805`:
 
 - `python3 -m unittest discover -s tests -p 'test_*.py'` → **64 OK** (129.5 s).
 - `python3 -m unittest discover -s tests -p 'test_skill_docs.py'` after the branch docs edit → **31 OK** (3.0 s).
-- `python3 -m unittest discover -s scripts -p 'test_*.py'` → not completed in the planning pass; W0 records the full result before any experiment starts.
+- `python3 -m unittest discover -s scripts -p 'test_*.py'` → **178 OK (1 skipped)** (550.6 s), recorded in W0 before any experiment starts.
 - All six v0.17.0 agent sessions are frozen under `studies/v0170_sessions/`, copied from the temporary VM path `/tmp/v0170` on 2026-12-31; the canary is `studies/v0170_sessions/im_qais_kurd_01/`.
 
 | # | Defect or gap | Where | Effect on the case |
@@ -81,6 +81,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 **Change:** Create the branch rules and this living plan. Archive all six v0.17.0 agent sessions unchanged under `studies/v0170_sessions/` because `/tmp` is temporary on the VM; the canary baseline is `studies/v0170_sessions/im_qais_kurd_01/`. Add the canary README with baseline facts and the session archive note.
 **Tests:** Run both full suites after the documentation edit and record exact command and result here and in `PROGRESS.md`.
 **Done when:** Branch `study/im-qais-kurd-01` is pushed, all six session archives are self-contained in the repository, and tests are recorded green.
+**Result (2026-12-31):** W0 complete. `python3 -m unittest discover -s tests -p 'test_*.py'` → **64 OK** (129.5 s); `python3 -m unittest discover -s tests -p 'test_skill_docs.py'` → **31 OK** (3.1 s); `python3 -m unittest discover -s scripts -p 'test_*.py'` → **178 OK (1 skipped)** (550.6 s). All six sessions are frozen under `studies/v0170_sessions/`, branch pushed.
 
 ### W1 — Baseline replay and measurement sheet (P0)
 
