@@ -1,0 +1,67 @@
+# Study measurements — `im_qais_kurd_01`
+
+Read-only measurement script: `measure_score.py` (run with `--json` for the full record). It reads `work.abc` (or `score.abc`), `manifest.json`, `plan_002.json`, and `.lahn/tool_trace.jsonl`; it never edits a session.
+
+```bash
+python3 studies/im_qais_kurd_01/measure_score.py DIR
+```
+
+Definitions used for every run:
+
+- `total_bars`, `bpm`, `duration_s`: from the compiled work score and its bar length.
+- `instrument_bars`, `instrument_bar_share`: bars containing at least one sounding instrument note divided by all bars. This is the report's bar-share measure (not exact audible seconds because notes rest inside active bars).
+- `instrument_blocks`: blocks from `manifest.json` (role, placement, card, bar count), cross-checked against contiguous active instrument bars in the ABC.
+- `block_durations_s`: block bars × seconds per bar.
+- `gap_16`: from the end of the last sounding instrument note in a block to the first vocal note after it, in 1/16 units at the score's `L:`. `0` means the voice enters on the same instant the last instrument note ends.
+- `entry_rest_16`: planned vocal entry rest (`transforms.entry_rest.value`) for the vocal line after the block, from `manifest.json`.
+- `longest_vocal_only`: longest run of bars with no active instrument note, in bars and seconds.
+- `tool_trace`: count, failures, and sum of skill-tool durations from `.lahn/tool_trace.jsonl` (not agent wall time; the historic session's trace spans a long pause between export and review).
+
+## Frozen v0.17.0 baseline — `studies/v0170_sessions/im_qais_kurd_01/`
+
+Measured on 2026-12-31 from the archived session; full JSON in `baseline_metrics.json`.
+
+| Measure | Baseline value |
+|---|---|
+| Input / case | `kurd_im_qais_night_wolf.txt` |
+| Vocal lines | 26 |
+| Meter / BPM | 4/4 / 86 |
+| Total bars / nominal duration | 95 bars / 265.12 s |
+| Instrument blocks | 5 |
+| Instrument bars / share | 11 / 95 bars = **11.58%** |
+| Block lengths (bars) | `[4, 1, 2, 2, 2]` |
+| Block durations (s) | `[11.16, 2.79, 5.58, 5.58, 5.58]` |
+| Intro | 4 bars = **11.16 s** (before line 1; bar range 1–4) |
+| Answer | 1 bar = **2.79 s** after line 2 (bar 11) |
+| Interludes | 2 bars = 5.58 s after line 10 (bars 38–39); 2 bars = 5.58 s after line 20 (bars 72–73) |
+| Outro | 2 bars = 5.58 s after line 26 (bars 94–95) |
+| Transitions to singing | 4 (intro, answer, 2 interludes) |
+| Zero `gap_16` transitions | 2 of 4 (intro and answer); interludes have `gap_16` 4 and 14 from trailing rest inside the instrument card |
+| Vocal `entry_rest_16` after blocks | `[0, 0, 0, 0]` — all four lines enter on the downbeat |
+| Longest instrument-free stretch | **32 bars = 89.3 s** (bars 40–71) |
+| All instrument-free runs (bars) | 6 (bars 5–10), 26 (12–37), 32 (40–71), 20 (74–93) |
+| Tool trace | 19 calls, 0 failed, 71.03 s total skill-tool time; `plan_worksheet.py` 62.69 s of that |
+
+The measurements reproduce the report's baseline: 5 blocks, 11 instrument bars of 95 (11.6%), 4-bar intro (11.16 s), 1-bar answer after line 2 (2.79 s), 32-bar longest instrument-free stretch (89.3 s), and all four post-block vocal entries at `entry_rest_16 = 0`.
+
+## Fresh unchanged v0.17.0 baseline replay — `studies/im_qais_kurd_01/replay_baseline_v0170/`
+
+Full settings and transcript summary in `replay_baseline_v0170/run_record.md`; full metrics in `replay_baseline_v0170/metrics.json`.
+
+| Measure | Fresh baseline replay |
+|---|---|
+| Model / prompt | `opencode/deepseek-v4.1-flash-free`, standard workflow prompt, unchanged v0.17.0 skill |
+| Total bars / BPM / duration | 76 bars / 76 BPM / 240.00 s |
+| Instrument blocks | 3 |
+| Instrument bars / share | 8 / 76 = **10.53%** |
+| Block lengths (bars) | `[4, 1, 3]` |
+| Block durations (s) | `[12.63, 3.16, 9.47]` |
+| Intro | 4 bars = **12.63 s** |
+| Answer | 1 bar = **3.16 s** after line 10 |
+| Interlude | 3 bars = 9.47 s after line 20; no outro |
+| Transitions / zero `gap_16` | 3 / 2; gaps `[0, 2, 0]` |
+| Vocal `entry_rest_16` after blocks | `[0, 0, 0]` |
+| Longest instrument-free stretch | **28 bars = 88.42 s** (bars 5–32) |
+| Tool trace | 11 calls, 0 failed, 78.40 s total skill-tool time; tool span 319.4 s |
+
+**Variation to keep in mind:** the fresh replay keeps both target defects (all post-block vocal entries `entry_rest_16=0`; 10.5% instrument share, 1-bar answer, 3-bar maximum block, 88.4 s vocal-only stretch) but makes different musical choices from the historic run (76 vs 86 BPM, 3 vs 5 blocks, answer after line 10 vs line 2). Experiments compare the same measures and repeat borderline runs rather than assuming a reproducible score.
