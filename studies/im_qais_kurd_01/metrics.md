@@ -65,3 +65,22 @@ Full settings and transcript summary in `replay_baseline_v0170/run_record.md`; f
 | Tool trace | 11 calls, 0 failed, 78.40 s total skill-tool time; tool span 319.4 s |
 
 **Variation to keep in mind:** the fresh replay keeps both target defects (all post-block vocal entries `entry_rest_16=0`; 10.5% instrument share, 1-bar answer, 3-bar maximum block, 88.4 s vocal-only stretch) but makes different musical choices from the historic run (76 vs 86 BPM, 3 vs 5 blocks, answer after line 10 vs line 2). Experiments compare the same measures and repeat borderline runs rather than assuming a reproducible score.
+
+## W3 handover visibility — `studies/im_qais_kurd_01/experiments/w3_run1/` and `w3_run2/`
+
+Settings and model-provider note are in `experiments/w3_handover.md`; full metrics are `w3_run1/metrics.json` and `w3_run2/metrics.json`.
+
+| Measure | `main` control (DeepSeek provider) | W3 run 1 | W3 run 2 |
+|---|---:|---:|---:|
+| Total bars / BPM / duration | 93 bars / 80 BPM / 279.00 s | 91 bars / 80 BPM / 273.00 s | 84 bars / 80 BPM / 252.00 s |
+| Instrument blocks | 3 | 5 | 5 |
+| Instrument bars / share | 11 / 93 = 11.83% | 13 / 91 = **14.29%** | 11 / 84 = **13.10%** |
+| Block lengths (bars) | `[4, 4, 3]` | `[3, 1, 4, 1, 4]` | `[4, 2, 1, 1, 3]` |
+| Transitions / zero `gap_16` | 2 / **2** | 4 / **0** | 4 / **0** |
+| `gap_16` after blocks | `[0, 0]` | `[2, 2, 2, 4]` | `[2, 2, 2, 2]` |
+| Vocal `entry_rest_16` after blocks | `[0, 0]` | `[2, 0, 0, 4]` | `[2, 0, 0, 0]` |
+| Intro | 4 bars = 12.00 s | 3 bars = 9.00 s | 4 bars = 12.00 s |
+| Longest instrument-free stretch | **44 bars = 132.00 s** | **32 bars = 96.00 s** | **43 bars = 129.00 s** |
+| Tool trace | 17 calls, 1 failed, 1 probe, 80.37 s | 21 calls, 0 failed, 61.21 s | 13 calls, 0 failed, 66.17 s |
+
+The paired `main` control on the same DeepSeek provider still cuts both transitions (`gap_16=[0,0]`, `entry_rest_16=[0,0]`). Both W3 repeats kept all transitions non-cut (0 of 4 zero-gap) using both available paths: a trailing rest inside the chosen instrument card, or `entry_rest_16` on the next sung line. Density and variety remain for W4–W7: longest vocal-only stretch did not improve in these two runs.

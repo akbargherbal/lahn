@@ -560,7 +560,16 @@ ANSWER_POLICY = (
     'same meter; never borrow from another track and never invent or lengthen an answer. '
     'The answer is optional and removable, shown after the panel last line with an exact '
     'instrument_block entry to copy into the top-level instrument list if wanted; the '
-    'worksheet never writes instrument or fills any plan value.'
+    'worksheet never writes instrument or fills any plan value. After any block, give the '
+    'next sung line a handover: either the card already has trailing_rest_16 > 0, or set '
+    'entry_rest_16 > 0 on that line; length and shape are the writer\'s musical decision.'
+)
+
+HANDOVER_NOTE = (
+    'تسليم الآلة إلى الغناء: بعد أي كتلة آلة تسبق الغناء، اجعل للسطر الغنائي التالي '
+    'مدخلاً يسمعه المستمع: إن كانت البطاقة تنتهي بسكتة (tr>0) فقد حصل التسليم، وإلا '
+    'ضع entry_rest_16 أكبر من صفر في السطر الغنائي التالي (إن كانت الكتلة before_line:N '
+    'فهو السطر N، وإن كانت after_line:N فهو السطر N+1). الطول والاختيار موسيقيان حران.'
 )
 
 READING_POLICY = (
@@ -656,6 +665,7 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
             'card': card.get('id'),
             'start_midi': int(natural),
         }
+    trailing_rest_16 = _trailing_rest_16(data)
     opt['answer'] = {
         'id': card.get('id'),
         'type': card.get('unit_type') or 'instrument_phrase',
@@ -668,6 +678,7 @@ def _attach_same_track_answer(opt: dict, *, answer_index: dict | None, meter,
         'n_notes': data.get('n_notes'),
         'n_rests': n_rests,
         'rest_share': data.get('rest_share'),
+        'trailing_rest_16': trailing_rest_16,
         'shape': shape,
         'shape_label': _label_shape(shape),
         'entry': entry,
@@ -1828,6 +1839,7 @@ def _panel_option_line(opt: dict, preview_limit: int, show_why: bool = True) -> 
             'ans_notes=' + _fmt_value(ans.get('n_notes')),
             'ans_rests=' + _fmt_value(ans.get('n_rests')),
             'ans_rest=' + _fmt_value(ans.get('rest_share')),
+            'ans_tr=' + _fmt_value(ans.get('trailing_rest_16')),
             'ans_shape=' + _fmt_value(ans.get('shape')),
             'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
             'ans_other=' + _fmt_value(ans.get('other_same_track_answer_ids')),
@@ -1895,6 +1907,7 @@ def _panel_option_line_compact(opt: dict, level: int = 1) -> str:
             ])
         bits.extend([
             'ans_rest=' + _fmt_value(ans.get('rest_share')),
+            'ans_tr=' + _fmt_value(ans.get('trailing_rest_16')),
             'ans_shape=' + _fmt_value(ans.get('shape')),
             'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
         ])
@@ -1990,7 +2003,11 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 '# answer ans= is the optional same-track same-meter answer card shown after '
                 'the panel last line; ans=- means no same-track answer available. '
                 'ins_block is the exact entry to copy into "instrument" in choices.json if wanted '
-                '(omission is valid); the worksheet never writes instrument.'
+                '(omission is valid); the worksheet never writes instrument. '
+                'Handover after any instrument block before singing: ans_tr>0 (or tr>0 on an '
+                'instrument row) already ends in a rest; otherwise set entry_rest_16>0 on the '
+                'next sung line (block before_line:N -> line N, block after_line:N -> line N+1); '
+                'length is the writer\'s musical decision.'
             )
             for panel in pc.get('panels') or []:
                 opts = panel.get('options') or []
@@ -2072,7 +2089,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                 f"# instrument (opt-in) roles={_fmt_value(inst.get('roles'))} "
                 f"n={_fmt_value(inst.get('n_candidates'))}"
             )
-            out.append('# I<role> count; fields: id tier bars meter key n range shape entry score')
+            out.append('# I<role> count; fields: id tier bars meter key n range shape entry tr score')
+            out.append('# ' + HANDOVER_NOTE)
             for g in inst.get('groups') or []:
                 cands = g.get('candidates') or []
                 out.append(f"I {_fmt_value(g.get('role'))} {len(cands)}")
@@ -2082,7 +2100,8 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                         f"bars={_fmt_value(row.get('n_bars'))} {_fmt_value(row.get('meter'))} "
                         f"key={_fmt_value(row.get('key'))} n={_fmt_value(row.get('n_notes'))} "
                         f"rg={_fmt_value(row.get('range_semitones'))} sh={_fmt_value(row.get('shape'))} "
-                        f"en={_fmt_value(row.get('entry'))} sc={_fmt_value(row.get('score'))}"
+                        f"en={_fmt_value(row.get('entry'))} tr={_fmt_value(row.get('trailing_rest_16'))} "
+                        f"sc={_fmt_value(row.get('score'))}"
                     )
         return '\n'.join(out) + '\n'
 
@@ -2135,6 +2154,7 @@ def _choice_summary_report(rep: dict, bank=None, *, max_chars: int = CHOICE_SUMM
                     'ans_after=' + _fmt_value(ans.get('placement_after_line')),
                     'ans_bars=' + _fmt_value(ans.get('n_bars')),
                     'ans_rest=' + _fmt_value(ans.get('rest_share')),
+                    'ans_tr=' + _fmt_value(ans.get('trailing_rest_16')),
                     'ans_nat=' + _fmt_value(ans.get('natural_start_midi')),
                 ])
             else:
@@ -2374,10 +2394,24 @@ def _parse_instrument_roles(spec) -> list[str]:
     return out
 
 
+def _trailing_rest_16(data: dict) -> int:
+    events = data.get('events') or []
+    total = int(data.get('total_ticks') or 0)
+    if not events or total <= 0:
+        return 0
+    end = max(int(e.get('start') or 0) + int(e.get('dur') or 0) for e in events)
+    return max(0, (total - end) // 2)
+
+
 def _instrument_row(c: dict) -> dict:
     feat = c.get('features') or {}
     excerpt = ' '.join(str(c.get('excerpt') or '').split())
     preview = excerpt[:180] + ('...' if len(excerpt) > 180 else '')
+    trailing_rest_16 = 0
+    try:
+        trailing_rest_16 = _trailing_rest_16(PC._instrument_card_timeline(c, 0))
+    except Exception:  # noqa: BLE001
+        pass
     return {
         'id': c.get('id'),
         'type': c.get('unit_type'),
@@ -2397,6 +2431,7 @@ def _instrument_row(c: dict) -> dict:
         'shape': feat.get('shape'),
         'entry': feat.get('entry'),
         'rest_share': feat.get('rest_share'),
+        'trailing_rest_16': trailing_rest_16,
         'energy': feat.get('energy'),
         'score': c.get('score'),
         'fit_score': c.get('fit_score'),
@@ -2443,6 +2478,7 @@ def _instrument_section(bank: R.Bank, roles: list[str], top_override=None,
             'هذا القسم خيارات آلة اختيارية فقط؛ الورقة لا تختار بطاقة ولا موضعًا.',
             'الآلة خط أحادي بين الأسطر (مقدمة/فاصل/خاتمة/ردّ)؛ لا مصاحبة متزامنة ولا كوردات ولا إلزام.',
             'استعمل بطاقة كاملة، وإن لم تحتج الآلة فالسكتات الكاملة خيار صحيح.',
+            HANDOVER_NOTE,
         ],
     }
 
@@ -2826,6 +2862,7 @@ SCHEMA = {
         'option_answer_keys': ['answer', 'answer_reason', 'answer_note'],
         'answer_keys': ['id', 'type', 'tier', 'ref', 'role', 'same_track',
                         'source_track_id', 'n_bars', 'n_notes', 'n_rests', 'rest_share',
+                        'trailing_rest_16',
                         'shape', 'shape_label', 'entry', 'entry_label', 'energy',
                         'energy_label', 'meter', 'key', 'target_key', 'scale_mode',
                         'scale_map_source', 'source_pitches', 'mapped_pitches',

@@ -592,6 +592,9 @@ class PlanWorksheetTest(unittest.TestCase):
                 self.assertIn(c['tier'], ('A', 'C'))
                 self.assertIsNotNone(c['excerpt_preview'])
                 self.assertNotIn('chosen', c)
+                self.assertIsInstance(c['trailing_rest_16'], int)
+                self.assertGreaterEqual(c['trailing_rest_16'], 0)
+        self.assertTrue(any('تسليم الآلة إلى الغناء' in n for n in inst['notes']))
         # فلتر الطبقة C يعمل عبر نفس المكتبي
         rep_c = W.run_worksheet(dict(base_doc(), tiers='C'), self.bank,
                                 instrument_roles=['intro'])
@@ -625,6 +628,8 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual(r_sum.returncode, 0, r_sum.stderr)
             self.assertIn('# instrument (opt-in)', r_sum.stdout)
             self.assertIn('I intro', r_sum.stdout)
+            self.assertIn('تسليم الآلة إلى الغناء', r_sum.stdout)
+            self.assertIn('tr=', r_sum.stdout)
             r_bad = _run_cli('--input', str(inp), '--allow-missing-briefs',
                              '--instrument', 'banana')
             self.assertEqual(r_bad.returncode, 1)
@@ -876,6 +881,7 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertEqual(ans.get('n_bars'), data['n_bars'])
             self.assertEqual(ans.get('n_notes'), data['n_notes'])
             self.assertEqual(ans.get('rest_share'), data['rest_share'])
+            self.assertEqual(ans.get('trailing_rest_16'), W._trailing_rest_16(data))
             self.assertEqual(ans.get('meter'), '4/4')
             self.assertEqual(ans.get('meter'), feat.get('meter'))
             self.assertEqual(ans.get('shape'), feat.get('shape'))
@@ -914,6 +920,8 @@ class PlanWorksheetTest(unittest.TestCase):
             self.assertIn(opt['answer']['id'], text)
         self.assertIn('ans_bars=', text)
         self.assertIn('ans_nat=', text)
+        self.assertIn('ans_tr=', text)
+        self.assertIn('entry_rest_16', text)
         self.assertIn('ins_block=', text)
         self.assertIn('omission is valid', text)
         self.assertIn('never writes instrument', text)

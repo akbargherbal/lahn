@@ -1,0 +1,23 @@
+The score is written and exported:
+
+- `score.abc` — final YuE2-native ABC score
+- `score.sidecar.json` — lyrics, alignment, provenance, and key mapping
+- Working files: `work.abc`, `plan_002.json`, `choices.json`
+
+### Musical shape
+
+- **26/26 lyric lines preserved**, all 14-syllable lines, **4/4**, **80 BPM**, **D Kurd** → standard **Dm** on export.
+- **All 26 vocal lines use complete bank phrase cards** (`full_bank_lines: 26`, no free composition).
+- Key returns: `ref_132:e01` frames the intro and outro; `ref_137:e25` returns before both choruses; `ref_123:e46` returns complete for the final chorus.
+- **5 monophonic instrument blocks** from the bank: intro, three answers, and outro. The outro instrument is placed an octave lower and ends on D.
+- `Ins` is a single bank-derived instrument line, not a band arrangement.
+
+### Verification
+
+- `verify_provenance.py`: **exit 0**, `pass: true`, 26/26 lines and 5/5 instrument blocks verified; `manual_provenance_unverified: false`.
+- `check.py work.abc --gate`: **exit 0**, accepted, 84 bars, 252.0 s.
+- `yue2_check.py score.abc`: **exit 0**, `ok: true`, 0 errors, 0 warnings.
+- `check.py score.abc --gate --maqam "Kurd"`: **exit 0**, accepted, **85 bars**, **255.0 s (4:15)**.
+- Post-export review shows 4 advisory onset/melisma-distribution warnings only; no blocking or structural errors.
+
+ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة.

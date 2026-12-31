@@ -1,0 +1,14 @@
+The ABC score is written and exported:
+
+- `score.abc`
+- `score.sidecar.json`
+
+Details: 26 vocal lines, 4/4, 80 BPM, Maqam Kurd (`D Kurd`, remapped to native `Dm` in `score.abc`), 94 measures, final duration **282.0 s (4:42)**. Includes three bank instrument phrases: intro, interlude after line 14, and outro. All vocal and instrument material is bank-derived; no free composition. `manual_provenance_unverified` is false.
+
+Validation:
+- `verify_provenance.py`: passed, 26/26 lines
+- `check.py work.abc --gate`: accepted, exit code 0
+- `yue2_check.py`: `ok: true`, exit code 0, 0 errors, 0 warnings
+- `check.py score.abc --gate --maqam Kurd`: accepted, exit code 0
+
+ملاحظة: المخرج بأنصاف التون (12-TET) ولا يمثّل أرباع التون أو الزخارف الميكروتونية المطلوبة.
