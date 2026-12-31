@@ -102,3 +102,22 @@ Settings and change details are in `experiments/w4_answers.md`; full metrics are
 | Tool trace | 23 calls, 0 failed, 45.56 s | 11 calls, 0 failed, 55.21 s |
 
 Both repeats chose longer answers than the 1-bar answers in W1–W3; run 2 directly chose a 2-bar alternate from `answer_options` instead of the primary 1-bar card. Sparse distribution remains for W5–W6.
+
+## W5 chained blocks — reverted (`studies/im_qais_kurd_01/experiments/w5_run1/`, `w5_run2/`)
+
+Settings and change details are in `experiments/w5_chain.md`; full metrics are in each run's `metrics.json`.
+
+| Measure | W5 run 1 | W5 run 2 |
+|---|---:|---:|
+| Total bars / BPM / duration | 87 bars / 76 BPM / 274.74 s | 93 bars / 84 BPM / 265.71 s |
+| Instrument blocks | 4 | 6 |
+| Instrument bars / share | 8 / 87 = **9.20%** | 13 / 93 = **13.98%** |
+| Block lengths (bars) | `[2, 2, 2, 2]` | `[3, 1, 2, 2, 1, 4]` |
+| Chained blocks in same slot | **0** | **0** |
+| Transitions / zero `gap_16` | 3 / 1 | 5 / 1 |
+| `gap_16` after blocks | `[13, 2, 0]` | `[0, 4, 8, 14, 6]` |
+| Intro | 2 bars = 6.32 s | 3 bars = 8.57 s |
+| Longest instrument-free stretch | **48 bars = 151.58 s** | **33 bars = 94.29 s** |
+| Tool trace | 15 calls, 0 failed, 60.55 s | 10 calls, 0 failed, 50.22 s |
+
+Neither repeat used a chained slot despite the updated skill text; the capability and doc sentence were reverted.

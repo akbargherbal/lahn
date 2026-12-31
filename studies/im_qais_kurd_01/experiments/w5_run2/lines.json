@@ -1,0 +1,221 @@
+{
+ "meter": "4/4",
+ "key": "D Kurd",
+ "scale_map": "diatonic",
+ "bpm": 84,
+ "climax_line": 21,
+ "calm_line": 2,
+ "design_order": [
+  21,
+  2,
+  1,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "seed": 4242,
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "role": "opening",
+   "energy": 0.28,
+   "lyrics": "وَلَيْلٍ كَمَوْجِ الْبَحْرِ أَرْخَى سُدُولَهُ"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "role": "calm",
+   "energy": 0.32,
+   "lyrics": "عَلَيَّ بِأَنْوَاعِ الْهُمُومِ لِيَبْتَلِي..."
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "role": "opening",
+   "energy": 0.46,
+   "lyrics": "وَلَيْلٍ كَمَوْجِ الْبَحْرِ أَرْخَى سُدُولَهُ"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "role": "calm",
+   "energy": 0.5,
+   "lyrics": "عَلَيَّ بِأَنْوَاعِ الْهُمُومِ لِيَبْتَلِي..."
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "role": "rise",
+   "energy": 0.55,
+   "lyrics": "فَقُلْتُ لَهُ لَمَّا تَمَطَّى بِصُلْبِهِ"
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "role": "rise",
+   "energy": 0.58,
+   "lyrics": "وَأَرْدَفَ أَعْجَازًا وَنَاءَ بِكَلْكَلِ..."
+  },
+  {
+   "line": 7,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.8,
+   "lyrics": "أَلَا أَيُّهَا ٱلَّيۡلُ الطَّوِيلُ أَلَا انْجَلِ"
+  },
+  {
+   "line": 8,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.78,
+   "lyrics": "بِصُبْحٍ وَمَا الْإِصْبَاحُ مِنْكَ بِأَمْثَلِ..."
+  },
+  {
+   "line": 9,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.82,
+   "lyrics": "فَيَا لَكَ مِنْ لَيْلٍ كَأَنَّ نُجُومَهُ"
+  },
+  {
+   "line": 10,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.84,
+   "lyrics": "بِكُلِّ مُغَارِ الْفَتْلِ شُدَّتْ بِيَذْبُلِ..."
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.5,
+   "lyrics": "كَأَنَّ الثُّرَيَّا عُلِّقَتْ فِي مَصَامِهَا"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.54,
+   "lyrics": "بِأَمْرَاسِ كَتَّانٍ إِلَى صُمِّ جَنْدَلِ..."
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.52,
+   "lyrics": "وَقِرْبَةِ أَقْوَامٍ جَعَلْتُ عِصَامَهَا"
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.56,
+   "lyrics": "عَلَى كَاهِلٍ مِنِّي ذَلُولٍ مُرَحَّلِ..."
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.6,
+   "lyrics": "وَوَادٍ كَجَوْفِ الْعَيْرِ قَفْرٍ قَطَعْتُهُ"
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "role": "wolf",
+   "energy": 0.7,
+   "lyrics": "بِهِ الذِّئْبُ يَعْوِي كَالْخَلِيعِ الْمُعَيَّلِ..."
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "role": "peak",
+   "energy": 0.82,
+   "lyrics": "فَقُلْتُ لَهُ لَمَّا عَوَى إِنَّ شَأْنَنَا"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "role": "answer",
+   "energy": 0.66,
+   "lyrics": "قَلِيلُ الْغِنَى إِنْ كُنْتَ لَمَّا تَمَوَّلِ..."
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.7,
+   "lyrics": "كِلَانَا إِذَا مَا نَالَ شَيْئًا أَفَاتَهُ"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "role": "close",
+   "energy": 0.72,
+   "lyrics": "وَمَنْ يَحْتَرِثْ حَرْثِي وَحَرْثَكَ يَهْزَلِ..."
+  },
+  {
+   "line": 21,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.94,
+   "lyrics": "أَلَا أَيُّهَا ٱلَّيۡلُ الطَّوِيلُ أَلَا انْجَلِ"
+  },
+  {
+   "line": 22,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.9,
+   "lyrics": "بِصُبْحٍ وَمَا الْإِصْبَاحُ مِنْكَ بِأَمْثَلِ..."
+  },
+  {
+   "line": 23,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.9,
+   "lyrics": "فَيَا لَكَ مِنْ لَيْلٍ كَأَنَّ نُجُومَهُ"
+  },
+  {
+   "line": 24,
+   "section": "chorus",
+   "role": "peak",
+   "energy": 0.92,
+   "lyrics": "بِكُلِّ مُغَارِ الْفَتْلِ شُدَّتْ بِيَذْبُلِ..."
+  },
+  {
+   "line": 25,
+   "section": "outro",
+   "role": "closing",
+   "energy": 0.52,
+   "lyrics": "كِلَانَا إِذَا مَا نَالَ شَيْئًا أَفَاتَهُ"
+  },
+  {
+   "line": 26,
+   "section": "outro",
+   "role": "closing",
+   "energy": 0.42,
+   "lyrics": "وَمَنْ يَحْتَرِثْ حَرْثِي وَحَرْثَكَ يَهْزَلِ..."
+  }
+ ]
+}
