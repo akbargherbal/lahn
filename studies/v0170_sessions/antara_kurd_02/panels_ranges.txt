@@ -1,0 +1,234 @@
+
+=== PANEL 1 lines [1, 2] short=['ref_049:e50', 'ref_044:e02', 'ref_135:e26', 'ref_105:e50'] ===
+* ref_044:e02        calm       e=0.23 arch     offbeat  range=62-77 span=15 | L1:22n 62-70 start67 end69 ; L2:21n 69-77 start69 end69
+* ref_049:e50        closing    e=0.39 valley   offbeat  range=65-76 span=11 | L1:14n 65-76 start76 end67 ; L2:14n 65-76 start67 end74
+  ref_009:e62        verse      e=0.96 rising   offbeat  range=69-84 span=15 | L1:15n 69-81 start69 end79 ; L2:14n 76-84 start76 end81
+  ref_112:e13        hook       e=0.70 wave     offbeat  range=67-77 span=10 | L1:21n 69-77 start69 end72 ; L2:21n 67-76 start74 end69
+  ref_144:e32        build      e=0.84 falling  downbeat range=69-77 span=8 | L1:17n 74-77 start77 end76 ; L2:16n 69-76 start76 end69
+* ref_105:e50        interlude  e=0.44 rising   offbeat  range=57-77 span=20 | L1:14n 57-74 start57 end70 ; L2:14n 69-77 start76 end77
+  ref_034:e47        release    e=0.79 arch     offbeat  range=72-82 span=10 | L1:21n 72-79 start72 end76 ; L2:16n 77-82 start77 end77
+* ref_135:e26        peak       e=0.85 arch     offbeat  range=67-82 span=15 | L1:15n 67-82 start67 end79 ; L2:14n 72-81 start72 end74
+  ref_172:e01        opening    e=0.09 wave     offbeat  range=57-65 span=8 | L1:14n 57-65 start57 end60 ; L2:15n 57-64 start60 end57
+  ref_058:e26        verse      e=0.48 arch     offbeat  range=65-76 span=11 | L1:17n 65-74 start69 end70 ; L2:17n 65-76 start76 end69
+  ref_082:e26        calm       e=0.33 falling  offbeat  range=60-69 span=9 | L1:17n 65-69 start69 end67 ; L2:19n 60-67 start65 end64
+  ref_011:e23        verse      e=0.82 arch     offbeat  range=70-81 span=11 | L1:16n 70-77 start72 end76 ; L2:18n 74-81 start77 end74
+  ref_119:e02        verse      e=0.41 arch     offbeat  range=62-77 span=15 | L1:18n 62-74 start62 end70 ; L2:24n 69-77 start72 end69
+  ref_057:e02        calm       e=0.39 arch     offbeat  range=62-76 span=14 | L1:19n 62-74 start70 end70 ; L2:17n 69-76 start72 end69
+  yt_ph:05193        verse      e=1.00 valley   offbeat  range=72-82 span=10 | L1:23n 72-81 start81 end81 ; L2:22n 76-82 start79 end77
+  ref_060:e37        verse      e=0.93 valley   downbeat range=70-84 span=14 | L1:17n 72-77 start76 end72 ; L2:16n 70-84 start72 end81
+  ref_069:e11        verse      e=0.77 arch     offbeat  range=72-81 span=9 | L1:18n 72-79 start72 end74 ; L2:16n 76-81 start76 end77
+  ref_019:e25        hook       e=0.52 arch     offbeat  range=60-76 span=16 | L1:22n 64-70 start69 end67 ; L2:16n 60-76 start67 end74
+  ref_047:e02        calm       e=0.31 arch     offbeat  range=62-76 span=14 | L1:15n 62-69 start62 end67 ; L2:20n 67-76 start67 end69
+  ref_177:e11        calm       e=0.63 wave     offbeat  range=67-76 span=9 | L1:15n 67-76 start67 end69 ; L2:15n 69-76 start69 end70
+  ref_160:e35        verse      e=0.73 valley   offbeat  range=65-76 span=11 | L1:16n 67-76 start76 end69 ; L2:18n 65-74 start69 end67
+  ref_066:e41        hook       e=0.58 valley   offbeat  range=69-82 span=13 | L1:19n 69-79 start79 end69 ; L2:20n 69-82 start69 end79
+  ref_053:e44        release    e=0.79 arch     offbeat  range=69-82 span=13 | L1:14n 69-81 start69 end79 ; L2:19n 69-82 start79 end72
+  ref_076:e08        calm       e=0.75 valley   offbeat  range=67-76 span=9 | L1:15n 67-76 start69 end70 ; L2:19n 67-76 start67 end69
+
+=== PANEL 2 lines [3, 4] short=['ref_049:e50', 'ref_044:e02', 'ref_135:e26', 'ref_105:e50'] ===
+* ref_044:e02        calm       e=0.23 arch     offbeat  range=62-77 span=15 | L3:22n 62-70 start67 end69 ; L4:21n 69-77 start69 end69
+* ref_049:e50        closing    e=0.39 valley   offbeat  range=65-76 span=11 | L3:14n 65-76 start76 end67 ; L4:14n 65-76 start67 end74
+  ref_009:e62        verse      e=0.96 rising   offbeat  range=69-84 span=15 | L3:15n 69-81 start69 end79 ; L4:14n 76-84 start76 end81
+  ref_112:e13        hook       e=0.70 wave     offbeat  range=67-77 span=10 | L3:21n 69-77 start69 end72 ; L4:21n 67-76 start74 end69
+  ref_144:e32        build      e=0.84 falling  downbeat range=69-77 span=8 | L3:17n 74-77 start77 end76 ; L4:16n 69-76 start76 end69
+* ref_105:e50        interlude  e=0.44 rising   offbeat  range=57-77 span=20 | L3:14n 57-74 start57 end70 ; L4:14n 69-77 start76 end77
+  ref_034:e47        release    e=0.79 arch     offbeat  range=72-82 span=10 | L3:21n 72-79 start72 end76 ; L4:16n 77-82 start77 end77
+* ref_135:e26        peak       e=0.85 arch     offbeat  range=67-82 span=15 | L3:15n 67-82 start67 end79 ; L4:14n 72-81 start72 end74
+  ref_172:e01        opening    e=0.09 wave     offbeat  range=57-65 span=8 | L3:14n 57-65 start57 end60 ; L4:15n 57-64 start60 end57
+  ref_058:e26        verse      e=0.48 arch     offbeat  range=65-76 span=11 | L3:17n 65-74 start69 end70 ; L4:17n 65-76 start76 end69
+  ref_082:e26        calm       e=0.33 falling  offbeat  range=60-69 span=9 | L3:17n 65-69 start69 end67 ; L4:19n 60-67 start65 end64
+  ref_011:e23        verse      e=0.82 arch     offbeat  range=70-81 span=11 | L3:16n 70-77 start72 end76 ; L4:18n 74-81 start77 end74
+  ref_119:e02        verse      e=0.41 arch     offbeat  range=62-77 span=15 | L3:18n 62-74 start62 end70 ; L4:24n 69-77 start72 end69
+  ref_057:e02        calm       e=0.39 arch     offbeat  range=62-76 span=14 | L3:19n 62-74 start70 end70 ; L4:17n 69-76 start72 end69
+  yt_ph:05193        verse      e=1.00 valley   offbeat  range=72-82 span=10 | L3:23n 72-81 start81 end81 ; L4:22n 76-82 start79 end77
+  ref_060:e37        verse      e=0.93 valley   downbeat range=70-84 span=14 | L3:17n 72-77 start76 end72 ; L4:16n 70-84 start72 end81
+  ref_069:e11        verse      e=0.77 arch     offbeat  range=72-81 span=9 | L3:18n 72-79 start72 end74 ; L4:16n 76-81 start76 end77
+  ref_019:e25        hook       e=0.52 arch     offbeat  range=60-76 span=16 | L3:22n 64-70 start69 end67 ; L4:16n 60-76 start67 end74
+  ref_047:e02        calm       e=0.31 arch     offbeat  range=62-76 span=14 | L3:15n 62-69 start62 end67 ; L4:20n 67-76 start67 end69
+  ref_177:e11        calm       e=0.63 wave     offbeat  range=67-76 span=9 | L3:15n 67-76 start67 end69 ; L4:15n 69-76 start69 end70
+  ref_160:e35        verse      e=0.73 valley   offbeat  range=65-76 span=11 | L3:16n 67-76 start76 end69 ; L4:18n 65-74 start69 end67
+  ref_066:e41        hook       e=0.58 valley   offbeat  range=69-82 span=13 | L3:19n 69-79 start79 end69 ; L4:20n 69-82 start69 end79
+  ref_053:e44        release    e=0.79 arch     offbeat  range=69-82 span=13 | L3:14n 69-81 start69 end79 ; L4:19n 69-82 start79 end72
+  ref_076:e08        calm       e=0.75 valley   offbeat  range=67-76 span=9 | L3:15n 67-76 start69 end70 ; L4:19n 67-76 start67 end69
+
+=== PANEL 3 lines [5, 6, 7, 8] short=['ref_118:e37', 'ref_089:e46', 'ref_086:e64', 'ref_079:e28'] ===
+  ref_058:e49        build      e=0.66 arch     offbeat  range=67-79 span=12 | L5:24n 67-76 start70 end69 ; L6:17n 69-79 start69 end70 ; L7:18n 69-79 start76 end69 ; L8:16n 69-74 start69 end70
+* ref_118:e37        calm       e=0.69 valley   offbeat  range=65-82 span=17 | L5:17n 65-69 start67 end65 ; L6:15n 72-79 start77 end72 ; L7:17n 74-79 start76 end74 ; L8:19n 76-82 start81 end76
+* ref_089:e46        hook       e=0.27 falling  offbeat  range=69-81 span=12 | L5:18n 70-81 start77 end70 ; L6:20n 69-79 start76 end76 ; L7:14n 69-77 start69 end72 ; L8:15n 69-76 start72 end69
+  ref_078:e35        release    e=0.59 wave     offbeat  range=62-77 span=15 | L5:15n 62-72 start69 end70 ; L6:18n 69-76 start72 end69 ; L7:18n 65-70 start67 end65 ; L8:15n 64-77 start64 end74
+  ref_174:e07        verse      e=0.76 rising   offbeat  range=67-81 span=14 | L5:21n 67-76 start67 end69 ; L6:20n 67-79 start69 end72 ; L7:16n 69-76 start72 end69 ; L8:20n 69-81 start69 end76
+  ref_139:e49        peak       e=0.71 falling  offbeat  range=69-88 span=19 | L5:15n 77-88 start84 end81 ; L6:17n 70-81 start81 end70 ; L7:14n 72-79 start76 end74 ; L8:17n 69-77 start74 end72
+* ref_079:e28        interlude  e=0.48 arch     offbeat  range=57-79 span=22 | L5:14n 57-69 start57 end67 ; L6:15n 57-67 start57 end57 ; L7:20n 69-79 start69 end72 ; L8:22n 69-76 start76 end69
+* ref_086:e64        closing    e=0.84 wave     offbeat  range=58-77 span=19 | L5:18n 67-77 start69 end67 ; L6:17n 67-76 start67 end70 ; L7:19n 67-77 start69 end67 ; L8:16n 58-67 start64 end62
+  ref_007:e10        calm       e=0.62 valley   downbeat range=67-84 span=17 | L5:27n 70-79 start72 end70 ; L6:19n 69-77 start72 end70 ; L7:22n 67-79 start70 end79 ; L8:21n 74-84 start81 end79
+  ref_048:e34        verse      e=0.76 arch     downbeat range=67-81 span=14 | L5:18n 67-77 start69 end72 ; L6:19n 69-77 start76 end69 ; L7:17n 74-81 start77 end79 ; L8:22n 69-79 start77 end69
+  ref_069:e28        build      e=0.80 arch     offbeat  range=69-82 span=13 | L5:20n 69-79 start69 end70 ; L6:21n 69-77 start77 end69 ; L7:24n 69-82 start69 end79 ; L8:18n 74-82 start77 end79
+  ref_004:e43        release    e=0.62 valley   offbeat  range=62-77 span=15 | L5:16n 69-76 start76 end70 ; L6:16n 62-74 start72 end69 ; L7:13n 62-76 start62 end69 ; L8:16n 69-77 start69 end72
+  ref_161:e16        verse      e=0.73 arch     offbeat  range=67-82 span=15 | L5:15n 67-74 start69 end70 ; L6:17n 69-79 start74 end74 ; L7:26n 76-82 start76 end76 ; L8:19n 72-79 start76 end74
+  ref_031:e04        verse      e=0.76 arch     offbeat  range=69-79 span=10 | L5:17n 69-77 start69 end72 ; L6:19n 69-76 start72 end69 ; L7:15n 69-79 start69 end72 ; L8:18n 70-76 start72 end74
+  ref_154:e22        calm       e=0.47 arch     offbeat  range=57-76 span=19 | L5:17n 57-65 start57 end64 ; L6:15n 57-67 start60 end57 ; L7:17n 65-70 start69 end67 ; L8:16n 69-76 start72 end69
+  ref_121:e10        verse      e=0.70 falling  offbeat  range=69-79 span=10 | L5:19n 72-79 start74 end72 ; L6:21n 69-77 start72 end76 ; L7:17n 74-79 start77 end76 ; L8:18n 69-76 start72 end69
+  ref_067:e31        build      e=0.69 arch     offbeat  range=64-79 span=15 | L5:15n 67-76 start76 end69 ; L6:15n 69-79 start76 end70 ; L7:16n 69-77 start76 end69 ; L8:18n 64-70 start69 end67
+  ref_152:e70        release    e=0.78 valley   offbeat  range=64-77 span=13 | L5:14n 69-77 start69 end69 ; L6:14n 67-77 start69 end76 ; L7:13n 70-77 start76 end70 ; L8:18n 64-74 start74 end69
+  ref_172:e04        calm       e=0.33 arch     offbeat  range=57-70 span=13 | L5:15n 57-65 start57 end60 ; L6:17n 57-64 start60 end57 ; L7:16n 65-70 start69 end67 ; L8:17n 65-70 start67 end65
+  ref_030:e34        verse      e=0.67 arch     offbeat  range=69-79 span=10 | L5:17n 69-77 start69 end70 ; L6:18n 69-76 start76 end72 ; L7:16n 74-79 start74 end76 ; L8:18n 72-79 start76 end76
+  ref_014:e34        build      e=0.88 arch     offbeat  range=69-82 span=13 | L5:14n 69-81 start69 end79 ; L6:18n 72-82 start76 end81 ; L7:18n 74-82 start81 end79 ; L8:17n 72-82 start79 end76
+  ref_160:e61        calm       e=0.54 arch     offbeat  range=57-77 span=20 | L5:15n 57-64 start62 end57 ; L6:14n 57-69 start57 end67 ; L7:14n 67-77 start67 end74 ; L8:17n 69-77 start76 end70
+  ref_127:e16        verse      e=0.74 arch     offbeat  range=69-82 span=13 | L5:17n 69-81 start69 end76 ; L6:17n 74-82 start76 end81 ; L7:18n 70-77 start77 end70 ; L8:21n 69-76 start72 end74
+  ref_100:e04        calm       e=0.59 wave     offbeat  range=69-77 span=8 | L5:15n 69-77 start69 end70 ; L6:16n 69-76 start72 end69 ; L7:17n 69-77 start69 end70 ; L8:15n 69-76 start72 end69
+
+=== PANEL 4 lines [9, 10, 11, 12] short=['ref_133:e34', 'ref_035:e16', 'ref_151:e07', 'ref_135:e28'] ===
+  ref_033:e04        calm       e=0.34 arch     offbeat  range=65-79 span=14 | L9:17n 65-77 start69 end70 ; L10:23n 69-76 start72 end69 ; L11:17n 69-79 start69 end72 ; L12:23n 69-76 start72 end69
+* ref_133:e34        build      e=0.74 valley   offbeat  range=67-84 span=17 | L9:16n 69-77 start69 end72 ; L10:15n 67-76 start72 end69 ; L11:16n 69-81 start69 end72 ; L12:17n 72-84 start72 end81
+  ref_075:e28        hook       e=0.31 falling  offbeat  range=69-84 span=15 | L9:18n 69-84 start84 end70 ; L10:20n 69-77 start72 end69 ; L11:19n 74-84 start81 end82 ; L12:24n 72-81 start81 end74
+  ref_068:e22        verse      e=0.78 rising   offbeat  range=67-82 span=15 | L9:18n 67-76 start70 end74 ; L10:18n 69-76 start76 end69 ; L11:16n 69-81 start69 end77 ; L12:18n 76-82 start79 end81
+  ref_086:e64        closing    e=0.84 wave     offbeat  range=58-77 span=19 | L9:18n 67-77 start69 end67 ; L10:17n 67-76 start67 end70 ; L11:19n 67-77 start69 end67 ; L12:16n 58-67 start64 end62
+  ref_172:e67        release    e=0.66 arch     offbeat  range=58-77 span=19 | L9:19n 69-76 start72 end69 ; L10:18n 64-70 start69 end65 ; L11:17n 58-74 start65 end74 ; L12:14n 67-77 start76 end72
+* ref_135:e28        peak       e=0.87 rising   offbeat  range=67-82 span=15 | L9:15n 67-82 start67 end79 ; L10:14n 72-81 start72 end74 ; L11:17n 74-82 start74 end79 ; L12:24n 72-79 start72 end74
+  ref_105:e46        interlude  e=0.55 valley   offbeat  range=57-81 span=24 | L9:15n 72-81 start77 end72 ; L10:17n 69-76 start76 end69 ; L11:14n 57-74 start57 end70 ; L12:14n 69-77 start76 end77
+  ref_144:e13        calm       e=0.60 arch     offbeat  range=57-79 span=22 | L9:19n 57-67 start60 end57 ; L10:18n 69-76 start69 end72 ; L11:17n 69-76 start76 end69 ; L12:17n 69-79 start77 end76
+  ref_115:e07        verse      e=0.70 arch     offbeat  range=69-77 span=8 | L9:17n 69-76 start72 end69 ; L10:21n 69-77 start69 end72 ; L11:20n 69-76 start72 end69 ; L12:20n 69-77 start69 end72
+  ref_129:e16        verse      e=0.84 arch     offbeat  range=69-79 span=10 | L9:16n 69-77 start69 end76 ; L10:15n 69-76 start72 end69 ; L11:18n 69-79 start69 end72 ; L12:17n 69-77 start72 end69
+  ref_118:e13        verse      e=0.78 arch     offbeat  range=67-82 span=15 | L9:18n 67-76 start67 end69 ; L10:19n 74-82 start74 end79 ; L11:20n 72-81 start81 end77 ; L12:17n 69-81 start81 end70
+  ref_067:e28        build      e=0.80 arch     downbeat range=67-79 span=12 | L9:20n 69-77 start69 end70 ; L10:15n 67-76 start76 end69 ; L11:15n 69-79 start76 end70 ; L12:16n 69-77 start76 end69
+  ref_162:e10        verse      e=0.75 arch     offbeat  range=64-76 span=12 | L9:16n 64-69 start64 end67 ; L10:16n 64-70 start67 end64 ; L11:20n 69-76 start69 end72 ; L12:18n 69-76 start72 end69
+  ref_004:e04        calm       e=0.40 arch     offbeat  range=62-76 span=14 | L9:14n 62-69 start69 end64 ; L10:17n 64-70 start64 end69 ; L11:16n 69-76 start69 end72 ; L12:15n 67-74 start72 end67
+  ref_165:e19        verse      e=0.78 arch     offbeat  range=69-82 span=13 | L9:21n 69-76 start74 end69 ; L10:19n 69-82 start69 end82 ; L11:25n 72-81 start81 end74 ; L12:17n 69-77 start74 end70
+* ref_151:e07        calm       e=0.30 arch     offbeat  range=57-70 span=13 | L9:14n 57-64 start60 end57 ; L10:15n 57-69 start57 end64 ; L11:18n 60-67 start64 end67 ; L12:16n 65-70 start69 end67
+  ref_154:e25        calm       e=0.57 arch     offbeat  range=57-76 span=19 | L9:15n 57-67 start60 end57 ; L10:17n 65-70 start69 end67 ; L11:16n 69-76 start72 end69 ; L12:18n 65-70 start69 end70
+  ref_071:e04        verse      e=0.48 arch     offbeat  range=69-79 span=10 | L9:20n 69-77 start69 end70 ; L10:23n 69-76 start72 end69 ; L11:23n 69-79 start69 end70 ; L12:21n 69-76 start72 end69
+  ref_007:e19        calm       e=0.73 arch     downbeat range=69-84 span=15 | L9:21n 74-84 start81 end79 ; L10:17n 72-82 start76 end77 ; L11:19n 70-77 start74 end70 ; L12:18n 69-81 start72 end81
+  ref_131:e46        build      e=0.79 arch     offbeat  range=57-81 span=24 | L9:18n 69-79 start69 end76 ; L10:17n 69-76 start72 end69 ; L11:19n 69-81 start69 end76 ; L12:22n 57-70 start67 end57
+  ref_095:e25        calm       e=0.76 valley   offbeat  range=69-84 span=15 | L9:20n 69-79 start76 end69 ; L10:17n 69-81 start69 end72 ; L11:20n 69-77 start72 end74 ; L12:21n 74-84 start74 end76
+  ref_022:e07        verse      e=0.54 arch     downbeat range=62-77 span=15 | L9:14n 62-69 start67 end62 ; L10:20n 69-77 start69 end70 ; L11:15n 67-76 start67 end69 ; L12:20n 69-77 start69 end70
+* ref_035:e16        verse      e=0.45 arch     offbeat  range=69-79 span=10 | L9:15n 69-77 start69 end70 ; L10:14n 70-76 start76 end70 ; L11:14n 69-79 start69 end70 ; L12:14n 70-79 start70 end70
+
+=== PANEL 5 lines [13, 14, 15, 16] short=['ref_055:e34', 'ref_045:e04', 'ref_094:e52', 'ref_159:e61'] ===
+* ref_159:e61        build      e=0.73 valley   offbeat  range=62-84 span=22 | L13:15n 69-81 start69 end74 ; L14:17n 62-77 start74 end72 ; L15:14n 72-81 start72 end74 ; L16:15n 74-84 start74 end81
+* ref_055:e34        calm       e=0.23 arch     offbeat  range=69-79 span=10 | L13:14n 69-79 start69 end74 ; L14:17n 69-76 start76 end70 ; L15:15n 72-77 start72 end72 ; L16:17n 69-76 start72 end69
+  ref_033:e40        hook       e=0.49 rising   offbeat  range=69-82 span=13 | L13:17n 69-77 start69 end70 ; L14:19n 69-76 start72 end69 ; L15:17n 69-81 start69 end72 ; L16:16n 72-82 start72 end81
+* ref_045:e04        verse      e=0.89 wave     offbeat  range=69-77 span=8 | L13:17n 69-77 start69 end74 ; L14:15n 69-76 start72 end69 ; L15:17n 69-77 start69 end70 ; L16:14n 69-76 start72 end69
+* ref_094:e52        peak       e=0.45 falling  offbeat  range=57-86 span=29 | L13:15n 79-86 start81 end81 ; L14:17n 69-81 start81 end69 ; L15:17n 60-69 start62 end60 ; L16:15n 57-64 start60 end57
+  ref_022:e40        release    e=0.77 arch     offbeat  range=69-81 span=12 | L13:20n 69-79 start69 end76 ; L14:15n 69-77 start72 end69 ; L15:15n 76-81 start79 end76 ; L16:17n 70-77 start72 end70
+  ref_105:e52        interlude  e=0.66 arch     offbeat  range=57-84 span=27 | L13:14n 57-74 start57 end70 ; L14:14n 69-77 start76 end77 ; L15:14n 77-82 start77 end79 ; L16:17n 69-84 start79 end69
+  ref_088:e64        closing    e=0.71 arch     offbeat  range=69-84 span=15 | L13:14n 69-81 start69 end76 ; L14:22n 70-82 start72 end76 ; L15:14n 74-84 start76 end82 ; L16:17n 69-77 start72 end69
+  ref_098:e40        build      e=0.85 arch     offbeat  range=69-84 span=15 | L13:19n 69-82 start69 end76 ; L14:18n 74-84 start76 end76 ; L15:19n 72-81 start74 end72 ; L16:23n 69-81 start77 end81
+  ref_147:e22        hook       e=0.83 arch     downbeat range=67-79 span=12 | L13:15n 74-77 start74 end76 ; L14:16n 69-79 start76 end69 ; L15:16n 69-76 start69 end70 ; L16:19n 67-79 start69 end69
+  ref_076:e37        build      e=0.76 arch     offbeat  range=62-77 span=15 | L13:19n 62-70 start64 end62 ; L14:19n 69-76 start69 end70 ; L15:19n 70-76 start72 end74 ; L16:16n 69-77 start69 end70
+  ref_129:e55        calm       e=0.70 arch     offbeat  range=62-79 span=17 | L13:14n 64-74 start69 end69 ; L14:17n 69-79 start69 end74 ; L15:18n 72-77 start72 end74 ; L16:16n 62-70 start69 end67
+  ref_095:e22        calm       e=0.75 valley   offbeat  range=69-82 span=13 | L13:21n 74-82 start81 end76 ; L14:20n 69-79 start76 end69 ; L15:17n 69-81 start69 end72 ; L16:20n 69-77 start72 end74
+  ref_075:e40        build      e=0.78 arch     offbeat  range=74-88 span=14 | L13:16n 77-82 start77 end82 ; L14:19n 79-88 start79 end82 ; L15:18n 76-81 start81 end79 ; L16:18n 74-86 start79 end84
+  ref_125:e34        build      e=0.82 arch     offbeat  range=69-82 span=13 | L13:20n 69-81 start74 end81 ; L14:22n 69-82 start82 end69 ; L15:17n 70-77 start77 end70 ; L16:19n 69-76 start72 end69
+  ref_004:e04        calm       e=0.40 arch     offbeat  range=62-76 span=14 | L13:14n 62-69 start69 end64 ; L14:17n 64-70 start64 end69 ; L15:16n 69-76 start69 end72 ; L16:15n 67-74 start72 end67
+  ref_089:e46        hook       e=0.27 falling  offbeat  range=69-81 span=12 | L13:18n 70-81 start77 end70 ; L14:20n 69-79 start76 end76 ; L15:14n 69-77 start69 end72 ; L16:15n 69-76 start72 end69
+  ref_047:e40        build      e=0.77 arch     offbeat  range=69-86 span=17 | L13:20n 72-82 start72 end79 ; L14:20n 72-77 start76 end72 ; L15:19n 74-86 start76 end79 ; L16:21n 69-79 start79 end74
+  ref_034:e25        verse      e=0.64 valley   offbeat  range=69-81 span=12 | L13:22n 69-77 start72 end69 ; L14:16n 69-77 start69 end76 ; L15:21n 69-77 start72 end69 ; L16:15n 69-81 start69 end79
+  ref_090:e28        release    e=0.81 arch     offbeat  range=69-79 span=10 | L13:20n 72-77 start76 end72 ; L14:18n 69-76 start72 end69 ; L15:21n 72-79 start77 end74 ; L16:21n 69-76 start74 end69
+  ref_068:e19        verse      e=0.70 arch     offbeat  range=67-81 span=14 | L13:21n 70-76 start76 end70 ; L14:18n 67-76 start70 end74 ; L15:18n 69-76 start76 end69 ; L16:16n 69-81 start69 end77
+  ref_079:e31        interlude  e=0.53 arch     offbeat  range=57-79 span=22 | L13:15n 57-67 start57 end57 ; L14:20n 69-79 start69 end72 ; L15:22n 69-76 start76 end69 ; L16:20n 64-70 start69 end69
+  ref_053:e43        release    e=0.64 arch     offbeat  range=65-82 span=17 | L13:15n 69-77 start76 end69 ; L14:14n 69-81 start69 end79 ; L15:19n 69-82 start79 end72 ; L16:15n 65-72 start72 end70
+  ref_049:e13        calm       e=0.62 rising   downbeat range=67-77 span=10 | L13:14n 70-76 start72 end70 ; L14:23n 69-77 start69 end72 ; L15:21n 69-76 start74 end69 ; L16:16n 67-77 start69 end77
+
+=== PANEL 6 lines [17, 18, 19, 20] short=['ref_133:e34', 'ref_035:e16', 'ref_151:e07', 'ref_135:e28'] ===
+  ref_033:e04        calm       e=0.34 arch     offbeat  range=65-79 span=14 | L17:17n 65-77 start69 end70 ; L18:23n 69-76 start72 end69 ; L19:17n 69-79 start69 end72 ; L20:23n 69-76 start72 end69
+* ref_133:e34        build      e=0.74 valley   offbeat  range=67-84 span=17 | L17:16n 69-77 start69 end72 ; L18:15n 67-76 start72 end69 ; L19:16n 69-81 start69 end72 ; L20:17n 72-84 start72 end81
+  ref_075:e28        hook       e=0.31 falling  offbeat  range=69-84 span=15 | L17:18n 69-84 start84 end70 ; L18:20n 69-77 start72 end69 ; L19:19n 74-84 start81 end82 ; L20:24n 72-81 start81 end74
+  ref_068:e22        verse      e=0.78 rising   offbeat  range=67-82 span=15 | L17:18n 67-76 start70 end74 ; L18:18n 69-76 start76 end69 ; L19:16n 69-81 start69 end77 ; L20:18n 76-82 start79 end81
+  ref_086:e64        closing    e=0.84 wave     offbeat  range=58-77 span=19 | L17:18n 67-77 start69 end67 ; L18:17n 67-76 start67 end70 ; L19:19n 67-77 start69 end67 ; L20:16n 58-67 start64 end62
+  ref_172:e67        release    e=0.66 arch     offbeat  range=58-77 span=19 | L17:19n 69-76 start72 end69 ; L18:18n 64-70 start69 end65 ; L19:17n 58-74 start65 end74 ; L20:14n 67-77 start76 end72
+* ref_135:e28        peak       e=0.87 rising   offbeat  range=67-82 span=15 | L17:15n 67-82 start67 end79 ; L18:14n 72-81 start72 end74 ; L19:17n 74-82 start74 end79 ; L20:24n 72-79 start72 end74
+  ref_105:e46        interlude  e=0.55 valley   offbeat  range=57-81 span=24 | L17:15n 72-81 start77 end72 ; L18:17n 69-76 start76 end69 ; L19:14n 57-74 start57 end70 ; L20:14n 69-77 start76 end77
+  ref_144:e13        calm       e=0.60 arch     offbeat  range=57-79 span=22 | L17:19n 57-67 start60 end57 ; L18:18n 69-76 start69 end72 ; L19:17n 69-76 start76 end69 ; L20:17n 69-79 start77 end76
+  ref_115:e07        verse      e=0.70 arch     offbeat  range=69-77 span=8 | L17:17n 69-76 start72 end69 ; L18:21n 69-77 start69 end72 ; L19:20n 69-76 start72 end69 ; L20:20n 69-77 start69 end72
+  ref_129:e16        verse      e=0.84 arch     offbeat  range=69-79 span=10 | L17:16n 69-77 start69 end76 ; L18:15n 69-76 start72 end69 ; L19:18n 69-79 start69 end72 ; L20:17n 69-77 start72 end69
+  ref_118:e13        verse      e=0.78 arch     offbeat  range=67-82 span=15 | L17:18n 67-76 start67 end69 ; L18:19n 74-82 start74 end79 ; L19:20n 72-81 start81 end77 ; L20:17n 69-81 start81 end70
+  ref_067:e28        build      e=0.80 arch     downbeat range=67-79 span=12 | L17:20n 69-77 start69 end70 ; L18:15n 67-76 start76 end69 ; L19:15n 69-79 start76 end70 ; L20:16n 69-77 start76 end69
+  ref_162:e10        verse      e=0.75 arch     offbeat  range=64-76 span=12 | L17:16n 64-69 start64 end67 ; L18:16n 64-70 start67 end64 ; L19:20n 69-76 start69 end72 ; L20:18n 69-76 start72 end69
+  ref_004:e04        calm       e=0.40 arch     offbeat  range=62-76 span=14 | L17:14n 62-69 start69 end64 ; L18:17n 64-70 start64 end69 ; L19:16n 69-76 start69 end72 ; L20:15n 67-74 start72 end67
+  ref_165:e19        verse      e=0.78 arch     offbeat  range=69-82 span=13 | L17:21n 69-76 start74 end69 ; L18:19n 69-82 start69 end82 ; L19:25n 72-81 start81 end74 ; L20:17n 69-77 start74 end70
+* ref_151:e07        calm       e=0.30 arch     offbeat  range=57-70 span=13 | L17:14n 57-64 start60 end57 ; L18:15n 57-69 start57 end64 ; L19:18n 60-67 start64 end67 ; L20:16n 65-70 start69 end67
+  ref_154:e25        calm       e=0.57 arch     offbeat  range=57-76 span=19 | L17:15n 57-67 start60 end57 ; L18:17n 65-70 start69 end67 ; L19:16n 69-76 start72 end69 ; L20:18n 65-70 start69 end70
+  ref_071:e04        verse      e=0.48 arch     offbeat  range=69-79 span=10 | L17:20n 69-77 start69 end70 ; L18:23n 69-76 start72 end69 ; L19:23n 69-79 start69 end70 ; L20:21n 69-76 start72 end69
+  ref_007:e19        calm       e=0.73 arch     downbeat range=69-84 span=15 | L17:21n 74-84 start81 end79 ; L18:17n 72-82 start76 end77 ; L19:19n 70-77 start74 end70 ; L20:18n 69-81 start72 end81
+  ref_131:e46        build      e=0.79 arch     offbeat  range=57-81 span=24 | L17:18n 69-79 start69 end76 ; L18:17n 69-76 start72 end69 ; L19:19n 69-81 start69 end76 ; L20:22n 57-70 start67 end57
+  ref_095:e25        calm       e=0.76 valley   offbeat  range=69-84 span=15 | L17:20n 69-79 start76 end69 ; L18:17n 69-81 start69 end72 ; L19:20n 69-77 start72 end74 ; L20:21n 74-84 start74 end76
+  ref_022:e07        verse      e=0.54 arch     downbeat range=62-77 span=15 | L17:14n 62-69 start67 end62 ; L18:20n 69-77 start69 end70 ; L19:15n 67-76 start67 end69 ; L20:20n 69-77 start69 end70
+* ref_035:e16        verse      e=0.45 arch     offbeat  range=69-79 span=10 | L17:15n 69-77 start69 end70 ; L18:14n 70-76 start76 end70 ; L19:14n 69-79 start69 end70 ; L20:14n 70-79 start70 end70
+
+=== PANEL 7 lines [21, 22, 23, 24] short=['ref_019:e04', 'ref_014:e40', 'ref_162:e04', 'ref_086:e64'] ===
+  ref_045:e52        verse      e=0.93 wave     offbeat  range=69-79 span=10 | L21:17n 69-79 start69 end72 ; L22:19n 69-76 start72 end69 ; L23:16n 69-77 start69 end74 ; L24:16n 69-76 start72 end69
+* ref_019:e04        calm       e=0.32 arch     offbeat  range=57-72 span=15 | L21:14n 57-69 start57 end67 ; L22:15n 57-64 start60 end57 ; L23:16n 67-72 start69 end67 ; L24:16n 65-72 start67 end67
+  ref_070:e16        hook       e=0.63 valley   downbeat range=67-77 span=10 | L21:23n 69-77 start76 end70 ; L22:18n 67-76 start67 end69 ; L23:23n 69-77 start69 end70 ; L24:17n 67-76 start67 end69
+* ref_014:e40        release    e=0.74 falling  offbeat  range=67-82 span=15 | L21:18n 74-82 start81 end79 ; L22:17n 72-82 start79 end76 ; L23:16n 69-77 start74 end72 ; L24:17n 67-77 start77 end69
+  ref_140:e16        build      e=0.82 rising   offbeat  range=69-82 span=13 | L21:16n 69-76 start69 end76 ; L22:21n 69-79 start76 end69 ; L23:16n 76-81 start77 end76 ; L24:17n 76-82 start76 end77
+  ref_123:e22        peak       e=0.66 valley   offbeat  range=69-84 span=15 | L21:18n 74-84 start81 end76 ; L22:16n 69-76 start72 end69 ; L23:18n 69-74 start69 end70 ; L24:23n 72-77 start72 end76
+* ref_086:e64        closing    e=0.84 wave     offbeat  range=58-77 span=19 | L21:18n 67-77 start69 end67 ; L22:17n 67-76 start67 end70 ; L23:19n 67-77 start69 end67 ; L24:16n 58-67 start64 end62
+  ref_079:e28        interlude  e=0.48 arch     offbeat  range=57-79 span=22 | L21:14n 57-69 start57 end67 ; L22:15n 57-67 start57 end57 ; L23:20n 69-79 start69 end72 ; L24:22n 69-76 start76 end69
+  ref_174:e22        verse      e=0.81 arch     offbeat  range=69-82 span=13 | L21:18n 72-77 start74 end72 ; L22:19n 69-77 start72 end70 ; L23:20n 74-82 start74 end76 ; L24:21n 69-77 start76 end69
+  ref_001:e40        release    e=0.72 arch     offbeat  range=67-79 span=12 | L21:18n 67-77 start74 end67 ; L22:17n 67-76 start67 end69 ; L23:20n 69-79 start69 end72 ; L24:22n 69-76 start74 end69
+* ref_162:e04        verse      e=0.64 arch     offbeat  range=64-74 span=10 | L21:21n 64-70 start64 end67 ; L22:16n 67-74 start67 end69 ; L23:16n 64-69 start64 end67 ; L24:16n 64-70 start67 end64
+  ref_161:e10        verse      e=0.54 valley   offbeat  range=67-79 span=12 | L21:16n 69-77 start69 end70 ; L22:17n 69-76 start72 end69 ; L23:15n 67-74 start69 end70 ; L24:17n 69-79 start74 end74
+  ref_122:e04        verse      e=0.69 arch     offbeat  range=65-77 span=12 | L21:20n 65-74 start69 end70 ; L22:18n 67-76 start67 end69 ; L23:17n 69-77 start69 end70 ; L24:17n 69-76 start72 end69
+  ref_134:e10        hook       e=0.55 arch     offbeat  range=57-79 span=22 | L21:20n 60-72 start72 end65 ; L22:22n 57-64 start64 end57 ; L23:20n 69-79 start69 end74 ; L24:25n 70-76 start76 end74
+  ref_159:e22        verse      e=0.65 valley   downbeat range=65-81 span=16 | L21:17n 69-81 start76 end76 ; L22:15n 72-79 start76 end74 ; L23:15n 65-74 start65 end70 ; L24:16n 70-81 start70 end74
+  ref_171:e16        peak       e=0.82 arch     offbeat  range=69-82 span=13 | L21:21n 74-82 start77 end82 ; L22:19n 69-79 start76 end70 ; L23:20n 72-79 start72 end72 ; L24:22n 69-77 start76 end69
+  ref_120:e22        calm       e=0.82 rising   offbeat  range=67-79 span=12 | L21:16n 67-77 start67 end70 ; L22:18n 69-76 start72 end69 ; L23:21n 69-77 start69 end70 ; L24:16n 69-79 start70 end74
+  ref_023:e31        verse      e=0.68 rising   offbeat  range=69-81 span=12 | L21:16n 69-76 start69 end69 ; L22:15n 69-79 start69 end72 ; L23:18n 69-77 start72 end72 ; L24:15n 74-81 start76 end79
+  ref_142:e28        verse      e=0.63 arch     offbeat  range=67-81 span=14 | L21:15n 67-76 start69 end76 ; L22:18n 69-81 start69 end81 ; L23:15n 74-81 start81 end79 ; L24:15n 72-81 start79 end77
+  ref_172:e28        calm       e=0.60 falling  downbeat range=57-77 span=20 | L21:15n 69-77 start69 end72 ; L22:16n 69-76 start72 end69 ; L23:16n 64-70 start69 end65 ; L24:17n 57-67 start65 end58
+  ref_021:e28        release    e=0.85 arch     offbeat  range=67-77 span=10 | L21:18n 67-76 start69 end70 ; L22:16n 69-76 start69 end69 ; L23:22n 72-77 start76 end72 ; L24:18n 69-76 start76 end69
+  ref_129:e40        build      e=0.76 arch     offbeat  range=65-79 span=14 | L21:19n 65-77 start69 end74 ; L22:15n 69-76 start72 end69 ; L23:18n 69-79 start69 end72 ; L24:18n 69-76 start76 end69
+  ref_077:e46        hook       e=0.41 arch     offbeat  range=70-86 span=16 | L21:14n 70-77 start74 end70 ; L22:19n 72-86 start82 end81 ; L23:16n 74-86 start86 end81 ; L24:29n 72-84 start84 end76
+  ref_136:e40        verse      e=0.81 valley   offbeat  range=62-77 span=15 | L21:19n 69-77 start69 end72 ; L22:17n 69-76 start74 end69 ; L23:20n 62-72 start69 end67 ; L24:18n 67-76 start67 end74
+
+=== PANEL 8 lines [25, 26] short=['yt_ph:01585', 'ref_156:e26', 'ref_013:e37', 'ref_131:e29'] ===
+  ref_043:e20        calm       e=0.18 arch     offbeat  range=62-76 span=14 | L25:12n 62-72 start62 end70 ; L26:14n 67-76 start67 end69
+* yt_ph:01585        verse      e=0.64 wave     offbeat  range=69-76 span=7 | L25:15n 72-76 start72 end74 ; L26:17n 69-76 start72 end72
+  ref_103:e44        build      e=0.80 falling  offbeat  range=69-77 span=8 | L25:26n 69-77 start76 end72 ; L26:15n 69-76 start72 end69
+  ref_155:e01        opening    e=0.14 valley   offbeat  range=60-69 span=9 | L25:13n 62-69 start62 end67 ; L26:15n 60-67 start64 end62
+  ref_146:e38        closing    e=0.90 rising   offbeat  range=70-81 span=11 | L25:21n 70-76 start70 end76 ; L26:15n 70-81 start76 end81
+  ref_099:e19        release    e=0.94 arch     offbeat  range=69-82 span=13 | L25:18n 69-81 start69 end76 ; L26:22n 74-82 start76 end74
+  ref_001:e23        hook       e=0.73 arch     offbeat  range=67-79 span=12 | L25:18n 67-76 start67 end69 ; L26:17n 69-79 start69 end72
+  ref_076:e49        peak       e=0.97 arch     offbeat  range=69-79 span=10 | L25:16n 69-79 start69 end70 ; L26:21n 70-77 start72 end74
+  ref_105:e50        interlude  e=0.44 rising   offbeat  range=57-77 span=20 | L25:14n 57-74 start57 end70 ; L26:14n 69-77 start76 end77
+  ref_152:e01        opening    e=0.07 wave     offbeat  range=62-69 span=7 | L25:16n 62-69 start62 end67 ; L26:15n 62-69 start67 end62
+  ref_102:e02        calm       e=0.03 wave     offbeat  range=57-65 span=8 | L25:13n 57-65 start57 end58 ; L26:15n 57-64 start60 end57
+  ref_145:e20        verse      e=0.32 rising   downbeat range=57-72 span=15 | L25:14n 57-69 start57 end67 ; L26:14n 60-72 start60 end69
+* ref_131:e29        calm       e=0.26 valley   offbeat  range=57-69 span=12 | L25:19n 57-64 start60 end57 ; L26:19n 57-69 start57 end64
+  ref_085:e08        calm       e=0.49 arch     offbeat  range=69-79 span=10 | L25:19n 72-79 start74 end72 ; L26:18n 69-76 start72 end69
+  ref_002:e11        verse      e=0.67 arch     offbeat  range=69-77 span=8 | L25:17n 69-76 start72 end69 ; L26:15n 69-77 start69 end74
+  ref_061:e32        verse      e=0.63 valley   downbeat range=64-74 span=10 | L25:23n 65-74 start72 end70 ; L26:16n 64-74 start64 end69
+* ref_013:e37        hook       e=0.25 falling  offbeat  range=55-70 span=15 | L25:17n 65-70 start69 end65 ; L26:23n 55-67 start64 end57
+  ref_153:e13        calm       e=0.27 wave     downbeat range=69-77 span=8 | L25:16n 69-77 start69 end76 ; L26:18n 69-76 start72 end69
+  ref_134:e08        hook       e=0.19 falling  offbeat  range=57-72 span=15 | L25:20n 60-72 start72 end65 ; L26:22n 57-64 start64 end57
+* ref_156:e26        build      e=0.68 arch     downbeat range=64-74 span=10 | L25:14n 67-74 start69 end70 ; L26:16n 64-69 start67 end65
+  ref_170:e11        verse      e=0.64 arch     offbeat  range=69-77 span=8 | L25:14n 69-76 start72 end69 ; L26:14n 69-77 start77 end70
+  ref_025:e19        verse      e=0.47 valley   offbeat  range=70-84 span=14 | L25:19n 72-79 start76 end74 ; L26:18n 70-84 start72 end81
+  ref_173:e29        verse      e=0.62 arch     offbeat  range=69-81 span=12 | L25:17n 69-77 start77 end69 ; L26:19n 70-81 start77 end70
+  ref_027:e23        calm       e=0.49 arch     offbeat  range=67-81 span=14 | L25:17n 67-74 start67 end69 ; L26:21n 69-81 start69 end76
+
+=== PANEL 9 lines [27, 28] short=['yt_ph:01585', 'ref_156:e26', 'ref_013:e37', 'ref_131:e29'] ===
+  ref_043:e20        calm       e=0.18 arch     offbeat  range=62-76 span=14 | L27:12n 62-72 start62 end70 ; L28:14n 67-76 start67 end69
+* yt_ph:01585        verse      e=0.64 wave     offbeat  range=69-76 span=7 | L27:15n 72-76 start72 end74 ; L28:17n 69-76 start72 end72
+  ref_103:e44        build      e=0.80 falling  offbeat  range=69-77 span=8 | L27:26n 69-77 start76 end72 ; L28:15n 69-76 start72 end69
+  ref_155:e01        opening    e=0.14 valley   offbeat  range=60-69 span=9 | L27:13n 62-69 start62 end67 ; L28:15n 60-67 start64 end62
+  ref_146:e38        closing    e=0.90 rising   offbeat  range=70-81 span=11 | L27:21n 70-76 start70 end76 ; L28:15n 70-81 start76 end81
+  ref_099:e19        release    e=0.94 arch     offbeat  range=69-82 span=13 | L27:18n 69-81 start69 end76 ; L28:22n 74-82 start76 end74
+  ref_001:e23        hook       e=0.73 arch     offbeat  range=67-79 span=12 | L27:18n 67-76 start67 end69 ; L28:17n 69-79 start69 end72
+  ref_076:e49        peak       e=0.97 arch     offbeat  range=69-79 span=10 | L27:16n 69-79 start69 end70 ; L28:21n 70-77 start72 end74
+  ref_105:e50        interlude  e=0.44 rising   offbeat  range=57-77 span=20 | L27:14n 57-74 start57 end70 ; L28:14n 69-77 start76 end77
+  ref_152:e01        opening    e=0.07 wave     offbeat  range=62-69 span=7 | L27:16n 62-69 start62 end67 ; L28:15n 62-69 start67 end62
+  ref_102:e02        calm       e=0.03 wave     offbeat  range=57-65 span=8 | L27:13n 57-65 start57 end58 ; L28:15n 57-64 start60 end57
+  ref_145:e20        verse      e=0.32 rising   downbeat range=57-72 span=15 | L27:14n 57-69 start57 end67 ; L28:14n 60-72 start60 end69
+* ref_131:e29        calm       e=0.26 valley   offbeat  range=57-69 span=12 | L27:19n 57-64 start60 end57 ; L28:19n 57-69 start57 end64
+  ref_085:e08        calm       e=0.49 arch     offbeat  range=69-79 span=10 | L27:19n 72-79 start74 end72 ; L28:18n 69-76 start72 end69
+  ref_002:e11        verse      e=0.67 arch     offbeat  range=69-77 span=8 | L27:17n 69-76 start72 end69 ; L28:15n 69-77 start69 end74
+  ref_061:e32        verse      e=0.63 valley   downbeat range=64-74 span=10 | L27:23n 65-74 start72 end70 ; L28:16n 64-74 start64 end69
+* ref_013:e37        hook       e=0.25 falling  offbeat  range=55-70 span=15 | L27:17n 65-70 start69 end65 ; L28:23n 55-67 start64 end57
+  ref_153:e13        calm       e=0.27 wave     downbeat range=69-77 span=8 | L27:16n 69-77 start69 end76 ; L28:18n 69-76 start72 end69
+  ref_134:e08        hook       e=0.19 falling  offbeat  range=57-72 span=15 | L27:20n 60-72 start72 end65 ; L28:22n 57-64 start64 end57
+* ref_156:e26        build      e=0.68 arch     downbeat range=64-74 span=10 | L27:14n 67-74 start69 end70 ; L28:16n 64-69 start67 end65
+  ref_170:e11        verse      e=0.64 arch     offbeat  range=69-77 span=8 | L27:14n 69-76 start72 end69 ; L28:14n 69-77 start77 end70
+  ref_025:e19        verse      e=0.47 valley   offbeat  range=70-84 span=14 | L27:19n 72-79 start76 end74 ; L28:18n 70-84 start72 end81
+  ref_173:e29        verse      e=0.62 arch     offbeat  range=69-81 span=12 | L27:17n 69-77 start77 end69 ; L28:19n 70-81 start77 end70
+  ref_027:e23        calm       e=0.49 arch     offbeat  range=67-81 span=14 | L27:17n 67-74 start67 end69 ; L28:21n 69-81 start69 end76

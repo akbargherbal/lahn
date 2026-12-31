@@ -3,7 +3,7 @@
 **Date:** 2026-12-31
 **Status:** active study plan — experiments update this file after every run
 **Base:** `main` at `f8f9805`; study branch `study/im-qais-kurd-01`; no release version
-**Source:** `reports/post-v0170-review.md`, owner request of 2026-12-31, and the existing case `/tmp/v0170/im_qais_kurd_01`
+**Source:** `reports/post-v0170-review.md`, owner request of 2026-12-31, and the frozen case archive `studies/v0170_sessions/im_qais_kurd_01/`
 **One sentence:** Test the report's suspected causes on one known score, changing one thing at a time and keeping only changes that improve the result without weakening the skill.
 
 ## 0. In plain words
@@ -57,7 +57,7 @@ Measured on 2026-12-31 on `main` at `f8f9805`:
 - `python3 -m unittest discover -s tests -p 'test_*.py'` → **64 OK** (129.5 s).
 - `python3 -m unittest discover -s tests -p 'test_skill_docs.py'` after the branch docs edit → **31 OK** (3.0 s).
 - `python3 -m unittest discover -s scripts -p 'test_*.py'` → not completed in the planning pass; W0 records the full result before any experiment starts.
-- Study input and baseline outputs are in `/tmp/v0170/im_qais_kurd_01`; W0 copies the durable parts under `studies/im_qais_kurd_01/`.
+- All six v0.17.0 agent sessions are frozen under `studies/v0170_sessions/`, copied from the temporary VM path `/tmp/v0170` on 2026-12-31; the canary is `studies/v0170_sessions/im_qais_kurd_01/`.
 
 | # | Defect or gap | Where | Effect on the case |
 |---|---|---|---|
@@ -77,15 +77,15 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 
 ### W0 — Branch, rules, and preserved case (P0)
 
-**Files:** `AGENTS.md`, `docs/PLAN-study-im-qais-kurd-01.md`, `PROGRESS.md`, `studies/im_qais_kurd_01/`
-**Change:** Create the branch rules and this living plan. Copy the case input and selected baseline outputs (`choices.json`, `plan.json`, `plan_002.json`, `score.abc`, `manifest.json`, `review` data if present, plus a short README with source path, model, prompt, date, and baseline numbers) into `studies/im_qais_kurd_01/baseline/`. Do not commit oversized tool traces or unrelated temporary files.
+**Files:** `AGENTS.md`, `docs/PLAN-study-im-qais-kurd-01.md`, `PROGRESS.md`, `studies/im_qais_kurd_01/README.md`, `studies/v0170_sessions/`
+**Change:** Create the branch rules and this living plan. Archive all six v0.17.0 agent sessions unchanged under `studies/v0170_sessions/` because `/tmp` is temporary on the VM; the canary baseline is `studies/v0170_sessions/im_qais_kurd_01/`. Add the canary README with baseline facts and the session archive note.
 **Tests:** Run both full suites after the documentation edit and record exact command and result here and in `PROGRESS.md`.
-**Done when:** Branch `study/im-qais-kurd-01` is pushed, the case baseline is self-contained in the repository, and tests are recorded green.
+**Done when:** Branch `study/im-qais-kurd-01` is pushed, all six session archives are self-contained in the repository, and tests are recorded green.
 
 ### W1 — Baseline replay and measurement sheet (P0)
 
 **Files:** `studies/im_qais_kurd_01/README.md`, `studies/im_qais_kurd_01/metrics.md` (or a small read-only measurement script under the case folder)
-**Change:** Record the exact metrics for baseline and one fresh replay on unchanged `main`/v0.17.0 skill. Record transition gaps (`gap_16` between last instrument note and first vocal note), intro seconds, answer bars/seconds, block count, instrument bar share, longest vocal-only stretch in bars and seconds, block length distribution, whether answer lands after line 2, and time/tool calls. Record model, prompt, settings, and any difference between the historic run and the fresh replay. Do not edit the skill.
+**Change:** Record the exact metrics for the frozen baseline (`studies/v0170_sessions/im_qais_kurd_01/`) and one fresh replay on unchanged `main`/v0.17.0 skill. Record transition gaps (`gap_16` between last instrument note and first vocal note), intro seconds, answer bars/seconds, block count, instrument bar share, longest vocal-only stretch in bars and seconds, block length distribution, whether answer lands after line 2, and time/tool calls. Record model, prompt, settings, and any difference between the historic run and the fresh replay. Do not edit the skill.
 **Tests:** The measurement must reproduce the baseline numbers in the report for `im_qais_kurd_01`; the fresh replay must pass existing `verify_provenance.py`, `check.py --gate`, and `yue2_check.py`.
 **Done when:** One fresh baseline run is saved, metrics are in the case folder, and we know the natural run-to-run variation before changing anything.
 
@@ -148,7 +148,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 ### W9 — Cross-case check, blind listening, and handoff (P1)
 
 **Files:** `studies/im_qais_kurd_01/`, `PROGRESS.md`, this plan; other selected case inputs under `studies/`
-**Change:** Run the kept branch on at least one more v0.17.0 case or poem input and compare with its v0.17.0 baseline; check all gates, provenance, exports, and runtime. Produce a short comparison of baseline vs branch for `im_qais_kurd_01` and an anonymized listening pair for the owner. Record which changes were kept and which were reverted, with the evidence. Do not merge into `main`.
+**Change:** Run the kept branch on at least one more case archived under `studies/v0170_sessions/` and compare with its v0.17.0 baseline; check all gates, provenance, exports, and runtime. Produce a short comparison of baseline vs branch for `im_qais_kurd_01` and an anonymized listening pair for the owner. Record which changes were kept and which were reverted, with the evidence. Do not merge into `main`.
 **Tests:** Full `tests` and `scripts` suites, plain/compressed export parity, targeted gates/provenance/export checks on all replayed cases.
 **Done when:** Owner has listened and answered whether to promote the kept changes into a future release plan; `PROGRESS.md` and this plan are current; branch is pushed.
 

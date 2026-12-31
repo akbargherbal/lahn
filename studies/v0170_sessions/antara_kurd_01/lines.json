@@ -1,0 +1,175 @@
+{
+ "meter": "4/4",
+ "key": "D Kurd",
+ "scale_map": "diatonic",
+ "bpm": 84,
+ "seed": 1701,
+ "climax_line": 22,
+ "calm_line": 26,
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "lyrics": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "lyrics": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ..."
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "lyrics": "وَمُحَلِّمٌ يَسْعَوْنَ تَحْتَ لِوَائِهِمْ",
+   "role": "verse"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "lyrics": "وَالْمَوْتُ تَحْتَ لِوَاءِ آلِ مُحَلِّمِ...",
+   "role": "verse"
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "lyrics": "أَيْقَنْتُ أَنْ سَيَكُونُ عِنْدَ لِقَائِهِمْ",
+   "role": "verse"
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "lyrics": "ضَرْبٌ يَطِيرُ عَنِ الْفِرَاخِ الْجُثَّمِ...",
+   "role": "verse"
+  },
+  {
+   "line": 7,
+   "section": "verse",
+   "lyrics": "لَمَّا رَأَيْتُ الْقَوْمَ أَقْبَلَ جَمْعُهُمْ",
+   "role": "verse"
+  },
+  {
+   "line": 8,
+   "section": "verse",
+   "lyrics": "يَتَذَامَرُونَ كَرَرْتُ غَيْرَ مُذَمَّمِ...",
+   "role": "verse"
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "lyrics": "وَلَقَدْ هَمَمْتُ بِغَارَةٍ فِي لَيْلَةٍ",
+   "role": "verse"
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "lyrics": "سَوْدَاءَ حَالِكَةٍ كَلَوْنِ الْأَدْلَمِ...",
+   "role": "verse"
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "lyrics": "يَدْعُونَ عَنْتَرَ وَالرِّمَاحُ كَأَنَّهَا",
+   "role": "build"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "lyrics": "أَشْطَانُ بِئْرٍ فِي لَبَانِ الْأَدْهَمِ...",
+   "role": "build"
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "lyrics": "كَيْفَ التَّقَدُّمُ وَالرِّمَاحُ كَأَنَّهَا",
+   "role": "build"
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "lyrics": "بَرْقٌ تَلَأْلَأَ فِي السَّحَابِ الْأَرْكَمِ...",
+   "role": "build"
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "lyrics": "كَيْفَ التَّقَدُّمُ وَالسُّيُوفُ كَأَنَّهَا",
+   "role": "build"
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "lyrics": "غَوْغَاءُ جَرَادٍ فِي كَثِيبٍ أَهْيَمِ...",
+   "role": "build"
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "lyrics": "فَإِذَا اشْتَكَى وَقْعَ الْقَنَا بِلَبَانِهِ",
+   "role": "build"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "lyrics": "أَدْنَيْتُهُ مِنْ سَلِّ عَضْبٍ مِخْذَمِ...",
+   "role": "build"
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "lyrics": "مَا زِلْتُ أَرْمِيهِمْ بِغُرَّةِ وَجْهِهِ",
+   "role": "release"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "lyrics": "وَلَبَانِهِ حَتَّى تَسَرْبَلَ بِالدَّمِ...",
+   "role": "release"
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "lyrics": "فَازْوَرَّ مِنْ وَقْعِ الْقَنَا بِلَبَانِهِ",
+   "role": "release"
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "lyrics": "وَشَكَا إِلَيَّ بِعَبْرَةٍ وَتَحَمْحُمِ...",
+   "role": "peak"
+  },
+  {
+   "line": 23,
+   "section": "verse",
+   "lyrics": "لَوْ كَانَ يَدْرِي مَا الْمُحَاوَرَةُ اشْتَكَى",
+   "role": "peak"
+  },
+  {
+   "line": 24,
+   "section": "verse",
+   "lyrics": "وَلَكَانَ لَوْ عَلِمَ الْكَلَامَ مُكَلِّمِي...",
+   "role": "release"
+  },
+  {
+   "line": 25,
+   "section": "verse",
+   "lyrics": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا",
+   "role": "release"
+  },
+  {
+   "line": 26,
+   "section": "verse",
+   "lyrics": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ...",
+   "role": "release"
+  },
+  {
+   "line": 27,
+   "section": "outro",
+   "lyrics": "آسَيْتُهُ فِي كُلِّ أَمْرٍ نَابَنَا"
+  },
+  {
+   "line": 28,
+   "section": "outro",
+   "lyrics": "هَلْ بَعْدَ أُسْوَةِ صَاحِبٍ مِنْ مَذْمَمِ..."
+  }
+ ]
+}

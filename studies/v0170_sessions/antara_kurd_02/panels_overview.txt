@@ -1,0 +1,581 @@
+
+=== PANEL 1 lines [1, 2] nopt=24 short=['ref_049:e50', 'ref_044:e02', 'ref_135:e26', 'ref_105:e50'] ===
+- ref_044:e02 phrase tier=A ref=ref_044 role=calm ends=None shape=arch e=0.232 *
+    s0 L1 notes=22 syl=None extra=8 nat=67 key=None | s1 L2 notes=21 syl=None extra=7 nat=69 key=None
+     ANS=ip:ref_044:011 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_044:011', 'start_midi': 74}
+- ref_049:e50 phrase tier=A ref=ref_049 role=closing ends=None shape=valley e=0.386 *
+    s0 L1 notes=14 syl=None extra=0 nat=76 key=None | s1 L2 notes=14 syl=None extra=0 nat=67 key=None
+- ref_009:e62 phrase tier=A ref=ref_009 role=verse ends=None shape=rising e=0.958 
+    s0 L1 notes=15 syl=None extra=1 nat=69 key=None | s1 L2 notes=14 syl=None extra=0 nat=76 key=None
+     ANS=ip:ref_009:010 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_009:010', 'start_midi': 70}
+- ref_112:e13 phrase tier=A ref=ref_112 role=hook ends=None shape=wave e=0.696 
+    s0 L1 notes=21 syl=None extra=7 nat=69 key=None | s1 L2 notes=21 syl=None extra=7 nat=74 key=None
+     ANS=ip:ref_112:009 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_112:009', 'start_midi': 62}
+- ref_144:e32 phrase tier=A ref=ref_144 role=build ends=None shape=falling e=0.845 
+    s0 L1 notes=17 syl=None extra=3 nat=77 key=None | s1 L2 notes=16 syl=None extra=2 nat=76 key=None
+     ANS=ip:ref_144:010 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_144:010', 'start_midi': 76}
+- ref_105:e50 phrase tier=A ref=ref_105 role=interlude ends=None shape=rising e=0.442 *
+    s0 L1 notes=14 syl=None extra=0 nat=57 key=None | s1 L2 notes=14 syl=None extra=0 nat=76 key=None
+- ref_034:e47 phrase tier=A ref=ref_034 role=release ends=None shape=arch e=0.79 
+    s0 L1 notes=21 syl=None extra=7 nat=72 key=None | s1 L2 notes=16 syl=None extra=2 nat=77 key=None
+     ANS=ip:ref_034:003 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_034:003', 'start_midi': 57}
+- ref_135:e26 phrase tier=A ref=ref_135 role=peak ends=None shape=arch e=0.853 *
+    s0 L1 notes=15 syl=None extra=1 nat=67 key=None | s1 L2 notes=14 syl=None extra=0 nat=72 key=None
+     ANS=ip:ref_135:004 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_135:004', 'start_midi': 74}
+- ref_172:e01 phrase tier=A ref=ref_172 role=opening ends=None shape=wave e=0.086 
+    s0 L1 notes=14 syl=None extra=0 nat=57 key=None | s1 L2 notes=15 syl=None extra=1 nat=60 key=None
+- ref_058:e26 phrase tier=A ref=ref_058 role=verse ends=None shape=arch e=0.479 
+    s0 L1 notes=17 syl=None extra=3 nat=69 key=None | s1 L2 notes=17 syl=None extra=3 nat=76 key=None
+     ANS=ip:ref_058:027 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_058:027', 'start_midi': 79}
+- ref_082:e26 phrase tier=A ref=ref_082 role=calm ends=None shape=falling e=0.326 
+    s0 L1 notes=17 syl=None extra=3 nat=69 key=None | s1 L2 notes=19 syl=None extra=5 nat=65 key=None
+- ref_011:e23 phrase tier=A ref=ref_011 role=verse ends=None shape=arch e=0.823 
+    s0 L1 notes=16 syl=None extra=2 nat=72 key=None | s1 L2 notes=18 syl=None extra=4 nat=77 key=None
+     ANS=ip:ref_011:009 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_011:009', 'start_midi': 69}
+- ref_119:e02 phrase tier=A ref=ref_119 role=verse ends=None shape=arch e=0.412 
+    s0 L1 notes=18 syl=None extra=4 nat=62 key=None | s1 L2 notes=24 syl=None extra=10 nat=72 key=None
+     ANS=ip:ref_119:008 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_119:008', 'start_midi': 67}
+- ref_057:e02 phrase tier=A ref=ref_057 role=calm ends=None shape=arch e=0.394 
+    s0 L1 notes=19 syl=None extra=5 nat=70 key=None | s1 L2 notes=17 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_057:007 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_057:007', 'start_midi': 76}
+- yt_ph:05193 phrase tier=C ref=yt_btQgntc1g9s role=verse ends=None shape=valley e=1.0 
+    s0 L1 notes=23 syl=None extra=9 nat=81 key=None | s1 L2 notes=22 syl=None extra=8 nat=79 key=None
+     ANS=ip:yt_btQgntc1g9s:005 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:yt_btQgntc1g9s:005', 'start_midi': 82}
+- ref_060:e37 phrase tier=A ref=ref_060 role=verse ends=None shape=valley e=0.93 
+    s0 L1 notes=17 syl=None extra=3 nat=76 key=None | s1 L2 notes=16 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_060:002 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_060:002', 'start_midi': 67}
+- ref_069:e11 phrase tier=A ref=ref_069 role=verse ends=None shape=arch e=0.774 
+    s0 L1 notes=18 syl=None extra=4 nat=72 key=None | s1 L2 notes=16 syl=None extra=2 nat=76 key=None
+     ANS=ip:ref_069:006 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_069:006', 'start_midi': 70}
+- ref_019:e25 phrase tier=A ref=ref_019 role=hook ends=None shape=arch e=0.516 
+    s0 L1 notes=22 syl=None extra=8 nat=69 key=None | s1 L2 notes=16 syl=None extra=2 nat=67 key=None
+- ref_047:e02 phrase tier=A ref=ref_047 role=calm ends=None shape=arch e=0.308 
+    s0 L1 notes=15 syl=None extra=1 nat=62 key=None | s1 L2 notes=20 syl=None extra=6 nat=67 key=None
+- ref_177:e11 phrase tier=A ref=ref_177 role=calm ends=None shape=wave e=0.633 
+    s0 L1 notes=15 syl=None extra=1 nat=67 key=None | s1 L2 notes=15 syl=None extra=1 nat=69 key=None
+     ANS=ip:ref_177:003 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_177:003', 'start_midi': 62}
+- ref_160:e35 phrase tier=A ref=ref_160 role=verse ends=None shape=valley e=0.728 
+    s0 L1 notes=16 syl=None extra=2 nat=76 key=None | s1 L2 notes=18 syl=None extra=4 nat=69 key=None
+- ref_066:e41 phrase tier=A ref=ref_066 role=hook ends=None shape=valley e=0.584 
+    s0 L1 notes=19 syl=None extra=5 nat=79 key=None | s1 L2 notes=20 syl=None extra=6 nat=69 key=None
+- ref_053:e44 phrase tier=A ref=ref_053 role=release ends=None shape=arch e=0.786 
+    s0 L1 notes=14 syl=None extra=0 nat=69 key=None | s1 L2 notes=19 syl=None extra=5 nat=79 key=None
+     ANS=ip:ref_053:014 blk={'role': 'answer', 'after_line': 2, 'card': 'ip:ref_053:014', 'start_midi': 69}
+- ref_076:e08 phrase tier=A ref=ref_076 role=calm ends=None shape=valley e=0.748 
+    s0 L1 notes=15 syl=None extra=1 nat=69 key=None | s1 L2 notes=19 syl=None extra=5 nat=67 key=None
+
+=== PANEL 2 lines [3, 4] nopt=24 short=['ref_049:e50', 'ref_044:e02', 'ref_135:e26', 'ref_105:e50'] ===
+- ref_044:e02 phrase tier=A ref=ref_044 role=calm ends=None shape=arch e=0.232 *
+    s0 L3 notes=22 syl=None extra=8 nat=67 key=None | s1 L4 notes=21 syl=None extra=7 nat=69 key=None
+     ANS=ip:ref_044:011 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_044:011', 'start_midi': 74}
+- ref_049:e50 phrase tier=A ref=ref_049 role=closing ends=None shape=valley e=0.386 *
+    s0 L3 notes=14 syl=None extra=0 nat=76 key=None | s1 L4 notes=14 syl=None extra=0 nat=67 key=None
+- ref_009:e62 phrase tier=A ref=ref_009 role=verse ends=None shape=rising e=0.958 
+    s0 L3 notes=15 syl=None extra=1 nat=69 key=None | s1 L4 notes=14 syl=None extra=0 nat=76 key=None
+     ANS=ip:ref_009:010 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_009:010', 'start_midi': 70}
+- ref_112:e13 phrase tier=A ref=ref_112 role=hook ends=None shape=wave e=0.696 
+    s0 L3 notes=21 syl=None extra=7 nat=69 key=None | s1 L4 notes=21 syl=None extra=7 nat=74 key=None
+     ANS=ip:ref_112:009 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_112:009', 'start_midi': 62}
+- ref_144:e32 phrase tier=A ref=ref_144 role=build ends=None shape=falling e=0.845 
+    s0 L3 notes=17 syl=None extra=3 nat=77 key=None | s1 L4 notes=16 syl=None extra=2 nat=76 key=None
+     ANS=ip:ref_144:010 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_144:010', 'start_midi': 76}
+- ref_105:e50 phrase tier=A ref=ref_105 role=interlude ends=None shape=rising e=0.442 *
+    s0 L3 notes=14 syl=None extra=0 nat=57 key=None | s1 L4 notes=14 syl=None extra=0 nat=76 key=None
+- ref_034:e47 phrase tier=A ref=ref_034 role=release ends=None shape=arch e=0.79 
+    s0 L3 notes=21 syl=None extra=7 nat=72 key=None | s1 L4 notes=16 syl=None extra=2 nat=77 key=None
+     ANS=ip:ref_034:003 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_034:003', 'start_midi': 57}
+- ref_135:e26 phrase tier=A ref=ref_135 role=peak ends=None shape=arch e=0.853 *
+    s0 L3 notes=15 syl=None extra=1 nat=67 key=None | s1 L4 notes=14 syl=None extra=0 nat=72 key=None
+     ANS=ip:ref_135:004 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_135:004', 'start_midi': 74}
+- ref_172:e01 phrase tier=A ref=ref_172 role=opening ends=None shape=wave e=0.086 
+    s0 L3 notes=14 syl=None extra=0 nat=57 key=None | s1 L4 notes=15 syl=None extra=1 nat=60 key=None
+- ref_058:e26 phrase tier=A ref=ref_058 role=verse ends=None shape=arch e=0.479 
+    s0 L3 notes=17 syl=None extra=3 nat=69 key=None | s1 L4 notes=17 syl=None extra=3 nat=76 key=None
+     ANS=ip:ref_058:027 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_058:027', 'start_midi': 79}
+- ref_082:e26 phrase tier=A ref=ref_082 role=calm ends=None shape=falling e=0.326 
+    s0 L3 notes=17 syl=None extra=3 nat=69 key=None | s1 L4 notes=19 syl=None extra=5 nat=65 key=None
+- ref_011:e23 phrase tier=A ref=ref_011 role=verse ends=None shape=arch e=0.823 
+    s0 L3 notes=16 syl=None extra=2 nat=72 key=None | s1 L4 notes=18 syl=None extra=4 nat=77 key=None
+     ANS=ip:ref_011:009 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_011:009', 'start_midi': 69}
+- ref_119:e02 phrase tier=A ref=ref_119 role=verse ends=None shape=arch e=0.412 
+    s0 L3 notes=18 syl=None extra=4 nat=62 key=None | s1 L4 notes=24 syl=None extra=10 nat=72 key=None
+     ANS=ip:ref_119:008 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_119:008', 'start_midi': 67}
+- ref_057:e02 phrase tier=A ref=ref_057 role=calm ends=None shape=arch e=0.394 
+    s0 L3 notes=19 syl=None extra=5 nat=70 key=None | s1 L4 notes=17 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_057:007 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_057:007', 'start_midi': 76}
+- yt_ph:05193 phrase tier=C ref=yt_btQgntc1g9s role=verse ends=None shape=valley e=1.0 
+    s0 L3 notes=23 syl=None extra=9 nat=81 key=None | s1 L4 notes=22 syl=None extra=8 nat=79 key=None
+     ANS=ip:yt_btQgntc1g9s:005 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:yt_btQgntc1g9s:005', 'start_midi': 82}
+- ref_060:e37 phrase tier=A ref=ref_060 role=verse ends=None shape=valley e=0.93 
+    s0 L3 notes=17 syl=None extra=3 nat=76 key=None | s1 L4 notes=16 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_060:002 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_060:002', 'start_midi': 67}
+- ref_069:e11 phrase tier=A ref=ref_069 role=verse ends=None shape=arch e=0.774 
+    s0 L3 notes=18 syl=None extra=4 nat=72 key=None | s1 L4 notes=16 syl=None extra=2 nat=76 key=None
+     ANS=ip:ref_069:006 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_069:006', 'start_midi': 70}
+- ref_019:e25 phrase tier=A ref=ref_019 role=hook ends=None shape=arch e=0.516 
+    s0 L3 notes=22 syl=None extra=8 nat=69 key=None | s1 L4 notes=16 syl=None extra=2 nat=67 key=None
+- ref_047:e02 phrase tier=A ref=ref_047 role=calm ends=None shape=arch e=0.308 
+    s0 L3 notes=15 syl=None extra=1 nat=62 key=None | s1 L4 notes=20 syl=None extra=6 nat=67 key=None
+- ref_177:e11 phrase tier=A ref=ref_177 role=calm ends=None shape=wave e=0.633 
+    s0 L3 notes=15 syl=None extra=1 nat=67 key=None | s1 L4 notes=15 syl=None extra=1 nat=69 key=None
+     ANS=ip:ref_177:003 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_177:003', 'start_midi': 62}
+- ref_160:e35 phrase tier=A ref=ref_160 role=verse ends=None shape=valley e=0.728 
+    s0 L3 notes=16 syl=None extra=2 nat=76 key=None | s1 L4 notes=18 syl=None extra=4 nat=69 key=None
+- ref_066:e41 phrase tier=A ref=ref_066 role=hook ends=None shape=valley e=0.584 
+    s0 L3 notes=19 syl=None extra=5 nat=79 key=None | s1 L4 notes=20 syl=None extra=6 nat=69 key=None
+- ref_053:e44 phrase tier=A ref=ref_053 role=release ends=None shape=arch e=0.786 
+    s0 L3 notes=14 syl=None extra=0 nat=69 key=None | s1 L4 notes=19 syl=None extra=5 nat=79 key=None
+     ANS=ip:ref_053:014 blk={'role': 'answer', 'after_line': 4, 'card': 'ip:ref_053:014', 'start_midi': 69}
+- ref_076:e08 phrase tier=A ref=ref_076 role=calm ends=None shape=valley e=0.748 
+    s0 L3 notes=15 syl=None extra=1 nat=69 key=None | s1 L4 notes=19 syl=None extra=5 nat=67 key=None
+
+=== PANEL 3 lines [5, 6, 7, 8] nopt=24 short=['ref_118:e37', 'ref_089:e46', 'ref_086:e64', 'ref_079:e28'] ===
+- ref_058:e49 phrase tier=A ref=ref_058 role=build ends=None shape=arch e=0.656 
+    s0 L5 notes=24 syl=None extra=10 nat=70 key=None | s1 L6 notes=17 syl=None extra=4 nat=69 key=None | s2 L7 notes=18 syl=None extra=5 nat=76 key=None | s3 L8 notes=16 syl=None extra=1 nat=69 key=None
+     ANS=ip:ref_058:027 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_058:027', 'start_midi': 79}
+- ref_118:e37 phrase tier=A ref=ref_118 role=calm ends=None shape=valley e=0.685 *
+    s0 L5 notes=17 syl=None extra=3 nat=67 key=None | s1 L6 notes=15 syl=None extra=2 nat=77 key=None | s2 L7 notes=17 syl=None extra=4 nat=76 key=None | s3 L8 notes=19 syl=None extra=4 nat=81 key=None
+     ANS=ip:ref_118:011 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_118:011', 'start_midi': 82}
+- ref_089:e46 phrase tier=A ref=ref_089 role=hook ends=None shape=falling e=0.267 *
+    s0 L5 notes=18 syl=None extra=4 nat=77 key=None | s1 L6 notes=20 syl=None extra=7 nat=76 key=None | s2 L7 notes=14 syl=None extra=1 nat=69 key=None | s3 L8 notes=15 syl=None extra=0 nat=72 key=None
+     ANS=ip:ref_089:005 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_089:005', 'start_midi': 76}
+- ref_078:e35 phrase tier=A ref=ref_078 role=release ends=None shape=wave e=0.591 
+    s0 L5 notes=15 syl=None extra=1 nat=69 key=None | s1 L6 notes=18 syl=None extra=5 nat=72 key=None | s2 L7 notes=18 syl=None extra=5 nat=67 key=None | s3 L8 notes=15 syl=None extra=0 nat=64 key=None
+     ANS=ip:ref_078:016 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_078:016', 'start_midi': 64}
+- ref_174:e07 phrase tier=A ref=ref_174 role=verse ends=None shape=rising e=0.755 
+    s0 L5 notes=21 syl=None extra=7 nat=67 key=None | s1 L6 notes=20 syl=None extra=7 nat=69 key=None | s2 L7 notes=16 syl=None extra=3 nat=72 key=None | s3 L8 notes=20 syl=None extra=5 nat=69 key=None
+     ANS=ip:ref_174:012 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_174:012', 'start_midi': 82}
+- ref_139:e49 phrase tier=A ref=ref_139 role=peak ends=None shape=falling e=0.715 
+    s0 L5 notes=15 syl=None extra=1 nat=84 key=None | s1 L6 notes=17 syl=None extra=4 nat=81 key=None | s2 L7 notes=14 syl=None extra=1 nat=76 key=None | s3 L8 notes=17 syl=None extra=2 nat=74 key=None
+     ANS=ip:ref_139:004 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_139:004', 'start_midi': 57}
+- ref_079:e28 phrase tier=A ref=ref_079 role=interlude ends=None shape=arch e=0.484 *
+    s0 L5 notes=14 syl=None extra=0 nat=57 key=None | s1 L6 notes=15 syl=None extra=2 nat=57 key=None | s2 L7 notes=20 syl=None extra=7 nat=69 key=None | s3 L8 notes=22 syl=None extra=7 nat=76 key=None
+     ANS=ip:ref_079:009 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_079:009', 'start_midi': 67}
+- ref_086:e64 phrase tier=A ref=ref_086 role=closing ends=None shape=wave e=0.841 *
+    s0 L5 notes=18 syl=None extra=4 nat=69 key=None | s1 L6 notes=17 syl=None extra=4 nat=67 key=None | s2 L7 notes=19 syl=None extra=6 nat=69 key=None | s3 L8 notes=16 syl=None extra=1 nat=64 key=None
+- ref_007:e10 phrase tier=A ref=ref_007 role=calm ends=None shape=valley e=0.625 
+    s0 L5 notes=27 syl=None extra=13 nat=72 key=None | s1 L6 notes=19 syl=None extra=6 nat=72 key=None | s2 L7 notes=22 syl=None extra=9 nat=70 key=None | s3 L8 notes=21 syl=None extra=6 nat=81 key=None
+     ANS=ip:ref_007:016 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_007:016', 'start_midi': 86}
+- ref_048:e34 phrase tier=A ref=ref_048 role=verse ends=None shape=arch e=0.759 
+    s0 L5 notes=18 syl=None extra=4 nat=69 key=None | s1 L6 notes=19 syl=None extra=6 nat=76 key=None | s2 L7 notes=17 syl=None extra=4 nat=77 key=None | s3 L8 notes=22 syl=None extra=7 nat=77 key=None
+- ref_069:e28 phrase tier=A ref=ref_069 role=build ends=None shape=arch e=0.797 
+    s0 L5 notes=20 syl=None extra=6 nat=69 key=None | s1 L6 notes=21 syl=None extra=8 nat=77 key=None | s2 L7 notes=24 syl=None extra=11 nat=69 key=None | s3 L8 notes=18 syl=None extra=3 nat=77 key=None
+     ANS=ip:ref_069:006 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_069:006', 'start_midi': 70}
+- ref_004:e43 phrase tier=A ref=ref_004 role=release ends=None shape=valley e=0.617 
+    s0 L5 notes=16 syl=None extra=2 nat=76 key=None | s1 L6 notes=16 syl=None extra=3 nat=72 key=None | s2 L7 notes=13 syl=None extra=0 nat=62 key=None | s3 L8 notes=16 syl=None extra=1 nat=69 key=None
+     ANS=ip:ref_004:005 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_004:005', 'start_midi': 69}
+- ref_161:e16 phrase tier=A ref=ref_161 role=verse ends=None shape=arch e=0.732 
+    s0 L5 notes=15 syl=None extra=1 nat=69 key=None | s1 L6 notes=17 syl=None extra=4 nat=74 key=None | s2 L7 notes=26 syl=None extra=13 nat=76 key=None | s3 L8 notes=19 syl=None extra=4 nat=76 key=None
+- ref_031:e04 phrase tier=A ref=ref_031 role=verse ends=None shape=arch e=0.758 
+    s0 L5 notes=17 syl=None extra=3 nat=69 key=None | s1 L6 notes=19 syl=None extra=6 nat=72 key=None | s2 L7 notes=15 syl=None extra=2 nat=69 key=None | s3 L8 notes=18 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_031:010 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_031:010', 'start_midi': 69}
+- ref_154:e22 phrase tier=A ref=ref_154 role=calm ends=None shape=arch e=0.468 
+    s0 L5 notes=17 syl=None extra=3 nat=57 key=None | s1 L6 notes=15 syl=None extra=2 nat=60 key=None | s2 L7 notes=17 syl=None extra=4 nat=69 key=None | s3 L8 notes=16 syl=None extra=1 nat=72 key=None
+     ANS=ip:ref_154:016 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_154:016', 'start_midi': 64}
+- ref_121:e10 phrase tier=A ref=ref_121 role=verse ends=None shape=falling e=0.705 
+    s0 L5 notes=19 syl=None extra=5 nat=74 key=None | s1 L6 notes=21 syl=None extra=8 nat=72 key=None | s2 L7 notes=17 syl=None extra=4 nat=77 key=None | s3 L8 notes=18 syl=None extra=3 nat=72 key=None
+- ref_067:e31 phrase tier=A ref=ref_067 role=build ends=None shape=arch e=0.69 
+    s0 L5 notes=15 syl=None extra=1 nat=76 key=None | s1 L6 notes=15 syl=None extra=2 nat=76 key=None | s2 L7 notes=16 syl=None extra=3 nat=76 key=None | s3 L8 notes=18 syl=None extra=3 nat=69 key=None
+     ANS=ip:ref_067:011 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_067:011', 'start_midi': 84}
+- ref_152:e70 phrase tier=A ref=ref_152 role=release ends=None shape=valley e=0.782 
+    s0 L5 notes=14 syl=None extra=0 nat=69 key=None | s1 L6 notes=14 syl=None extra=1 nat=69 key=None | s2 L7 notes=13 syl=None extra=0 nat=76 key=None | s3 L8 notes=18 syl=None extra=3 nat=74 key=None
+- ref_172:e04 phrase tier=A ref=ref_172 role=calm ends=None shape=arch e=0.333 
+    s0 L5 notes=15 syl=None extra=1 nat=57 key=None | s1 L6 notes=17 syl=None extra=4 nat=60 key=None | s2 L7 notes=16 syl=None extra=3 nat=69 key=None | s3 L8 notes=17 syl=None extra=2 nat=67 key=None
+- ref_030:e34 phrase tier=A ref=ref_030 role=verse ends=None shape=arch e=0.67 
+    s0 L5 notes=17 syl=None extra=3 nat=69 key=None | s1 L6 notes=18 syl=None extra=5 nat=76 key=None | s2 L7 notes=16 syl=None extra=3 nat=74 key=None | s3 L8 notes=18 syl=None extra=3 nat=76 key=None
+- ref_014:e34 phrase tier=A ref=ref_014 role=build ends=None shape=arch e=0.879 
+    s0 L5 notes=14 syl=None extra=0 nat=69 key=None | s1 L6 notes=18 syl=None extra=5 nat=76 key=None | s2 L7 notes=18 syl=None extra=5 nat=81 key=None | s3 L8 notes=17 syl=None extra=2 nat=79 key=None
+     ANS=ip:ref_014:015 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_014:015', 'start_midi': 67}
+- ref_160:e61 phrase tier=A ref=ref_160 role=calm ends=None shape=arch e=0.536 
+    s0 L5 notes=15 syl=None extra=1 nat=62 key=None | s1 L6 notes=14 syl=None extra=1 nat=57 key=None | s2 L7 notes=14 syl=None extra=1 nat=67 key=None | s3 L8 notes=17 syl=None extra=2 nat=76 key=None
+- ref_127:e16 phrase tier=A ref=ref_127 role=verse ends=None shape=arch e=0.737 
+    s0 L5 notes=17 syl=None extra=3 nat=69 key=None | s1 L6 notes=17 syl=None extra=4 nat=76 key=None | s2 L7 notes=18 syl=None extra=5 nat=77 key=None | s3 L8 notes=21 syl=None extra=6 nat=72 key=None
+- ref_100:e04 phrase tier=A ref=ref_100 role=calm ends=None shape=wave e=0.589 
+    s0 L5 notes=15 syl=None extra=1 nat=69 key=None | s1 L6 notes=16 syl=None extra=3 nat=72 key=None | s2 L7 notes=17 syl=None extra=4 nat=69 key=None | s3 L8 notes=15 syl=None extra=0 nat=72 key=None
+     ANS=ip:ref_100:007 blk={'role': 'answer', 'after_line': 8, 'card': 'ip:ref_100:007', 'start_midi': 74}
+
+=== PANEL 4 lines [9, 10, 11, 12] nopt=24 short=['ref_133:e34', 'ref_035:e16', 'ref_151:e07', 'ref_135:e28'] ===
+- ref_033:e04 phrase tier=A ref=ref_033 role=calm ends=None shape=arch e=0.342 
+    s0 L9 notes=17 syl=None extra=3 nat=69 key=None | s1 L10 notes=23 syl=None extra=10 nat=72 key=None | s2 L11 notes=17 syl=None extra=3 nat=69 key=None | s3 L12 notes=23 syl=None extra=11 nat=72 key=None
+     ANS=ip:ref_033:003 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_033:003', 'start_midi': 77}
+- ref_133:e34 phrase tier=A ref=ref_133 role=build ends=None shape=valley e=0.74 *
+    s0 L9 notes=16 syl=None extra=2 nat=69 key=None | s1 L10 notes=15 syl=None extra=2 nat=72 key=None | s2 L11 notes=16 syl=None extra=2 nat=69 key=None | s3 L12 notes=17 syl=None extra=5 nat=72 key=None
+- ref_075:e28 phrase tier=A ref=ref_075 role=hook ends=None shape=falling e=0.31 
+    s0 L9 notes=18 syl=None extra=4 nat=84 key=None | s1 L10 notes=20 syl=None extra=7 nat=72 key=None | s2 L11 notes=19 syl=None extra=5 nat=81 key=None | s3 L12 notes=24 syl=None extra=12 nat=81 key=None
+- ref_068:e22 phrase tier=A ref=ref_068 role=verse ends=None shape=rising e=0.776 
+    s0 L9 notes=18 syl=None extra=4 nat=70 key=None | s1 L10 notes=18 syl=None extra=5 nat=76 key=None | s2 L11 notes=16 syl=None extra=2 nat=69 key=None | s3 L12 notes=18 syl=None extra=6 nat=79 key=None
+- ref_086:e64 phrase tier=A ref=ref_086 role=closing ends=None shape=wave e=0.841 
+    s0 L9 notes=18 syl=None extra=4 nat=69 key=None | s1 L10 notes=17 syl=None extra=4 nat=67 key=None | s2 L11 notes=19 syl=None extra=5 nat=69 key=None | s3 L12 notes=16 syl=None extra=4 nat=64 key=None
+- ref_172:e67 phrase tier=A ref=ref_172 role=release ends=None shape=arch e=0.655 
+    s0 L9 notes=19 syl=None extra=5 nat=72 key=None | s1 L10 notes=18 syl=None extra=5 nat=69 key=None | s2 L11 notes=17 syl=None extra=3 nat=65 key=None | s3 L12 notes=14 syl=None extra=2 nat=76 key=None
+- ref_135:e28 phrase tier=A ref=ref_135 role=peak ends=None shape=rising e=0.867 *
+    s0 L9 notes=15 syl=None extra=1 nat=67 key=None | s1 L10 notes=14 syl=None extra=1 nat=72 key=None | s2 L11 notes=17 syl=None extra=3 nat=74 key=None | s3 L12 notes=24 syl=None extra=12 nat=72 key=None
+     ANS=ip:ref_135:004 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_135:004', 'start_midi': 74}
+- ref_105:e46 phrase tier=A ref=ref_105 role=interlude ends=None shape=valley e=0.545 
+    s0 L9 notes=15 syl=None extra=1 nat=77 key=None | s1 L10 notes=17 syl=None extra=4 nat=76 key=None | s2 L11 notes=14 syl=None extra=0 nat=57 key=None | s3 L12 notes=14 syl=None extra=2 nat=76 key=None
+- ref_144:e13 phrase tier=A ref=ref_144 role=calm ends=None shape=arch e=0.598 
+    s0 L9 notes=19 syl=None extra=5 nat=60 key=None | s1 L10 notes=18 syl=None extra=5 nat=69 key=None | s2 L11 notes=17 syl=None extra=3 nat=76 key=None | s3 L12 notes=17 syl=None extra=5 nat=77 key=None
+     ANS=ip:ref_144:010 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_144:010', 'start_midi': 76}
+- ref_115:e07 phrase tier=A ref=ref_115 role=verse ends=None shape=arch e=0.7 
+    s0 L9 notes=17 syl=None extra=3 nat=72 key=None | s1 L10 notes=21 syl=None extra=8 nat=69 key=None | s2 L11 notes=20 syl=None extra=6 nat=72 key=None | s3 L12 notes=20 syl=None extra=8 nat=69 key=None
+     ANS=ip:ref_115:011 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_115:011', 'start_midi': 72}
+- ref_129:e16 phrase tier=A ref=ref_129 role=verse ends=None shape=arch e=0.838 
+    s0 L9 notes=16 syl=None extra=2 nat=69 key=None | s1 L10 notes=15 syl=None extra=2 nat=72 key=None | s2 L11 notes=18 syl=None extra=4 nat=69 key=None | s3 L12 notes=17 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_129:011 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_129:011', 'start_midi': 50}
+- ref_118:e13 phrase tier=A ref=ref_118 role=verse ends=None shape=arch e=0.778 
+    s0 L9 notes=18 syl=None extra=4 nat=67 key=None | s1 L10 notes=19 syl=None extra=6 nat=74 key=None | s2 L11 notes=20 syl=None extra=6 nat=81 key=None | s3 L12 notes=17 syl=None extra=5 nat=81 key=None
+     ANS=ip:ref_118:011 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_118:011', 'start_midi': 82}
+- ref_067:e28 phrase tier=A ref=ref_067 role=build ends=None shape=arch e=0.801 
+    s0 L9 notes=20 syl=None extra=6 nat=69 key=None | s1 L10 notes=15 syl=None extra=2 nat=76 key=None | s2 L11 notes=15 syl=None extra=1 nat=76 key=None | s3 L12 notes=16 syl=None extra=4 nat=76 key=None
+     ANS=ip:ref_067:011 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_067:011', 'start_midi': 84}
+- ref_162:e10 phrase tier=A ref=ref_162 role=verse ends=None shape=arch e=0.752 
+    s0 L9 notes=16 syl=None extra=2 nat=64 key=None | s1 L10 notes=16 syl=None extra=3 nat=67 key=None | s2 L11 notes=20 syl=None extra=6 nat=69 key=None | s3 L12 notes=18 syl=None extra=6 nat=72 key=None
+     ANS=ip:ref_162:004 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_162:004', 'start_midi': 69}
+- ref_004:e04 phrase tier=A ref=ref_004 role=calm ends=None shape=arch e=0.404 
+    s0 L9 notes=14 syl=None extra=0 nat=69 key=None | s1 L10 notes=17 syl=None extra=4 nat=64 key=None | s2 L11 notes=16 syl=None extra=2 nat=69 key=None | s3 L12 notes=15 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_004:005 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_004:005', 'start_midi': 69}
+- ref_165:e19 phrase tier=A ref=ref_165 role=verse ends=None shape=arch e=0.782 
+    s0 L9 notes=21 syl=None extra=7 nat=74 key=None | s1 L10 notes=19 syl=None extra=6 nat=69 key=None | s2 L11 notes=25 syl=None extra=11 nat=81 key=None | s3 L12 notes=17 syl=None extra=5 nat=74 key=None
+     ANS=ip:ref_165:016 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_165:016', 'start_midi': 69}
+- ref_151:e07 phrase tier=A ref=ref_151 role=calm ends=None shape=arch e=0.305 *
+    s0 L9 notes=14 syl=None extra=0 nat=60 key=None | s1 L10 notes=15 syl=None extra=2 nat=57 key=None | s2 L11 notes=18 syl=None extra=4 nat=64 key=None | s3 L12 notes=16 syl=None extra=4 nat=69 key=None
+     ANS=ip:ref_151:014 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_151:014', 'start_midi': 62}
+- ref_154:e25 phrase tier=A ref=ref_154 role=calm ends=None shape=arch e=0.57 
+    s0 L9 notes=15 syl=None extra=1 nat=60 key=None | s1 L10 notes=17 syl=None extra=4 nat=69 key=None | s2 L11 notes=16 syl=None extra=2 nat=72 key=None | s3 L12 notes=18 syl=None extra=6 nat=69 key=None
+     ANS=ip:ref_154:016 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_154:016', 'start_midi': 64}
+- ref_071:e04 phrase tier=A ref=ref_071 role=verse ends=None shape=arch e=0.476 
+    s0 L9 notes=20 syl=None extra=6 nat=69 key=None | s1 L10 notes=23 syl=None extra=10 nat=72 key=None | s2 L11 notes=23 syl=None extra=9 nat=69 key=None | s3 L12 notes=21 syl=None extra=9 nat=72 key=None
+     ANS=ip:ref_071:006 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_071:006', 'start_midi': 81}
+- ref_007:e19 phrase tier=A ref=ref_007 role=calm ends=None shape=arch e=0.729 
+    s0 L9 notes=21 syl=None extra=7 nat=81 key=None | s1 L10 notes=17 syl=None extra=4 nat=76 key=None | s2 L11 notes=19 syl=None extra=5 nat=74 key=None | s3 L12 notes=18 syl=None extra=6 nat=72 key=None
+     ANS=ip:ref_007:016 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_007:016', 'start_midi': 86}
+- ref_131:e46 phrase tier=A ref=ref_131 role=build ends=None shape=arch e=0.79 
+    s0 L9 notes=18 syl=None extra=4 nat=69 key=None | s1 L10 notes=17 syl=None extra=4 nat=72 key=None | s2 L11 notes=19 syl=None extra=5 nat=69 key=None | s3 L12 notes=22 syl=None extra=10 nat=67 key=None
+     ANS=ip:ref_131:016 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_131:016', 'start_midi': 69}
+- ref_095:e25 phrase tier=A ref=ref_095 role=calm ends=None shape=valley e=0.757 
+    s0 L9 notes=20 syl=None extra=6 nat=76 key=None | s1 L10 notes=17 syl=None extra=4 nat=69 key=None | s2 L11 notes=20 syl=None extra=6 nat=72 key=None | s3 L12 notes=21 syl=None extra=9 nat=74 key=None
+     ANS=ip:ref_095:007 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_095:007', 'start_midi': 74}
+- ref_022:e07 phrase tier=A ref=ref_022 role=verse ends=None shape=arch e=0.54 
+    s0 L9 notes=14 syl=None extra=0 nat=67 key=None | s1 L10 notes=20 syl=None extra=7 nat=69 key=None | s2 L11 notes=15 syl=None extra=1 nat=67 key=None | s3 L12 notes=20 syl=None extra=8 nat=69 key=None
+- ref_035:e16 phrase tier=A ref=ref_035 role=verse ends=None shape=arch e=0.453 *
+    s0 L9 notes=15 syl=None extra=1 nat=69 key=None | s1 L10 notes=14 syl=None extra=1 nat=76 key=None | s2 L11 notes=14 syl=None extra=0 nat=69 key=None | s3 L12 notes=14 syl=None extra=2 nat=70 key=None
+     ANS=ip:ref_035:012 blk={'role': 'answer', 'after_line': 12, 'card': 'ip:ref_035:012', 'start_midi': 84}
+
+=== PANEL 5 lines [13, 14, 15, 16] nopt=24 short=['ref_055:e34', 'ref_045:e04', 'ref_094:e52', 'ref_159:e61'] ===
+- ref_159:e61 phrase tier=A ref=ref_159 role=build ends=None shape=valley e=0.732 *
+    s0 L13 notes=15 syl=None extra=1 nat=69 key=None | s1 L14 notes=17 syl=None extra=4 nat=74 key=None | s2 L15 notes=14 syl=None extra=0 nat=72 key=None | s3 L16 notes=15 syl=None extra=2 nat=74 key=None
+- ref_055:e34 phrase tier=A ref=ref_055 role=calm ends=None shape=arch e=0.226 *
+    s0 L13 notes=14 syl=None extra=0 nat=69 key=None | s1 L14 notes=17 syl=None extra=4 nat=76 key=None | s2 L15 notes=15 syl=None extra=1 nat=72 key=None | s3 L16 notes=17 syl=None extra=4 nat=72 key=None
+- ref_033:e40 phrase tier=A ref=ref_033 role=hook ends=None shape=rising e=0.491 
+    s0 L13 notes=17 syl=None extra=3 nat=69 key=None | s1 L14 notes=19 syl=None extra=6 nat=72 key=None | s2 L15 notes=17 syl=None extra=3 nat=69 key=None | s3 L16 notes=16 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_033:003 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_033:003', 'start_midi': 77}
+- ref_045:e04 phrase tier=A ref=ref_045 role=verse ends=None shape=wave e=0.89 *
+    s0 L13 notes=17 syl=None extra=3 nat=69 key=None | s1 L14 notes=15 syl=None extra=2 nat=72 key=None | s2 L15 notes=17 syl=None extra=3 nat=69 key=None | s3 L16 notes=14 syl=None extra=1 nat=72 key=None
+- ref_094:e52 phrase tier=A ref=ref_094 role=peak ends=None shape=falling e=0.451 *
+    s0 L13 notes=15 syl=None extra=1 nat=81 key=None | s1 L14 notes=17 syl=None extra=4 nat=81 key=None | s2 L15 notes=17 syl=None extra=3 nat=62 key=None | s3 L16 notes=15 syl=None extra=2 nat=60 key=None
+     ANS=ip:ref_094:007 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_094:007', 'start_midi': 67}
+- ref_022:e40 phrase tier=A ref=ref_022 role=release ends=None shape=arch e=0.766 
+    s0 L13 notes=20 syl=None extra=6 nat=69 key=None | s1 L14 notes=15 syl=None extra=2 nat=72 key=None | s2 L15 notes=15 syl=None extra=1 nat=79 key=None | s3 L16 notes=17 syl=None extra=4 nat=72 key=None
+- ref_105:e52 phrase tier=A ref=ref_105 role=interlude ends=None shape=arch e=0.661 
+    s0 L13 notes=14 syl=None extra=0 nat=57 key=None | s1 L14 notes=14 syl=None extra=1 nat=76 key=None | s2 L15 notes=14 syl=None extra=0 nat=77 key=None | s3 L16 notes=17 syl=None extra=4 nat=79 key=None
+- ref_088:e64 phrase tier=A ref=ref_088 role=closing ends=None shape=arch e=0.712 
+    s0 L13 notes=14 syl=None extra=0 nat=69 key=None | s1 L14 notes=22 syl=None extra=9 nat=72 key=None | s2 L15 notes=14 syl=None extra=0 nat=76 key=None | s3 L16 notes=17 syl=None extra=4 nat=72 key=None
+     ANS=ip:ref_088:010 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_088:010', 'start_midi': 81}
+- ref_098:e40 phrase tier=A ref=ref_098 role=build ends=None shape=arch e=0.847 
+    s0 L13 notes=19 syl=None extra=5 nat=69 key=None | s1 L14 notes=18 syl=None extra=5 nat=76 key=None | s2 L15 notes=19 syl=None extra=5 nat=74 key=None | s3 L16 notes=23 syl=None extra=10 nat=77 key=None
+     ANS=ip:ref_098:006 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_098:006', 'start_midi': 72}
+- ref_147:e22 phrase tier=A ref=ref_147 role=hook ends=None shape=arch e=0.829 
+    s0 L13 notes=15 syl=None extra=1 nat=74 key=None | s1 L14 notes=16 syl=None extra=3 nat=76 key=None | s2 L15 notes=16 syl=None extra=2 nat=69 key=None | s3 L16 notes=19 syl=None extra=6 nat=69 key=None
+- ref_076:e37 phrase tier=A ref=ref_076 role=build ends=None shape=arch e=0.76 
+    s0 L13 notes=19 syl=None extra=5 nat=64 key=None | s1 L14 notes=19 syl=None extra=6 nat=69 key=None | s2 L15 notes=19 syl=None extra=5 nat=72 key=None | s3 L16 notes=16 syl=None extra=3 nat=69 key=None
+- ref_129:e55 phrase tier=A ref=ref_129 role=calm ends=None shape=arch e=0.699 
+    s0 L13 notes=14 syl=None extra=0 nat=69 key=None | s1 L14 notes=17 syl=None extra=4 nat=69 key=None | s2 L15 notes=18 syl=None extra=4 nat=72 key=None | s3 L16 notes=16 syl=None extra=3 nat=69 key=None
+     ANS=ip:ref_129:011 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_129:011', 'start_midi': 50}
+- ref_095:e22 phrase tier=A ref=ref_095 role=calm ends=None shape=valley e=0.747 
+    s0 L13 notes=21 syl=None extra=7 nat=81 key=None | s1 L14 notes=20 syl=None extra=7 nat=76 key=None | s2 L15 notes=17 syl=None extra=3 nat=69 key=None | s3 L16 notes=20 syl=None extra=7 nat=72 key=None
+     ANS=ip:ref_095:007 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_095:007', 'start_midi': 74}
+- ref_075:e40 phrase tier=A ref=ref_075 role=build ends=None shape=arch e=0.78 
+    s0 L13 notes=16 syl=None extra=2 nat=77 key=None | s1 L14 notes=19 syl=None extra=6 nat=79 key=None | s2 L15 notes=18 syl=None extra=4 nat=81 key=None | s3 L16 notes=18 syl=None extra=5 nat=79 key=None
+- ref_125:e34 phrase tier=A ref=ref_125 role=build ends=None shape=arch e=0.825 
+    s0 L13 notes=20 syl=None extra=6 nat=74 key=None | s1 L14 notes=22 syl=None extra=9 nat=82 key=None | s2 L15 notes=17 syl=None extra=3 nat=77 key=None | s3 L16 notes=19 syl=None extra=6 nat=72 key=None
+- ref_004:e04 phrase tier=A ref=ref_004 role=calm ends=None shape=arch e=0.404 
+    s0 L13 notes=14 syl=None extra=0 nat=69 key=None | s1 L14 notes=17 syl=None extra=4 nat=64 key=None | s2 L15 notes=16 syl=None extra=2 nat=69 key=None | s3 L16 notes=15 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_004:005 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_004:005', 'start_midi': 69}
+- ref_089:e46 phrase tier=A ref=ref_089 role=hook ends=None shape=falling e=0.267 
+    s0 L13 notes=18 syl=None extra=4 nat=77 key=None | s1 L14 notes=20 syl=None extra=7 nat=76 key=None | s2 L15 notes=14 syl=None extra=0 nat=69 key=None | s3 L16 notes=15 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_089:005 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_089:005', 'start_midi': 76}
+- ref_047:e40 phrase tier=A ref=ref_047 role=build ends=None shape=arch e=0.768 
+    s0 L13 notes=20 syl=None extra=6 nat=72 key=None | s1 L14 notes=20 syl=None extra=7 nat=76 key=None | s2 L15 notes=19 syl=None extra=5 nat=76 key=None | s3 L16 notes=21 syl=None extra=8 nat=79 key=None
+- ref_034:e25 phrase tier=A ref=ref_034 role=verse ends=None shape=valley e=0.638 
+    s0 L13 notes=22 syl=None extra=8 nat=72 key=None | s1 L14 notes=16 syl=None extra=3 nat=69 key=None | s2 L15 notes=21 syl=None extra=7 nat=72 key=None | s3 L16 notes=15 syl=None extra=2 nat=69 key=None
+     ANS=ip:ref_034:003 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_034:003', 'start_midi': 57}
+- ref_090:e28 phrase tier=A ref=ref_090 role=release ends=None shape=arch e=0.814 
+    s0 L13 notes=20 syl=None extra=6 nat=76 key=None | s1 L14 notes=18 syl=None extra=5 nat=72 key=None | s2 L15 notes=21 syl=None extra=7 nat=77 key=None | s3 L16 notes=21 syl=None extra=8 nat=74 key=None
+- ref_068:e19 phrase tier=A ref=ref_068 role=verse ends=None shape=arch e=0.699 
+    s0 L13 notes=21 syl=None extra=7 nat=76 key=None | s1 L14 notes=18 syl=None extra=5 nat=70 key=None | s2 L15 notes=18 syl=None extra=4 nat=76 key=None | s3 L16 notes=16 syl=None extra=3 nat=69 key=None
+- ref_079:e31 phrase tier=A ref=ref_079 role=interlude ends=None shape=arch e=0.525 
+    s0 L13 notes=15 syl=None extra=1 nat=57 key=None | s1 L14 notes=20 syl=None extra=7 nat=69 key=None | s2 L15 notes=22 syl=None extra=8 nat=76 key=None | s3 L16 notes=20 syl=None extra=7 nat=69 key=None
+     ANS=ip:ref_079:009 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_079:009', 'start_midi': 67}
+- ref_053:e43 phrase tier=A ref=ref_053 role=release ends=None shape=arch e=0.636 
+    s0 L13 notes=15 syl=None extra=1 nat=76 key=None | s1 L14 notes=14 syl=None extra=1 nat=69 key=None | s2 L15 notes=19 syl=None extra=5 nat=79 key=None | s3 L16 notes=15 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_053:014 blk={'role': 'answer', 'after_line': 16, 'card': 'ip:ref_053:014', 'start_midi': 69}
+- ref_049:e13 phrase tier=A ref=ref_049 role=calm ends=None shape=rising e=0.621 
+    s0 L13 notes=14 syl=None extra=0 nat=72 key=None | s1 L14 notes=23 syl=None extra=10 nat=69 key=None | s2 L15 notes=21 syl=None extra=7 nat=74 key=None | s3 L16 notes=16 syl=None extra=3 nat=69 key=None
+
+=== PANEL 6 lines [17, 18, 19, 20] nopt=24 short=['ref_133:e34', 'ref_035:e16', 'ref_151:e07', 'ref_135:e28'] ===
+- ref_033:e04 phrase tier=A ref=ref_033 role=calm ends=None shape=arch e=0.342 
+    s0 L17 notes=17 syl=None extra=3 nat=69 key=None | s1 L18 notes=23 syl=None extra=11 nat=72 key=None | s2 L19 notes=17 syl=None extra=4 nat=69 key=None | s3 L20 notes=23 syl=None extra=9 nat=72 key=None
+     ANS=ip:ref_033:003 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_033:003', 'start_midi': 77}
+- ref_133:e34 phrase tier=A ref=ref_133 role=build ends=None shape=valley e=0.74 *
+    s0 L17 notes=16 syl=None extra=2 nat=69 key=None | s1 L18 notes=15 syl=None extra=3 nat=72 key=None | s2 L19 notes=16 syl=None extra=3 nat=69 key=None | s3 L20 notes=17 syl=None extra=3 nat=72 key=None
+- ref_075:e28 phrase tier=A ref=ref_075 role=hook ends=None shape=falling e=0.31 
+    s0 L17 notes=18 syl=None extra=4 nat=84 key=None | s1 L18 notes=20 syl=None extra=8 nat=72 key=None | s2 L19 notes=19 syl=None extra=6 nat=81 key=None | s3 L20 notes=24 syl=None extra=10 nat=81 key=None
+- ref_068:e22 phrase tier=A ref=ref_068 role=verse ends=None shape=rising e=0.776 
+    s0 L17 notes=18 syl=None extra=4 nat=70 key=None | s1 L18 notes=18 syl=None extra=6 nat=76 key=None | s2 L19 notes=16 syl=None extra=3 nat=69 key=None | s3 L20 notes=18 syl=None extra=4 nat=79 key=None
+- ref_086:e64 phrase tier=A ref=ref_086 role=closing ends=None shape=wave e=0.841 
+    s0 L17 notes=18 syl=None extra=4 nat=69 key=None | s1 L18 notes=17 syl=None extra=5 nat=67 key=None | s2 L19 notes=19 syl=None extra=6 nat=69 key=None | s3 L20 notes=16 syl=None extra=2 nat=64 key=None
+- ref_172:e67 phrase tier=A ref=ref_172 role=release ends=None shape=arch e=0.655 
+    s0 L17 notes=19 syl=None extra=5 nat=72 key=None | s1 L18 notes=18 syl=None extra=6 nat=69 key=None | s2 L19 notes=17 syl=None extra=4 nat=65 key=None | s3 L20 notes=14 syl=None extra=0 nat=76 key=None
+- ref_135:e28 phrase tier=A ref=ref_135 role=peak ends=None shape=rising e=0.867 *
+    s0 L17 notes=15 syl=None extra=1 nat=67 key=None | s1 L18 notes=14 syl=None extra=2 nat=72 key=None | s2 L19 notes=17 syl=None extra=4 nat=74 key=None | s3 L20 notes=24 syl=None extra=10 nat=72 key=None
+     ANS=ip:ref_135:004 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_135:004', 'start_midi': 74}
+- ref_105:e46 phrase tier=A ref=ref_105 role=interlude ends=None shape=valley e=0.545 
+    s0 L17 notes=15 syl=None extra=1 nat=77 key=None | s1 L18 notes=17 syl=None extra=5 nat=76 key=None | s2 L19 notes=14 syl=None extra=1 nat=57 key=None | s3 L20 notes=14 syl=None extra=0 nat=76 key=None
+- ref_144:e13 phrase tier=A ref=ref_144 role=calm ends=None shape=arch e=0.598 
+    s0 L17 notes=19 syl=None extra=5 nat=60 key=None | s1 L18 notes=18 syl=None extra=6 nat=69 key=None | s2 L19 notes=17 syl=None extra=4 nat=76 key=None | s3 L20 notes=17 syl=None extra=3 nat=77 key=None
+     ANS=ip:ref_144:010 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_144:010', 'start_midi': 76}
+- ref_115:e07 phrase tier=A ref=ref_115 role=verse ends=None shape=arch e=0.7 
+    s0 L17 notes=17 syl=None extra=3 nat=72 key=None | s1 L18 notes=21 syl=None extra=9 nat=69 key=None | s2 L19 notes=20 syl=None extra=7 nat=72 key=None | s3 L20 notes=20 syl=None extra=6 nat=69 key=None
+     ANS=ip:ref_115:011 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_115:011', 'start_midi': 72}
+- ref_129:e16 phrase tier=A ref=ref_129 role=verse ends=None shape=arch e=0.838 
+    s0 L17 notes=16 syl=None extra=2 nat=69 key=None | s1 L18 notes=15 syl=None extra=3 nat=72 key=None | s2 L19 notes=18 syl=None extra=5 nat=69 key=None | s3 L20 notes=17 syl=None extra=3 nat=72 key=None
+     ANS=ip:ref_129:011 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_129:011', 'start_midi': 50}
+- ref_118:e13 phrase tier=A ref=ref_118 role=verse ends=None shape=arch e=0.778 
+    s0 L17 notes=18 syl=None extra=4 nat=67 key=None | s1 L18 notes=19 syl=None extra=7 nat=74 key=None | s2 L19 notes=20 syl=None extra=7 nat=81 key=None | s3 L20 notes=17 syl=None extra=3 nat=81 key=None
+     ANS=ip:ref_118:011 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_118:011', 'start_midi': 82}
+- ref_067:e28 phrase tier=A ref=ref_067 role=build ends=None shape=arch e=0.801 
+    s0 L17 notes=20 syl=None extra=6 nat=69 key=None | s1 L18 notes=15 syl=None extra=3 nat=76 key=None | s2 L19 notes=15 syl=None extra=2 nat=76 key=None | s3 L20 notes=16 syl=None extra=2 nat=76 key=None
+     ANS=ip:ref_067:011 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_067:011', 'start_midi': 84}
+- ref_162:e10 phrase tier=A ref=ref_162 role=verse ends=None shape=arch e=0.752 
+    s0 L17 notes=16 syl=None extra=2 nat=64 key=None | s1 L18 notes=16 syl=None extra=4 nat=67 key=None | s2 L19 notes=20 syl=None extra=7 nat=69 key=None | s3 L20 notes=18 syl=None extra=4 nat=72 key=None
+     ANS=ip:ref_162:004 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_162:004', 'start_midi': 69}
+- ref_004:e04 phrase tier=A ref=ref_004 role=calm ends=None shape=arch e=0.404 
+    s0 L17 notes=14 syl=None extra=0 nat=69 key=None | s1 L18 notes=17 syl=None extra=5 nat=64 key=None | s2 L19 notes=16 syl=None extra=3 nat=69 key=None | s3 L20 notes=15 syl=None extra=1 nat=72 key=None
+     ANS=ip:ref_004:005 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_004:005', 'start_midi': 69}
+- ref_165:e19 phrase tier=A ref=ref_165 role=verse ends=None shape=arch e=0.782 
+    s0 L17 notes=21 syl=None extra=7 nat=74 key=None | s1 L18 notes=19 syl=None extra=7 nat=69 key=None | s2 L19 notes=25 syl=None extra=12 nat=81 key=None | s3 L20 notes=17 syl=None extra=3 nat=74 key=None
+     ANS=ip:ref_165:016 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_165:016', 'start_midi': 69}
+- ref_151:e07 phrase tier=A ref=ref_151 role=calm ends=None shape=arch e=0.305 *
+    s0 L17 notes=14 syl=None extra=0 nat=60 key=None | s1 L18 notes=15 syl=None extra=3 nat=57 key=None | s2 L19 notes=18 syl=None extra=5 nat=64 key=None | s3 L20 notes=16 syl=None extra=2 nat=69 key=None
+     ANS=ip:ref_151:014 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_151:014', 'start_midi': 62}
+- ref_154:e25 phrase tier=A ref=ref_154 role=calm ends=None shape=arch e=0.57 
+    s0 L17 notes=15 syl=None extra=1 nat=60 key=None | s1 L18 notes=17 syl=None extra=5 nat=69 key=None | s2 L19 notes=16 syl=None extra=3 nat=72 key=None | s3 L20 notes=18 syl=None extra=4 nat=69 key=None
+     ANS=ip:ref_154:016 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_154:016', 'start_midi': 64}
+- ref_071:e04 phrase tier=A ref=ref_071 role=verse ends=None shape=arch e=0.476 
+    s0 L17 notes=20 syl=None extra=6 nat=69 key=None | s1 L18 notes=23 syl=None extra=11 nat=72 key=None | s2 L19 notes=23 syl=None extra=10 nat=69 key=None | s3 L20 notes=21 syl=None extra=7 nat=72 key=None
+     ANS=ip:ref_071:006 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_071:006', 'start_midi': 81}
+- ref_007:e19 phrase tier=A ref=ref_007 role=calm ends=None shape=arch e=0.729 
+    s0 L17 notes=21 syl=None extra=7 nat=81 key=None | s1 L18 notes=17 syl=None extra=5 nat=76 key=None | s2 L19 notes=19 syl=None extra=6 nat=74 key=None | s3 L20 notes=18 syl=None extra=4 nat=72 key=None
+     ANS=ip:ref_007:016 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_007:016', 'start_midi': 86}
+- ref_131:e46 phrase tier=A ref=ref_131 role=build ends=None shape=arch e=0.79 
+    s0 L17 notes=18 syl=None extra=4 nat=69 key=None | s1 L18 notes=17 syl=None extra=5 nat=72 key=None | s2 L19 notes=19 syl=None extra=6 nat=69 key=None | s3 L20 notes=22 syl=None extra=8 nat=67 key=None
+     ANS=ip:ref_131:016 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_131:016', 'start_midi': 69}
+- ref_095:e25 phrase tier=A ref=ref_095 role=calm ends=None shape=valley e=0.757 
+    s0 L17 notes=20 syl=None extra=6 nat=76 key=None | s1 L18 notes=17 syl=None extra=5 nat=69 key=None | s2 L19 notes=20 syl=None extra=7 nat=72 key=None | s3 L20 notes=21 syl=None extra=7 nat=74 key=None
+     ANS=ip:ref_095:007 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_095:007', 'start_midi': 74}
+- ref_022:e07 phrase tier=A ref=ref_022 role=verse ends=None shape=arch e=0.54 
+    s0 L17 notes=14 syl=None extra=0 nat=67 key=None | s1 L18 notes=20 syl=None extra=8 nat=69 key=None | s2 L19 notes=15 syl=None extra=2 nat=67 key=None | s3 L20 notes=20 syl=None extra=6 nat=69 key=None
+- ref_035:e16 phrase tier=A ref=ref_035 role=verse ends=None shape=arch e=0.453 *
+    s0 L17 notes=15 syl=None extra=1 nat=69 key=None | s1 L18 notes=14 syl=None extra=2 nat=76 key=None | s2 L19 notes=14 syl=None extra=1 nat=69 key=None | s3 L20 notes=14 syl=None extra=0 nat=70 key=None
+     ANS=ip:ref_035:012 blk={'role': 'answer', 'after_line': 20, 'card': 'ip:ref_035:012', 'start_midi': 84}
+
+=== PANEL 7 lines [21, 22, 23, 24] nopt=24 short=['ref_019:e04', 'ref_014:e40', 'ref_162:e04', 'ref_086:e64'] ===
+- ref_045:e52 phrase tier=A ref=ref_045 role=verse ends=None shape=wave e=0.926 
+    s0 L21 notes=17 syl=None extra=4 nat=69 key=None | s1 L22 notes=19 syl=None extra=4 nat=72 key=None | s2 L23 notes=16 syl=None extra=3 nat=69 key=None | s3 L24 notes=16 syl=None extra=1 nat=72 key=None
+- ref_019:e04 phrase tier=A ref=ref_019 role=calm ends=None shape=arch e=0.321 *
+    s0 L21 notes=14 syl=None extra=1 nat=57 key=None | s1 L22 notes=15 syl=None extra=0 nat=60 key=None | s2 L23 notes=16 syl=None extra=3 nat=69 key=None | s3 L24 notes=16 syl=None extra=1 nat=67 key=None
+- ref_070:e16 phrase tier=A ref=ref_070 role=hook ends=None shape=valley e=0.63 
+    s0 L21 notes=23 syl=None extra=10 nat=76 key=None | s1 L22 notes=18 syl=None extra=3 nat=67 key=None | s2 L23 notes=23 syl=None extra=10 nat=69 key=None | s3 L24 notes=17 syl=None extra=2 nat=67 key=None
+     ANS=ip:ref_070:015 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_070:015', 'start_midi': 74}
+- ref_014:e40 phrase tier=A ref=ref_014 role=release ends=None shape=falling e=0.742 *
+    s0 L21 notes=18 syl=None extra=5 nat=81 key=None | s1 L22 notes=17 syl=None extra=2 nat=79 key=None | s2 L23 notes=16 syl=None extra=3 nat=74 key=None | s3 L24 notes=17 syl=None extra=2 nat=77 key=None
+     ANS=ip:ref_014:015 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_014:015', 'start_midi': 67}
+- ref_140:e16 phrase tier=A ref=ref_140 role=build ends=None shape=rising e=0.816 
+    s0 L21 notes=16 syl=None extra=3 nat=69 key=None | s1 L22 notes=21 syl=None extra=6 nat=76 key=None | s2 L23 notes=16 syl=None extra=3 nat=77 key=None | s3 L24 notes=17 syl=None extra=2 nat=76 key=None
+- ref_123:e22 phrase tier=A ref=ref_123 role=peak ends=None shape=valley e=0.663 
+    s0 L21 notes=18 syl=None extra=5 nat=81 key=None | s1 L22 notes=16 syl=None extra=1 nat=72 key=None | s2 L23 notes=18 syl=None extra=5 nat=69 key=None | s3 L24 notes=23 syl=None extra=8 nat=72 key=None
+     ANS=ip:ref_123:008 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_123:008', 'start_midi': 72}
+- ref_086:e64 phrase tier=A ref=ref_086 role=closing ends=None shape=wave e=0.841 *
+    s0 L21 notes=18 syl=None extra=5 nat=69 key=None | s1 L22 notes=17 syl=None extra=2 nat=67 key=None | s2 L23 notes=19 syl=None extra=6 nat=69 key=None | s3 L24 notes=16 syl=None extra=1 nat=64 key=None
+- ref_079:e28 phrase tier=A ref=ref_079 role=interlude ends=None shape=arch e=0.484 
+    s0 L21 notes=14 syl=None extra=1 nat=57 key=None | s1 L22 notes=15 syl=None extra=0 nat=57 key=None | s2 L23 notes=20 syl=None extra=7 nat=69 key=None | s3 L24 notes=22 syl=None extra=7 nat=76 key=None
+     ANS=ip:ref_079:009 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_079:009', 'start_midi': 67}
+- ref_174:e22 phrase tier=A ref=ref_174 role=verse ends=None shape=arch e=0.812 
+    s0 L21 notes=18 syl=None extra=5 nat=74 key=None | s1 L22 notes=19 syl=None extra=4 nat=72 key=None | s2 L23 notes=20 syl=None extra=7 nat=74 key=None | s3 L24 notes=21 syl=None extra=6 nat=76 key=None
+     ANS=ip:ref_174:012 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_174:012', 'start_midi': 82}
+- ref_001:e40 phrase tier=A ref=ref_001 role=release ends=None shape=arch e=0.725 
+    s0 L21 notes=18 syl=None extra=5 nat=74 key=None | s1 L22 notes=17 syl=None extra=2 nat=67 key=None | s2 L23 notes=20 syl=None extra=7 nat=69 key=None | s3 L24 notes=22 syl=None extra=7 nat=74 key=None
+     ANS=ip:ref_001:005 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_001:005', 'start_midi': 62}
+- ref_162:e04 phrase tier=A ref=ref_162 role=verse ends=None shape=arch e=0.639 *
+    s0 L21 notes=21 syl=None extra=8 nat=64 key=None | s1 L22 notes=16 syl=None extra=1 nat=67 key=None | s2 L23 notes=16 syl=None extra=3 nat=64 key=None | s3 L24 notes=16 syl=None extra=1 nat=67 key=None
+     ANS=ip:ref_162:004 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_162:004', 'start_midi': 69}
+- ref_161:e10 phrase tier=A ref=ref_161 role=verse ends=None shape=valley e=0.544 
+    s0 L21 notes=16 syl=None extra=3 nat=69 key=None | s1 L22 notes=17 syl=None extra=2 nat=72 key=None | s2 L23 notes=15 syl=None extra=2 nat=69 key=None | s3 L24 notes=17 syl=None extra=2 nat=74 key=None
+- ref_122:e04 phrase tier=A ref=ref_122 role=verse ends=None shape=arch e=0.686 
+    s0 L21 notes=20 syl=None extra=7 nat=69 key=None | s1 L22 notes=18 syl=None extra=3 nat=67 key=None | s2 L23 notes=17 syl=None extra=4 nat=69 key=None | s3 L24 notes=17 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_122:005 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_122:005', 'start_midi': 74}
+- ref_134:e10 phrase tier=A ref=ref_134 role=hook ends=None shape=arch e=0.547 
+    s0 L21 notes=20 syl=None extra=7 nat=72 key=None | s1 L22 notes=22 syl=None extra=7 nat=64 key=None | s2 L23 notes=20 syl=None extra=7 nat=69 key=None | s3 L24 notes=25 syl=None extra=10 nat=76 key=None
+     ANS=ip:ref_134:008 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_134:008', 'start_midi': 74}
+- ref_159:e22 phrase tier=A ref=ref_159 role=verse ends=None shape=valley e=0.65 
+    s0 L21 notes=17 syl=None extra=4 nat=76 key=None | s1 L22 notes=15 syl=None extra=0 nat=76 key=None | s2 L23 notes=15 syl=None extra=2 nat=65 key=None | s3 L24 notes=16 syl=None extra=1 nat=70 key=None
+- ref_171:e16 phrase tier=A ref=ref_171 role=peak ends=None shape=arch e=0.819 
+    s0 L21 notes=21 syl=None extra=8 nat=77 key=None | s1 L22 notes=19 syl=None extra=4 nat=76 key=None | s2 L23 notes=20 syl=None extra=7 nat=72 key=None | s3 L24 notes=22 syl=None extra=7 nat=76 key=None
+     ANS=ip:ref_171:006 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_171:006', 'start_midi': 77}
+- ref_120:e22 phrase tier=A ref=ref_120 role=calm ends=None shape=rising e=0.816 
+    s0 L21 notes=16 syl=None extra=3 nat=67 key=None | s1 L22 notes=18 syl=None extra=3 nat=72 key=None | s2 L23 notes=21 syl=None extra=8 nat=69 key=None | s3 L24 notes=16 syl=None extra=1 nat=70 key=None
+- ref_023:e31 phrase tier=A ref=ref_023 role=verse ends=None shape=rising e=0.683 
+    s0 L21 notes=16 syl=None extra=3 nat=69 key=None | s1 L22 notes=15 syl=None extra=0 nat=69 key=None | s2 L23 notes=18 syl=None extra=5 nat=72 key=None | s3 L24 notes=15 syl=None extra=0 nat=76 key=None
+- ref_142:e28 phrase tier=A ref=ref_142 role=verse ends=None shape=arch e=0.634 
+    s0 L21 notes=15 syl=None extra=2 nat=69 key=None | s1 L22 notes=18 syl=None extra=3 nat=69 key=None | s2 L23 notes=15 syl=None extra=2 nat=81 key=None | s3 L24 notes=15 syl=None extra=0 nat=79 key=None
+     ANS=ip:ref_142:003 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_142:003', 'start_midi': 65}
+- ref_172:e28 phrase tier=A ref=ref_172 role=calm ends=None shape=falling e=0.598 
+    s0 L21 notes=15 syl=None extra=2 nat=69 key=None | s1 L22 notes=16 syl=None extra=1 nat=72 key=None | s2 L23 notes=16 syl=None extra=3 nat=69 key=None | s3 L24 notes=17 syl=None extra=2 nat=65 key=None
+- ref_021:e28 phrase tier=A ref=ref_021 role=release ends=None shape=arch e=0.851 
+    s0 L21 notes=18 syl=None extra=5 nat=69 key=None | s1 L22 notes=16 syl=None extra=1 nat=69 key=None | s2 L23 notes=22 syl=None extra=9 nat=76 key=None | s3 L24 notes=18 syl=None extra=3 nat=76 key=None
+- ref_129:e40 phrase tier=A ref=ref_129 role=build ends=None shape=arch e=0.761 
+    s0 L21 notes=19 syl=None extra=6 nat=69 key=None | s1 L22 notes=15 syl=None extra=0 nat=72 key=None | s2 L23 notes=18 syl=None extra=5 nat=69 key=None | s3 L24 notes=18 syl=None extra=3 nat=76 key=None
+     ANS=ip:ref_129:011 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_129:011', 'start_midi': 50}
+- ref_077:e46 phrase tier=A ref=ref_077 role=hook ends=None shape=arch e=0.406 
+    s0 L21 notes=14 syl=None extra=1 nat=74 key=None | s1 L22 notes=19 syl=None extra=4 nat=82 key=None | s2 L23 notes=16 syl=None extra=3 nat=86 key=None | s3 L24 notes=29 syl=None extra=14 nat=84 key=None
+- ref_136:e40 phrase tier=A ref=ref_136 role=verse ends=None shape=valley e=0.811 
+    s0 L21 notes=19 syl=None extra=6 nat=69 key=None | s1 L22 notes=17 syl=None extra=2 nat=74 key=None | s2 L23 notes=20 syl=None extra=7 nat=69 key=None | s3 L24 notes=18 syl=None extra=3 nat=67 key=None
+     ANS=ip:ref_136:007 blk={'role': 'answer', 'after_line': 24, 'card': 'ip:ref_136:007', 'start_midi': 70}
+
+=== PANEL 8 lines [25, 26] nopt=24 short=['yt_ph:01585', 'ref_156:e26', 'ref_013:e37', 'ref_131:e29'] ===
+- ref_043:e20 phrase tier=A ref=ref_043 role=calm ends=None shape=arch e=0.181 
+    s0 L25 notes=12 syl=None extra=0 nat=62 key=None | s1 L26 notes=14 syl=None extra=1 nat=67 key=None
+     ANS=ip:ref_043:006 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_043:006', 'start_midi': 81}
+- yt_ph:01585 phrase tier=C ref=yt_WCJ9iczOD2g role=verse ends=None shape=wave e=0.6425 *
+    s0 L25 notes=15 syl=None extra=3 nat=72 key=None | s1 L26 notes=17 syl=None extra=4 nat=72 key=None
+- ref_103:e44 phrase tier=A ref=ref_103 role=build ends=None shape=falling e=0.795 
+    s0 L25 notes=26 syl=None extra=14 nat=76 key=None | s1 L26 notes=15 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_103:006 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_103:006', 'start_midi': 74}
+- ref_155:e01 phrase tier=A ref=ref_155 role=opening ends=None shape=valley e=0.136 
+    s0 L25 notes=13 syl=None extra=1 nat=62 key=None | s1 L26 notes=15 syl=None extra=2 nat=64 key=None
+     ANS=ip:ref_155:006 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_155:006', 'start_midi': 67}
+- ref_146:e38 phrase tier=A ref=ref_146 role=closing ends=None shape=rising e=0.898 
+    s0 L25 notes=21 syl=None extra=9 nat=70 key=None | s1 L26 notes=15 syl=None extra=2 nat=76 key=None
+- ref_099:e19 phrase tier=A ref=ref_099 role=release ends=None shape=arch e=0.944 
+    s0 L25 notes=18 syl=None extra=6 nat=69 key=None | s1 L26 notes=22 syl=None extra=9 nat=76 key=None
+     ANS=ip:ref_099:006 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_099:006', 'start_midi': 57}
+- ref_001:e23 phrase tier=A ref=ref_001 role=hook ends=None shape=arch e=0.733 
+    s0 L25 notes=18 syl=None extra=6 nat=67 key=None | s1 L26 notes=17 syl=None extra=4 nat=69 key=None
+     ANS=ip:ref_001:005 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_001:005', 'start_midi': 62}
+- ref_076:e49 phrase tier=A ref=ref_076 role=peak ends=None shape=arch e=0.974 
+    s0 L25 notes=16 syl=None extra=4 nat=69 key=None | s1 L26 notes=21 syl=None extra=8 nat=72 key=None
+- ref_105:e50 phrase tier=A ref=ref_105 role=interlude ends=None shape=rising e=0.442 
+    s0 L25 notes=14 syl=None extra=2 nat=57 key=None | s1 L26 notes=14 syl=None extra=1 nat=76 key=None
+- ref_152:e01 phrase tier=A ref=ref_152 role=opening ends=None shape=wave e=0.074 
+    s0 L25 notes=16 syl=None extra=4 nat=62 key=None | s1 L26 notes=15 syl=None extra=2 nat=67 key=None
+- ref_102:e02 phrase tier=A ref=ref_102 role=calm ends=None shape=wave e=0.034 
+    s0 L25 notes=13 syl=None extra=1 nat=57 key=None | s1 L26 notes=15 syl=None extra=2 nat=60 key=None
+- ref_145:e20 phrase tier=A ref=ref_145 role=verse ends=None shape=rising e=0.315 
+    s0 L25 notes=14 syl=None extra=2 nat=57 key=None | s1 L26 notes=14 syl=None extra=1 nat=60 key=None
+- ref_131:e29 phrase tier=A ref=ref_131 role=calm ends=None shape=valley e=0.257 *
+    s0 L25 notes=19 syl=None extra=7 nat=60 key=None | s1 L26 notes=19 syl=None extra=6 nat=57 key=None
+     ANS=ip:ref_131:016 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_131:016', 'start_midi': 69}
+- ref_085:e08 phrase tier=A ref=ref_085 role=calm ends=None shape=arch e=0.493 
+    s0 L25 notes=19 syl=None extra=7 nat=74 key=None | s1 L26 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_085:012 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_085:012', 'start_midi': 74}
+- ref_002:e11 phrase tier=A ref=ref_002 role=verse ends=None shape=arch e=0.667 
+    s0 L25 notes=17 syl=None extra=5 nat=72 key=None | s1 L26 notes=15 syl=None extra=2 nat=69 key=None
+- ref_061:e32 phrase tier=A ref=ref_061 role=verse ends=None shape=valley e=0.633 
+    s0 L25 notes=23 syl=None extra=11 nat=72 key=None | s1 L26 notes=16 syl=None extra=3 nat=64 key=None
+- ref_013:e37 phrase tier=A ref=ref_013 role=hook ends=None shape=falling e=0.254 *
+    s0 L25 notes=17 syl=None extra=5 nat=69 key=None | s1 L26 notes=23 syl=None extra=10 nat=64 key=None
+     ANS=ip:ref_013:016 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_013:016', 'start_midi': 67}
+- ref_153:e13 phrase tier=A ref=ref_153 role=calm ends=None shape=wave e=0.272 
+    s0 L25 notes=16 syl=None extra=4 nat=69 key=None | s1 L26 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_153:010 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_153:010', 'start_midi': 74}
+- ref_134:e08 phrase tier=A ref=ref_134 role=hook ends=None shape=falling e=0.191 
+    s0 L25 notes=20 syl=None extra=8 nat=72 key=None | s1 L26 notes=22 syl=None extra=9 nat=64 key=None
+     ANS=ip:ref_134:008 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_134:008', 'start_midi': 74}
+- ref_156:e26 phrase tier=A ref=ref_156 role=build ends=None shape=arch e=0.682 *
+    s0 L25 notes=14 syl=None extra=2 nat=69 key=None | s1 L26 notes=16 syl=None extra=3 nat=67 key=None
+- ref_170:e11 phrase tier=A ref=ref_170 role=verse ends=None shape=arch e=0.638 
+    s0 L25 notes=14 syl=None extra=2 nat=72 key=None | s1 L26 notes=14 syl=None extra=1 nat=77 key=None
+     ANS=ip:ref_170:003 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_170:003', 'start_midi': 70}
+- ref_025:e19 phrase tier=A ref=ref_025 role=verse ends=None shape=valley e=0.474 
+    s0 L25 notes=19 syl=None extra=7 nat=76 key=None | s1 L26 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_025:016 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_025:016', 'start_midi': 76}
+- ref_173:e29 phrase tier=A ref=ref_173 role=verse ends=None shape=arch e=0.616 
+    s0 L25 notes=17 syl=None extra=5 nat=77 key=None | s1 L26 notes=19 syl=None extra=6 nat=77 key=None
+     ANS=ip:ref_173:005 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_173:005', 'start_midi': 65}
+- ref_027:e23 phrase tier=A ref=ref_027 role=calm ends=None shape=arch e=0.489 
+    s0 L25 notes=17 syl=None extra=5 nat=67 key=None | s1 L26 notes=21 syl=None extra=8 nat=69 key=None
+     ANS=ip:ref_027:013 blk={'role': 'answer', 'after_line': 26, 'card': 'ip:ref_027:013', 'start_midi': 69}
+
+=== PANEL 9 lines [27, 28] nopt=24 short=['yt_ph:01585', 'ref_156:e26', 'ref_013:e37', 'ref_131:e29'] ===
+- ref_043:e20 phrase tier=A ref=ref_043 role=calm ends=None shape=arch e=0.181 
+    s0 L27 notes=12 syl=None extra=0 nat=62 key=None | s1 L28 notes=14 syl=None extra=1 nat=67 key=None
+     ANS=ip:ref_043:006 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_043:006', 'start_midi': 81}
+- yt_ph:01585 phrase tier=C ref=yt_WCJ9iczOD2g role=verse ends=None shape=wave e=0.6425 *
+    s0 L27 notes=15 syl=None extra=3 nat=72 key=None | s1 L28 notes=17 syl=None extra=4 nat=72 key=None
+- ref_103:e44 phrase tier=A ref=ref_103 role=build ends=None shape=falling e=0.795 
+    s0 L27 notes=26 syl=None extra=14 nat=76 key=None | s1 L28 notes=15 syl=None extra=2 nat=72 key=None
+     ANS=ip:ref_103:006 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_103:006', 'start_midi': 74}
+- ref_155:e01 phrase tier=A ref=ref_155 role=opening ends=None shape=valley e=0.136 
+    s0 L27 notes=13 syl=None extra=1 nat=62 key=None | s1 L28 notes=15 syl=None extra=2 nat=64 key=None
+     ANS=ip:ref_155:006 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_155:006', 'start_midi': 67}
+- ref_146:e38 phrase tier=A ref=ref_146 role=closing ends=None shape=rising e=0.898 
+    s0 L27 notes=21 syl=None extra=9 nat=70 key=None | s1 L28 notes=15 syl=None extra=2 nat=76 key=None
+- ref_099:e19 phrase tier=A ref=ref_099 role=release ends=None shape=arch e=0.944 
+    s0 L27 notes=18 syl=None extra=6 nat=69 key=None | s1 L28 notes=22 syl=None extra=9 nat=76 key=None
+     ANS=ip:ref_099:006 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_099:006', 'start_midi': 57}
+- ref_001:e23 phrase tier=A ref=ref_001 role=hook ends=None shape=arch e=0.733 
+    s0 L27 notes=18 syl=None extra=6 nat=67 key=None | s1 L28 notes=17 syl=None extra=4 nat=69 key=None
+     ANS=ip:ref_001:005 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_001:005', 'start_midi': 62}
+- ref_076:e49 phrase tier=A ref=ref_076 role=peak ends=None shape=arch e=0.974 
+    s0 L27 notes=16 syl=None extra=4 nat=69 key=None | s1 L28 notes=21 syl=None extra=8 nat=72 key=None
+- ref_105:e50 phrase tier=A ref=ref_105 role=interlude ends=None shape=rising e=0.442 
+    s0 L27 notes=14 syl=None extra=2 nat=57 key=None | s1 L28 notes=14 syl=None extra=1 nat=76 key=None
+- ref_152:e01 phrase tier=A ref=ref_152 role=opening ends=None shape=wave e=0.074 
+    s0 L27 notes=16 syl=None extra=4 nat=62 key=None | s1 L28 notes=15 syl=None extra=2 nat=67 key=None
+- ref_102:e02 phrase tier=A ref=ref_102 role=calm ends=None shape=wave e=0.034 
+    s0 L27 notes=13 syl=None extra=1 nat=57 key=None | s1 L28 notes=15 syl=None extra=2 nat=60 key=None
+- ref_145:e20 phrase tier=A ref=ref_145 role=verse ends=None shape=rising e=0.315 
+    s0 L27 notes=14 syl=None extra=2 nat=57 key=None | s1 L28 notes=14 syl=None extra=1 nat=60 key=None
+- ref_131:e29 phrase tier=A ref=ref_131 role=calm ends=None shape=valley e=0.257 *
+    s0 L27 notes=19 syl=None extra=7 nat=60 key=None | s1 L28 notes=19 syl=None extra=6 nat=57 key=None
+     ANS=ip:ref_131:016 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_131:016', 'start_midi': 69}
+- ref_085:e08 phrase tier=A ref=ref_085 role=calm ends=None shape=arch e=0.493 
+    s0 L27 notes=19 syl=None extra=7 nat=74 key=None | s1 L28 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_085:012 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_085:012', 'start_midi': 74}
+- ref_002:e11 phrase tier=A ref=ref_002 role=verse ends=None shape=arch e=0.667 
+    s0 L27 notes=17 syl=None extra=5 nat=72 key=None | s1 L28 notes=15 syl=None extra=2 nat=69 key=None
+- ref_061:e32 phrase tier=A ref=ref_061 role=verse ends=None shape=valley e=0.633 
+    s0 L27 notes=23 syl=None extra=11 nat=72 key=None | s1 L28 notes=16 syl=None extra=3 nat=64 key=None
+- ref_013:e37 phrase tier=A ref=ref_013 role=hook ends=None shape=falling e=0.254 *
+    s0 L27 notes=17 syl=None extra=5 nat=69 key=None | s1 L28 notes=23 syl=None extra=10 nat=64 key=None
+     ANS=ip:ref_013:016 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_013:016', 'start_midi': 67}
+- ref_153:e13 phrase tier=A ref=ref_153 role=calm ends=None shape=wave e=0.272 
+    s0 L27 notes=16 syl=None extra=4 nat=69 key=None | s1 L28 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_153:010 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_153:010', 'start_midi': 74}
+- ref_134:e08 phrase tier=A ref=ref_134 role=hook ends=None shape=falling e=0.191 
+    s0 L27 notes=20 syl=None extra=8 nat=72 key=None | s1 L28 notes=22 syl=None extra=9 nat=64 key=None
+     ANS=ip:ref_134:008 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_134:008', 'start_midi': 74}
+- ref_156:e26 phrase tier=A ref=ref_156 role=build ends=None shape=arch e=0.682 *
+    s0 L27 notes=14 syl=None extra=2 nat=69 key=None | s1 L28 notes=16 syl=None extra=3 nat=67 key=None
+- ref_170:e11 phrase tier=A ref=ref_170 role=verse ends=None shape=arch e=0.638 
+    s0 L27 notes=14 syl=None extra=2 nat=72 key=None | s1 L28 notes=14 syl=None extra=1 nat=77 key=None
+     ANS=ip:ref_170:003 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_170:003', 'start_midi': 70}
+- ref_025:e19 phrase tier=A ref=ref_025 role=verse ends=None shape=valley e=0.474 
+    s0 L27 notes=19 syl=None extra=7 nat=76 key=None | s1 L28 notes=18 syl=None extra=5 nat=72 key=None
+     ANS=ip:ref_025:016 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_025:016', 'start_midi': 76}
+- ref_173:e29 phrase tier=A ref=ref_173 role=verse ends=None shape=arch e=0.616 
+    s0 L27 notes=17 syl=None extra=5 nat=77 key=None | s1 L28 notes=19 syl=None extra=6 nat=77 key=None
+     ANS=ip:ref_173:005 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_173:005', 'start_midi': 65}
+- ref_027:e23 phrase tier=A ref=ref_027 role=calm ends=None shape=arch e=0.489 
+    s0 L27 notes=17 syl=None extra=5 nat=67 key=None | s1 L28 notes=21 syl=None extra=8 nat=69 key=None
+     ANS=ip:ref_027:013 blk={'role': 'answer', 'after_line': 28, 'card': 'ip:ref_027:013', 'start_midi': 69}

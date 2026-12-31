@@ -1,0 +1,222 @@
+# choice summary (read-only; full worksheet in --out); cap=24000
+# shortened to stay under the cap: compact facts for shortlisted/reuse options and answers, then all IDs; full details/previews stay in --out worksheet.json (use --lines/--more for details)
+# facts are display-only (no threshold/ranking/automatic choice); *shortlisted=1; id>ans = option id and optional attached answer id
+# header: meter=4/4 key=D Kurd scale_map=diatonic bpm=76 seed=20261230 excluded_refs=[ref_112] design_order=[17,3,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20,21,22,23,24,25,26]
+# lines=26 status=ok
+# reading: literal tags; reuse and new-card paths both valid
+# repeat group 1 lines=[1,3] (reuse optional)
+# repeat group 2 lines=[2,4] (reuse optional)
+# repeat group 3 lines=[7,21] (reuse optional)
+# repeat group 4 lines=[8,22] (reuse optional)
+# repeat group 5 lines=[9,23] (reuse optional)
+# repeat group 6 lines=[10,24] (reuse optional)
+# repeat group 7 lines=[19,25] (reuse optional)
+# repeat group 8 lines=[20,26] (reuse optional)
+# panels=9 pool_limit=24 shortlist_limit=4
+PANEL 1 lines=1,2 n=24 matching=3592
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=2 ans_bars=1 ans_rest=0.25 ans_nat=65
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=2 ans_bars=1 ans_rest=0.875 ans_nat=57
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=-
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=2 ans_bars=1 ans_rest=0.125 ans_nat=57
+  options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+PANEL 2 lines=3,4 n=24 matching=3592
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=4 ans_bars=1 ans_rest=0.25 ans_nat=65
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=4 ans_bars=1 ans_rest=0.875 ans_nat=57
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=-
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=4 ans_bars=1 ans_rest=0.125 ans_nat=57
+  options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+  REUSE from_panels=[1] lines=[3,4]
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=- reuse_from=1 reuse_lines=[3,4]
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=4 ans_bars=1 ans_rest=0.125 ans_nat=57 reuse_from=1 reuse_lines=[3,4]
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=4 ans_bars=1 ans_rest=0.875 ans_nat=57 reuse_from=1 reuse_lines=[3,4]
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=4 ans_bars=1 ans_rest=0.25 ans_nat=65 reuse_from=1 reuse_lines=[3,4]
+  reuse_options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+PANEL 3 lines=5,6 n=24 matching=3592
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=6 ans_bars=1 ans_rest=0.25 ans_nat=65
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=6 ans_bars=1 ans_rest=0.875 ans_nat=57
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=-
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=6 ans_bars=1 ans_rest=0.125 ans_nat=57
+  options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+PANEL 4 lines=7,8,9,10 n=24 matching=2109
+    - ref_011:e04 r=verse sh=wave e=0.71 den=1.5476 nb=0.1875 dn=65 sn=0 md=2 mel=0.2615 nat=[69,69,69,74] ans=ip:ref_011:009 ans_after=10 ans_bars=2 ans_rest=0.4375 ans_nat=69
+    - ref_086:e22 r=calm sh=falling e=0.619 den=2.4865 nb=0.0882 dn=69 sn=0.5072 md=1 mel=0.2174 nat=[69,67,69,63] ans=-
+    - ref_020:e46 r=release sh=arch e=0.943 den=2.32 nb=0.1579 dn=58 sn=0.3276 md=2 mel=0.0172 nat=[69,79,69,75] ans=-
+    - ref_058:e52 r=build sh=rising e=0.752 den=1.679 nb=0.1493 dn=68 sn=0.0441 md=2 mel=0.1765 nat=[69,75,69,75] ans=ip:ref_058:027 ans_after=10 ans_bars=1 ans_rest=0.375 ans_nat=79
+  options=ref_150:e43,ref_091:e13>ip:ref_091:009,ref_153:e04>ip:ref_153:010,*ref_058:e52>ip:ref_058:027,ref_069:e34>ip:ref_069:006,ref_095:e37>ip:ref_095:007,ref_105:e40,ref_088:e64>ip:ref_088:010,ref_071:e16>ip:ref_071:006,ref_176:e16,ref_121:e16,ref_064:e16,ref_172:e31,ref_133:e34,ref_142:e04>ip:ref_142:003,*ref_086:e22,*ref_020:e46,ref_101:e34,ref_084:e52>ip:ref_084:005,ref_022:e34,ref_157:e31>ip:ref_157:025,ref_151:e07>ip:ref_151:014,*ref_011:e04>ip:ref_011:009,ref_166:e40>ip:ref_166:009
+PANEL 5 lines=11,12,13,14 n=24 matching=2109
+    - ref_011:e04 r=verse sh=wave e=0.71 den=1.5476 nb=0.1875 dn=65 sn=0 md=2 mel=0.2615 nat=[69,69,69,74] ans=ip:ref_011:009 ans_after=14 ans_bars=2 ans_rest=0.4375 ans_nat=69
+    - ref_086:e22 r=calm sh=falling e=0.619 den=2.4865 nb=0.0882 dn=69 sn=0.5072 md=1 mel=0.2174 nat=[69,67,69,63] ans=-
+    - ref_020:e46 r=release sh=arch e=0.943 den=2.32 nb=0.1579 dn=58 sn=0.3276 md=2 mel=0.0172 nat=[69,79,69,75] ans=-
+    - ref_058:e52 r=build sh=rising e=0.752 den=1.679 nb=0.1493 dn=68 sn=0.0441 md=2 mel=0.1765 nat=[69,75,69,75] ans=ip:ref_058:027 ans_after=14 ans_bars=1 ans_rest=0.375 ans_nat=79
+  options=ref_150:e43,ref_091:e13>ip:ref_091:009,ref_153:e04>ip:ref_153:010,*ref_058:e52>ip:ref_058:027,ref_069:e34>ip:ref_069:006,ref_095:e37>ip:ref_095:007,ref_105:e40,ref_088:e64>ip:ref_088:010,ref_071:e16>ip:ref_071:006,ref_176:e16,ref_121:e16,ref_064:e16,ref_172:e31,ref_133:e34,ref_142:e04>ip:ref_142:003,*ref_086:e22,*ref_020:e46,ref_101:e34,ref_084:e52>ip:ref_084:005,ref_022:e34,ref_157:e31>ip:ref_157:025,ref_151:e07>ip:ref_151:014,*ref_011:e04>ip:ref_011:009,ref_166:e40>ip:ref_166:009
+PANEL 6 lines=15,16,17,18 n=24 matching=2109
+    - ref_011:e04 r=verse sh=wave e=0.71 den=1.5476 nb=0.1875 dn=65 sn=0 md=2 mel=0.2615 nat=[69,69,69,74] ans=ip:ref_011:009 ans_after=18 ans_bars=2 ans_rest=0.4375 ans_nat=69
+    - ref_086:e22 r=calm sh=falling e=0.619 den=2.4865 nb=0.0882 dn=69 sn=0.5072 md=1 mel=0.2174 nat=[69,67,69,63] ans=-
+    - ref_020:e46 r=release sh=arch e=0.943 den=2.32 nb=0.1579 dn=58 sn=0.3276 md=2 mel=0.0172 nat=[69,79,69,75] ans=-
+    - ref_058:e52 r=build sh=rising e=0.752 den=1.679 nb=0.1493 dn=68 sn=0.0441 md=2 mel=0.1765 nat=[69,75,69,75] ans=ip:ref_058:027 ans_after=18 ans_bars=1 ans_rest=0.375 ans_nat=79
+  options=ref_150:e43,ref_091:e13>ip:ref_091:009,ref_153:e04>ip:ref_153:010,*ref_058:e52>ip:ref_058:027,ref_069:e34>ip:ref_069:006,ref_095:e37>ip:ref_095:007,ref_105:e40,ref_088:e64>ip:ref_088:010,ref_071:e16>ip:ref_071:006,ref_176:e16,ref_121:e16,ref_064:e16,ref_172:e31,ref_133:e34,ref_142:e04>ip:ref_142:003,*ref_086:e22,*ref_020:e46,ref_101:e34,ref_084:e52>ip:ref_084:005,ref_022:e34,ref_157:e31>ip:ref_157:025,ref_151:e07>ip:ref_151:014,*ref_011:e04>ip:ref_011:009,ref_166:e40>ip:ref_166:009
+PANEL 7 lines=19,20 n=24 matching=3592
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=20 ans_bars=1 ans_rest=0.25 ans_nat=65
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=20 ans_bars=1 ans_rest=0.875 ans_nat=57
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=-
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=20 ans_bars=1 ans_rest=0.125 ans_nat=57
+  options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+PANEL 8 lines=21,22,23,24 n=24 matching=2109
+    - ref_011:e04 r=verse sh=wave e=0.71 den=1.5476 nb=0.1875 dn=65 sn=0 md=2 mel=0.2615 nat=[69,69,69,74] ans=ip:ref_011:009 ans_after=24 ans_bars=2 ans_rest=0.4375 ans_nat=69
+    - ref_086:e22 r=calm sh=falling e=0.619 den=2.4865 nb=0.0882 dn=69 sn=0.5072 md=1 mel=0.2174 nat=[69,67,69,63] ans=-
+    - ref_020:e46 r=release sh=arch e=0.943 den=2.32 nb=0.1579 dn=58 sn=0.3276 md=2 mel=0.0172 nat=[69,79,69,75] ans=-
+    - ref_058:e52 r=build sh=rising e=0.752 den=1.679 nb=0.1493 dn=68 sn=0.0441 md=2 mel=0.1765 nat=[69,75,69,75] ans=ip:ref_058:027 ans_after=24 ans_bars=1 ans_rest=0.375 ans_nat=79
+  options=ref_150:e43,ref_091:e13>ip:ref_091:009,ref_153:e04>ip:ref_153:010,*ref_058:e52>ip:ref_058:027,ref_069:e34>ip:ref_069:006,ref_095:e37>ip:ref_095:007,ref_105:e40,ref_088:e64>ip:ref_088:010,ref_071:e16>ip:ref_071:006,ref_176:e16,ref_121:e16,ref_064:e16,ref_172:e31,ref_133:e34,ref_142:e04>ip:ref_142:003,*ref_086:e22,*ref_020:e46,ref_101:e34,ref_084:e52>ip:ref_084:005,ref_022:e34,ref_157:e31>ip:ref_157:025,ref_151:e07>ip:ref_151:014,*ref_011:e04>ip:ref_011:009,ref_166:e40>ip:ref_166:009
+  REUSE from_panels=[4] lines=[21,22,23,24]
+    - ref_058:e52 r=build sh=rising e=0.752 den=1.679 nb=0.1493 dn=68 sn=0.0441 md=2 mel=0.1765 nat=[69,75,69,75] ans=ip:ref_058:027 ans_after=24 ans_bars=1 ans_rest=0.375 ans_nat=79 reuse_from=4 reuse_lines=[21,22,23,24]
+    - ref_086:e22 r=calm sh=falling e=0.619 den=2.4865 nb=0.0882 dn=69 sn=0.5072 md=1 mel=0.2174 nat=[69,67,69,63] ans=- reuse_from=4 reuse_lines=[21,22,23,24]
+    - ref_020:e46 r=release sh=arch e=0.943 den=2.32 nb=0.1579 dn=58 sn=0.3276 md=2 mel=0.0172 nat=[69,79,69,75] ans=- reuse_from=4 reuse_lines=[21,22,23,24]
+    - ref_011:e04 r=verse sh=wave e=0.71 den=1.5476 nb=0.1875 dn=65 sn=0 md=2 mel=0.2615 nat=[69,69,69,74] ans=ip:ref_011:009 ans_after=24 ans_bars=2 ans_rest=0.4375 ans_nat=69 reuse_from=4 reuse_lines=[21,22,23,24]
+  reuse_options=ref_150:e43,ref_091:e13>ip:ref_091:009,ref_153:e04>ip:ref_153:010,*ref_058:e52>ip:ref_058:027,ref_069:e34>ip:ref_069:006,ref_095:e37>ip:ref_095:007,ref_105:e40,ref_088:e64>ip:ref_088:010,ref_071:e16>ip:ref_071:006,ref_176:e16,ref_121:e16,ref_064:e16,ref_172:e31,ref_133:e34,ref_142:e04>ip:ref_142:003,*ref_086:e22,*ref_020:e46,ref_101:e34,ref_084:e52>ip:ref_084:005,ref_022:e34,ref_157:e31>ip:ref_157:025,ref_151:e07>ip:ref_151:014,*ref_011:e04>ip:ref_011:009,ref_166:e40>ip:ref_166:009
+PANEL 9 lines=25,26 n=24 matching=3592
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=26 ans_bars=1 ans_rest=0.25 ans_nat=65
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=26 ans_bars=1 ans_rest=0.875 ans_nat=57
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=-
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=26 ans_bars=1 ans_rest=0.125 ans_nat=57
+  options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+  REUSE from_panels=[7] lines=[25,26]
+    - ref_147:e23 r=peak sh=falling e=0.76 den=2.8444 nb=0.0323 dn=32 sn=0.625 md=1 mel=0.1875 nat=[75,69] ans=- reuse_from=7 reuse_lines=[25,26]
+    - ref_139:e01 r=opening sh=arch e=0.079 den=1.619 nb=0.1515 dn=34 sn=0.0588 md=2 mel=0.1765 nat=[62,63] ans=ip:ref_139:004 ans_after=26 ans_bars=1 ans_rest=0.125 ans_nat=57 reuse_from=7 reuse_lines=[25,26]
+    - ref_034:e17 r=calm sh=arch e=0.696 den=2 nb=0.122 dn=42 sn=0.1429 md=2 mel=0.3333 nat=[69,74] ans=ip:ref_034:003 ans_after=26 ans_bars=1 ans_rest=0.875 ans_nat=57 reuse_from=7 reuse_lines=[25,26]
+    - ref_173:e38 r=release sh=wave e=0.37 den=1.6087 nb=0.1944 dn=37 sn=0 md=2 mel=0.2432 nat=[69,72] ans=ip:ref_173:005 ans_after=26 ans_bars=1 ans_rest=0.25 ans_nat=65 reuse_from=7 reuse_lines=[25,26]
+  reuse_options=ref_036:e02>ip:ref_036:009,ref_067:e02>ip:ref_067:011,ref_026:e53,*ref_147:e23,ref_161:e40,ref_039:e60,ref_094:e08>ip:ref_094:007,*ref_139:e01>ip:ref_139:004,ref_104:e41>ip:ref_104:007,*ref_034:e17>ip:ref_034:003,ref_118:e05>ip:ref_118:011,ref_001:e19>ip:ref_001:005,ref_160:e68,ref_030:e29,ref_044:e14>ip:ref_044:011,ref_069:e14>ip:ref_069:006,ref_010:e20,ref_177:e38>ip:ref_177:003,ref_174:e31>ip:ref_174:012,ref_076:e47,ref_150:e56,ref_098:e35>ip:ref_098:006,*ref_173:e38>ip:ref_173:005,ref_166:e35>ip:ref_166:009
+L1 intro/opening syl=14 n=14
+  P=ref_027:e01,ref_176:e01,ref_068:e01
+  R=rt:00910,rt:00911,rt:00941,rt:00965
+  C=ct:ref_109:L01,ct:ref_166:L02,ct:ref_086:L01
+  D=cd:00007,cd:00016,cd:00017
+L2 intro/opening syl=14 n=14
+  P=ref_119:e01,ref_048:e01,ref_084:e05
+  R=rt:00946,rt:01001,rt:01179,rt:00992
+  C=ct:ref_042:L01,ct:ref_097:L01,ct:ref_176:L02,ct:ref_090:L01
+  D=cd:00008,yt_cd:00049,cd:00021
+L3 verse/calm syl=14 n=14
+  P=ref_139:e05,ref_074:e07,ref_084:e03
+  R=rt:01351,yt_rt:02088,yt_rt:02091,rt:01012
+  C=ct:ref_087:L22,ct:ref_012:L03,ct:ref_125:L03
+  D=cd:00001,cd:00003,cd:00004
+L4 verse/verse syl=14 n=14
+  P=ref_016:e36,ref_141:e04,ref_160:e20
+  R=yt_rt:02109,yt_rt:02114,yt_rt:02138,rt:01026
+  C=ct:ref_145:L13,ct:ref_101:L21,ct:ref_148:L19,ct:ref_156:L03
+  D=cd:00002,cd:00006,cd:00012
+L5 verse/verse syl=14 n=14
+  P=ref_177:e28,ref_022:e07,ref_067:e16
+  R=yt_rt:02158,yt_rt:02263,yt_rt:02398,rt:01027
+  C=ct:ref_156:L05,ct:ref_040:L12,ct:ref_055:L07,ct:ref_101:L26
+  D=cd:00009,cd:00013,cd:00015
+L6 verse/verse syl=14 n=14
+  P=ref_084:e43,ref_046:e27,ref_067:e09
+  R=yt_rt:02609,yt_rt:01460,yt_rt:01474,rt:01029
+  C=ct:ref_156:L19,ct:ref_170:L05,ct:ref_043:L25,ct:ref_128:L12
+  D=cd:00010,cd:00014,yt_cd:00004
+L7 chorus/hook syl=14 n=14
+  P=ref_133:e41,ref_027:e46,ref_028:e41
+  R=yt_rt:01479,yt_rt:01538,yt_rt:00945,rt:01030
+  C=ct:ref_100:L34,ct:ref_087:L19,ct:ref_150:L30
+  D=cd:00011,yt_cd:00006,yt_cd:00007
+L8 chorus/hook syl=14 n=14
+  P=ref_034:e40,ref_027:e45,ref_125:e16
+  R=yt_rt:00998,yt_rt:01003,yt_rt:00813,rt:01035
+  C=ct:ref_135:L14,ct:ref_165:L24,ct:ref_146:L12,ct:ref_007:L16
+  D=yt_cd:00002,yt_cd:00009,yt_cd:00011
+L9 chorus/hook syl=14 n=14
+  P=ref_133:e43,ref_027:e44,ref_139:e37
+  R=yt_rt:01554,yt_rt:00715,yt_rt:00533,rt:01036
+  C=ct:ref_103:L19,ct:ref_108:L12,ct:ref_166:L14,ct:ref_042:L07
+  D=yt_cd:00012,yt_cd:00013,yt_cd:00015
+L10 chorus/hook syl=14 n=14
+  P=ref_139:e36,ref_163:e28,ref_049:e23
+  R=rt:01158,rt:01171,rt:01267,rt:01083
+  C=ct:ref_154:L09,ct:ref_100:L17,ct:ref_078:L16,ct:ref_003:L14
+  D=yt_cd:00017,yt_cd:00018,yt_cd:00019
+L11 verse/verse syl=14 n=14
+  P=ref_085:e33,ref_022:e06,ref_094:e23
+  R=yt_rt:02079,yt_rt:02216,yt_rt:01154,rt:01085
+  C=ct:ref_035:L11,ct:ref_010:L30,ct:ref_089:L07,ct:ref_009:L20
+  D=yt_cd:00008,yt_cd:00016,yt_cd:00022
+L12 verse/verse syl=14 n=14
+  P=ref_159:e46,ref_046:e28,ref_173:e17
+  R=yt_rt:02200,yt_rt:01229,yt_rt:00702,rt:01094
+  C=ct:ref_146:L16,ct:ref_005:L09,ct:ref_124:L16,ct:ref_005:L13
+  D=yt_cd:00023,yt_cd:00024,yt_cd:00025
+L13 verse/verse syl=14 n=14
+  P=ref_159:e36,ref_156:e32,ref_085:e34
+  R=yt_rt:02459,yt_rt:02077,rt:00910,rt:01096
+  C=ct:ref_005:L31,ct:ref_166:L22,ct:ref_140:L26,ct:ref_024:L07
+  D=yt_cd:00026,yt_cd:00028,yt_cd:00031
+L14 verse/verse syl=14 n=14
+  P=ref_067:e10,ref_159:e22,ref_085:e35
+  R=rt:00910,rt:00911,rt:00941,rt:01098
+  C=ct:ref_092:L12,ct:ref_006:L22,ct:ref_068:L04,ct:ref_037:L12
+  D=yt_cd:00029,yt_cd:00033,yt_cd:00035
+L15 verse/build syl=14 n=14
+  P=ref_073:e28,ref_064:e28,ref_159:e60
+  R=rt:00910,rt:00911,rt:00941,rt:01101
+  C=ct:ref_055:L21,ct:ref_105:L14,ct:ref_108:L23
+  D=cd:00019,cd:00020,cd:00023
+L16 verse/build syl=14 n=14
+  P=ref_076:e37,ref_044:e21,ref_139:e46
+  R=rt:00910,rt:00911,rt:00941,rt:01102
+  C=ct:ref_014:L19,ct:ref_017:L19,ct:ref_006:L16
+  D=cd:00025,cd:00026,cd:00034
+L17 verse/peak syl=14 n=14
+  P=ref_120:e31,ref_176:e29,ref_171:e14
+  R=rt:00910,rt:00911,rt:00941,rt:01103
+  C=ct:ref_055:L23,ct:ref_170:L17,ct:ref_121:L12,ct:ref_042:L05
+  D=cd:00029,cd:00045,cd:00040
+L18 verse/peak syl=14 n=14
+  P=ref_071:e39,ref_164:e44,ref_098:e42
+  R=rt:00910,rt:00911,rt:00941,rt:01114
+  C=ct:ref_032:L26,ct:ref_035:L19,ct:ref_150:L18,ct:ref_048:L26
+  D=cd:00049,cd:00057,cd:00089
+L19 verse/build syl=14 n=14
+  P=ref_126:e40,ref_171:e25,ref_044:e22
+  R=rt:00910,rt:00911,rt:00941,rt:01129
+  C=ct:ref_170:L15,ct:ref_104:L12,ct:ref_100:L29,ct:ref_009:L16
+  D=cd:00033,cd:00032,cd:00052
+L20 verse/peak syl=14 n=14
+  P=ref_176:e30,ref_067:e39,ref_164:e45
+  R=rt:00910,rt:00911,rt:00941,rt:01138
+  C=ct:ref_009:L28,ct:ref_158:L24,ct:ref_107:L21,ct:ref_028:L16
+  D=cd:00096,cd:00105,cd:00103
+L21 chorus/hook syl=14 n=14
+  P=ref_120:e30,ref_097:e22,ref_165:e48
+  R=rt:00910,rt:00911,rt:00941,rt:01139
+  C=ct:ref_041:L32,ct:ref_053:L21,ct:ref_166:L34,ct:ref_165:L23
+  D=yt_cd:00036,yt_cd:00037,yt_cd:00038
+L22 chorus/peak syl=14 n=14
+  P=ref_093:e28,ref_115:e31,ref_139:e44
+  R=rt:00910,rt:00911,rt:00941,rt:01186
+  C=ct:ref_151:L28,ct:ref_013:L25,ct:ref_160:L13,ct:ref_022:L12
+  D=cd:00114,cd:00128,cd:00131
+L23 chorus/hook syl=14 n=14
+  P=ref_163:e30,ref_003:e25,ref_120:e29
+  R=rt:00910,rt:00911,rt:00941,rt:01195
+  C=ct:ref_147:L15,ct:ref_166:L32,ct:ref_004:L14,ct:ref_007:L15
+  D=yt_cd:00039,yt_cd:00040,yt_cd:00041
+L24 chorus/peak syl=14 n=14
+  P=ref_027:e19,ref_026:e21,ref_130:e62
+  R=rt:00910,rt:00911,rt:00941,rt:01232
+  C=ct:ref_004:L28,ct:ref_092:L13,ct:ref_166:L21,ct:ref_101:L28
+  D=cd:00118,cd:00125,cd:00145
+L25 outro/closing syl=14 n=14
+  P=ref_045:e62,ref_138:e56,ref_059:e56
+  R=rt:00910,rt:00911,rt:00941,rt:01246
+  C=ct:ref_017:L28,ct:ref_107:L27,ct:ref_032:L25,ct:ref_026:L30
+  D=yt_cd:00054,cd:00031,yt_cd:00105
+L26 outro/closing syl=14 n=14
+  P=ref_084:e62,ref_117:e50,ref_077:e50
+  R=rt:00910,rt:00911,rt:00941,rt:01252
+  C=ct:ref_049:L27,ct:ref_056:L27,ct:ref_124:L23,ct:ref_013:L32
+  D=cd:00028,yt_cd:00099,cd:00039
+# instrument (opt-in) roles=[intro,interlude,outro,answer] n=16
+I intro=ip:yt_OkcZscixToo:001,ip:ref_117:002,ip:yt_-faWzeEe1J0:005,ip:yt_WF9AOAmFJ38:002
+I interlude=ip:yt_5HlIyPRgRcU:007,ip:ref_150:006,ip:yt_AkydTB7OAyM:006,ip:ref_097:008
+I outro=ip:yt_ZjnZ8EXqj-4:006,ip:ref_140:011,ip:yt_W7MPXan_uQU:009,ip:yt_B2ZYFGPp9nQ:011
+I answer=ip:yt_r0GyVZvfak4:011,ip:ref_011:003,ip:yt_5FSEO7ejLjo:003,ip:ref_128:013

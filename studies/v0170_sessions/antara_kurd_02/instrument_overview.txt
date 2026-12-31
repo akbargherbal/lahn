@@ -1,0 +1,40 @@
+
+GROUP intro
+ - ip:yt_-faWzeEe1J0:004 tier=C role=intro bars=3 meter=2/4 key=Gm bpm=91 notes=12 range=73-79 start=79 end=79 shape=valley entry=downbeat rest=0.3333 energy=0.803
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=91 K:Gm g4 g2 d2 z4 f2 g2 | z4 _d2 =d2 z4 f4 | g4 g2 d2 z4 g4 |
+ - ip:yt_3ZljEHI4RCo:001 tier=C role=intro bars=4 meter=2/4 key=Cm bpm=93 notes=6 range=72-75 start=75 end=74 shape=valley entry=downbeat rest=0.0 energy=0.727
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=93 K:Cm e16 | e8 e8 | d16 | c8 d8 |
+ - ip:yt_wJjtPa5yW9M:005 tier=C role=intro bars=3 meter=6/8 key=Dm bpm=111 notes=11 range=74-88 start=74 end=74 shape=arch entry=offbeat rest=0.3889 energy=0.884
+    X:1 T:instrument phrase M:6/8 L:1/32 Q:1/4=111 K:Dm z4 d4 e4 e'4 c'4 a4 | c'4 d4 e4 z4 a4 z4 | d'4 d4 z16 |
+ - ip:yt_Uq91cBSBac0:004 tier=C role=intro bars=4 meter=4/4 key=Dm bpm=124 notes=44 range=69-84 start=84 end=72 shape=valley entry=downbeat rest=0.0625 energy=0.743
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=124 K:Dm c'8 a2 e2 f2 g2 g2 f2 d2 e2 f2 d2 g4 | f2 =B2 A2 _B2 A2 B2 A4 B2 B2 B4 c2 B2 c4 | d2 c2 d4 e4 g2 a2 f2 g2 e2 f2 e4 d4 | d4 z8 _e...
+
+GROUP interlude
+ - ip:yt_N8_oDkCFRPo:007 tier=C role=interlude bars=1 meter=2/4 key=Fm bpm=72 notes=5 range=72-75 start=75 end=72 shape=falling entry=downbeat rest=0.0 energy=0.694
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=72 K:Fm e4 d2 d4 c2 c4 |
+ - ip:yt_68D3xqkOcM4:015 tier=C role=interlude bars=3 meter=4/4 key=Em bpm=126 notes=24 range=74-83 start=83 end=76 shape=valley entry=downbeat rest=0.0 energy=0.867
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=126 K:Em b6 a2 g4 a4 g4 g4 a4 b4 | a6 g2 f4 g4 f4 g4 a4 b4 | g6 f2 e4 d4 g4 d4 a4 e4 |
+ - ip:yt_DaQu0yoXSTU:010 tier=C role=interlude bars=4 meter=4/4 key=Dm bpm=100 notes=29 range=67-77 start=69 end=77 shape=rising entry=downbeat rest=0.1562 energy=0.606
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=100 K:Dm A4 A4 A4 G2 A2 A4 A4 z8 | A4 A4 A4 G2 A2 A4 A4 z4 A2 B2 | c6 B6 A8 z8 A2 B2 | c6 B2 d4 c2 B2 B4 A4 f8 |
+ - ip:yt_mznlwxnuBCU:008 tier=C role=interlude bars=3 meter=4/4 key=Em bpm=104 notes=8 range=87-91 start=88 end=87 shape=arch entry=downbeat rest=0.0 energy=1.0
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=104 K:Em e'12 e'8 e'8 f'4 | g'16 f'16 | e'16 ^d'16 |
+
+GROUP outro
+ - ip:yt_vxvj3K6Ju2k:008 tier=C role=outro bars=4 meter=2/4 key=C#m bpm=82 notes=16 range=59-69 start=60 end=59 shape=arch entry=downbeat rest=0.0312 energy=0.45
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=82 K:C#m =C12- C2 z2 | G2 F2 A6 G2 F2 E2- | E2 D2 C2 D2 E2 F4 F2- | F6 D4 C4 B,2 |
+ - ip:yt_-VHdg12ndjM:010 tier=C role=outro bars=3 meter=4/4 key=Cm bpm=89 notes=29 range=67-77 start=70 end=74 shape=rising entry=downbeat rest=0.0 energy=0.616
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=89 K:Cm B4 B2 B2 B4 B2 B2 B4 B2 B2 c2 d4 B2 | A4 A2 A2 A4 A2 A2 A4 A2 A2 B2 c4 A2 | G4 d16 e4 f4 d4 |
+ - ip:yt_Ey_gCiBM7kU:018 tier=C role=outro bars=4 meter=4/4 key=Em bpm=133 notes=16 range=76-84 start=83 end=81 shape=valley entry=downbeat rest=0.125 energy=0.931
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=133 K:Em b4 b16 b4 c'4 a4 | ^g24 e2 f2 g2 a2 | b16 z4 b4 c'4 a4 | b4 z8 a16 z4 |
+ - ip:yt_v9pFgsOFXkI:009 tier=C role=outro bars=4 meter=4/4 key=Em bpm=100 notes=38 range=71-83 start=76 end=81 shape=arch entry=downbeat rest=0.25 energy=0.813
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=100 K:Em e2 e2 B4 f4 z4 e2 e2 B4 z8 | B2 B2 B4 a4 z4 f2 f2 b2 b2 b2 b2 a2 a2 | e2 e2 B4 f4 z4 e2 e2 B4 z8 | B2 B2 B4 a4 z4 f2 f2 b2 b2 b2...
+
+GROUP answer
+ - ip:ref_018:007 tier=A role=answer bars=1 meter=4/4 key=Dm bpm=76 notes=5 range=77-82 start=77 end=81 shape=rising entry=offbeat rest=0.4375 energy=0.889
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=76 K:Dm z12 f2 g2 a6 b2 a6 z2 |
+ - ip:ref_022:004 tier=A role=answer bars=2 meter=2/4 key=Dm bpm=59 notes=6 range=65-72 start=70 end=65 shape=arch entry=offbeat rest=0.625 energy=0.579
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=59 K:Dm z12 B2 c2 | B2 A2 G2 F2 z8 |
+ - ip:yt_t58Atvs7e1k:004 tier=C role=answer bars=2 meter=2/4 key=G#m bpm=61 notes=3 range=66-68 start=68 end=66 shape=flat entry=offbeat rest=0.625 energy=0.537
+    X:1 T:instrument phrase M:2/4 L:1/32 Q:1/4=61 K:G#m z12 G4 | G4 F4 z8 |
+ - ip:ref_119:005 tier=A role=answer bars=2 meter=4/4 key=Cm bpm=110 notes=6 range=67-75 start=67 end=74 shape=rising entry=offbeat rest=0.625 energy=0.639
+    X:1 T:instrument phrase M:4/4 L:1/32 Q:1/4=110 K:Cm z24 z4 G4 | A4 B4 c4 e4 d4 z12 |

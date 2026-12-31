@@ -1,0 +1,627 @@
+{
+ "title": "وليلٍ كموج البحر",
+ "meter": "4/4",
+ "key": "D Kurd",
+ "scale_map": "diatonic",
+ "bpm": 72,
+ "min_midi": 40,
+ "max_midi": 96,
+ "design_order": [
+  21,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23,
+  24,
+  25,
+  26
+ ],
+ "provenance": [],
+ "plan": {
+  "mood": "night terror, solemn, grim solitude; maqam Kurd, slow tarab",
+  "climax_line": 21,
+  "calm_line": 1,
+  "motif_card": "ref_158:e01",
+  "motif_return_lines": [
+   25,
+   26
+  ],
+  "join_breaths": []
+ },
+ "post_join_review": [],
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "وَلَيْلٍ كَمَوْجِ الْبَحْرِ أَرْخَى سُدُولَهُ",
+   "melisma": {
+    "positions": []
+   },
+   "phrase": {
+    "card": "ref_158:e01",
+    "segment": 0,
+    "start_midi": 62
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "role": "opening",
+   "lyrics": "عَلَيَّ بِأَنْوَاعِ الْهُمُومِ لِيَبْتَلِي...",
+   "melisma": {
+    "positions": [
+     11
+    ]
+   },
+   "phrase": {
+    "card": "ref_158:e01",
+    "segment": 1,
+    "start_midi": 60
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَلَيْلٍ كَمَوْجِ الْبَحْرِ أَرْخَى سُدُولَهُ",
+   "melisma": {
+    "positions": [
+     7,
+     10,
+     15
+    ]
+   },
+   "phrase": {
+    "card": "ref_129:e11",
+    "segment": 0,
+    "start_midi": 67
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "عَلَيَّ بِأَنْوَاعِ الْهُمُومِ لِيَبْتَلِي...",
+   "melisma": {
+    "positions": [
+     8,
+     16
+    ]
+   },
+   "phrase": {
+    "card": "ref_129:e11",
+    "segment": 1,
+    "start_midi": 69
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَقُلْتُ لَهُ لَمَّا تَمَطَّى بِصُلْبِهِ",
+   "melisma": {
+    "positions": [
+     8,
+     12,
+     15
+    ]
+   },
+   "phrase": {
+    "card": "ref_031:e02",
+    "segment": 0,
+    "start_midi": 69
+   },
+   "entry_rest_16": 2
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَأَرْدَفَ أَعْجَازًا وَنَاءَ بِكَلْكَلِ...",
+   "melisma": {
+    "positions": [
+     5,
+     9,
+     13,
+     16,
+     18
+    ]
+   },
+   "phrase": {
+    "card": "ref_031:e02",
+    "segment": 1,
+    "start_midi": 72
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 7,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "أَلَا أَيُّهَا ٱلَّيۡلُ الطَّوِيلُ أَلَا انْجَلِ",
+   "melisma": {
+    "positions": [
+     2,
+     6,
+     9,
+     13
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 0,
+    "start_midi": 69
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 8,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِصُبْحٍ وَمَا الْإِصْبَاحُ مِنْكَ بِأَمْثَلِ...",
+   "melisma": {
+    "positions": [
+     4,
+     10,
+     13,
+     17
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 1,
+    "start_midi": 72
+   },
+   "entry_rest_16": 2
+  },
+  {
+   "line": 9,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "فَيَا لَكَ مِنْ لَيْلٍ كَأَنَّ نُجُومَهُ",
+   "melisma": {
+    "positions": [
+     3,
+     6,
+     10,
+     14,
+     18
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 2,
+    "start_midi": 69
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 10,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِكُلِّ مُغَارِ الْفَتْلِ شُدَّتْ بِيَذْبُلِ...",
+   "melisma": {
+    "positions": [
+     4,
+     8,
+     11,
+     14,
+     19
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 3,
+    "start_midi": 77
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "كَأَنَّ الثُّرَيَّا عُلِّقَتْ فِي مَصَامِهَا",
+   "melisma": {
+    "positions": []
+   },
+   "phrase": {
+    "card": "ref_104:e25",
+    "segment": 0,
+    "start_midi": 67
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "بِأَمْرَاسِ كَتَّانٍ إِلَى صُمِّ جَنْدَلِ...",
+   "melisma": {
+    "positions": [
+     5,
+     9,
+     12,
+     17
+    ]
+   },
+   "phrase": {
+    "card": "ref_104:e25",
+    "segment": 1,
+    "start_midi": 72
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَقِرْبَةِ أَقْوَامٍ جَعَلْتُ عِصَامَهَا",
+   "melisma": {
+    "positions": [
+     5,
+     9,
+     16
+    ]
+   },
+   "phrase": {
+    "card": "ref_104:e25",
+    "segment": 2,
+    "start_midi": 67
+   },
+   "entry_rest_16": 2
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "عَلَى كَاهِلٍ مِنِّي ذَلُولٍ مُرَحَّلِ...",
+   "melisma": {
+    "positions": [
+     3,
+     7,
+     10,
+     14,
+     17,
+     20
+    ]
+   },
+   "phrase": {
+    "card": "ref_104:e25",
+    "segment": 3,
+    "start_midi": 72
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَوَادٍ كَجَوْفِ الْعَيْرِ قَفْرٍ قَطَعْتُهُ",
+   "melisma": {
+    "positions": [
+     6,
+     9,
+     12,
+     14,
+     18
+    ]
+   },
+   "phrase": {
+    "card": "ref_168:e10",
+    "segment": 0,
+    "start_midi": 69
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "بِهِ الذِّئْبُ يَعْوِي كَالْخَلِيعِ الْمُعَيَّلِ...",
+   "melisma": {
+    "positions": [
+     6,
+     9,
+     16
+    ]
+   },
+   "phrase": {
+    "card": "ref_168:e10",
+    "segment": 1,
+    "start_midi": 72
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "فَقُلْتُ لَهُ لَمَّا عَوَى إِنَّ شَأْنَنَا",
+   "melisma": {
+    "positions": [
+     3,
+     5,
+     8,
+     11,
+     14,
+     17,
+     19,
+     20,
+     22
+    ]
+   },
+   "phrase": {
+    "card": "ref_168:e10",
+    "segment": 2,
+    "start_midi": 69
+   },
+   "entry_rest_16": 2
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "قَلِيلُ الْغِنَى إِنْ كُنْتَ لَمَّا تَمَوَّلِ...",
+   "melisma": {
+    "positions": [
+     6,
+     16
+    ]
+   },
+   "phrase": {
+    "card": "ref_168:e10",
+    "segment": 3,
+    "start_midi": 72
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "كِلَانَا إِذَا مَا نَالَ شَيْئًا أَفَاتَهُ",
+   "melisma": {
+    "positions": []
+   },
+   "phrase": {
+    "card": "ref_095:e02",
+    "segment": 0,
+    "start_midi": 62
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "role": "verse",
+   "lyrics": "وَمَنْ يَحْتَرِثْ حَرْثِي وَحَرْثَكَ يَهْزَلِ...",
+   "melisma": {
+    "positions": [
+     3,
+     9,
+     16
+    ]
+   },
+   "phrase": {
+    "card": "ref_095:e02",
+    "segment": 1,
+    "start_midi": 63
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 21,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "أَلَا أَيُّهَا ٱلَّيۡلُ الطَّوِيلُ أَلَا انْجَلِ",
+   "melisma": {
+    "positions": [
+     2,
+     6,
+     9,
+     13
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 0,
+    "start_midi": 69
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 22,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِصُبْحٍ وَمَا الْإِصْبَاحُ مِنْكَ بِأَمْثَلِ...",
+   "melisma": {
+    "positions": [
+     4,
+     10,
+     13,
+     17
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 1,
+    "start_midi": 72
+   },
+   "entry_rest_16": 2
+  },
+  {
+   "line": 23,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "فَيَا لَكَ مِنْ لَيْلٍ كَأَنَّ نُجُومَهُ",
+   "melisma": {
+    "positions": [
+     3,
+     6,
+     10,
+     14,
+     18
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 2,
+    "start_midi": 69
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 24,
+   "section": "chorus",
+   "role": "hook",
+   "lyrics": "بِكُلِّ مُغَارِ الْفَتْلِ شُدَّتْ بِيَذْبُلِ...",
+   "melisma": {
+    "positions": [
+     4,
+     8,
+     11,
+     14,
+     19
+    ]
+   },
+   "phrase": {
+    "card": "ref_116:e28",
+    "segment": 3,
+    "start_midi": 77
+   },
+   "entry_rest_16": 4
+  },
+  {
+   "line": 25,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "كِلَانَا إِذَا مَا نَالَ شَيْئًا أَفَاتَهُ",
+   "melisma": {
+    "positions": []
+   },
+   "phrase": {
+    "card": "ref_158:e01",
+    "segment": 0,
+    "start_midi": 62
+   },
+   "entry_rest_16": 0
+  },
+  {
+   "line": 26,
+   "section": "outro",
+   "role": "closing",
+   "lyrics": "وَمَنْ يَحْتَرِثْ حَرْثِي وَحَرْثَكَ يَهْزَلِ...",
+   "melisma": {
+    "positions": [
+     15
+    ]
+   },
+   "phrase": {
+    "card": "ref_158:e01",
+    "segment": 1,
+    "start_midi": 60
+   },
+   "entry_rest_16": 4
+  }
+ ],
+ "duration_prior": {
+  "basis": "arabic_letters_with_harakat",
+  "char_count": 1016,
+  "estimate_seconds": 247.1,
+  "usual_range_seconds": [
+   234.0,
+   261.8
+  ],
+  "broad_range_seconds": [
+   224.0,
+   280.3
+  ],
+  "refs": 177,
+  "bpm_reference": {
+   "n": 177,
+   "min": 58.0,
+   "p10": 63.6,
+   "p25": 68.0,
+   "median": 80.0,
+   "p75": 109.0,
+   "p90": 114.0,
+   "max": 130.0,
+   "slow_band_share_le85": 0.548,
+   "fast_band_share_ge100": 0.384,
+   "note": "توزيع مرجعي استرشادي فقط؛ الـBPM قرار موسيقي لا ناتج من عدد الأحرف."
+  },
+  "note": "تقدير استرشادي من المراجع (توصية لا بوابة)؛ المدة الدقيقة تُحسب بعد كتابة الخطة والسرعة.",
+  "estimate_text": "4:07",
+  "usual_range_text": [
+   "3:54",
+   "4:22"
+  ],
+  "broad_range_text": [
+   "3:44",
+   "4:40"
+  ]
+ },
+ "motif_returns": [
+  {
+   "lines": [
+    1,
+    25
+   ]
+  },
+  {
+   "lines": [
+    7,
+    21
+   ]
+  }
+ ],
+ "instrument": [
+  {
+   "role": "intro",
+   "before_line": 1,
+   "card": "ip:yt_mXjFYKOqqEs:004",
+   "start_midi": 77
+  },
+  {
+   "role": "answer",
+   "after_line": 10,
+   "card": "ip:ref_060:006",
+   "start_midi": 62
+  },
+  {
+   "role": "interlude",
+   "after_line": 20,
+   "card": "ip:yt_hbh6_xvcc5U:009",
+   "start_midi": 78
+  },
+  {
+   "role": "outro",
+   "after_line": 26,
+   "card": "ip:ref_173:012",
+   "start_midi": 77
+  }
+ ]
+}

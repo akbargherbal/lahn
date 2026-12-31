@@ -1,0 +1,321 @@
+{
+ "meter": "4/4",
+ "key": "D",
+ "scale_map": "diatonic",
+ "bpm": 84,
+ "min_midi": 40,
+ "max_midi": 96,
+ "climax_line": 27,
+ "calm_line": 43,
+ "seed": 1701,
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "role": "opening",
+   "energy": 0.32,
+   "lyrics": "يَا أَيُّهَا الْمُغْتَابُنَا"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "role": "opening",
+   "energy": 0.36,
+   "lyrics": "جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا..."
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.58,
+   "lyrics": "يَا أَيُّهَا الْمُغْتَابُنَا"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.62,
+   "lyrics": "جَهْلًا بِنَا وَوُلِدْتَ عَبْدَا..."
+  },
+  {
+   "line": 5,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.78,
+   "lyrics": "لَيْسَ الْجَمَالُ بِمِئْزَرٍ"
+  },
+  {
+   "line": 6,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.8,
+   "lyrics": "فَاعْلَمْ وَإِنْ رُدِّيتَ بُرْدَا..."
+  },
+  {
+   "line": 7,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.82,
+   "lyrics": "إِنَّ الْجَمَالَ مَعَادِنٌ"
+  },
+  {
+   "line": 8,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.86,
+   "lyrics": "وَمَنَاقِبٌ أَوْرَثْنَ مَجْدَا..."
+  },
+  {
+   "line": 9,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.72,
+   "lyrics": "أَعْدَدْتُ لِلْحَدَثَانِ سَابِغَةً"
+  },
+  {
+   "line": 10,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.66,
+   "lyrics": "وَعَدَّاءً عَلَنْدَى..."
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.76,
+   "lyrics": "نَهْدًا وَذَا شُطَبٍ يَقُدُّ"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.7,
+   "lyrics": "الْبِيضَ وَالْأَبْدَانَ قَدَّا..."
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.68,
+   "lyrics": "وَعَلِمْتُ أَنِّي يَوْمَ ذَاكَ"
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.64,
+   "lyrics": "مُنَازِلٌ كَعْبًا وَنَهْدَا..."
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.76,
+   "lyrics": "قَوْمٌ إِذَا لَبِسُوا الْحَدِيدَ"
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.72,
+   "lyrics": "تَنَمَّرُوا حَلَقًا وَقِدَّا..."
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.68,
+   "lyrics": "كُلُّ امْرِئٍ يَجْرِي إِلَى"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.64,
+   "lyrics": "يَوْمِ الْهِيَاجِ بِمَا اسْتَعَدَّا..."
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.66,
+   "lyrics": "لَمَّا رَأَيْتُ نِسَاءَنَا"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.6,
+   "lyrics": "يَفْحَصْنَ بِالْمَعْزَاءِ شَدَّا..."
+  },
+  {
+   "line": 21,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.68,
+   "lyrics": "وَبَدَتْ لَمِيسُ كَأَنَّهَا"
+  },
+  {
+   "line": 22,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.72,
+   "lyrics": "بَدْرُ السَّمَاءِ إِذَا تَبَدَّى..."
+  },
+  {
+   "line": 23,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.66,
+   "lyrics": "وَبَدَتْ مَحَاسِنُهَا ٱلَّتِي"
+  },
+  {
+   "line": 24,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.6,
+   "lyrics": "تَخْفَى وَكَانَ الْأَمْرُ جِدَّا..."
+  },
+  {
+   "line": 25,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.74,
+   "lyrics": "نَازَلْتُ كَبْشَهُمُ وَلَمْ"
+  },
+  {
+   "line": 26,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.7,
+   "lyrics": "أَرَ مِنْ نِزَالِ الْكَبْشِ بُدَّا..."
+  },
+  {
+   "line": 27,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.96,
+   "lyrics": "هُمْ يَنْذُرُونَ دَمِي وَأَنْذُرُ"
+  },
+  {
+   "line": 28,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.9,
+   "lyrics": "إِنْ لَقِيتُ بِأَنْ أَشُدَّا..."
+  },
+  {
+   "line": 29,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.86,
+   "lyrics": "لَيْسَ الْجَمَالُ بِمِئْزَرٍ"
+  },
+  {
+   "line": 30,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.9,
+   "lyrics": "فَاعْلَمْ وَإِنْ رُدِّيتَ بُرْدَا..."
+  },
+  {
+   "line": 31,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.88,
+   "lyrics": "إِنَّ الْجَمَالَ مَعَادِنٌ"
+  },
+  {
+   "line": 32,
+   "section": "chorus",
+   "role": "hook",
+   "energy": 0.94,
+   "lyrics": "وَمَنَاقِبٌ أَوْرَثْنَ مَجْدَا..."
+  },
+  {
+   "line": 33,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.6,
+   "lyrics": "كَمْ مِنْ أَخٍ لِيَ صَالِحٍ"
+  },
+  {
+   "line": 34,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.56,
+   "lyrics": "بَوَّأْتُهُ بِيَدَيَّ لَحْدَا..."
+  },
+  {
+   "line": 35,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.6,
+   "lyrics": "مَا إِنْ جَزِعْتُ وَلَا هَلِعْتُ"
+  },
+  {
+   "line": 36,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.56,
+   "lyrics": "وَلَا يَرُدُّ بُكَايَ زَنْدَا..."
+  },
+  {
+   "line": 37,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.58,
+   "lyrics": "أَلْبَسْتُهُ أَثْوَابَهُ"
+  },
+  {
+   "line": 38,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.62,
+   "lyrics": "وَخُلِقْتُ يَوْمَ خُلِقْتُ جَلْدَا..."
+  },
+  {
+   "line": 39,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.66,
+   "lyrics": "أُغْنِي غَنَاءَ الذَّاهِبِينَ"
+  },
+  {
+   "line": 40,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.7,
+   "lyrics": "أُعَدُّ لِلْأَعْدَاءِ عَدَّا..."
+  },
+  {
+   "line": 41,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.56,
+   "lyrics": "ذَهَبَ ٱلَّذِينَ أُحِبُّهُمْ"
+  },
+  {
+   "line": 42,
+   "section": "verse",
+   "role": "verse",
+   "energy": 0.52,
+   "lyrics": "وَبَقِيتُ مِثْلَ السَّيْفِ فَرْدَا..."
+  },
+  {
+   "line": 43,
+   "section": "outro",
+   "role": "closing",
+   "energy": 0.34,
+   "lyrics": "ذَهَبَ ٱلَّذِينَ أُحِبُّهُمْ"
+  },
+  {
+   "line": 44,
+   "section": "outro",
+   "role": "closing",
+   "energy": 0.3,
+   "lyrics": "وَبَقِيتُ مِثْلَ السَّيْفِ فَرْدَا..."
+  }
+ ]
+}
