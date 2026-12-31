@@ -1,8 +1,8 @@
-# Implementation Plan — study/im-qais-kurd-01: repair cut entries and sparse instrument use one experiment at a time
+# Implementation Plan — v0.18.0: repair cut entries and sparse instrument use one experiment at a time
 
 **Date:** 2026-12-31
-**Status:** experiments complete — owner rejected the synth A/B as non-blind and will judge via real YuE2 generation before any promotion decision
-**Base:** `main` at `f8f9805`; study branch `study/im-qais-kurd-01`; no release version
+**Status:** released on 2026-12-31
+**Base:** `main` at `f8f9805` (v0.17.0); study branch `study/im-qais-kurd-01` merged into `main`; version 0.17.0 → 0.18.0
 **Source:** `reports/post-v0170-review.md`, owner request of 2026-12-31, and the frozen case archive `studies/v0170_sessions/im_qais_kurd_01/`
 **One sentence:** Test the report's suspected causes on one known score, changing one thing at a time and keeping only changes that improve the result without weakening the skill.
 
@@ -77,7 +77,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 
 ### W0 — Branch, rules, and preserved case (P0)
 
-**Files:** `AGENTS.md`, `docs/PLAN-study-im-qais-kurd-01.md`, `PROGRESS.md`, `studies/im_qais_kurd_01/README.md`, `studies/v0170_sessions/`
+**Files:** `AGENTS.md`, `docs/archive/PLAN-v0.18.0.md`, `PROGRESS.md`, `studies/im_qais_kurd_01/README.md`, `studies/v0170_sessions/`
 **Change:** Create the branch rules and this living plan. Archive all six v0.17.0 agent sessions unchanged under `studies/v0170_sessions/` because `/tmp` is temporary on the VM; the canary baseline is `studies/v0170_sessions/im_qais_kurd_01/`. Add the canary README with baseline facts and the session archive note.
 **Tests:** Run both full suites after the documentation edit and record exact command and result here and in `PROGRESS.md`.
 **Done when:** Branch `study/im-qais-kurd-01` is pushed, all six session archives are self-contained in the repository, and tests are recorded green.
@@ -164,7 +164,7 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 **Change:** Run the kept branch on at least one more case archived under `studies/v0170_sessions/` and compare with its v0.17.0 baseline; check all gates, provenance, exports, and runtime. Produce a short comparison of baseline vs branch for `im_qais_kurd_01` and an anonymized listening pair for the owner. Record which changes were kept and which were reverted, with the evidence. Do not merge into `main`.
 **Tests:** Full `tests` and `scripts` suites, plain/compressed export parity, targeted gates/provenance/export checks on all replayed cases.
 **Done when:** Owner has listened and answered whether to promote the kept changes into a future release plan; `PROGRESS.md` and this plan are current; branch is pushed.
-**Result so far (2026-12-31, waiting on owner listening):** Cross-case `dsl_hijaz_01` replayed on `deepseek/deepseek-flash` with the same settings/prompt as W3–W7 and compared with its frozen v0.17.0 baseline: blocks 4→6, instrument share 11.63%→**18.48%**, block lengths `[4,1,3,2]`→`[4,1,4,3,2,3]`, zero-gap transitions 3/3→**1/5**, longest vocal-only 34→**30 bars** (107.37→100.00 s), tool calls 16→15 (95.65→19.18 s); provenance 28/28, gate, YuE2 native check all passed (`studies/im_qais_kurd_01/validation/dsl_hijaz_01/report.md`). Plain vs compressed exports: 11/11 checks equal, including compile, manifest, provenance, work/native gates, YuE2 export/check, review, and instrument-free compile (`validation/export_parity.md`), extracted compressed package ran without plain files or `__pycache__`. Full suites on the final kept skill/docs/code state: `tests` 64 OK (42.3 s), `scripts` 179 OK (167.1 s), `test_skill_docs.py` 31 OK (1.2 s). Anonymized blind pair (`A.mp3`/`B.mp3` from archived baseline and W7 run 2), answer template, hidden map, and plain-language summary are in `studies/im_qais_kurd_01/blind_listening/` and `studies/im_qais_kurd_01/handoff.md`. **Owner response (2026-12-31):** The owner identified `B` as the old v0.17.0 baseline **before opening `blind_map.json`**, from its distinctive intro and abrupt singer entry. The synth A/B pair was therefore not blind for the canary and is not used as the promotion judgment; it does confirm the cut-entry defect is audible in the baseline, but says nothing about the branch. The owner set the next judgment: test the score in a **real YuE2 track generation** to see whether the problems are gone. This VM has CPU-only PyTorch and no NVIDIA GPU, so real YuE2 generation runs on the owner's GPU/Colab side (the repo's generation pipeline is `/home/akbar/Jupyter_Notebooks/OpenCode/arabmaqamrock`, which requires a CUDA GPU). Scores ready: branch `studies/im_qais_kurd_01/experiments/w7_run2/score.abc`, archived baseline `studies/v0170_sessions/im_qais_kurd_01/score.abc`, second-case branch `studies/im_qais_kurd_01/validation/dsl_hijaz_01/branch/score.abc`. **Not yet done:** owner's real-generation listening and decision whether to promote kept changes (W3, W4, W6, W7) into a future release plan; no merge or release before that. The owner has generated 3 real YuE2 takes from `w7_run2/score.abc`. Next-session agenda and exact listening questions with timestamps: `studies/im_qais_kurd_01/listening_questions_after_real_generation.md` (short agenda in `PROGRESS.md`).
+**Result so far (2026-12-31, waiting on owner listening):** Cross-case `dsl_hijaz_01` replayed on `deepseek/deepseek-flash` with the same settings/prompt as W3–W7 and compared with its frozen v0.17.0 baseline: blocks 4→6, instrument share 11.63%→**18.48%**, block lengths `[4,1,3,2]`→`[4,1,4,3,2,3]`, zero-gap transitions 3/3→**1/5**, longest vocal-only 34→**30 bars** (107.37→100.00 s), tool calls 16→15 (95.65→19.18 s); provenance 28/28, gate, YuE2 native check all passed (`studies/im_qais_kurd_01/validation/dsl_hijaz_01/report.md`). Plain vs compressed exports: 11/11 checks equal, including compile, manifest, provenance, work/native gates, YuE2 export/check, review, and instrument-free compile (`validation/export_parity.md`), extracted compressed package ran without plain files or `__pycache__`. Full suites on the final kept skill/docs/code state: `tests` 64 OK (42.3 s), `scripts` 179 OK (167.1 s), `test_skill_docs.py` 31 OK (1.2 s). Anonymized blind pair (`A.mp3`/`B.mp3` from archived baseline and W7 run 2), answer template, hidden map, and plain-language summary are in `studies/im_qais_kurd_01/blind_listening/` and `studies/im_qais_kurd_01/handoff.md`. **Owner response (2026-12-31):** The owner identified `B` as the old v0.17.0 baseline **before opening `blind_map.json`**, from its distinctive intro and abrupt singer entry. The synth A/B pair was therefore not blind for the canary and is not used as the promotion judgment; it does confirm the cut-entry defect is audible in the baseline, but says nothing about the branch. The owner set the next judgment: test the score in a **real YuE2 track generation** to see whether the problems are gone. This VM has CPU-only PyTorch and no NVIDIA GPU, so real YuE2 generation runs on the owner's GPU/Colab side (the repo's generation pipeline is `/home/akbar/Jupyter_Notebooks/OpenCode/arabmaqamrock`, which requires a CUDA GPU). Scores ready: branch `studies/im_qais_kurd_01/experiments/w7_run2/score.abc`, archived baseline `studies/v0170_sessions/im_qais_kurd_01/score.abc`, second-case branch `studies/im_qais_kurd_01/validation/dsl_hijaz_01/branch/score.abc`. **Not yet done:** owner's real-generation listening and decision whether to promote kept changes (W3, W4, W6, W7) into a future release plan; no merge or release before that. The owner has generated 3 real YuE2 takes from `w7_run2/score.abc`. Next-session agenda and exact listening questions with timestamps: `studies/im_qais_kurd_01/listening_questions_after_real_generation.md` (short agenda in `PROGRESS.md`). **Owner decision (2026-12-31):** after hearing the 3 real YuE2 takes, the owner judged the branch changes better than v0.17.0 and asked to merge once into `main`. Q1 was answered: the vocal entry after the intro is better and not sudden, but the intro is short; Q2–Q12 remain open notes for v0.19. Kept W3/W4a/W6/W7 became v0.18.0; W2 and W5 stayed reverted and W8 stayed skipped. The study branch was merged into `main` (fast-forward) and the working branch switched to `main`.
 
 ## 5. Housekeeping: checkpoints, pushes, resume
 
@@ -213,20 +213,20 @@ W0 is setup and baseline. W2–W8 are experiments; W3 and W8 are conditional. W9
 
 ## 8. Definition of done
 
-- [x] Every workstream W0–W9 is either completed with evidence or explicitly skipped by its condition. (W9 prepared; owner listening is the one open step.)
+- [x] Every workstream W0–W9 is either completed with evidence or explicitly skipped by its condition. (Owner approved promotion after the 3 real YuE2 takes; Q2–Q12 remain v0.19 listening notes.)
 - [x] Every experiment has a hypothesis, before/after measurement, keep/revert decision, and updated plan/PROGRESS record.
 - [x] Every kept change has focused tests and the full `tests` + `scripts` suites are green.
 - [x] Plain/compressed exports still agree; instrument-free plans are unchanged byte-for-byte.
 - [x] No bank edit, no instrument quota, no new gate rule, no accompaniment under vocals, and no `join_lines` change.
-- [ ] The case has a fresh baseline and modified replay; owner listening compares them. (Synth pair was not blind for the owner, who recognized `B` as baseline before opening the map; owner will judge via real YuE2 generation instead.)
-- [x] Branch is pushed; `main` is untouched; handoff notes say what future release work should carry forward.
+- [x] The case has a fresh baseline and modified replay; the owner heard 3 real YuE2 takes from the modified score and answered Q1. (The synth pair was not blind and was discarded as a verdict; the owner judged the branch better and approved the merge; Q2–Q12 remain for v0.19.)
+- [x] Branch was pushed at the last checkpoint; merged into `main` (fast-forward) and working branch switched to `main`; handoff notes say what future release work should carry forward.
 
 ## 9. Decision rows
 
-Add these to `docs/DECISIONS.md` only when the owner promotes this study into a release plan.
+Added to `docs/DECISIONS.md` when the owner promoted this study into v0.18.0.
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|
 | 2026-12-31 | Use just-in-time single-cause experiments on `study/im-qais-kurd-01`, reverting changes without evidence | accepted by owner direction |
-| 2026-12-31 | Keep instrument optional and keep constraint 3 closed during this study | proposed (owner direction) |
-| 2026-12-31 | Promote only changes proven on the case and approved after blind listening | proposed |
+| 2026-12-31 | Keep instrument optional and keep constraint 3 closed during this study | accepted by owner |
+| 2026-12-31 | Merge the kept W3/W4a/W6/W7 changes into `main` as v0.18.0; W2/W5 stay reverted, W8 skipped; Q2–Q12 listening answers remain v0.19 notes | accepted by owner |

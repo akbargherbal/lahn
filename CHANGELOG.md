@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.18.0 — 2026-12-31
+
+Promotes the kept single-cause experiments from `study/im-qais-kurd-01` on the `im_qais_kurd_01` case: worksheet handover visibility (W3), varied same-track answer options (W4a), conditional instrument-distribution guidance (W6), and clearer worked-example framing (W7). W2 (wording-only handover) and W5 (chained blocks) were reverted; W8 (extra review numbers) was skipped. The v0.15.0/v0.17.0 checkpoints, phrase-first material, scale mapping, structural gate, post-write review separation, optional instrument, bank/refs/thresholds, YuE2 output, and plain OpenCode/compressed claude.ai exports are unchanged. No quota, musical-quality gate, accompaniment under vocals, `join_lines` change, or bank edit.
+
+### Worksheet handover visibility (W3)
+- `scripts/plan_worksheet.py` exposes `trailing_rest_16` on instrument/answer cards and in the summary, and shows `tr=`/`entry_rest_16` information with a plain handover note: after an instrument block, either the card already ends with a rest or the next sung line can set `entry_rest_16 > 0`; the choice and length remain the writer's. The tool never fills `choices.json` or writes an instrument block automatically.
+- Evidence in the study replays: 0 cut entries of 4 in each W3 run versus 2/2 in the control, with no change to gates or music logic.
+
+### Varied same-track answer options (W4a)
+- The worksheet adds `answer_options`: up to three optional same-track, same-meter answer cards spanning distinct bar lengths (shortest, middle, longest where lengths differ), each with its own ready-to-copy `instrument_block`. The existing `answer` remains the deterministic shortest-first default; pick one or none. Summary and tests include the present, missing, and reuse cases.
+
+### Conditional instrument-distribution guidance (W6)
+- Added one conditional paragraph in `SKILL.md`: if the writer chooses instrument blocks, distribute them across the song instead of only at the start and end (short answer between lines, longer interlude between sections, avoid long vocal-only stretches, vary block lengths and positions). It is guidance without a quota, warning, gate, or automatic choice; omitting instrument remains fully valid. Study replays: 6 blocks and higher instrument share; the paragraph is kept for v0.19 to revisit with listening evidence.
+
+### Worked-example framing (W7)
+- `docs/skill/مثال-كامل.md` and the `SKILL.md` pointer label the Qamar Baghdad score as one valid choice, not a template or standard, including its 4-block instrument layout; study replays still varied shape (5–6 blocks).
+
+### Validation and release (W9)
+- Study evidence: `studies/im_qais_kurd_01/handoff.md`, `studies/im_qais_kurd_01/metrics.md`, `studies/im_qais_kurd_01/validation/dsl_hijaz_01/report.md`, and `studies/im_qais_kurd_01/validation/export_parity.md`. Cross-case `dsl_hijaz_01` improved from 4 to 6 blocks, 11.63%→18.48% instrument share, 3/3→1/5 zero-gap transitions; plain/compressed exports matched 11/11 checks.
+- Owner approved the branch after 3 real YuE2 takes from `w7_run2/score.abc`: Q1 answer says the vocal entry after the intro improved and is not sudden, but the intro is short. Listening questions Q2–Q12 remain open for v0.19 in `studies/im_qais_kurd_01/listening_questions_after_real_generation.md` and `docs/ملاحظات-الإصدار-القادم.md`.
+- `reports/v018_validation.md` records the final suites and release state. `study/im-qais-kurd-01` was merged into `main` (fast-forward) and the plan archived at `docs/archive/PLAN-v0.18.0.md`.
+
 ## v0.17.0 — 2026-12-30
 
 Fixes verified worksheet diversification, own-poem source leak, worked-example ID leak, and maqam/export defects from the four session-analysis reports. The v0.15.0 quality checkpoint (including the v0.6.0 winning behavior), phrase-first material, scale mapping, structural gate, post-write review separation, manual choice, bank/refs/thresholds, 12-TET scope, and plain OpenCode/compressed claude.ai exports are unchanged.
