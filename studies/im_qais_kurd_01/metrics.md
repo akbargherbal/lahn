@@ -121,3 +121,21 @@ Settings and change details are in `experiments/w5_chain.md`; full metrics are i
 | Tool trace | 15 calls, 0 failed, 60.55 s | 10 calls, 0 failed, 50.22 s |
 
 Neither repeat used a chained slot despite the updated skill text; the capability and doc sentence were reverted.
+
+## W6 distribution guidance — `studies/im_qais_kurd_01/experiments/w6_run1/` and `w6_run2/`
+
+Settings and wording are in `experiments/w6_distribution.md`; full metrics are in each run's `metrics.json`.
+
+| Measure | W6 run 1 | W6 run 2 |
+|---|---:|---:|
+| Total bars / BPM / duration | 88 bars / 74 BPM / 285.41 s | 91 bars / 80 BPM / 273.00 s |
+| Instrument blocks | 6 | 6 |
+| Instrument bars / share | 13 / 88 = **14.77%** | 19 / 91 = **20.88%** |
+| Block lengths (bars) | `[3, 2, 3, 1, 1, 3]` | `[3, 2, 3, 4, 4, 3]` |
+| Transitions / zero `gap_16` | 5 / 1 | 5 / **0** |
+| `gap_16` after blocks | `[12, 14, 0, 6, 6]` | `[4, 2, 4, 12, 4]` |
+| Intro | 3 bars = 9.73 s | 3 bars = 9.00 s |
+| Longest instrument-free stretch | **28 bars = 90.81 s** | **24 bars = 72.00 s** |
+| Tool trace | 9 calls, 0 failed, 46.48 s | 29 calls, 1 failed, 118.28 s |
+
+Both repeats spread the instrument across the song with varied lengths/positions (6 blocks each); longest vocal-only stretch improved to 28 and 24 bars, and run 2 reached 20.88% instrument share with zero cut transitions. Run 2 added a manual provenance note (`manual_provenance_unverified: true`), not a gate failure.
