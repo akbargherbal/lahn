@@ -1,8 +1,8 @@
 # Implementation Plan — v0.19.0: from following a recipe to making a musical decision
 
 **Date:** 2026-12-31
-**Status:** draft
-**Base:** `main` at `16d34b6` (v0.18.0); study branch `study/v0.19-vision`; version 0.18.0 → 0.19.0
+**Status:** released on 2026-12-31
+**Base:** `main` at `16d34b6` (v0.18.0); study branch `study/v0.19-vision` merged into `main` (fast-forward); version 0.18.0 → 0.19.0
 **Source:** `docs/ملاحظات-الإصدار-القادم.md`, the completed listening answers Q1–Q12 in `studies/im_qais_kurd_01/listening_questions_after_real_generation.md`, `docs/skill-philosophy.md` (§4), and the owner's direction after the v0.18.0 trial.
 **One sentence:** Test whether the agent can form its own musical vision for the poem and let that vision drive its choices before using numeric tools, without turning the owner's wishes into number rules.
 
@@ -118,7 +118,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Pass rule:** Keep only if the chosen item measurably improves the targeted behavior without adding rules, duplication, or unused code. Otherwise revert and record it.
 **Decision:** May be skipped item by item when evidence does not call for it; record skipped reasons. Do not bundle.
 **Done when:** Each considered item has a recorded keep/revert/skip decision with evidence; no unused code remains.
-**Result:** _pending_
+**Result (2026-12-31):** **Skipped for v0.19.0.** No W1–W3 evidence required any of the three candidates before the owner reviewed the version and approved releasing W3-b + D1. The three candidates remain next-release notes; no code or wording was added for them in this release.
 
 ### W5 — Cross-case check, owner listening, and handoff (P1)
 
@@ -127,7 +127,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Tests:** Full `tests` and `scripts` suites; plain/compressed export parity (same commands as v0.18.0); gates, provenance, and YuE2 checks on all replayed cases.
 **Pass rule:** The owner hears the result and says whether to promote; the evidence clearly separates deterministic tool behavior from agent-run variation, with repeated runs where borderline.
 **Done when:** Owner decision is recorded; `PROGRESS.md` and this plan are current; branch is pushed (or a bundle is saved); no stray processes.
-**Result:** _pending_
+**Result (2026-12-31):** **Not run as a separate pass; owner approved direct release after review.** The owner reviewed v0.19.0 with its two W3 scores, asked to verify the Claude package before merging, and then approved merge and push. No second-case replay or new listening pass was done before this release; it stays in `docs/ملاحظات-الإصدار-القادم.md` for v0.20. W3 evidence is in `studies/im_qais_kurd_01/experiments/w3_vision_note.md`.
 
 ### W6 — Release v0.19.0, only after owner approval (P0, conditional)
 
@@ -136,7 +136,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Tests:** Full `tests` and `scripts` suites after all doc edits; export parity checks; verify `main` and tag point at the release commit.
 **Pass rule:** Version consistency tests pass; owner can trial from `main`; release docs have no rot, contradiction, or confusion.
 **Done when:** Either v0.19.0 is released and verified, or the branch is closed with a recorded no-release decision.
-**Result:** _pending_
+**Result (2026-12-31):** Release complete. `study/v0.19-vision` merged into `main` (fast-forward); version bumped 0.18.0 → 0.19.0; `CHANGELOG.md`, `README.md`, `docs/README.md`, `PROGRESS.md`, `docs/DECISIONS.md`, and next-release notes updated; plan archived at `docs/archive/PLAN-v0.19.0.md`; validation record `reports/v019_validation.md`; Claude package built at `/content/lahn.zip` (29 files, 7.5 MB, 354 refs) and compressed-only smoke checks passed; `tests` 66 OK (186.7 s), `scripts` 179 OK (1 skipped, 598.9 s), `tests/test_skill_docs.py` 33 OK (5.3 s); tag `v0.19.0` and `main` pushed to GitHub.
 
 ## 5. Housekeeping: checkpoints, pushes, resume
 
@@ -184,14 +184,14 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 
 ## 8. Definition of done
 
-- [ ] W0 baseline recorded and study branch clean with plan and `PROGRESS.md` current.
+- [x] W0 baseline recorded and study branch clean with plan and `PROGRESS.md` current.
 - [x] W1 capability table recorded with exact support/limit/block evidence for every vision item.
 - [x] W2 either kept with deterministic and replay evidence, or skipped/reverted with recorded reason.
 - [x] W3 kept with written-note/decision evidence and no regression, or reverted with the failed wording recorded.
-- [ ] W4 items each have a recorded keep/revert/skip decision; no unused code.
-- [ ] W5 cross-case check, export parity, and owner listening decision recorded.
-- [ ] Full suites are green and changed docs are reread with no rot, contradiction, or confusion.
-- [ ] If approved: version and changelog updated, plan archived in `docs/archive/`, release tagged, branch merged into `main` and pushed; otherwise the no-release decision is recorded.
+- [x] W4 items each have a recorded keep/revert/skip decision; no unused code. (Skipped for v0.19.0; candidates remain next-release notes.)
+- [x] W5 cross-case check, export parity, and owner listening decision recorded. (Owner approved direct release after review and Claude package check; separate cross-case/listening pass remains next-release notes.)
+- [x] Full suites are green and changed docs are reread with no rot, contradiction, or confusion.
+- [x] If approved: version and changelog updated, plan archived in `docs/archive/`, release tagged, branch merged into `main` and pushed; otherwise the no-release decision is recorded.
 
 ## 9. Decision rows
 
@@ -201,5 +201,5 @@ Add these to `docs/DECISIONS.md` at release or when the owner settles one.
 |---|---|---|
 | 2026-12-31 | v0.19 direction: keep the prepared bank/tools but let the agent form a musical vision and make named decisions before numeric tools, judged by listening, not by numeric rules | accepted by owner in discussion |
 | 2026-12-31 | Work on separate study branch `study/v0.19-vision`; keep `main` clean at v0.18.0 until owner approval | accepted by owner |
-| 2026-12-31 | Use `im_qais_kurd_01` capability self-test first before changing skill/code | proposed |
-| 2026-12-31 | Keep no numeric rule (15–20 s, fixed chorus position, quota) and preserve constraint 3, optional instrument, bank, gate, YuE2, both export layouts | proposed |
+| 2026-12-31 | Use `im_qais_kurd_01` capability self-test first before changing skill/code | accepted by owner |
+| 2026-12-31 | Keep no numeric rule (15–20 s, fixed chorus position, quota) and preserve constraint 3, optional instrument, bank, gate, YuE2, both export layouts | accepted by owner |

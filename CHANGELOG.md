@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.19.0 — 2026-12-31
+
+Promotes the kept `study/v0.19-vision` work after the owner reviewed the version and asked for a Claude package check before merging: a visible free vision note before numeric tools (W3-b) and a documentation coherence audit (D1). No change to code, bank, thresholds, structural gate, music logic, phrase-first material, optional instrument, constraint 3, `join_lines`, YuE2 output, or either export layout. W2 was skipped; W4 and W5 were not run as separate items and remain next-release notes.
+
+### Free vision note before numeric tools (W3-b)
+- `SKILL.md` and `docs/ai_agent_workflow.md` ask the agent, after reading the poem and skill and before the first plan/worksheet script, to write a short visible note in its reply about what this poem needs: how it opens, where the ear needs a breath or space, where the peak is, how it closes, and the role of instrument or silence. The safe valid choice stays available; no template, fixed length, required keys, numeric target, or gate.
+- Evidence (`studies/im_qais_kurd_01/experiments/w3_vision_note.md` and `w3_vision_3/`–`w3_vision_4/`): two runs on `im_qais_kurd_01` wrote visible notes before any skill script and followed poem-specific claims (opening phrase return and closing in run 3; four light monophonic blocks, peak at the wolf address, closing D4 in run 4). Both pass provenance, gate, and YuE2 checks. W3-a failed and was replaced by the clearer wording.
+
+### Documentation coherence (D1)
+- Updated `SKILL.md`, `docs/skill/مرجع-الأدوات.md`, `docs/skill/مثال-كامل.md`, `docs/ai_agent_workflow.md`, and `docs/الفاحص-والعتبات.md`: `answer_options` is described beside `answer`; stale worksheet segment keys are corrected (`source_n_syllables`, `feasible_for_line`); `--by-line`/`--compare` are attributed to `check.py` while `review.py` includes them in its full report; the `Ins` optionality is stated once with one advisory distribution sentence; long worksheet/`choices.json` paragraphs are split; the placeholder meta note stays only in the worked example; `full_bank` wording is clearer; the W3 vision paragraph sits first under the path heading.
+- New guard `tests/test_skill_docs.py::test_v019_answer_options_and_review_flag_attribution_docs` checks the corrected fields and flags.
+
+### Claude package and release validation
+- `bash install.sh --claude --out /content/lahn.zip` builds a 29-file, 7.5 MB package with `SKILL.md` at root, gzip bank files, `refs.jsonl.gz` (354 refs), no nested ZIP, and no plain refs directory; extracted compressed-only smoke checks passed (`retrieve.py`, `check.py`, `yue2_check.py`, `review.py`).
+- `reports/v019_validation.md` records the final suites, package checks, and release state; the plan is archived at `docs/archive/PLAN-v0.19.0.md`; `study/v0.19-vision` was merged into `main` (fast-forward) and tagged `v0.19.0`.
+
 ## v0.18.0 — 2026-12-31
 
 Promotes the kept single-cause experiments from `study/im-qais-kurd-01` on the `im_qais_kurd_01` case: worksheet handover visibility (W3), varied same-track answer options (W4a), conditional instrument-distribution guidance (W6), and clearer worked-example framing (W7). W2 (wording-only handover) and W5 (chained blocks) were reverted; W8 (extra review numbers) was skipped. The v0.15.0/v0.17.0 checkpoints, phrase-first material, scale mapping, structural gate, post-write review separation, optional instrument, bank/refs/thresholds, YuE2 output, and plain OpenCode/compressed claude.ai exports are unchanged. No quota, musical-quality gate, accompaniment under vocals, `join_lines` change, or bank edit.
