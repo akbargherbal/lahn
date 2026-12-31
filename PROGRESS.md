@@ -10,3 +10,12 @@
 - **Plan:** archived at `docs/archive/PLAN-v0.18.0.md`; next-release notes at `docs/ملاحظات-الإصدار-القادم.md`.
 - **Release state:** `main` at the v0.18.0 merge commit; `study/im-qais-kurd-01` at the same commit; version 0.18.0 in `SKILL.md`, `CHANGELOG.md`, `README.md`, and `docs/README.md`.
 - **Open question (provider note):** `opencode/deepseek-v4.1-flash-free` hit its usage limit on 2026-12-31, so W3–W9 replays used `deepseek/deepseek-flash`; record the provider if future runs use the free model again.
+
+## Next session agenda (v0.19 planning)
+
+1. Check `git status`; try pushing `main` and tag `v0.18.0` (previous push timed out; local bundle at `/tmp/opencode/lahn-v0.18.0.bundle`). Confirm worktree clean.
+2. Reread `docs/ملاحظات-الإصدار-القادم.md`, `docs/skill-philosophy.md` (§4 especially), and the completed listening answers Q1–Q12.
+3. Write the v0.19 plan in the shape of `docs/PLAN.example.md`. First step is a capability self-test, not an agent experiment: write a vision paper for `im_qais_kurd_01` and try to execute it by hand with the current skill/pipeline; record exactly what the pipeline permits and where it blocks (e.g. longer instrumental moment before the second chorus, intro/interlude length).
+4. Use that result to pick the smallest next change: either a limited capability change or the free vision-page step for the agent, one cause at a time. Keep no numerical rule (no 15–20 s, no fixed chorus position); test by ear/choices and revert if the paper is ignored or adds no benefit.
+5. Keep the other v0.19 candidate notes for later: revisit/replace the W6 distribution paragraph; move word-level musical decisions from hand-counted indices to tool-side counting; allow instrumental use of a chosen vocal phrase if needed. Preserve bank, optional instrument, constraint 3, gate, YuE2 output, and both export layouts.
+6. Stop for owner only for a decision or listening verdict; record every experiment and decision in the plan/notes.
