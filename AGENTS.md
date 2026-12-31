@@ -5,26 +5,24 @@
 - Read `docs/skill-philosophy.md` at the start of every session. It is the unofficial benchmark for the skill: the analogies and goals that explain why we build this way.
 - Use `docs/قائمة-فحص-الفلسفة.md` to review a session against that philosophy and rank fixes.
 - Any suggestion, plan or change must agree with the goals in `docs/skill-philosophy.md`. If it contradicts them, give a clear reason backed by evidence (session data, tests or owner listening); do not quietly drift from them.
-- v0.15.0 is the current project quality checkpoint. Keep its winning behavior. It preserves the v0.6.0 checkpoint (owner trial 7.5–8/10); do not weaken or remove phrase-first material, scale-aware mapping, the structural gate, or the separation of post-write review without evidence and owner approval.
+- Preserve the settled quality checkpoints and winning behavior recorded in `CHANGELOG.md`, `docs/DECISIONS.md`, and archived plans. Do not weaken or remove phrase-first material, scale-aware mapping, the structural gate, or the separation of post-write review without evidence and owner approval.
 
-## Study record: just-in-time skill repair (`im_qais_kurd_01`, released in v0.18.0)
+## Studies and experiments
 
-The `study/im-qais-kurd-01` experiment is finished and merged into `main` as v0.18.0. Its plan is archived at `docs/archive/PLAN-v0.18.0.md`; keep its evidence and keep/revert decisions.
-
-- Work on a separate study branch for v0.19 (for example `study/v0.19-vision`) created from `main`; keep `main` clean at v0.18.0. Do not merge or release without owner approval.
-- Start v0.19 planning from `docs/ملاحظات-الإصدار-القادم.md` and the completed listening answers Q1–Q12 in `studies/im_qais_kurd_01/listening_questions_after_real_generation.md`. Ask the owner one question at a time when new listening feedback is needed; do not bundle questions.
-- Use `im_qais_kurd_01` as the study case when testing v0.19 ideas. Use the skill the way an ordinary agent will; do not hand-compose or hand-tune its score, notes, durations, or choices to make a check pass.
+- Work on a separate study branch created from `main`; keep `main` clean. Do not merge or release without owner approval.
+- Start each new study from the current notes and accepted evidence. Ask the owner one question at a time when new listening feedback is needed; do not bundle questions.
+- Use the designated study case when testing study ideas. Use the skill the way an ordinary agent will; do not hand-compose or hand-tune its score, notes, durations, or choices to make a check pass.
 - Change one cause at a time. State the hypothesis, baseline measure, smallest change, and pass/fail rule before editing. Run focused tests, replay the case, compare the same measures, and record exact evidence before deciding.
 - Keep only a change with measured benefit and no regression. Revert a change that gives no useful effect, adds complexity without evidence, or causes regression. Do not keep unused code "for later".
 - Separate deterministic tool behavior from stochastic agent behavior. One run is not proof; repeat borderline results and record the model, prompt, settings, time, and tool usage.
-- Preserve the v0.15.0 and v0.17.0 checkpoints, instrument optionality, the structural gate, YuE2 output, and both plain/compressed export layouts. Keep the v0.18.0 scope: do not change the bank, add instrument quotas, add musical-quality gates, or open accompaniment under vocals (constraint 3) without a new owner decision and plan.
+- Preserve instrument optionality, the structural gate, YuE2 output, and both plain/compressed export layouts. Do not change the bank, add instrument quotas, add musical-quality gates, or open accompaniment under vocals (constraint 3) without a new owner decision and plan.
 - If a push fails, keep committing and save a local bundle. Leave no stray processes.
 - Stop for the owner only when a decision cannot be settled by the experiment, or when owner listening is needed.
 
 ## Exports: OpenCode vs claude.ai
 
 - The source repository keeps the bank and refs plain and unchanged. Do not compress the source bank to satisfy claude.ai.
-- `install.sh --project` and `--global` are the OpenCode exports: they install the plain runtime files exactly as in v0.15.0 (plain `bank/*.jsonl` and individual `refs/ref_*.abc` / `refs/ref_*.json`).
+- `install.sh --project` and `--global` are the OpenCode exports: they install the plain runtime files (plain `bank/*.jsonl` and individual `refs/ref_*.abc` / `refs/ref_*.json`).
 - `install.sh --claude` is a separate upload package (`lahn.zip`) for claude.ai. It compresses `cards.jsonl`, `cards_c.jsonl`, and `instrument_cards.jsonl` as `.gz`, and stores only the runtime refs (`ref_*.abc` and `ref_*.json`) in one gzip JSONL data file `refs.jsonl.gz`. This is needed because claude.ai rejects uploads over 30MB uncompressed, more than 200 files, or any ZIP inside the package (a nested `refs.zip` was rejected on upload).
 - Scripts support both layouts through shared readers: read the plain file or directory when present; otherwise read the compressed form. Do not change music logic, data content, or tool output for either export.
 - When changing bank/ref readers, install packaging, or docs, keep both exports working and aligned. Test the plain OpenCode install and the compressed-only Claude package and compare their tool outputs.

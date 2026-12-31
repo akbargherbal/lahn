@@ -685,7 +685,7 @@ class SkillDocsTest(unittest.TestCase):
                 self.assertIn(prod, skill)
         agents = (BASE / "AGENTS.md").read_text(encoding="utf-8")
         for phrase in ("docs/skill-philosophy.md", "every session",
-                       "unofficial benchmark", "v0.6.0", "checkpoint"):
+                       "unofficial benchmark", "quality checkpoints"):
             with self.subTest(agents_phrase=phrase):
                 self.assertIn(phrase, agents)
         philosophy = (BASE / "docs" / "skill-philosophy.md").read_text(encoding="utf-8")
