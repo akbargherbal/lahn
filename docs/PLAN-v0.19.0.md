@@ -23,7 +23,7 @@ The plan is **living**: after each experiment, record the result and the keep/re
 | The agent cannot make independent musical decisions | **half / false** — the agent can plan and decide, but the current workflow asks for numbers and safe options first and never asks for a musical vision | W1 checks the pipeline limit; W3 tests a free vision step before tools |
 | The skill starts with a numeric tool before any written musical judgment | **true in wording** — `SKILL.md:42` and `docs/ai_agent_workflow.md:58` start with `plan_scaffold.py`; `w7_run2` called its first tool at second 0.0 and `plan.mood` was one style line | W3 is the direct test; W1 first makes sure a written vision is executable |
 | The W6 distribution paragraph teaches where and how to place the instrument | **true in wording** — `SKILL.md:29` says short answer between lines, longer interlude between sections, vary lengths and positions | Keep it for now; revisit or replace it only after evidence from W3 |
-| The current pipeline can execute a longer intro or a 15-second instrument moment before a chorus | **false for one position as built** — instrument cards are 1–4 bars and `scripts/plan_compile.py:541-547` allows one block per insertion slot; at 72 BPM four bars are about 13.3 s, and W5 chaining was reverted as unused | W1 records exact limits; W2 changes a capability only if W1 finds a real blocker |
+| The current pipeline can execute a longer intro or a 15-second instrument moment before a chorus | **false for one position as built** — instrument cards are 1–4 bars and `scripts/plan_compile.py:541-547` allows one block per insertion slot; at 72 BPM four bars are about 13.3 s, and W5 chaining was reverted as unused | W1 records exact limits; W2 changes a capability only if evidence calls for it |
 | The writing guide also carries a recipe and self-check | **true, weaker** — numbered process, common mistakes, and "signs you work well" in `docs/skill/دليل-الكتابة.md:58,67,79` | Do not rewrite it first; change it only if evidence points there |
 | The agent carries word-level counting that a tool should do | **true in wording** — `melisma.positions` and `entry_rest_16` are hand-indexed in `SKILL.md:97` | Candidate W4 item, only after the main direction is tested |
 | The answer is to compose freely from a blank page | **false / out of scope** — that path was exhausted; the bank and phrase-first material stay | Keep the bank, phrase-first rule, and all existing safeguards |
@@ -80,15 +80,15 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Tests:** Run the normal compile, provenance, gate, and YuE2 export checks on any score produced; do not relax or skip checks. If a step blocks, record the exact error and the smallest reason.
 **Pass rule:** This workstream has no pass/fail on beauty; its product is the capability table. Stop when every vision item is marked supported / limited / blocked with exact evidence, and the next smallest change is proposed.
 **Done when:** The capability table, the written vision, and support/limit/block evidence are in the experiment file; a note in this plan and `PROGRESS.md` says whether W2 or W3 goes first and why. **Do not edit skill or code in W1.**
-**Result:** _pending_
+**Result (2026-12-31):** W1 complete. Vision, capability table, exact errors/limits, and hand probe are in `studies/im_qais_kurd_01/experiments/w1_vision_capability.md` with outputs in `studies/im_qais_kurd_01/experiments/w1_capability/`. The current pipeline executes the core vision: clean-guitar opening (4 bars, 13.33 s at 72 BPM), return of the same card before line 21 (chorus 2, bars 63–66), same card as outro, short answers, and `entry_rest_16` breaths; the probe passes assemble/compile/provenance/gate/YuE2 with 6 blocks, 20 instrument bars (23.81%), 0/5 cut transitions. Tested limits: one block per slot and cards of 1–4 bars (no longer single block; a 4-bar block plus full-bar rest gives up to 16.67 s before the next voice), phrase cards are rejected as instrument blocks (`بطاقة الآلة غير موجودة في البنك`), no dynamics/loudness/per-section tempo fields (unknown keys ignored; `plan.mood`/`climax_line` are metadata only), and a wordless Vocal `free` line passes checks but is not an instrument or the chosen phrase. No skill, code, bank, or test edits.
 
-### W2 — One capability change, only if W1 finds a blocking limit (P1, conditional)
+### W2 — One capability change, only if the evidence calls for it (P1, conditional, deferred after W3 evidence)
 
 **Files:** decided after W1; likely one of `scripts/plan_compile.py`, `scripts/plan_worksheet.py`, `scripts/verify_provenance.py`, `SKILL.md`, `docs/skill/مرجع-الأدوات.md`, and focused tests
 **Change:** Choose the smallest capability that W1 showed the vision needs. Candidates from the notes, not yet chosen: (a) allow a chosen vocal phrase to be played instrumentally as an intro, interlude, or outro without lyrics; or (b) allow a longer instrumental moment at one position by a small existing mechanism. Notice W5 chaining was reverted in v0.18.0 because the agent never used it; do not re-add it unless W1 shows a written need and the agent can express it. Change one candidate only, with exact provenance, full-bar accounting, and no accompaniment under vocals.
 **Tests:** Deterministic tests for the new path; plan without instrument stays byte-for-byte unchanged; compile/provenance/gate/YuE2 and both export layouts pass; replay the canary with the ordinary agent path and compare with W0/W1 baseline measures and tool/time cost.
 **Pass rule:** The capability works deterministically, the ordinary agent uses it when its own written vision calls for it, and the kept version improves the targeted measure without a new rule or regression. If the agent does not choose it, or it only adds fields/complexity, revert it completely.
-**Decision:** Record keep or revert with evidence before starting W3. If W1 found no blocker, skip W2 and state so.
+**Decision:** Record keep or revert with evidence. **Deferred until after W3:** W1 showed the core vision is executable now, and W2's own pass rule needs the ordinary agent's written vision (introduced in W3) to call for the blocked capability; doing W2 first risks repeating W5 (unused capability). Revisit only if W3's notes ask for a chosen vocal phrase played instrumentally or a longer single played block.
 **Done when:** The selected capability is either kept with tests/evidence or reverted cleanly; plan and `PROGRESS.md` updated.
 **Result:** _pending_
 
@@ -157,9 +157,9 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 |---|---|---|
 | 1 | W0 branch, plan, baseline | none |
 | 2 | W1 capability self-test | W0 |
-| 3 | W2 capability change (only if W1 found a blocker; otherwise skip) | W1 |
-| 4 | W3 free vision note before tools | W1 and, if run, W2 |
-| 5 | W4 one remaining candidate at a time, only if evidence calls for it | W3 |
+| 3 | W3 free vision note before tools (chosen next: core vision is executable now) | W1 |
+| 4 | W2 capability change only if W3 notes call for the blocked capability; otherwise skip | W1, W3 evidence |
+| 5 | W4 one remaining candidate at a time, only if evidence calls for it | W3/W2 |
 | 6 | W5 cross-case check and owner listening | W3/W4 |
 | 7 | W6 release v0.19.0 if owner approves | W5 |
 
@@ -176,7 +176,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 ## 8. Definition of done
 
 - [ ] W0 baseline recorded and study branch clean with plan and `PROGRESS.md` current.
-- [ ] W1 capability table recorded with exact support/limit/block evidence for every vision item.
+- [x] W1 capability table recorded with exact support/limit/block evidence for every vision item.
 - [ ] W2 either kept with deterministic and replay evidence, or skipped/reverted with recorded reason.
 - [ ] W3 kept with written-note/decision evidence and no regression, or reverted with the failed wording recorded.
 - [ ] W4 items each have a recorded keep/revert/skip decision; no unused code.

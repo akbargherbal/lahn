@@ -1,0 +1,5055 @@
+{
+ "format": "lahn-plan-manifest-v2",
+ "plan": {
+  "title": "وليل كموج البحر",
+  "meter": "4/4",
+  "key": "Dm",
+  "bpm": 72,
+  "min_midi": 40,
+  "max_midi": 96,
+  "n_lines": 26,
+  "provenance": [],
+  "provenance_generated": [],
+  "provenance_manual_unverified": false,
+  "motif_returns": [],
+  "design": {
+   "mood": "night terror, solemn, grim solitude; dark tarab lament framed by a lone clean guitar",
+   "climax_line": 22,
+   "calm_line": 1,
+   "motif_card": "ref_055:e52",
+   "motif_return_lines": [
+    {
+     "lines": [
+      21,
+      22,
+      23,
+      24
+     ]
+    }
+   ],
+   "join_breaths": []
+  },
+  "post_join_review": []
+ },
+ "lines": [
+  {
+   "line": 1,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_132:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     3,
+     12,
+     13,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_132:e01",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_132:e01",
+     "tier": "A",
+     "ref": "ref_132",
+     "source_track_id": "2b572817-81bb-4f3b-b144-62d4f188d854",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 1: phrase ref_132:e01 seg 0/1 (start 57, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 4 (explicit); scale_map Dm→Dm mapped 18 snapped 0; register first 57 last 67; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 67,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "وَ",
+    "لَيْ",
+    "_",
+    "لٍ",
+    "كَ",
+    "مَوْ",
+    "جِ",
+    "الْبَحْ",
+    "رِ",
+    "أَرْ",
+    "خَى",
+    "_",
+    "_",
+    "سُ",
+    "دُو",
+    "_",
+    "لَ",
+    "هُ"
+   ],
+   "pitches": [
+    57,
+    62,
+    64,
+    65,
+    65,
+    65,
+    62,
+    62,
+    64,
+    65,
+    65,
+    69,
+    69,
+    65,
+    67,
+    69,
+    69,
+    67
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    6,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "music_sha256": "07e7e4597151ebbf7acfd7f944034e11865c5f898e67a095a8720c09b398791e",
+   "block_sha256": "c5ca39f3bca42d79acbbf53a2942a47f516425da7ac99f3272814708c823cbab"
+  },
+  {
+   "line": 2,
+   "section": "intro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_132:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     4,
+     8,
+     12,
+     15,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 61,
+       "snapped_to": 60,
+       "degree": 7,
+       "mapped_midi": 60
+      },
+      {
+       "midi": 61,
+       "snapped_to": 60,
+       "degree": 7,
+       "mapped_midi": 60
+      }
+     ],
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_132:e01",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 64
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_132:e01",
+     "tier": "A",
+     "ref": "ref_132",
+     "source_track_id": "2b572817-81bb-4f3b-b144-62d4f188d854",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 2: phrase ref_132:e01 seg 1/1 (start 64, scale_map Dm→Dm snapped 2) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 2 (explicit); scale_map Dm→Dm mapped 19 snapped 2; register first 64 last 62; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 2,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 64,
+     "last_midi": 62,
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "عَ",
+    "لَ",
+    "يَّ",
+    "_",
+    "بِ",
+    "أَنْ",
+    "وَا",
+    "_",
+    "عِ",
+    "الْهُ",
+    "مُو",
+    "_",
+    "مِ",
+    "لِ",
+    "_",
+    "يَبْ",
+    "تَ",
+    "لِي...",
+    "_"
+   ],
+   "pitches": [
+    64,
+    64,
+    62,
+    60,
+    62,
+    64,
+    64,
+    64,
+    62,
+    62,
+    62,
+    60,
+    62,
+    62,
+    64,
+    64,
+    62,
+    62,
+    62
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "80280bd39a922c157f73c50fc9afee427fb47c98cff855669dcfafcf3af57d3e",
+   "block_sha256": "04770170641fce4dd5c223629bbec733358575ac8b796a7e19310938370301d3"
+  },
+  {
+   "line": 3,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_076:e32"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     3,
+     4,
+     8,
+     16,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_076:e32",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_076:e32",
+     "tier": "A",
+     "ref": "ref_076",
+     "source_track_id": "ee572380-e54e-4b1d-8cea-9d9e747d11e9",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 3: phrase ref_076:e32 seg 0/1 (start 69, scale_map Gm→Dm) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 4 (explicit); scale_map Gm→Dm mapped 19 snapped 0; register first 69 last 67; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 67,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "وَ",
+    "لَيْ",
+    "_",
+    "_",
+    "لٍ",
+    "كَ",
+    "مَوْ",
+    "_",
+    "جِ",
+    "الْبَحْ",
+    "رِ",
+    "أَرْ",
+    "خَى",
+    "سُ",
+    "دُو",
+    "_",
+    "_",
+    "لَ",
+    "هُ"
+   ],
+   "pitches": [
+    69,
+    69,
+    67,
+    65,
+    65,
+    67,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    67,
+    67,
+    69,
+    67,
+    67
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "music_sha256": "561055f3c1bd10574810eee3f24ee45692e855752bbc625af4e5cd458d0a4a61",
+   "block_sha256": "7041eade362f0d0f5e0f3fa1539628d3236d4efe26945b1eb23ffcb7a3170f48"
+  },
+  {
+   "line": 4,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_076:e32"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     4,
+     8,
+     12,
+     18,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_076:e32",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 64
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_076:e32",
+     "tier": "A",
+     "ref": "ref_076",
+     "source_track_id": "ee572380-e54e-4b1d-8cea-9d9e747d11e9",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 4: phrase ref_076:e32 seg 1/1 (start 64, scale_map Gm→Dm) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 4 (explicit); scale_map Gm→Dm mapped 19 snapped 0; register first 64 last 62; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Gm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 64,
+     "last_midi": 62,
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "عَ",
+    "لَ",
+    "يَّ",
+    "_",
+    "بِ",
+    "أَنْ",
+    "وَا",
+    "_",
+    "عِ",
+    "الْهُ",
+    "مُو",
+    "_",
+    "مِ",
+    "لِ",
+    "يَبْ",
+    "تَ",
+    "لِي...",
+    "_",
+    "_"
+   ],
+   "pitches": [
+    64,
+    67,
+    67,
+    69,
+    67,
+    67,
+    70,
+    67,
+    67,
+    64,
+    64,
+    64,
+    64,
+    62,
+    65,
+    67,
+    67,
+    65,
+    62
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "91a6edeb5f5c1462b30318163a1290d0887508d289b4a74656f14fca1273de85",
+   "block_sha256": "3e15de6fa8495725a8aeef77d888832121a685001989b757ca9c6c14cde7171d"
+  },
+  {
+   "line": 5,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_136:e17"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     6,
+     9,
+     10,
+     14,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "G#m",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_136:e17",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_136:e17",
+     "tier": "A",
+     "ref": "ref_136",
+     "source_track_id": "2701b683-9a51-4512-aaf3-d269235d83de",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 5: phrase ref_136:e17 seg 0/1 (start 69, scale_map G#m→Dm) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 0 (explicit); scale_map G#m→Dm mapped 19 snapped 0; register first 69 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "G#m",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 69,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "فَ",
+    "قُلْ",
+    "تُ",
+    "لَ",
+    "هُ",
+    "_",
+    "لَ",
+    "مَّا",
+    "_",
+    "_",
+    "تَ",
+    "مَ",
+    "طَّى",
+    "_",
+    "_",
+    "بِ",
+    "صُلْ",
+    "بِ",
+    "هِ"
+   ],
+   "pitches": [
+    69,
+    69,
+    67,
+    67,
+    67,
+    69,
+    72,
+    72,
+    74,
+    72,
+    64,
+    64,
+    65,
+    62,
+    60,
+    70,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "0a5b3220854525c42735431cbc02e782d7cfdd51b024ab4bc4dad528f46ad0c9",
+   "block_sha256": "5e48f4071e6338883e5593926a98b1f003c21eddbb22426dbba23d06899acb64"
+  },
+  {
+   "line": 6,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_136:e17"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     7,
+     11,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "G#m",
+     "target_key": "Dm",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_136:e17",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_136:e17",
+     "tier": "A",
+     "ref": "ref_136",
+     "source_track_id": "2701b683-9a51-4512-aaf3-d269235d83de",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 6: phrase ref_136:e17 seg 1/1 (start 69, scale_map G#m→Dm) — full_bank; adaptation: lyrics 14s/21n; melisma 7; entry_rest 2 (explicit); scale_map G#m→Dm mapped 21 snapped 0; register first 69 last 67; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 21
+    },
+    "melisma": {
+     "positions": 7
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "G#m",
+     "target_key": "Dm",
+     "mapped_notes": 21,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 67,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 21,
+   "tokens": [
+    "وَ",
+    "أَرْ",
+    "دَ",
+    "فَ",
+    "أَعْ",
+    "جَا",
+    "_",
+    "زًا",
+    "وَ",
+    "نَا",
+    "_",
+    "ءَ",
+    "بِ",
+    "كَلْ",
+    "كَ",
+    "لِ...",
+    "_",
+    "_",
+    "_",
+    "_",
+    "_"
+   ],
+   "pitches": [
+    69,
+    69,
+    70,
+    70,
+    69,
+    69,
+    69,
+    69,
+    67,
+    69,
+    67,
+    67,
+    65,
+    65,
+    64,
+    64,
+    64,
+    67,
+    67,
+    67,
+    67
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "df663285108e5cff2748846a2618d7810d25fbcccfd9613c53e7c726d9a69a32",
+   "block_sha256": "25ca7a086362eb3baf975eda7bf64cb8268f0af5208c74d9721696f38fa1a6d2"
+  },
+  {
+   "line": 7,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 74
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 7: phrase ref_055:e52 seg 0/3 (start 74, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 4 (explicit); scale_map Dm→Dm mapped 14 snapped 0; register first 74 last 82; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 74,
+     "last_midi": 82,
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "أَ",
+    "لَا",
+    "أَ",
+    "يُّ",
+    "هَا",
+    "ٱلَّيۡ",
+    "لُ",
+    "الطَّ",
+    "وِي",
+    "لُ",
+    "أَ",
+    "لَا",
+    "انْجَ",
+    "لِ"
+   ],
+   "pitches": [
+    74,
+    74,
+    81,
+    81,
+    81,
+    82,
+    81,
+    79,
+    77,
+    79,
+    81,
+    82,
+    84,
+    82
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    3
+   ],
+   "music_sha256": "e7eed3172221b7a7c15fff6d8cbc34aa1a30c296a917f5f976977a23dad2bf7f",
+   "block_sha256": "11d523a13c5fad74cf151662db1f71eb9dc2c3ec034f6ec2140af4f5bfd65008"
+  },
+  {
+   "line": 8,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 79,
+     "mapped_start_midi": 79
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 79
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 8: phrase ref_055:e52 seg 1/3 (start 79, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→Dm mapped 15 snapped 0; register first 79 last 81; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 79,
+     "last_midi": 81,
+     "requested_start_midi": 79,
+     "mapped_start_midi": 79,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "بِ",
+    "صُبْ",
+    "حٍ",
+    "وَ",
+    "مَا",
+    "الْإِصْ",
+    "بَا",
+    "حُ",
+    "مِنْ",
+    "كَ",
+    "بِ",
+    "أَمْ",
+    "ثَ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    79,
+    79,
+    79,
+    79,
+    79,
+    79,
+    76,
+    76,
+    76,
+    79,
+    81,
+    82,
+    82,
+    81,
+    81
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "cdc4a5ac46a8a0b46ea1bb6318f038bcfed0f1232cba2e7a6f84e839fc66ae13",
+   "block_sha256": "7d0838d6e24925338c363494ada1de5529c32093f6647de086a76d4fad008c6d"
+  },
+  {
+   "line": 9,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     14,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 77,
+     "mapped_start_midi": 77
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 77
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 9: phrase ref_055:e52 seg 2/3 (start 77, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 77 last 76; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 77,
+     "last_midi": 76,
+     "requested_start_midi": 77,
+     "mapped_start_midi": 77,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "فَ",
+    "يَا",
+    "_",
+    "لَ",
+    "كَ",
+    "مِنْ",
+    "لَيْ",
+    "لٍ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "نُ",
+    "جُو",
+    "_",
+    "_",
+    "مَ",
+    "هُ"
+   ],
+   "pitches": [
+    77,
+    77,
+    77,
+    81,
+    79,
+    77,
+    76,
+    74,
+    77,
+    76,
+    74,
+    74,
+    77,
+    76,
+    74,
+    77,
+    76
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "374ec57306f0b25e57c751923fed84d25e3673cd7f37e6eedd7f1be8ea5f2c58",
+   "block_sha256": "b8ea9c6bde029838ff252cea8a043e529c3663f43495ff896ec3f50d35001cfe"
+  },
+  {
+   "line": 10,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     6,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 76
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 10: phrase ref_055:e52 seg 3/3 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 2 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 76 last 74; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 76,
+     "last_midi": 74,
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "بِ",
+    "كُ",
+    "لِّ",
+    "مُ",
+    "غَا",
+    "_",
+    "رِ",
+    "الْفَتْ",
+    "لِ",
+    "شُ",
+    "دَّتْ",
+    "بِ",
+    "يَذْ",
+    "بُ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    76,
+    76,
+    77,
+    77,
+    76,
+    74,
+    74,
+    74,
+    76,
+    76,
+    76,
+    74,
+    72,
+    72,
+    76,
+    74
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "0debb7d17a28a96894f8283fc3a3a6c647a38d4be3c7b6994146dbad64372d9b",
+   "block_sha256": "5e9d4a66d042ae822257cc5236e0a1bd66b9a87990581bdb116839b7c75f8e27"
+  },
+  {
+   "line": 11,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_144:e40"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     7,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_144:e40",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 62
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_144:e40",
+     "tier": "A",
+     "ref": "ref_144",
+     "source_track_id": "a4c75146-2727-4ff5-a399-ca8a2bb31bab",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 11: phrase ref_144:e40 seg 0/3 (start 62, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map D#m→Dm mapped 16 snapped 0; register first 62 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 62,
+     "last_midi": 69,
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "كَ",
+    "أَ",
+    "نَّ",
+    "الثُّ",
+    "رَ",
+    "يَّا",
+    "_",
+    "عُ",
+    "لِّ",
+    "قَتْ",
+    "فِي",
+    "مَ",
+    "صَا",
+    "_",
+    "مِ",
+    "هَا"
+   ],
+   "pitches": [
+    62,
+    64,
+    65,
+    65,
+    65,
+    65,
+    64,
+    67,
+    65,
+    65,
+    65,
+    65,
+    65,
+    67,
+    69,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    1,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    4
+   ],
+   "music_sha256": "24341b90338fac0a893e0fdc24a16fced2a551d863fca13573a9b9c5c83b2ffb",
+   "block_sha256": "4f9610485f62d1c04e21c0a7b2fe2e4289be1c3fa3698ddca478942da11b24d8"
+  },
+  {
+   "line": 12,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_144:e40"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     7,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 65,
+     "mapped_start_midi": 65
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_144:e40",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 65
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_144:e40",
+     "tier": "A",
+     "ref": "ref_144",
+     "source_track_id": "a4c75146-2727-4ff5-a399-ca8a2bb31bab",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 12: phrase ref_144:e40 seg 1/3 (start 65, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 2 (explicit); scale_map D#m→Dm mapped 16 snapped 0; register first 65 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 65,
+     "last_midi": 69,
+     "requested_start_midi": 65,
+     "mapped_start_midi": 65,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "بِ",
+    "أَمْ",
+    "رَا",
+    "سِ",
+    "كَ",
+    "تَّا",
+    "_",
+    "نٍ",
+    "إِ",
+    "لَى",
+    "صُ",
+    "مِّ",
+    "جَنْ",
+    "دَ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    65,
+    65,
+    67,
+    69,
+    70,
+    70,
+    69,
+    70,
+    69,
+    69,
+    69,
+    67,
+    65,
+    67,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2,
+    2,
+    1,
+    2,
+    4,
+    2,
+    4,
+    4,
+    2,
+    2
+   ],
+   "music_sha256": "67cb869988f98a05bb7842dbafeb9d0e40635d1cb7b31c2d549049abaca1e506",
+   "block_sha256": "05354c8df5b6a2216747ee6091c99f30a504d8b3bd360ac4c48485de987a3e25"
+  },
+  {
+   "line": 13,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_144:e40"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [
+     7,
+     14
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 67,
+     "mapped_start_midi": 67
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_144:e40",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 67
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_144:e40",
+     "tier": "A",
+     "ref": "ref_144",
+     "source_track_id": "a4c75146-2727-4ff5-a399-ca8a2bb31bab",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 13: phrase ref_144:e40 seg 2/3 (start 67, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 4 (explicit); scale_map D#m→Dm mapped 16 snapped 0; register first 67 last 72; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 67,
+     "last_midi": 72,
+     "requested_start_midi": 67,
+     "mapped_start_midi": 67,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "وَ",
+    "قِرْ",
+    "بَ",
+    "ةِ",
+    "أَقْ",
+    "وَا",
+    "_",
+    "مٍ",
+    "جَ",
+    "عَلْ",
+    "تُ",
+    "عِ",
+    "صَا",
+    "_",
+    "مَ",
+    "هَا"
+   ],
+   "pitches": [
+    67,
+    69,
+    70,
+    70,
+    70,
+    70,
+    69,
+    72,
+    74,
+    74,
+    76,
+    77,
+    79,
+    76,
+    74,
+    72
+   ],
+   "durs_16": [
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    2,
+    4,
+    2,
+    2,
+    1
+   ],
+   "music_sha256": "647969d8fcf2a0e693f30ca58e5ac1845868b223e3c1329e7eef754c9919cf40",
+   "block_sha256": "25b9ada0ca12fd2afa942d0de411be4e3ea9a54bbf4fb917f9841b27b748d6a3"
+  },
+  {
+   "line": 14,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_144:e40"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     3,
+     9,
+     12,
+     18
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_144:e40",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 76
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_144:e40",
+     "tier": "A",
+     "ref": "ref_144",
+     "source_track_id": "a4c75146-2727-4ff5-a399-ca8a2bb31bab",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 14: phrase ref_144:e40 seg 3/3 (start 76, scale_map D#m→Dm) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 2 (explicit); scale_map D#m→Dm mapped 18 snapped 0; register first 76 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 76,
+     "last_midi": 69,
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "عَ",
+    "لَى",
+    "_",
+    "كَا",
+    "هِ",
+    "لٍ",
+    "مِ",
+    "نِّي",
+    "_",
+    "ذَ",
+    "لُو",
+    "_",
+    "لٍ",
+    "مُ",
+    "رَ",
+    "حَّ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    76,
+    77,
+    76,
+    74,
+    74,
+    77,
+    76,
+    74,
+    74,
+    74,
+    72,
+    76,
+    74,
+    72,
+    70,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2
+   ],
+   "music_sha256": "d49c7c8aff47acf7cbd12847e0b613c5131f3a3b5bc276f62919dbd43b61e500",
+   "block_sha256": "58d83173986563e428412f7fb9650a471b6d9ce23d59ba1b43502467dc15e900"
+  },
+  {
+   "line": 15,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     3
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_137:e07",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e07",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 15: phrase ref_137:e07 seg 0/3 (start 72, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 2 (explicit); scale_map Dm→Dm mapped 15 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "وَ",
+    "وَا",
+    "_",
+    "دٍ",
+    "كَ",
+    "جَوْ",
+    "فِ",
+    "الْعَيْ",
+    "رِ",
+    "قَفْ",
+    "رٍ",
+    "قَ",
+    "طَعْ",
+    "تُ",
+    "هُ"
+   ],
+   "pitches": [
+    72,
+    76,
+    74,
+    74,
+    76,
+    74,
+    74,
+    70,
+    70,
+    72,
+    70,
+    74,
+    72,
+    70,
+    69
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "b310d1e0e53c7dccf26ff4e1f0e3ebbf8e0eb92f889219780429f14f39e0a457",
+   "block_sha256": "3e95053c9b816860b90332f913a5c3d5f9890746399bb09e8ab799906573a56a"
+  },
+  {
+   "line": 16,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     7,
+     11,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_137:e07",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e07",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 16: phrase ref_137:e07 seg 1/3 (start 69, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 69 last 72; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 72,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "بِ",
+    "هِ",
+    "الذِّئْ",
+    "بُ",
+    "يَعْ",
+    "وِي",
+    "_",
+    "كَالْ",
+    "خَ",
+    "لِي",
+    "_",
+    "عِ",
+    "الْمُ",
+    "عَ",
+    "يَّ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    69,
+    77,
+    76,
+    77,
+    77,
+    76,
+    76,
+    74,
+    74,
+    76,
+    77,
+    77,
+    76,
+    76,
+    74,
+    74,
+    72
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "673dd8b2ad858aa315bec73632fac6b7b33cb51cc8e411f38fc900f33ea64696",
+   "block_sha256": "e159c0be23ca21e78503a913f51b9e92f257c7c4aedf448f7c90b7bb3c14ab1d"
+  },
+  {
+   "line": 17,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     8,
+     11
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_137:e07",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e07",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 17: phrase ref_137:e07 seg 2/3 (start 72, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 2 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 72 last 69; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 69,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "فَ",
+    "قُلْ",
+    "تُ",
+    "لَ",
+    "هُ",
+    "لَ",
+    "مَّا",
+    "_",
+    "عَ",
+    "وَى",
+    "_",
+    "إِ",
+    "نَّ",
+    "شَأْ",
+    "نَ",
+    "نَا"
+   ],
+   "pitches": [
+    72,
+    76,
+    76,
+    76,
+    76,
+    74,
+    74,
+    72,
+    76,
+    74,
+    74,
+    76,
+    74,
+    74,
+    72,
+    69
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "music_sha256": "e6888eb8ff161a7e75a32d16c04a6f795c2618730f52fcbebefe441245f639ff",
+   "block_sha256": "feff082d4ea2645f5b947ac079bb13180e66d6d88a51c15501a6c42dc8b20bcb"
+  },
+  {
+   "line": 18,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e07"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     7,
+     17
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_137:e07",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e07",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 18: phrase ref_137:e07 seg 3/3 (start 69, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 69 last 76; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 76,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "قَ",
+    "لِي",
+    "_",
+    "لُ",
+    "الْغِ",
+    "نَى",
+    "_",
+    "إِنْ",
+    "كُنْ",
+    "تَ",
+    "لَ",
+    "مَّا",
+    "تَ",
+    "مَ",
+    "وَّ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    69,
+    77,
+    76,
+    77,
+    77,
+    76,
+    76,
+    74,
+    77,
+    76,
+    74,
+    74,
+    72,
+    74,
+    74,
+    77,
+    76
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "853519e2c8937f3fe5bef911da51e44c6d43db3980db5c6dc27e3b2d8a587592",
+   "block_sha256": "e7428c1739383084bc09313d5d1b8fc58d4a1f71e0a3ddd4e9f08bca5eccb5c8"
+  },
+  {
+   "line": 19,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_137:e25",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 69
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e25",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 19: phrase ref_137:e25 seg 0/1 (start 69, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 0 (explicit); scale_map Dm→Dm mapped 14 snapped 0; register first 69 last 76; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 69,
+     "last_midi": 76,
+     "requested_start_midi": 69,
+     "mapped_start_midi": 69,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "كِ",
+    "لَا",
+    "نَا",
+    "إِ",
+    "ذَا",
+    "مَا",
+    "نَا",
+    "لَ",
+    "شَيْ",
+    "ئًا",
+    "أَ",
+    "فَا",
+    "تَ",
+    "هُ"
+   ],
+   "pitches": [
+    69,
+    70,
+    72,
+    74,
+    74,
+    76,
+    74,
+    69,
+    70,
+    72,
+    74,
+    76,
+    74,
+    76
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "c798ebb7768a02b0440c460832a84304e8d5194c8e41b9b93cc265c930279c88",
+   "block_sha256": "dbc7c7c25c49f124ddfc8bf89fcd5c71c22c825ca176f3e6fcb9d5013bc94cdb"
+  },
+  {
+   "line": 20,
+   "section": "verse",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_137:e25"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     8,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_137:e25",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 72
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_137:e25",
+     "tier": "A",
+     "ref": "ref_137",
+     "source_track_id": "8fd0080d-3a3a-4497-9974-d34098691912",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 20: phrase ref_137:e25 seg 1/1 (start 72, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 2 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 72 last 81; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 72,
+     "last_midi": 81,
+     "requested_start_midi": 72,
+     "mapped_start_midi": 72,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "وَ",
+    "مَنْ",
+    "يَحْ",
+    "تَ",
+    "رِثْ",
+    "حَرْ",
+    "ثِي",
+    "_",
+    "وَ",
+    "حَرْ",
+    "ثَ",
+    "كَ",
+    "يَهْ",
+    "زَ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    72,
+    74,
+    76,
+    76,
+    76,
+    77,
+    79,
+    77,
+    82,
+    81,
+    79,
+    77,
+    77,
+    79,
+    79,
+    81
+   ],
+   "durs_16": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    16
+   ],
+   "music_sha256": "12260ad09dd07739800f574930c0675c7f9bd6d69f301b2cc149841fa6110fc0",
+   "block_sha256": "4de5317b06766ffba88b17f0d91fbcc065aa14bd1f6e98eff2ca6de342b91625"
+  },
+  {
+   "line": 21,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 4,
+    "melisma_positions": [],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 4,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 74
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 21: phrase ref_055:e52 seg 0/3 (start 74, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/14n; melisma 0; entry_rest 4 (explicit); scale_map Dm→Dm mapped 14 snapped 0; register first 74 last 82; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 14
+    },
+    "melisma": {
+     "positions": 0
+    },
+    "entry_rest_16": 4,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 74,
+     "last_midi": 82,
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 14,
+   "tokens": [
+    "أَ",
+    "لَا",
+    "أَ",
+    "يُّ",
+    "هَا",
+    "ٱلَّيۡ",
+    "لُ",
+    "الطَّ",
+    "وِي",
+    "لُ",
+    "أَ",
+    "لَا",
+    "انْجَ",
+    "لِ"
+   ],
+   "pitches": [
+    74,
+    74,
+    81,
+    81,
+    81,
+    82,
+    81,
+    79,
+    77,
+    79,
+    81,
+    82,
+    84,
+    82
+   ],
+   "durs_16": [
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    3
+   ],
+   "music_sha256": "e7eed3172221b7a7c15fff6d8cbc34aa1a30c296a917f5f976977a23dad2bf7f",
+   "block_sha256": "9ca60964bc66587957f294e5528e1754a81fee35255b3f116a28e242203c71a8"
+  },
+  {
+   "line": 22,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 79,
+     "mapped_start_midi": 79
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 79
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 22: phrase ref_055:e52 seg 1/3 (start 79, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/15n; melisma 1; entry_rest 0 (explicit); scale_map Dm→Dm mapped 15 snapped 0; register first 79 last 81; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 15
+    },
+    "melisma": {
+     "positions": 1
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 15,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 79,
+     "last_midi": 81,
+     "requested_start_midi": 79,
+     "mapped_start_midi": 79,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 15,
+   "tokens": [
+    "بِ",
+    "صُبْ",
+    "حٍ",
+    "وَ",
+    "مَا",
+    "الْإِصْ",
+    "بَا",
+    "حُ",
+    "مِنْ",
+    "كَ",
+    "بِ",
+    "أَمْ",
+    "ثَ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    79,
+    79,
+    79,
+    79,
+    79,
+    79,
+    76,
+    76,
+    76,
+    79,
+    81,
+    82,
+    82,
+    81,
+    81
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "music_sha256": "cdc4a5ac46a8a0b46ea1bb6318f038bcfed0f1232cba2e7a6f84e839fc66ae13",
+   "block_sha256": "b350c215b8292704b4b34298bdad6042ea89bb7e5b4fb0ef796da2abae07d207"
+  },
+  {
+   "line": 23,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     14,
+     15
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 77,
+     "mapped_start_midi": 77
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 2,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 77
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 2
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 23: phrase ref_055:e52 seg 2/3 (start 77, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/17n; melisma 3; entry_rest 0 (explicit); scale_map Dm→Dm mapped 17 snapped 0; register first 77 last 76; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 17
+    },
+    "melisma": {
+     "positions": 3
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 17,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 77,
+     "last_midi": 76,
+     "requested_start_midi": 77,
+     "mapped_start_midi": 77,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 17,
+   "tokens": [
+    "فَ",
+    "يَا",
+    "_",
+    "لَ",
+    "كَ",
+    "مِنْ",
+    "لَيْ",
+    "لٍ",
+    "كَ",
+    "أَ",
+    "نَّ",
+    "نُ",
+    "جُو",
+    "_",
+    "_",
+    "مَ",
+    "هُ"
+   ],
+   "pitches": [
+    77,
+    77,
+    77,
+    81,
+    79,
+    77,
+    76,
+    74,
+    77,
+    76,
+    74,
+    74,
+    77,
+    76,
+    74,
+    77,
+    76
+   ],
+   "durs_16": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "374ec57306f0b25e57c751923fed84d25e3673cd7f37e6eedd7f1be8ea5f2c58",
+   "block_sha256": "4e8ffd80b3e57ae2e70e0e685dd2f994ec12d795c37bffb7c5a70f91923ee227"
+  },
+  {
+   "line": 24,
+   "section": "chorus",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_055:e52"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     6,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 3,
+    "phrase_segments_total": 4,
+    "phrase_card": "ref_055:e52",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 76
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_055:e52",
+     "tier": "A",
+     "ref": "ref_055",
+     "source_track_id": "a993d1d7-7ee7-4bdd-98d1-15828f8cf154",
+     "segment": 3
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 24: phrase ref_055:e52 seg 3/3 (start 76, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/16n; melisma 2; entry_rest 2 (explicit); scale_map Dm→Dm mapped 16 snapped 0; register first 76 last 74; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 16
+    },
+    "melisma": {
+     "positions": 2
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 16,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 76,
+     "last_midi": 74,
+     "requested_start_midi": 76,
+     "mapped_start_midi": 76,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 16,
+   "tokens": [
+    "بِ",
+    "كُ",
+    "لِّ",
+    "مُ",
+    "غَا",
+    "_",
+    "رِ",
+    "الْفَتْ",
+    "لِ",
+    "شُ",
+    "دَّتْ",
+    "بِ",
+    "يَذْ",
+    "بُ",
+    "لِ...",
+    "_"
+   ],
+   "pitches": [
+    76,
+    76,
+    77,
+    77,
+    76,
+    74,
+    74,
+    74,
+    76,
+    76,
+    76,
+    74,
+    72,
+    72,
+    76,
+    74
+   ],
+   "durs_16": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "music_sha256": "0debb7d17a28a96894f8283fc3a3a6c647a38d4be3c7b6994146dbad64372d9b",
+   "block_sha256": "4112cf7c7fe7bbddc11d85f4881bded7324a692d44a14b50b3bfa4350cad5738"
+  },
+  {
+   "line": 25,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_132:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 0,
+    "melisma_positions": [
+     3,
+     4,
+     9,
+     16
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 0,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_132:e01",
+    "entry_rest": {
+     "value": 0,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 57
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_132:e01",
+     "tier": "A",
+     "ref": "ref_132",
+     "source_track_id": "2b572817-81bb-4f3b-b144-62d4f188d854",
+     "segment": 0
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 25: phrase ref_132:e01 seg 0/1 (start 57, scale_map Dm→Dm) — full_bank; adaptation: lyrics 14s/18n; melisma 4; entry_rest 0 (explicit); scale_map Dm→Dm mapped 18 snapped 0; register first 57 last 67; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 18
+    },
+    "melisma": {
+     "positions": 4
+    },
+    "entry_rest_16": 0,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 18,
+     "snapped_notes": 0,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 57,
+     "last_midi": 67,
+     "requested_start_midi": 57,
+     "mapped_start_midi": 57,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 18,
+   "tokens": [
+    "كِ",
+    "لَا",
+    "_",
+    "_",
+    "نَا",
+    "إِ",
+    "ذَا",
+    "مَا",
+    "_",
+    "نَا",
+    "لَ",
+    "شَيْ",
+    "ئًا",
+    "أَ",
+    "فَا",
+    "_",
+    "تَ",
+    "هُ"
+   ],
+   "pitches": [
+    57,
+    62,
+    64,
+    65,
+    65,
+    65,
+    62,
+    62,
+    64,
+    65,
+    65,
+    69,
+    69,
+    65,
+    67,
+    69,
+    69,
+    67
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    6,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "music_sha256": "5ed9ac31212748d609d9347b88f266a3459dab40f7692a9360d3500bf67822be",
+   "block_sha256": "0122684896623c428667a5f068e3dd495b2d17a7583262ec1f3f07a4a6fb1e67"
+  },
+  {
+   "line": 26,
+   "section": "outro",
+   "source": "full_bank",
+   "components": {
+    "rhythm": "none",
+    "contour": "none",
+    "cadence": "none",
+    "phrase": "bank"
+   },
+   "cards": {
+    "rhythm": null,
+    "contour": null,
+    "cadence": null,
+    "phrase": "ref_132:e01"
+   },
+   "transforms": {
+    "entry_rest_16": 2,
+    "melisma_positions": [
+     8,
+     9,
+     17,
+     18,
+     19
+    ],
+    "rhythm_fit": null,
+    "contour_fit": null,
+    "rhythm_fit_effect": null,
+    "contour_fit_effect": null,
+    "transpose_semitones": 0,
+    "octave_shift": 0,
+    "target_mean_midi": null,
+    "override_last_midi": null,
+    "scale_map": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 61,
+       "snapped_to": 60,
+       "degree": 7,
+       "mapped_midi": 60
+      },
+      {
+       "midi": 61,
+       "snapped_to": 60,
+       "degree": 7,
+       "mapped_midi": 60
+      }
+     ],
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64
+    },
+    "phrase_fit_effect": {
+     "steps": null,
+     "durs": null,
+     "light_adaptation": false
+    },
+    "phrase_segment": 1,
+    "phrase_segments_total": 2,
+    "phrase_card": "ref_132:e01",
+    "entry_rest": {
+     "value": 2,
+     "source": "explicit",
+     "override": true,
+     "card": null
+    },
+    "mapped_start_midi": 64
+   },
+   "card_meta": {
+    "phrase": {
+     "id": "ref_132:e01",
+     "tier": "A",
+     "ref": "ref_132",
+     "source_track_id": "2b572817-81bb-4f3b-b144-62d4f188d854",
+     "segment": 1
+    }
+   },
+   "free_reason": null,
+   "provenance": "line 26: phrase ref_132:e01 seg 1/1 (start 64, scale_map Dm→Dm snapped 2) — full_bank; adaptation: lyrics 14s/19n; melisma 5; entry_rest 2 (explicit); scale_map Dm→Dm mapped 19 snapped 2; register first 64 last 62; explicit_edits none",
+   "adaptation": {
+    "lyrics": {
+     "syllables": 14,
+     "notes": 19
+    },
+    "melisma": {
+     "positions": 5
+    },
+    "entry_rest_16": 2,
+    "entry_rest_source": "explicit",
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 19,
+     "snapped_notes": 2,
+     "octave_align": 0
+    },
+    "cadence_scale_mapping": null,
+    "register": {
+     "first_midi": 64,
+     "last_midi": 62,
+     "requested_start_midi": 64,
+     "mapped_start_midi": 64,
+     "octave_shift": 0,
+     "transpose_semitones": 0,
+     "target_mean_midi": null
+    },
+    "explicit_edits": [],
+    "free_reason": null
+   },
+   "bank_rhythm_share": 1.0,
+   "bank_pitch_share": 1.0,
+   "bank_note_share": 1.0,
+   "n_syllables": 14,
+   "n_notes": 19,
+   "tokens": [
+    "وَ",
+    "مَنْ",
+    "يَحْ",
+    "تَ",
+    "رِثْ",
+    "حَرْ",
+    "ثِي",
+    "_",
+    "_",
+    "وَ",
+    "حَرْ",
+    "ثَ",
+    "كَ",
+    "يَهْ",
+    "زَ",
+    "لِ...",
+    "_",
+    "_",
+    "_"
+   ],
+   "pitches": [
+    64,
+    64,
+    62,
+    60,
+    62,
+    64,
+    64,
+    64,
+    62,
+    62,
+    62,
+    60,
+    62,
+    62,
+    64,
+    64,
+    62,
+    62,
+    62
+   ],
+   "durs_16": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "music_sha256": "80280bd39a922c157f73c50fc9afee427fb47c98cff855669dcfafcf3af57d3e",
+   "block_sha256": "8819abde7ad490958295b9639f2c163c2c644acc7a9a3daae46375dadd91bbca"
+  }
+ ],
+ "summary": {
+  "n_lines": 26,
+  "full_bank_lines": 26,
+  "partial_bank_lines": 0,
+  "free_lines": 0,
+  "full_bank_line_share": 1.0,
+  "partial_bank_line_share": 0.0,
+  "free_line_share": 0.0,
+  "phrase_lines": 26,
+  "phrase_line_share": 1.0,
+  "bank_rhythm_share": 1.0,
+  "bank_pitch_share": 1.0,
+  "bank_note_share": 1.0,
+  "mean_line_bank_note_share": 1.0,
+  "bpm": 72.0,
+  "total_ticks_32": 2688,
+  "beats_quarters": 336.0,
+  "nominal_duration_s": 280.0,
+  "rest_share_estimate": 0.2988,
+  "trailing_padding_ticks_32": 258,
+  "trailing_padding_share": 0.096,
+  "fit_cycle_counts": {
+   "rhythm": 0,
+   "contour": 0,
+   "any": 0,
+   "n_lines": 26
+  }
+ },
+ "warnings": [],
+ "instrument": {
+  "blocks": [
+   {
+    "index": 0,
+    "role": "intro",
+    "placement": {
+     "before_line": 1
+    },
+    "slot": 0,
+    "card": "ip:yt_MbfEAOU4KjI:001",
+    "tier": "C",
+    "ref": "yt_MbfEAOU4KjI",
+    "source_track_id": "YT500/shard-16/0344_MbfEAOU4KjI",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 38,
+    "rest_share": 0.2188,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     62,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67,
+     62,
+     58,
+     53,
+     50,
+     74,
+     70,
+     64,
+     60,
+     57,
+     52,
+     76,
+     72,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "Dm",
+     "mapped_notes": 38,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 64,
+       "snapped_to": 63,
+       "degree": 7,
+       "mapped_midi": 60
+      },
+      {
+       "midi": 76,
+       "snapped_to": 75,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 0: intro before_line 1; card ip:yt_MbfEAOU4KjI:001 (tier C, start 62, scale_map Fm→Dm snapped 2) [tier C; yt_MbfEAOU4KjI] — bank",
+    "adaptation": {
+     "role": "intro",
+     "placement": {
+      "before_line": 1
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Fm",
+      "target_key": "Dm",
+      "mapped_notes": 38,
+      "snapped_notes": 2,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 67,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 1,
+    "role": "answer",
+    "placement": {
+     "after_line": 2
+    },
+    "slot": 2,
+    "card": "ip:ref_132:008",
+    "tier": "A",
+    "ref": "ref_132",
+    "source_track_id": "2b572817-81bb-4f3b-b144-62d4f188d854",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 2,
+    "bar_ticks_32": 32,
+    "n_notes": 14,
+    "rest_share": 0.125,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     74,
+     77,
+     74,
+     76,
+     74,
+     74,
+     74,
+     69,
+     74,
+     77,
+     74,
+     76,
+     74,
+     72
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Dm",
+     "target_key": "Dm",
+     "mapped_notes": 14,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 74,
+     "mapped_start_midi": 74
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 1: answer after_line 2; card ip:ref_132:008 (tier A, start 74, scale_map Dm→Dm) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 2
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Dm",
+      "target_key": "Dm",
+      "mapped_notes": 14,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 74,
+      "last_midi": 72,
+      "requested_start_midi": 74,
+      "mapped_start_midi": 74
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 2,
+    "role": "interlude",
+    "placement": {
+     "after_line": 10
+    },
+    "slot": 10,
+    "card": "ip:yt_pUnEijzCb1c:008",
+    "tier": "C",
+    "ref": "yt_pUnEijzCb1c",
+    "source_track_id": "YT500/shard-14/0136_pUnEijzCb1c",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 39,
+    "rest_share": 0.0,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     79,
+     76,
+     77,
+     79,
+     77,
+     74,
+     76,
+     77,
+     76,
+     72,
+     74,
+     76,
+     77,
+     76,
+     74,
+     72,
+     70,
+     72,
+     70,
+     74,
+     72,
+     74,
+     76,
+     72,
+     72,
+     70,
+     69,
+     72,
+     72,
+     69,
+     69,
+     67,
+     69,
+     70,
+     69,
+     67,
+     65,
+     67,
+     64
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Em",
+     "target_key": "Dm",
+     "mapped_notes": 39,
+     "snapped_notes": 1,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 75,
+       "snapped_to": 74,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "requested_start_midi": 79,
+     "mapped_start_midi": 79
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 2: interlude after_line 10; card ip:yt_pUnEijzCb1c:008 (tier C, start 79, scale_map Em→Dm snapped 1) [tier C; yt_pUnEijzCb1c] — bank",
+    "adaptation": {
+     "role": "interlude",
+     "placement": {
+      "after_line": 10
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Em",
+      "target_key": "Dm",
+      "mapped_notes": 39,
+      "snapped_notes": 1,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 79,
+      "last_midi": 64,
+      "requested_start_midi": 79,
+      "mapped_start_midi": 79
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 3,
+    "role": "answer",
+    "placement": {
+     "after_line": 14
+    },
+    "slot": 14,
+    "card": "ip:ref_144:009",
+    "tier": "A",
+    "ref": "ref_144",
+    "source_track_id": "a4c75146-2727-4ff5-a399-ca8a2bb31bab",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 2,
+    "bar_ticks_32": 32,
+    "n_notes": 12,
+    "rest_share": 0.25,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     62,
+     62,
+     62,
+     60,
+     62,
+     62,
+     62,
+     62,
+     62,
+     62,
+     62
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "D#m",
+     "target_key": "Dm",
+     "mapped_notes": 12,
+     "snapped_notes": 0,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 3: answer after_line 14; card ip:ref_144:009 (tier A, start 62, scale_map D#m→Dm) — bank",
+    "adaptation": {
+     "role": "answer",
+     "placement": {
+      "after_line": 14
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "D#m",
+      "target_key": "Dm",
+      "mapped_notes": 12,
+      "snapped_notes": 0,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 62,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 4,
+    "role": "interlude",
+    "placement": {
+     "before_line": 21
+    },
+    "slot": 20,
+    "card": "ip:yt_MbfEAOU4KjI:001",
+    "tier": "C",
+    "ref": "yt_MbfEAOU4KjI",
+    "source_track_id": "YT500/shard-16/0344_MbfEAOU4KjI",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 38,
+    "rest_share": 0.2188,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     62,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67,
+     62,
+     58,
+     53,
+     50,
+     74,
+     70,
+     64,
+     60,
+     57,
+     52,
+     76,
+     72,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "Dm",
+     "mapped_notes": 38,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 64,
+       "snapped_to": 63,
+       "degree": 7,
+       "mapped_midi": 60
+      },
+      {
+       "midi": 76,
+       "snapped_to": 75,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 4: interlude before_line 21; card ip:yt_MbfEAOU4KjI:001 (tier C, start 62, scale_map Fm→Dm snapped 2) [tier C; yt_MbfEAOU4KjI] — bank",
+    "adaptation": {
+     "role": "interlude",
+     "placement": {
+      "before_line": 21
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Fm",
+      "target_key": "Dm",
+      "mapped_notes": 38,
+      "snapped_notes": 2,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 67,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   },
+   {
+    "index": 5,
+    "role": "outro",
+    "placement": {
+     "after_line": 26
+    },
+    "slot": 26,
+    "card": "ip:yt_MbfEAOU4KjI:001",
+    "tier": "C",
+    "ref": "yt_MbfEAOU4KjI",
+    "source_track_id": "YT500/shard-16/0344_MbfEAOU4KjI",
+    "source": "bank",
+    "components": {
+     "instrument": "bank"
+    },
+    "n_bars": 4,
+    "bar_ticks_32": 32,
+    "n_notes": 38,
+    "rest_share": 0.2188,
+    "bank_note_share": 1.0,
+    "adapted_note_share": 0.0,
+    "explicit_note_share": 0.0,
+    "pitches": [
+     62,
+     62,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67,
+     62,
+     58,
+     53,
+     50,
+     74,
+     70,
+     64,
+     60,
+     57,
+     52,
+     76,
+     72,
+     62,
+     57,
+     53,
+     50,
+     74,
+     69,
+     72,
+     67,
+     64,
+     60,
+     72,
+     67
+    ],
+    "scale_mapping": {
+     "mode": "diatonic",
+     "applied": true,
+     "source_key": "Fm",
+     "target_key": "Dm",
+     "mapped_notes": 38,
+     "snapped_notes": 2,
+     "source_ok": true,
+     "target_ok": true,
+     "snap_details": [
+      {
+       "midi": 64,
+       "snapped_to": 63,
+       "degree": 7,
+       "mapped_midi": 60
+      },
+      {
+       "midi": 76,
+       "snapped_to": 75,
+       "degree": 7,
+       "mapped_midi": 72
+      }
+     ],
+     "requested_start_midi": 62,
+     "mapped_start_midi": 62
+    },
+    "explicit_edits": [],
+    "provenance": "instrument 5: outro after_line 26; card ip:yt_MbfEAOU4KjI:001 (tier C, start 62, scale_map Fm→Dm snapped 2) [tier C; yt_MbfEAOU4KjI] — bank",
+    "adaptation": {
+     "role": "outro",
+     "placement": {
+      "after_line": 26
+     },
+     "scale_mapping": {
+      "mode": "diatonic",
+      "applied": true,
+      "source_key": "Fm",
+      "target_key": "Dm",
+      "mapped_notes": 38,
+      "snapped_notes": 2,
+      "octave_align": 0
+     },
+     "register": {
+      "first_midi": 62,
+      "last_midi": 67,
+      "requested_start_midi": 62,
+      "mapped_start_midi": 62
+     },
+     "explicit_edits": [],
+     "fit_effect": null
+    }
+   }
+  ],
+  "summary": {
+   "n_blocks": 6,
+   "n_bars": 20,
+   "n_notes": 179,
+   "bank_blocks": 6,
+   "bank_adapted_blocks": 0,
+   "explicit_blocks": 0,
+   "bank_note_share": 1.0,
+   "adapted_note_share": 0.0,
+   "explicit_note_share": 0.0,
+   "rest_share": 0.1688
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"version":1,"checker":"scripts/check.py","filename":"score.abc","gate":true,"status":"accepted","exit_code":0,"dialect":"yue2-native","blocking_errors":0,"structural_errors":[],"n_bars":85,"duration_s":283.33,"line_warnings_skipped":false,"parser_warnings":[]}
