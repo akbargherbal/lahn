@@ -13,6 +13,7 @@
 
 ## Next session agenda (v0.19 planning)
 
+0. **Work on a new study branch from `main` (for example `study/v0.19-vision`), not on `main`; keep `main` clean at v0.18.0.** Create and switch to it before editing any v0.19 plan or experiment.
 1. Check `git status`; try pushing `main` and tag `v0.18.0` (previous push timed out; local bundle at `/tmp/opencode/lahn-v0.18.0.bundle`). Confirm worktree clean.
 2. Reread `docs/ملاحظات-الإصدار-القادم.md`, `docs/skill-philosophy.md` (§4 especially), and the completed listening answers Q1–Q12.
 3. Write the v0.19 plan in the shape of `docs/PLAN.example.md`. First step is a capability self-test, not an agent experiment: write a vision paper for `im_qais_kurd_01` and try to execute it by hand with the current skill/pipeline; record exactly what the pipeline permits and where it blocks (e.g. longer instrumental moment before the second chorus, intro/interlude length).
