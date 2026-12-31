@@ -170,7 +170,7 @@ python3 scripts/check.py score.abc --gate --compact --sidecar score.sidecar.json
 python3 scripts/review.py --work work.abc --score score.abc --sidecar score.sidecar.json --plan plan_002.json --out review.json
 ```
 
-وتشمل الفحص الكامل والتحذيرات و`--by-line`/`--compare` وحارس النسخ `copy_guard.py` وسجل الاستعمال. هذه تقارير للبشر/خط الإنتاج، ولا يعود الوكيل إليها ليصفّر الأرقام.
+وتشمل الفحص الكامل والتحذيرات ومقارنتي `check.py` بـ`--by-line`/`--compare` وحارس النسخ `copy_guard.py` وسجل الاستعمال. هذه تقارير للبشر/خط الإنتاج، ولا يعود الوكيل إليها ليصفّر الأرقام.
 
 2. **المستخدم** يسمع السكور ويحكم على جماله. الحكم النهائي للسماع، وليس لنجاح الأدوات.
 

@@ -1130,6 +1130,26 @@ class SkillDocsTest(unittest.TestCase):
         # Sanity: the detector would catch a real ID sample.
         self.assertTrue(_real_id_hits("card ref_001:e01 and ip:ref_004:001"))
 
+    def test_v019_answer_options_and_review_flag_attribution_docs(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        ref = (BASE / "docs" / "skill" / "مرجع-الأدوات.md").read_text(encoding="utf-8")
+        example = (BASE / "docs" / "skill" / "مثال-كامل.md").read_text(encoding="utf-8")
+        workflow = (BASE / "docs" / "ai_agent_workflow.md").read_text(encoding="utf-8")
+        for name, text in (("SKILL.md", skill), ("tool-ref", ref)):
+            with self.subTest(doc=name):
+                self.assertIn("answer_options", text)
+                self.assertIn("source_n_syllables", text)
+                self.assertNotIn("source_syllables", text)
+                self.assertNotIn("feasible_for_current_line", text)
+                self.assertIn("`check.py` بـ`--by-line`", text)
+        self.assertIn("`answer` و`answer_options`", skill)
+        self.assertIn("answer_options", example)
+        self.assertIn("`check.py` بـ`--by-line`/`--compare`", workflow)
+        import review as RV
+        flags = list(RV.SCHEMA.get("cli_flags") or [])
+        self.assertNotIn("--by-line", flags)
+        self.assertNotIn("--compare", flags)
+
 
 if __name__ == "__main__":
     unittest.main()
