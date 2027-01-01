@@ -1,10 +1,6 @@
-# Progress — v0.19.0 (complete)
+# Progress — v1.0.0 (in progress)
 
-- **Last item:** Released v0.19.0 after the owner reviewed the version and asked to verify the Claude package before merging. Kept W3-b (visible free vision note after reading the poem/skill and before the first plan/worksheet script) and D1 (documentation coherence fixes: `answer_options`, actual worksheet fields, `check.py` attribution for `--by-line`/`--compare`, merged optionality, split long paragraphs, exact W3 placement). W2 skipped; W4 and W5 were not run separately before this owner-approved merge and remain next-release notes. Merged `study/v0.19-vision` into `main` (fast-forward) and switched the working branch to `main`.
-- **Next:** v0.20 planning starts from `docs/ملاحظات-الإصدار-القادم.md`: optional second-case check and listening for the two W3 scores, remaining W4 candidates one at a time only if evidence calls, and the old production decisions (`usage_log`/`--ledger` worksheet wiring, `copy_guard --fail-on-copy`, `start_midi` reason location).
-- **Kept in v0.19.0:** W3-b vision paragraph (same wording in `SKILL.md` and stage 0 of `docs/ai_agent_workflow.md`) and D1 docs coherence. Evidence in `studies/im_qais_kurd_01/experiments/w3_vision_note.md` and `w3_vision_3/`–`w3_vision_4/`.
-- **Claude package check:** `bash install.sh --claude --out /content/lahn.zip` → 29 files, 7.5 MB, 354 refs in `refs.jsonl.gz`, no nested ZIP or plain refs; extracted compressed-only smoke (`retrieve.py`, `check.py`, `yue2_check.py`, `review.py`) passed; `tests/test_install.py` 13 OK; `scripts/test_compressed_layout.py` 11 OK.
-- **Suites on final docs:** `tests` 66 OK (186.7 s); `scripts` 179 OK (1 skipped, 598.9 s); `test_skill_docs.py` 33 OK (5.3 s).
-- **Plan:** archived at `docs/archive/PLAN-v0.19.0.md`; validation report at `reports/v019_validation.md`; next-release notes at `docs/ملاحظات-الإصدار-القادم.md`.
-- **Release state:** `main` at the v0.19.0 release commit, tagged `v0.19.0`, pushed to GitHub; `study/v0.19-vision` remains at `f6227f5`; version 0.19.0 in `SKILL.md`, `CHANGELOG.md`, `README.md`, and `docs/README.md`.
-- **Boundaries preserved:** no change to code, bank, thresholds, structural gate, music logic, phrase-first material, optional instrument, accompaniment-under-vocals constraint, `join_lines`, YuE2 output, or either export layout; no quota or musical-quality gate.
+- **Last item:** W0 baseline and branch. Started from clean `main` at `616eaa5` (v0.19.0), branch `release/1.0.0`, baseline tag `pre-1.0.0`, plan written at `docs/PLAN-v1.0.0.md`.
+- **Next:** W1 scrub the personal email, real GCS bucket name, and absolute local paths; add a doc guard against them.
+- **Suites:** baseline doc tests 33 OK (before W1/W2 edits).
+- **Open questions:** none.
