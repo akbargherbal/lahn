@@ -32,7 +32,7 @@ import yue2_abc  # noqa: E402
 import yue2_check  # noqa: E402
 import yue2_export  # noqa: E402
 
-OFFICIAL_HELPER = Path('/content/arabmaqamrock/plumbing/yue2_instrumental/abc_tools.py')
+OFFICIAL_HELPER = ROOT.parent / 'arabmaqamrock' / 'plumbing' / 'yue2_instrumental' / 'abc_tools.py'
 
 AUTHORING = """X:1
 T:Test Song — عنوان

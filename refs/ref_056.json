@@ -6,7 +6,7 @@
  "source_maqam_label": "Hijaz (prompt label only; unused in indexing)",
  "lyric_group_id": "663f8b138262216a",
  "mp3": "hijaz_antara_13082026_006_5184e33a.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/5184e33a-2f3b-4672-b578-8c2685e3deb8.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/5184e33a-2f3b-4672-b578-8c2685e3deb8.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"بَطَلٍ كَأَنَّ ثِيَابَهُ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced command",

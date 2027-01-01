@@ -6,7 +6,7 @@
  "source_maqam_label": "Kurd (prompt label only; unused in indexing)",
  "lyric_group_id": "a4e461377c4ef803",
  "mp3": "kurd_aasha_23072026_006_a5ef80bd.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/a5ef80bd-c453-4e19-8f40-b960da341296.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/a5ef80bd-c453-4e19-8f40-b960da341296.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"وَبَلْدَةٍ مِثْلِ ظَهْرِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"Male deep baritone, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, commanding presen",

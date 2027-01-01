@@ -40,10 +40,10 @@
       "on_off_ratio": 2.49,
       "suspected_extra_rendition": 0,
       "files": {
-        "words_json": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.words.json",
-        "vtt": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.vtt",
-        "srt": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.srt",
-        "player": "/content/baghdad_moon/aligned_lyrics/baghdad_moon.player.html",
+        "words_json": "local_workspace/baghdad_moon/aligned_lyrics/baghdad_moon.words.json",
+        "vtt": "local_workspace/baghdad_moon/aligned_lyrics/baghdad_moon.vtt",
+        "srt": "local_workspace/baghdad_moon/aligned_lyrics/baghdad_moon.srt",
+        "player": "local_workspace/baghdad_moon/aligned_lyrics/baghdad_moon.player.html",
         "subtitle_granularity": "line",
         "cues": 24
       }

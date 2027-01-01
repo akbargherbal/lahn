@@ -6,7 +6,7 @@
  "source_maqam_label": "Kurd (prompt label only; unused in indexing)",
  "lyric_group_id": "417400a8ad55b4e0",
  "mp3": "kurd_New_Abu_Tammam_16082026_009_063bfab6.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/063bfab6-2791-4c80-b8ed-e65bcd6cac88.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/063bfab6-2791-4c80-b8ed-e65bcd6cac88.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"كَمْ بَيْنَ حِيطَانِهَا\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced commandi",

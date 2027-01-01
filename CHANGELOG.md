@@ -13,7 +13,7 @@ Promotes the kept `study/v0.19-vision` work after the owner reviewed the version
 - New guard `tests/test_skill_docs.py::test_v019_answer_options_and_review_flag_attribution_docs` checks the corrected fields and flags.
 
 ### Claude package and release validation
-- `bash install.sh --claude --out /content/lahn.zip` builds a 29-file, 7.5 MB package with `SKILL.md` at root, gzip bank files, `refs.jsonl.gz` (354 refs), no nested ZIP, and no plain refs directory; extracted compressed-only smoke checks passed (`retrieve.py`, `check.py`, `yue2_check.py`, `review.py`).
+- `bash install.sh --claude --out lahn.zip` builds a 29-file, 7.5 MB package with `SKILL.md` at root, gzip bank files, `refs.jsonl.gz` (354 refs), no nested ZIP, and no plain refs directory; extracted compressed-only smoke checks passed (`retrieve.py`, `check.py`, `yue2_check.py`, `review.py`).
 - `reports/v019_validation.md` records the final suites, package checks, and release state; the plan is archived at `docs/archive/PLAN-v0.19.0.md`; `study/v0.19-vision` was merged into `main` (fast-forward) and tagged `v0.19.0`.
 
 ## v0.18.0 — 2026-12-31

@@ -6,7 +6,7 @@
  "source_maqam_label": "Hijaz (prompt label only; unused in indexing)",
  "lyric_group_id": "0475d64070dd0fd8",
  "mp3": "hijaz_amro_bin_kalthoum_24072026_016_101c3b2f.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/101c3b2f-e27c-43ad-9a39-a32554ee6bce.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/101c3b2f-e27c-43ad-9a39-a32554ee6bce.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"أَلَا هُبِّي بِصَحْنِكِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"Male deep baritone, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced comman",

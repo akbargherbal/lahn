@@ -1,5 +1,5 @@
 import librosa, numpy as np, pickle, json, collections, sys, time
-with open('/content/177_abc_lyrics_dataset_enriched.pkl','rb') as f: df=pickle.load(f)
+with open('data/177_abc_lyrics_dataset_enriched.pkl','rb') as f: df=pickle.load(f)
 names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
 TP={'Ajam':[0,2,4,5,7,9,11],'Nahawand':[0,2,3,5,7,8,10],'Kurd':[0,1,3,5,7,8,10],'Hijaz':[0,1,4,5,7,8,10]}
 rows={0:'Ajam/e42095b4-fe57-4816-90a8-b74d029b4d1d',43:'Hijaz/100eb2ec-8574-43b7-9067-4bc816d28f50',92:'Kurd/cd3dd7eb-233f-4c99-86b9-4453cc1d1d1a',135:'Nahawand/2701b683-9a51-4512-aaf3-d269235d83de',106:'Kurd/982e3dca-3146-43b6-9c73-e2a810c128a6'}

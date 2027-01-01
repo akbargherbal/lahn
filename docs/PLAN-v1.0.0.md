@@ -24,7 +24,7 @@ The project reached a stable, owner-reviewed point at v0.19.0. We want that beha
 
 1. **v0.19.0 is the non-regression stop point.** Future releases start from it, may not roll back its kept behavior, and never return to 0.x versions. v0.15.0 and v0.6.0 remain recorded checkpoints inside that floor.
 2. **Version 1.0.0 is a record-and-cleanup release.** No music logic, bank, thresholds, structural gate, phrase-first material, optional instrument, constraint 3, `join_lines`, YuE2 output, or export layout change.
-3. **Private details leave tracked files.** Replace the owner email with “ask the owner”; replace the real bucket name with generic `gs://<bucket>` references and an “ask the owner for the bucket” note; replace `/home/...` and `/content/...` absolute paths with relative paths or generic placeholders.
+3. **Private details leave tracked files.** Replace the owner email with “ask the owner”; replace the real bucket name with generic `gs://<bucket>` references and an “ask the owner for the bucket” note; replace absolute home and notebook-root path prefixes with relative paths or generic placeholders.
 4. **Next goals are recorded, not started.** Finetuning quality past 9/10 and reducing ~25k–40k tokens per generated score stay as next-release notes.
 
 ## 3. Base state
@@ -35,7 +35,7 @@ Measured on 2027-01-01: test command `python3 -m unittest discover -s tests -p '
 |---|---|---|---|
 | 1 | Owner email exposed in tracked docs | `README.md`, `docs/data-inventory.md`, `docs/data-tiers.md` | Private detail in the repository. |
 | 2 | Real GCS bucket name in 183 tracked files | `README.md`, docs, snapshot index, 177 `refs/ref_*.json` | Private infrastructure name in the repository. |
-| 3 | Absolute local paths `/home/...` and `/content/...` | docs, reports, studies, scripts, data metadata | Machine-specific paths and private layout in tracked files. |
+| 3 | Absolute local home and notebook-root paths | docs, reports, studies, scripts, data metadata | Machine-specific paths and private layout in tracked files. |
 | 4 | Version still 0.19.0 and current-status lines point at older checkpoints (v0.15.0/v0.17.0) | `SKILL.md`, `CHANGELOG.md`, `README.md`, `docs/README.md`, `docs/data-inventory.md`, `docs/skill-philosophy.md` | Stale status; no recorded 1.0.0 stop point. |
 | 5 | Next-release notes still target “الإصدار 20” | `docs/ملاحظات-الإصدار-القادم.md` | Misleading target after 1.0.0. |
 
@@ -55,8 +55,8 @@ W0 is always baseline and branch. The last one is always release and merges the 
 ### W1 — Scrub private details and absolute paths (P0)
 
 **Files:** `README.md`, `docs/data-inventory.md`, `docs/data-tiers.md`, `docs/archive/PLAN-master.md`, `docs/archive/PLAN-v0.18.0.md`, `docs/archive/PLAN-v0.19.0.md`, `docs/خطة-تصدير-YuE2-والتحقق.md`, `data/snapshots/v3_arabmaqamrock_index.json`, `refs/ref_*.json`, `refs/intake_report.json`, `bank/*report.json`, `track/meta.json`, `db/out/*.json`, `analysis/*.py`, `scripts/test_yue2.py`, `reports/*`, `studies/**`, `CHANGELOG.md`, `PROGRESS.md`
-**Change:** Replace `ghurbal.akbar@gmail.com` with “ask the owner”; replace `gs://akbar-december-2024-backup` with `gs://<bucket>` plus an ask-the-owner note in docs; replace `/home/...` and `/content/...` with relative paths, repo-relative paths, or generic placeholders. Keep script behavior unchanged; paths used only as optional external helpers become relative.
-**Tests:** New guard in `tests/test_skill_docs.py` checks tracked text files for the email, real bucket name, `/home/...`, and `/content/...`; `tests/test_skill_docs.py` and `scripts/test_yue2.py` still pass.
+**Change:** Replace the owner email with “ask the owner”; replace the real GCS bucket name with `gs://<bucket>` plus an ask-the-owner note in docs; replace absolute home and notebook-root paths with relative paths, repo-relative paths, or generic placeholders. Keep script behavior unchanged; paths used only as optional external helpers become relative.
+**Tests:** New guard in `tests/test_skill_docs.py` checks tracked text files for the owner email, real bucket name, and absolute local path prefixes; `tests/test_skill_docs.py` and `scripts/test_yue2.py` still pass.
 **Done when:** Guard passes and no tracked text file matches those private patterns.
 
 ### W2 — Record v0.19.0 stop point and version 1.0.0 (P0)
@@ -107,7 +107,7 @@ W0 is always baseline and branch. The last one is always release and merges the 
 
 ## 8. Definition of done
 
-- [ ] No tracked text file contains the owner email, real bucket name, `/home/...`, or `/content/...`.
+- [ ] No tracked text file contains the owner email, real bucket name, or absolute local home/notebook paths.
 - [ ] Version 1.0.0 in `SKILL.md`, `CHANGELOG.md`, `README.md`, `docs/README.md`, and current docs agree.
 - [ ] v0.19.0 recorded as the non-regression stop point (preserving v0.15.0/v0.6.0), with future releases barred from rolling it back or returning to 0.x.
 - [ ] Next goals recorded only: quality past 9/10 via finetuning, and reducing ~25k–40k tokens per generated score.

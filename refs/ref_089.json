@@ -6,7 +6,7 @@
  "source_maqam_label": "Hijaz (prompt label only; unused in indexing)",
  "lyric_group_id": "fa87708b016dfd07",
  "mp3": "hijaz_short-poems_16082026_028_7a38d7b6.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/7a38d7b6-72ce-4363-a79d-ab30da93bd06.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/7a38d7b6-72ce-4363-a79d-ab30da93bd06.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"إِنِّي ذَكَرْتُكِ بِالزَّهْرَاءِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced",

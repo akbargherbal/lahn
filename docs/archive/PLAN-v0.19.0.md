@@ -136,7 +136,7 @@ W0 is setup and baseline. W1 is the capability self-test. W2–W4 are conditiona
 **Tests:** Full `tests` and `scripts` suites after all doc edits; export parity checks; verify `main` and tag point at the release commit.
 **Pass rule:** Version consistency tests pass; owner can trial from `main`; release docs have no rot, contradiction, or confusion.
 **Done when:** Either v0.19.0 is released and verified, or the branch is closed with a recorded no-release decision.
-**Result (2026-12-31):** Release complete. `study/v0.19-vision` merged into `main` (fast-forward); version bumped 0.18.0 → 0.19.0; `CHANGELOG.md`, `README.md`, `docs/README.md`, `PROGRESS.md`, `docs/DECISIONS.md`, and next-release notes updated; plan archived at `docs/archive/PLAN-v0.19.0.md`; validation record `reports/v019_validation.md`; Claude package built at `/content/lahn.zip` (29 files, 7.5 MB, 354 refs) and compressed-only smoke checks passed; `tests` 66 OK (186.7 s), `scripts` 179 OK (1 skipped, 598.9 s), `tests/test_skill_docs.py` 33 OK (5.3 s); tag `v0.19.0` and `main` pushed to GitHub.
+**Result (2026-12-31):** Release complete. `study/v0.19-vision` merged into `main` (fast-forward); version bumped 0.18.0 → 0.19.0; `CHANGELOG.md`, `README.md`, `docs/README.md`, `PROGRESS.md`, `docs/DECISIONS.md`, and next-release notes updated; plan archived at `docs/archive/PLAN-v0.19.0.md`; validation record `reports/v019_validation.md`; Claude package built at `lahn.zip` (29 files, 7.5 MB, 354 refs) and compressed-only smoke checks passed; `tests` 66 OK (186.7 s), `scripts` 179 OK (1 skipped, 598.9 s), `tests/test_skill_docs.py` 33 OK (5.3 s); tag `v0.19.0` and `main` pushed to GitHub.
 
 ## 5. Housekeeping: checkpoints, pushes, resume
 

@@ -1,8 +1,8 @@
 {
   "song": "baghdad_moon",
-  "audio": "/content/baghdad_moon/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618.wav",
+  "audio": "local_workspace/baghdad_moon/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618.wav",
   "stem": "work/stems/htdemucs/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618/vocals.wav",
-  "caption": "/content/baghdad_moon/lyrics.txt",
+  "caption": "local_workspace/baghdad_moon/lyrics.txt",
   "model": "akbargherbal/wav2vec2-large-xlsr-53-arabic",
   "revision": "4ca1c9c6ac85d839eebc530ec85b6a89f697e4e8",
   "aligned_at": "2026-12-29T14:06:49Z",

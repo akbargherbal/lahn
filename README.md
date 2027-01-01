@@ -69,14 +69,14 @@
 2. **الـ177 = 4,992 سطرًا، 84,609 نوتة غناء، 24,292 كلمة، 112 قصيدة**: تصلح بنك لحن بغض النظر عن الوسم.
 3. **`TRANSCRIPTS/v3_arabmaqamrock_dataset`**: 438 تراك zip من نفس أغاني Suno، بدون كلمات/محاذاة؛ الـ177 عندنا مجموعة فرعية مخصّبة منها بتشغيل SheetSage2 مختلف.
 4. **`TRANSCRIPTS/YT500/YT500`**: 495 أغنية بوب عربية حقيقية (30 فنانًا)؛ الترانسكربشن: **491 ABC**، 25 shard JSON، **266,971 نوتة غناء**، سرعة وسيط 90 (70–133). **لكن ما فيها كلمات ولا `w:`** → يُستخرج صوت الغناء وتُحاذى الكلمات من `lyrics/latest/lyrics.db.gz` أو ASR.
-5. **قاعدة الكلمات** `gs://akbar-december-2024-backup/lyrics/latest/lyrics.db.gz`: 2,645 أغنية، 1,651 بكلمات، 1,111 متزامنة.
+5. **قاعدة الكلمات** `gs://<bucket>/lyrics/latest/lyrics.db.gz`: 2,645 أغنية، 1,651 بكلمات، 1,111 متزامنة.
 
 ---
 
 ## ٤) مصادر GCS (لإعادة التحميل)
 
 ```
-gs://akbar-december-2024-backup/
+gs://<bucket>/
 ├── TRANSCRIPTS/
 │   ├── five_stars/v1/                             ← نسخة موحّدة (2026-12-25) للـ177 كاملة
 │   │   ├── transcripts/<uuid>/                    (المطابق للـpkl: 467 نوتة لتراكنا)
@@ -102,23 +102,23 @@ gs://akbar-december-2024-backup/
 
 ```bash
 # YT500: ملفات ABC المجمّعة (4.7MB)
-gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/YT500/abc/shard-*.json' yt_abc/
+gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/YT500/YT500/abc/shard-*.json' yt_abc/
 # فهرس YT500 + فهرس v3
-gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/_index.json' .
-gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset/_index.json' .
+gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/YT500/_index.json' .
+gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/v3_arabmaqamrock_dataset/_index.json' .
 # قاعدة الكلمات
-gcloud storage cp 'gs://akbar-december-2024-backup/lyrics/latest/lyrics.db.gz' . && gunzip lyrics.db.gz
+gcloud storage cp 'gs://<bucket>/lyrics/latest/lyrics.db.gz' . && gunzip lyrics.db.gz
 # ترانزكربت تراكنا (النسخة المطابقة للـpkl — من النسخة الموحّدة)
-gcloud storage cp -r 'gs://akbar-december-2024-backup/TRANSCRIPTS/five_stars/v1/transcripts/982e3dca-3146-43b6-9c73-e2a810c128a6/' transcript_467/
+gcloud storage cp -r 'gs://<bucket>/TRANSCRIPTS/five_stars/v1/transcripts/982e3dca-3146-43b6-9c73-e2a810c128a6/' transcript_467/
 # zips v3 لأي تراك
-gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset/<name>.zip' .
+gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/v3_arabmaqamrock_dataset/<name>.zip' .
 ```
 
 ---
 
 ## ٥) مستودع خارجي
 
-`/content/arabmaqamrock` مستودع git قائم بذاته (remote: `https://github.com/akbargherbal/arabmaqamrock.git`، آخر commit وقت التجميع `2d84f43`، شجرة العمل نظيفة). لم ننسخه هنا. ملفاته المهمة:
+`arabmaqamrock` مستودع git قائم بذاته (remote: `https://github.com/akbargherbal/arabmaqamrock.git`، آخر commit وقت التجميع `2d84f43`، شجرة العمل نظيفة). لم ننسخه هنا. ملفاته المهمة:
 - `check_abc.py` — فاحص البنية/الملمس/الأصالة الحالي.
 - `docs/plans/five-stars-abc-corpus.md` و`docs/plans/v3-arabmaqamrock-transcription.md`.
 - `scores/llm_score_writer/` — سكورات قديمة كتبها الوكيل (للاختبار).
@@ -153,7 +153,7 @@ gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_
 
 ## ٧) ملاحظات تشغيل
 
-- حساب GCS: `ghurbal.akbar@gmail.com` — استخدم `gcloud storage` (لا `gsutil`). الجهاز CPU فقط (لا GPU)؛ التدريب لاحقًا يحتاج GPU خارجه.
+- حساب GCS: اسأل المالك — استخدم `gcloud storage` (لا `gsutil`). الجهاز CPU فقط (لا GPU)؛ التدريب لاحقًا يحتاج GPU خارجه.
 - أرقام المحاذاة/الـpkl في `docs/data-inventory.md` مقيسة في جلسة 2026-12-24.
 - تشغيل الاختبارات: `python3 -m unittest discover -s scripts -p 'test_*.py'` و`python3 -m unittest discover -s tests -p 'test_*.py'` (بعض اختبارات الفحص/المرحلة 4ب أطول).
 

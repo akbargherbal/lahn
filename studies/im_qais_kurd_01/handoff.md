@@ -58,5 +58,5 @@
 - سكور الفرع للقصيدة المرجعية: `studies/im_qais_kurd_01/experiments/w7_run2/score.abc` (النسخة التي كانت `A`).
 - سكور خط الأساس المحفوظ للمقارنة: `studies/v0170_sessions/im_qais_kurd_01/score.abc` (النسخة التي كانت `B`).
 - سكور الفرع للحالة الثانية: `studies/im_qais_kurd_01/validation/dsl_hijaz_01/branch/score.abc`.
-- الملاحظة الفنية: خط YuE2 في `/home/akbar/Jupyter_Notebooks/OpenCode/arabmaqamrock` يحتاج GPU من نوع NVIDIA؛ هذه الآلة بلا GPU (PyTorch CPU فقط)، فالتوليد يجري عند المالك.
+- الملاحظة الفنية: خط YuE2 في `../arabmaqamrock` يحتاج GPU من نوع NVIDIA؛ هذه الآلة بلا GPU (PyTorch CPU فقط)، فالتوليد يجري عند المالك.
 - **قرار المالك (2026-12-31):** بعد سماع ثلاث تسجيلات YuE2 حقيقية من `w7_run2/score.abc`، رأى المالك تعديلات الفرع أحسن من v0.17.0 وطلب دمجها مرة واحدة في `main`. إجابة Q1: الدخول بعد المقدمة تحسّن ولم يعد فجائيًا، لكن المقدمة قصيرة (نحو 20 ثانية أمنية، ليست قاعدة). رُفع W3/W4a/W6/W7 في v0.18.0؛ بقيت W2/W5 ملغاتين وW8 متخطاة؛ Q2–Q12 في `listening_questions_after_real_generation.md` و`docs/ملاحظات-الإصدار-القادم.md` لمناقشة v0.19.

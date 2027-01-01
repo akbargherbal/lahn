@@ -2,7 +2,7 @@
   "tool": "arabmaqamrock-transcribe/1",
   "created_utc": "2026-12-24T08:12:40Z",
   "status": "ok",
-  "source_wav": "/content/arabmaqamrock/work/v3_arabmaqamrock_dataset/audio/kurd_antara_mullaq_21072026_007_982e3dca.mp3",
+  "source_wav": "../arabmaqamrock/work/v3_arabmaqamrock_dataset/audio/kurd_antara_mullaq_21072026_007_982e3dca.mp3",
   "source_wav_sha256": "2c8e508f1721921754b95565f0ca980ebe3b46e90459e35acbd1c4bee46ce6b6",
   "source_wav_bytes": 6707496,
   "duration_s": 294.408,

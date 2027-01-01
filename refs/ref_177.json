@@ -6,7 +6,7 @@
  "source_maqam_label": "Nahawand (prompt label only; unused in indexing)",
  "lyric_group_id": "d22cad66e263d58b",
  "mp3": "nahawand_tarafa_23072026_004_925bfe3d.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Nahawand/925bfe3d-c51c-482d-ad23-dcfdfc0ae094.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Nahawand/925bfe3d-c51c-482d-ad23-dcfdfc0ae094.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"فَإِنْ مُتُّ فَانْعِينِي\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"Male deep baritone, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, commanding presen",

@@ -1,6 +1,6 @@
 # جرد مصادر البيانات والاكتشافات المقيسة
 
-**تاريخ القياس:** 2026-12-24 · **آخر تحديث:** 2026-12-30 · **الجهاز:** CPU فقط · **الأداة:** `gcloud storage` (الحساب `ghurbal.akbar@gmail.com`)
+**تاريخ القياس:** 2026-12-24 · **آخر تحديث:** 2026-12-30 · **الجهاز:** CPU فقط · **الأداة:** `gcloud storage` (الحساب: اسأل المالك)
 
 هذا الملف يحفظ «أثر» ما فُحص واستُنتج في الجلسة، مع مسارات GCS لإعادة التحميل. الأرقام مقيسة على الملفات وقت الجلسة.
 
@@ -22,7 +22,7 @@
 | `…/lyrics/latest/` | `lyrics.db.gz` (~2MB مضغوط)، `manifest.json` | قاعدة كلمات 13 فنانًا |
 | `…/OSTRIS_Arabic_Suno_Finetuning/v3_arabmaqamrock_dataset.zip` | **2,530,501,579 بايت (2.36 GiB)**، رفع 2026-10-10 + `.sha256` | حسب خطة v3: **438 mp3 + 438 txt**؛ هنا **كلمات الـ438** (ليست في zips الترانزكربت). **لم يُنزَّل/يُتحقق بعد** |
 
-*(البادئة: `gs://akbar-december-2024-backup/`)*
+*(البادئة: `gs://<bucket>/`)*
 
 ---
 
@@ -91,7 +91,7 @@
 ## 5) `TRANSCRIPTS/YT500/YT500` (أغاني بشرية حقيقية)
 
 ### المصدر والحالة
-- `_manifest.jsonl`: 495 تراكًا + سطر رأس؛ `corpus: yt_top_500_music_playlist` (إصدار 2026-11-09)؛ `source_prefix: gs://akbar-december-2024-backup/yt_top_500_music_playlist`؛ `total_audio_seconds` 137,786.63 (**38.3 ساعة**)؛ `n_shards` 25؛ `n_duplicate_groups` 5 (10 تراكات)؛ 495 video_id و495 sha256 فريد.
+- `_manifest.jsonl`: 495 تراكًا + سطر رأس؛ `corpus: yt_top_500_music_playlist` (إصدار 2026-11-09)؛ `source_prefix: gs://<bucket>/yt_top_500_music_playlist`؛ `total_audio_seconds` 137,786.63 (**38.3 ساعة**)؛ `n_shards` 25؛ `n_duplicate_groups` 5 (10 تراكات)؛ 495 video_id و495 sha256 فريد.
 - 30 فنانًا؛ أكثرهم: Majid Al Mohandis 76، Elissa 67، Amr Diab 45، Rabeh Saqer 32، Abdul Majeed Abdullah 31، Assala Nasri 27، Waleed Al Shami 23، Wael Kfoury 22، Najwa Karam 17، Tamer Hosny 16، Oumaima Taleb 15، Assi El Hallani 13، Hussain Al Jassmi 13، Fadl Shaker 11 …؛ Tiers: Tier 1 = 348، Tier 2 = 134، Tier 3 = 13.
 - `_index.json`: 25 ألبومًا (shard): **21 `done` + 4 `partial`** (shard-01، 03، 20، 24؛ كل واحدة فيها تراك فاشل واحد)؛ تواريخ الإكمال 2026-11-09T18:53Z → 2026-11-10T04:11Z؛ المجاميع: `track_count` 495، `ok` 487، `flagged` 4، `failed` 4.
 - `_paused_at.txt` و`_resume.md` (يقولان 178/495) **بقايا إيقاف قديم**؛ التشغيل أكمل لاحقًا.

@@ -1,7 +1,7 @@
 {
  "generated_by": "scripts/intake.py + scripts/abclib.py",
  "version": 1,
- "pkl": "/content/lahn/data/177_abc_lyrics_dataset_enriched.pkl",
+ "pkl": "data/177_abc_lyrics_dataset_enriched.pkl",
  "range": [
   0,
   177

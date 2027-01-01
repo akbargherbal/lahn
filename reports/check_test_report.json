@@ -1,8 +1,8 @@
 {
  "version": 1,
  "generator": "scripts/test_check.py",
- "thresholds": "/content/lahn/thresholds.json",
- "refs": "/content/lahn/refs",
+ "thresholds": "thresholds.json",
+ "refs": "refs",
  "split": {
   "n_groups_build": 90,
   "n_groups_test": 22,

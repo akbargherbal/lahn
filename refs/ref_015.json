@@ -6,7 +6,7 @@
  "source_maqam_label": "Ajam (prompt label only; unused in indexing)",
  "lyric_group_id": "68437fd4f26fa662",
  "mp3": "ajam_antara_mullaq_21072026_004_6939ec66.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/6939ec66-69cc-456c-91fc-b11b8bc76fab.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/6939ec66-69cc-456c-91fc-b11b8bc76fab.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"فَتَرَكْتُ سَيِّدَهُمْ لِأَوَّلِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"Male deep baritone, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, commandin",

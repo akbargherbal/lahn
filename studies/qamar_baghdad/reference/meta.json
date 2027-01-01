@@ -2,7 +2,7 @@
   "tool": "arabmaqamrock-transcribe/1",
   "created_utc": "2026-12-29T13:54:38Z",
   "status": "ok",
-  "source_wav": "/content/baghdad_moon/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618.wav",
+  "source_wav": "local_workspace/baghdad_moon/02-استيداع-قمر-بغداد-ولوعة-الوداع-B_1712905618.wav",
   "source_wav_sha256": "dbc00722534d5ee763ae54a048cd704eaa4c927e37834cd54542eaf379e0de42",
   "source_wav_bytes": 41448748,
   "duration_s": 215.879,

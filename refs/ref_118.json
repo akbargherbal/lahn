@@ -6,7 +6,7 @@
  "source_maqam_label": "Kurd (prompt label only; unused in indexing)",
  "lyric_group_id": "f3eaa074c54c6d08",
  "mp3": "kurd_majnoon_layla_18082026_010_6c93c118.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/6c93c118-fd8d-430b-8fb9-7e0bc86ac50b.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Kurd/6c93c118-fd8d-430b-8fb9-7e0bc86ac50b.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"لَحَى اللَّهُ أَقْوَامًا\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced command",

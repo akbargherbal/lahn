@@ -23,7 +23,7 @@
 ## A) الطبقة 177 — القدوة الكاملة
 
 - **المصدر الرسمي:** `data/177_abc_lyrics_dataset_enriched.pkl` (177 صفًا، 24 عمودًا) — وما يطابقه في GCS:
-  - `gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/` وأصبح له **نسخة مجمّعة** في `TRANSCRIPTS/five_stars/v1/` (شوف §النسخ أدناه).
+  - `gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/` وأصبح له **نسخة مجمّعة** في `TRANSCRIPTS/five_stars/v1/` (شوف §النسخ أدناه).
   - `TRANSCRIPTS/five_stars/v1/transcripts/<uuid>/` = تشغيل SheetSage2 **المطابق للـpkl** (لتراكنا: 467 نوتة غناء، Q=100).
   - `TRANSCRIPTS/five_stars/v1/derived/a1/<uuid>/` = **محاذاة الكلمات لـ177** (`words.json`، `song.srt`، `song.vtt`).
   - `TRANSCRIPTS/five_stars/v1/corpus/lyrics.jsonl` (177)، `manifest.jsonl` (177)، `audit.json`.
@@ -36,8 +36,8 @@
 
 ## B) الطبقة 438 — بنك موسّع (تشمل الـ177)
 
-- **الترانزكربت:** `gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset/` = 438 zip + `_index.json` (توزيع بادئة الوسم: ajam 118، nahawand 112، hijaz 107، kurd 101). كل zip (~62–63KB، 27 ملفًا) فيه `melody_vocal.lab`، `melody_instrumental.lab`، `score.abc` (Vocal+Ins)، `chord.lab`، `beat.lab` … **بلا كلمات وبلا `w:` وبلا محاذاة**.
-- **الكلمات (مصدرها الأصلي):** `gs://akbar-december-2024-backup/OSTRIS_Arabic_Suno_Finetuning/v3_arabmaqamrock_dataset.zip`
+- **الترانزكربت:** `gs://<bucket>/TRANSCRIPTS/v3_arabmaqamrock_dataset/` = 438 zip + `_index.json` (توزيع بادئة الوسم: ajam 118، nahawand 112، hijaz 107، kurd 101). كل zip (~62–63KB، 27 ملفًا) فيه `melody_vocal.lab`، `melody_instrumental.lab`، `score.abc` (Vocal+Ins)، `chord.lab`، `beat.lab` … **بلا كلمات وبلا `w:` وبلا محاذاة**.
+- **الكلمات (مصدرها الأصلي):** `gs://<bucket>/OSTRIS_Arabic_Suno_Finetuning/v3_arabmaqamrock_dataset.zip`
   - الحجم: **2,530,501,579 بايت (2.36 GiB)**، تاريخ الرفع 2026-10-10، وبجواره `.sha256`.
   - حسب خطة v3 (`arabmaqamrock/docs/plans/v3-arabmaqamrock-transcription.md`): **438 mp3 + 438 txt** → «كل الـ438 لها كلمات» = الـ`.txt` هنا، **مو** في زips الترانزكربت.
   - **لم ننزّل الـ2.36GB ولا تحققنا من محتواه بعد** — أول خطوة عملية للطبقة B: تنزيله (أو `gcloud storage cat`/إخراج قائمة أسماء عبر Python `zipfile` بدون فك كامل) والتأكد من أسماء الـtxt ومطابقتها للـ438.
@@ -47,10 +47,10 @@
 
 ## C) الطبقة YT500 — منجم ألحان بشرية
 
-- **المصدر:** `gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/` — `YT500/abc/shard-01..25.json` (4.7MB، ABC + ميتاداتا لـ495 تراكًا؛ **491 ok + 4 `no-abc`**)، `_index.json`، `_manifest.jsonl`. الصوت: `yt_top_500_music_playlist/audio/*.m4a` + `metadata/*.info.json`.
+- **المصدر:** `gs://<bucket>/TRANSCRIPTS/YT500/` — `YT500/abc/shard-01..25.json` (4.7MB، ABC + ميتاداتا لـ495 تراكًا؛ **491 ok + 4 `no-abc`**)، `_index.json`، `_manifest.jsonl`. الصوت: `yt_top_500_music_playlist/audio/*.m4a` + `metadata/*.info.json`.
 - **أرقام:** 30 فنانًا، 38.3 ساعة؛ **0/491 فيها `w:` أو كلمات**؛ `abc` فيه صوتان `V: Vocal` و`V: Ins` (لازم فصل قناة الغناء عند الاستيراد)؛ 22 مفتاحًا (464 مينور/27 major)، سرعة وسيط 90 (70–133)، أوزان 4/4 (173) و2/4 (168) ومختلطة؛ **266,971 نوتة غناء** (وسيط 539)، 127,839 نوتة آلات، أقسام وسيط 9.
 - **`_paused_at.txt` / `_resume.md` قديمة** (178/495) — الترانسكربشن مكتمل فعليًا؛ لا تعتمد عليها.
-- **الكلمات:** `gs://akbar-december-2024-backup/lyrics/latest/lyrics.db.gz` — 2,645 أغنية (1,651 بكلمات، 1,111 متزامنة)، 13 فنانًا. يغطي 383/491 تراكًا حسب الفنان؛ مطابقة عناوين خشنة أعطت ~262 عنوانًا، **232 بكلمات، 214 متزامنة**. الباقي (17 فنانًا خارج القاعدة + عناوين غير مطابقة) يحتاج ASR أو يستبعد من أزواج «نص→سكور» ويبقى في بنك الألحان.
+- **الكلمات:** `gs://<bucket>/lyrics/latest/lyrics.db.gz` — 2,645 أغنية (1,651 بكلمات، 1,111 متزامنة)، 13 فنانًا. يغطي 383/491 تراكًا حسب الفنان؛ مطابقة عناوين خشنة أعطت ~262 عنوانًا، **232 بكلمات، 214 متزامنة**. الباقي (17 فنانًا خارج القاعدة + عناوين غير مطابقة) يحتاج ASR أو يستبعد من أزواج «نص→سكور» ويبقى في بنك الألحان.
 - **الدور:** تشليح سريع للموتيفات/الخلايا الإيقاعية/القفلات/المداخل — **مادة خام بالأسلوب البوب**، مو قدوة للهيكل والقصيدة (A هي القدوة). لا يُستخدم كمرجع وحيد لأي عتبة.
 - **ملاحظة:** `lyrics_eligible` في JSON مجرد علم (True لدى 491/491) ولا يعني أن الكلمات موجودة.
 
@@ -58,8 +58,8 @@
 
 ## النسخ في GCS (توحيد المسارات)
 
-- **2026-12-25:** نُسخ مجلد `gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars` كاملًا إلى:
-  `gs://akbar-december-2024-backup/TRANSCRIPTS/five_stars` (فيه `v1/…` بنفس البنية).
+- **2026-12-25:** نُسخ مجلد `gs://<bucket>/arabmaqamrock/datasets/five_stars` كاملًا إلى:
+  `gs://<bucket>/TRANSCRIPTS/five_stars` (فيه `v1/…` بنفس البنية).
   - الأمر: `gcloud storage rsync --recursive "$SRC" "$DST"` (وليس gsutil).
   - الحجم: **1,213,076,219 بايت (~1.13 GiB)** حسب `gcloud storage du -s` للمصدر وللنسخة (متطابقان)؛ **6,408 مدخلًا** في `gcloud storage ls -r` لكل منهما، ومقارنة الأسماء سطرًا بسطر أعطت **0 فرق في الاتجاهين** (6,408/6,408؛ فحص 2026-12-25).
   - المصدر القديم `arabmaqamrock/datasets/five_stars/` باقٍ كما هو (لم يُحذف).
@@ -68,7 +68,7 @@
 ### خريطة `TRANSCRIPTS/` بعد التوحيد
 
 ```
-gs://akbar-december-2024-backup/
+gs://<bucket>/
 ├── TRANSCRIPTS/
 │   ├── five_stars/v1/               ← نسخة 2026-12-25 (المطابقة لـ177 + المحاذاة)
 │   │   ├── transcripts/<uuid>/      (467 نوتة لتراكنا = تشغيل الـpkl)
@@ -129,14 +129,14 @@ gs://akbar-december-2024-backup/
 
 ```bash
 # 1) الكود والوثائق (المستودع خاص؛ يلزم توكن GitHub)
-gh repo clone akbargherbal/lahn /content/lahn      # أو git clone https://github.com/akbargherbal/lahn.git
+gh repo clone akbargherbal/lahn lahn      # أو git clone https://github.com/akbargherbal/lahn.git
 # 2) البيانات الصغيرة (pkl 8.6MB) — إن لم تكن في المستودع
-gcloud storage cp gs://akbar-december-2024-backup/177_abc_lyrics_dataset_enriched.pkl /content/lahn/data/
+gcloud storage cp gs://<bucket>/177_abc_lyrics_dataset_enriched.pkl lahn/data/
 # 3) للقراءة فقط: خمس_stars من مكانها الموحد
-gcloud storage ls gs://akbar-december-2024-backup/TRANSCRIPTS/five_stars/v1/
+gcloud storage ls gs://<bucket>/TRANSCRIPTS/five_stars/v1/
 # 4) عند الحاجة: YT500 ABC وقاعدة الكلمات (4.7MB + 2MB)
-gcloud storage cp 'gs://akbar-december-2024-backup/TRANSCRIPTS/YT500/YT500/abc/shard-*.json' /content/lahn/data/yt_abc/
-gcloud storage cp 'gs://akbar-december-2024-backup/lyrics/latest/lyrics.db.gz' /tmp/opencode/ && gunzip -f /tmp/opencode/lyrics.db.gz
+gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/YT500/YT500/abc/shard-*.json' lahn/data/yt_abc/
+gcloud storage cp 'gs://<bucket>/lyrics/latest/lyrics.db.gz' /tmp/opencode/ && gunzip -f /tmp/opencode/lyrics.db.gz
 ```
 
-> `gcloud storage` (لا `gsutil`)؛ الحساب `ghurbal.akbar@gmail.com`. راجع `README.md` لقائمة الملفات في المستودع.
+> `gcloud storage` (لا `gsutil`)؛ الحساب: اسأل المالك. راجع `README.md` لقائمة الملفات في المستودع.

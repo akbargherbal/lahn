@@ -106,7 +106,7 @@ Production-doc example decisions are in the W4 table above; all kept JSON blocks
 
 ### Deterministic before/after Antara worksheet comparison
 
-Same fixed input `local_workspace/v0130_agents_output/dsl_01/lines.json`, same command `python3 scripts/plan_worksheet.py --input lines.json --out worksheet.json --summary --brief --compact` run from two temporary directories: baseline code from tag `pre-v0.14.0` in `/tmp/opencode/lahn-pre-v0.14.0` and release code from `/content/lahn`; both runs ~91 s. No agent run and no `choices.json`.
+Same fixed input `local_workspace/v0130_agents_output/dsl_01/lines.json`, same command `python3 scripts/plan_worksheet.py --input lines.json --out worksheet.json --summary --brief --compact` run from two temporary directories: baseline code from tag `pre-v0.14.0` in `/tmp/opencode/lahn-pre-v0.14.0` and release code from `lahn`; both runs ~91 s. No agent run and no `choices.json`.
 
 | Observation | Before (`pre-v0.14.0`) | After (v0.14.0) |
 |---|---|---|

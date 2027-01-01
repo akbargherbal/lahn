@@ -4,7 +4,7 @@
 
 **آخر تحديث تاريخي:** 2026-12-25
 
-**المرفقات المطلوبة:** `SKILL.md`، هذا الملف، ومجلد `refs/` (يُبنى من `/content/177_abc_lyrics_dataset_enriched.pkl` في المرحلة 1).
+**المرفقات المطلوبة:** `SKILL.md`، هذا الملف، ومجلد `refs/` (يُبنى من `177_abc_lyrics_dataset_enriched.pkl` في المرحلة 1).
 
 > **طبقات البيانات (للتفصيل وخطة التشغيل: `docs/data-tiers.md` §«خطة التشغيل»، والخلاصة §10 أدناه):** **A = 177** تراكًا (5/5) ← منها `refs/` والقدوة والعتبات؛ **B = 438** (تشمل الـ177؛ الزيادة 261؛ ~7.5/10) ← توسيع بنك الجمل/الموتيفات، نوتاتها في `TRANSCRIPTS/v3_arabmaqamrock_dataset/` وكلماتها في `OSTRIS_Arabic_Suno_Finetuning/v3_arabmaqamrock_dataset.zip` (المحاذاة للـ177 فقط)؛ **C = YT500** (495 تراكًا، 491 ABC بشرية بلا كلمات؛ 266,971 نوتة غناء) ← منجم موتيفات/قفلات بوب بلا قدوة هيكل. نسخة الـ177 الموحّدة: `TRANSCRIPTS/five_stars/v1/`.
 
@@ -18,7 +18,7 @@
 
 ### تنبيه المقامات — نتيجة مقيسة، والمقام آخر الهم
 
-فحصنا الـ177 تراكًا في `/content/177_abc_lyrics_dataset_enriched.pkl` (نوتات `score_melody_vocal` + كوردات `score_chords` + `score_key`)، وفحصنا الصوت فعليًا لخمسة تراكات (CQT على المكوّن الهرموني، بعد التأكد من تطابق sha256):
+فحصنا الـ177 تراكًا في `177_abc_lyrics_dataset_enriched.pkl` (نوتات `score_melody_vocal` + كوردات `score_chords` + `score_key`)، وفحصنا الصوت فعليًا لخمسة تراكات (CQT على المكوّن الهرموني، بعد التأكد من تطابق sha256):
 
 - **177/177 سكورات مينور** (`score_key` كله `*:minor`: Dm 72، D#m 31، Gm 28، Cm 20، Fm 15، Em 4، Am 3، Bbm 2، Bm 1، G#m 1). ولا سكور واحد major.
 - **0/177** فيه الثالثة الكبيرة أقوى من الصغيرة. الثالثة الكبيرة ≈ 0.0% من زمن النوتات في كل التسميات (عجم، هجاز، كرد)، والصغيرة 10–12%.
@@ -48,7 +48,7 @@
 
 ## 2. المراجع: ما لدينا وما يصلح
 
-**المصدر:** `/content/177_abc_lyrics_dataset_enriched.pkl` (177 صفًا؛ الصف 106 هو تراكنا `kurd_antara_mullaq_21072026_007_982e3dca`). الصوت متاح في `gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/{Ajam,Hijaz,Kurd,Nahawand}.tar` (للتحقق والسماع، مو للبناء).
+**المصدر:** `177_abc_lyrics_dataset_enriched.pkl` (177 صفًا؛ الصف 106 هو تراكنا `kurd_antara_mullaq_21072026_007_982e3dca`). الصوت متاح في `gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/{Ajam,Hijaz,Kurd,Nahawand}.tar` (للتحقق والسماع، مو للبناء).
 
 | العنصر | العدد |
 |---|---:|

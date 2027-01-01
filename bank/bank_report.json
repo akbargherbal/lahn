@@ -2,7 +2,7 @@
  "generator": "scripts/bank.py",
  "version": 1,
  "tier": "A",
- "refs_dir": "/content/lahn/refs",
+ "refs_dir": "refs",
  "refs_loaded": 177,
  "ref_errors": [],
  "counts": {

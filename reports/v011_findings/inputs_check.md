@@ -10,7 +10,7 @@
 | مخرجات الجلستين (`plan.json`، `plan_002.json`، `choices.json`، `lines.json`، `worksheet.json`، `worksheet_summary.json`، `manifest.json`، `work.abc`، `score.abc`، `score.sidecar.json`، الموجزات إن وُجدت) | متوفرة في الاثنتين |
 | سجل أدوات المهارة المحلي `.lahn/tool_trace.jsonl` و`.lahn/tool_trace.md` | متوفر: 26 سطرًا (`dsl_01`) و19 سطرًا (`dsl_02`) |
 | المدخل `ajam_f9cb7bf5.txt` و`poem.txt` | متوفران في الاثنتين |
-| تصدير الجلسة الخام JSON (`info` + `messages`/التفكير/الأوامر الكاملة) | متوفر للجلستين خارج git (`/content/v0110_sessions/v0110_dsl_01.json` و`v0110_dsl_02.json`) وداخل حزم الرصد `sessions/session_v0110.json` |
+| تصدير الجلسة الخام JSON (`info` + `messages`/التفكير/الأوامر الكاملة) | متوفر للجلستين خارج git (`v0110_sessions/v0110_dsl_01.json` و`v0110_dsl_02.json`) وداخل حزم الرصد `sessions/session_v0110.json` |
 | اسم النموذج/variant وعدد الرسائل/التوكنز/السياق ونص رسالة التسليم | متوفرة في تصدير الجلسة: `opencode/deepseek-v4.1-flash-free (low)`، 46/47 رسالة، والتسليم في seq 44 (A) وseq 45 (B) |
 | لقطة مهارة (`skill_snapshot`) | **غير مضمّنة في تصدير الجلسة**؛ الحزم تحمل نسخة مرجعية من المستودع عند `9ef3a00` (30 ملفًا، `SKILL.md` md5 `98f7b36937c452d40a8fde0724620bf9`) موثّقة في `version_check.md` داخل كل حزمة |
 

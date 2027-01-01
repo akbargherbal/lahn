@@ -132,7 +132,7 @@ python3 scripts/test_phase4b.py
 python3 tests/test_install.py
 python3 scripts/phase4b_compose.py
 python3 scripts/yue2_check.py scores/phase4b/yue2/new/nur_al_atma.abc --compact
-python3 /content/arabmaqamrock/plumbing/yue2_instrumental/abc_tools.py inspect \
+python3 ../arabmaqamrock/plumbing/yue2_instrumental/abc_tools.py inspect \
   scores/phase4b/yue2/new/nur_al_atma.abc
 ```
 

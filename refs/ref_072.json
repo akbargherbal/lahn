@@ -6,7 +6,7 @@
  "source_maqam_label": "Hijaz (prompt label only; unused in indexing)",
  "lyric_group_id": "b863312c9c7a0b0b",
  "mp3": "hijaz_majnoon_layla_22082026_003_eb3a4734.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/eb3a4734-d517-478a-a3ed-ec8db172a6c9.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/eb3a4734-d517-478a-a3ed-ec8db172a6c9.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"وَيَا أَيُّهَا الْقُمْرِيَّتَانِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced",

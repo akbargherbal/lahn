@@ -6,7 +6,7 @@
  "source_maqam_label": "Hijaz (prompt label only; unused in indexing)",
  "lyric_group_id": "fbb7b9be39587125",
  "mp3": "hijaz_amrro_bin_kalthoum_11082026_003_a993d1d7.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/a993d1d7-7ee7-4bdd-98d1-15828f8cf154.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Hijaz/a993d1d7-7ee7-4bdd-98d1-15828f8cf154.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"عَلَى آثَارِنَا بِيضٌ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced commanding",

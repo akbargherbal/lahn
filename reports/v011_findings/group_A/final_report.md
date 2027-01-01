@@ -1,7 +1,7 @@
 # Final report — v0.11.0 single-session investigation (dsl_01)
 
 ## Session identity
-- **Observation:** session `ses_d42197884ffdhW4eo52KjSTp30`, workdir `/content/debug/v0110/dsl_01`, agent `build`, model `opencode/deepseek-v4.1-flash-free (low)`; 46 messages, 42 assistant replies, 57 tool calls; wall 362.1s, tool time 217.9s; input `ajam_f9cb7bf5.txt` (44 fixed poem lines); prompt `@.opencode/skills/lahn/ Given the lyrics and the style @ajam_f9cb7bf5.txt Write the abc score.` (`analysis/session_metadata.md`, `analysis/cheap_report.md §0–1`, `analysis/artifact_metrics.json:input`).
+- **Observation:** session `ses_d42197884ffdhW4eo52KjSTp30`, workdir `debug/v0110/dsl_01`, agent `build`, model `opencode/deepseek-v4.1-flash-free (low)`; 46 messages, 42 assistant replies, 57 tool calls; wall 362.1s, tool time 217.9s; input `ajam_f9cb7bf5.txt` (44 fixed poem lines); prompt `@.opencode/skills/lahn/ Given the lyrics and the style @ajam_f9cb7bf5.txt Write the abc score.` (`analysis/session_metadata.md`, `analysis/cheap_report.md §0–1`, `analysis/artifact_metrics.json:input`).
 - **Observation:** deliverables `score.abc` (2567 B) + `score.sidecar.json` (92421 B); internal `work.abc` (18365 B), `plan_002.json` (12204 B), `manifest.json` (150097 B), `worksheet.json` (336161 B), `choices.json` (9870 B) (`analysis/artifact_metrics.json:files`).
 - Scope: this session and input only; observation vs inference marked; no listening and no musical beauty judgment.
 

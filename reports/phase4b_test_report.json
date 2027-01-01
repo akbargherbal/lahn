@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generator": "scripts/test_phase4b.py",
- "phase_dir": "/home/akbar/Jupyter_Notebooks/OpenCode/lahn/scores/phase4b",
+ "phase_dir": "scores/phase4b",
  "n_tests": 108,
  "n_passed": 108,
  "categories": {

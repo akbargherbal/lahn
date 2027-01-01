@@ -1,7 +1,7 @@
 {
   "tool": "transcript-zip-backup/1",
   "updated_utc": "2026-12-24T10:47:35Z",
-  "prefix": "gs://akbar-december-2024-backup/TRANSCRIPTS/v3_arabmaqamrock_dataset",
+  "prefix": "gs://<bucket>/TRANSCRIPTS/v3_arabmaqamrock_dataset",
   "n_tracks": 438,
   "tracks": {
     "ajam_Lamiyat_Alshanfara_16082026_004_bb17d099": {

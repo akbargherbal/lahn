@@ -6,7 +6,7 @@
  "source_maqam_label": "Ajam (prompt label only; unused in indexing)",
  "lyric_group_id": "7cdf79f47777c01a",
  "mp3": "ajam_im_qais_20082026_005_f8293491.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/f8293491-f125-48cd-b82e-77cd0460a0cb.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/f8293491-f125-48cd-b82e-77cd0460a0cb.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"وَقَدْ أَغْتَدِي وَالطَّيْرُ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced com",

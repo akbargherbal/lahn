@@ -6,7 +6,7 @@
  "source_maqam_label": "Ajam (prompt label only; unused in indexing)",
  "lyric_group_id": "6a230258f7cc5195",
  "mp3": "ajam_nabigah_19072026_005_22bc8925.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/22bc8925-f43c-4cc1-a34d-e65933bdfc24.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/22bc8925-f43c-4cc1-a34d-e65933bdfc24.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"أُحْكُمْ كَحُكْمِ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"Male deep baritone, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, commanding presence with",

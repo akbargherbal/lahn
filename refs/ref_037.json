@@ -6,7 +6,7 @@
  "source_maqam_label": "Ajam (prompt label only; unused in indexing)",
  "lyric_group_id": "85390930f221f595",
  "mp3": "ajam_short-poems_16082026_012_f554aecc.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/f554aecc-71f0-4e64-87fe-7f5cd8c925e0.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/f554aecc-71f0-4e64-87fe-7f5cd8c925e0.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"يَا أَيُّهَا الْمُغْتَابُنَا\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced com",

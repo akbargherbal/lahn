@@ -6,7 +6,7 @@
  "source_maqam_label": "Ajam (prompt label only; unused in indexing)",
  "lyric_group_id": "efe1db10eaee5efb",
  "mp3": "ajam_muallaqat_aassha_21082026_010_60d31c7c.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/60d31c7c-4383-454b-bd7c-0d057c40eec5.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Ajam/60d31c7c-4383-454b-bd7c-0d057c40eec5.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"إِمَّا تَرَيْنَا حُفَاةً\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced command",

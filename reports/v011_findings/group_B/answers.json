@@ -3,9 +3,9 @@
     "answer": "القراءة والتهيئة جاءت على مراحل: (1) seq 1: استعراض المجلد والمهارة ثم قراءة docs/skill-philosophy.md؛ (2) seq 2: قراءة المدخل ajam_f9cb7bf5.txt وdocs/مثال-كامل.md؛ (3) seq 4: قائمة scripts وbank/README.md ومخطط plan_compile.py؛ (4) seq 6-8: استخراج poem.txt (44 سطرًا) وplan_scaffold --help وduration_prior ثم أول plan_scaffold؛ (5) seq 9-11: مخطط/كود plan_assemble.py وdocs/المكتبي-والاسترجاع.md (1-260) ومخطط plan_worksheet.py؛ (6) seq 12-30: استرجاع، ورقة، قراءة كود plan_compile.py (grep/sed) وفحص worksheet.json برمجيًا؛ (7) seq 36-37: grep/sed إضافي من plan_compile.py. لا توجد قراءة صريحة للأداة لـSKILL.md؛ المستخدم استدعى @lahn في seq 0. الفشل الوحيد: seq 31 (exit 1، StopIteration في Python مضمّن لحساب المليسما) وأصلحه الوكيل في seq 32. لم تُطبع الملفات الكبيرة كاملة: worksheet.json=304733 بايت، worksheet_summary.json=23136، manifest.json=146835، score.sidecar.json=92002؛ قرئت أجزاء/حقول فقط، وwork.abc قرئ جزئيًا (السطور 1-80) في seq 42.",
     "evidence": [
       {"seq": 1, "quote": "ls -la && ls -la .opencode/skills/lahn"},
-      {"seq": 1, "quote": "Read file /content/debug/v0110/dsl_02/.opencode/skills/lahn/docs/skill-philosophy.md, lines 1-144"},
-      {"seq": 2, "quote": "Read file /content/debug/v0110/dsl_02/ajam_f9cb7bf5.txt, lines 1-63"},
-      {"seq": 2, "quote": "Read file /content/debug/v0110/dsl_02/.opencode/skills/lahn/docs/مثال-كامل.md, lines 1-215"},
+      {"seq": 1, "quote": "Read file debug/v0110/dsl_02/.opencode/skills/lahn/docs/skill-philosophy.md, lines 1-144"},
+      {"seq": 2, "quote": "Read file debug/v0110/dsl_02/ajam_f9cb7bf5.txt, lines 1-63"},
+      {"seq": 2, "quote": "Read file debug/v0110/dsl_02/.opencode/skills/lahn/docs/مثال-كامل.md, lines 1-215"},
       {"seq": 4, "quote": "ls .opencode/skills/lahn/scripts && sed -n '1,220p' .opencode/skills/lahn/bank/README.md"},
       {"seq": 11, "quote": "sed -n '1,260p' .opencode/skills/lahn/docs/المكتبي-والاسترجاع.md"},
       {"seq": 13, "quote": "23136 worksheet_summary.json"},

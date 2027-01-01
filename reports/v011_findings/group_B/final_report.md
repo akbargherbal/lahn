@@ -1,7 +1,7 @@
 # Final report — single-session investigation (v0.11.0)
 
 ## Session identity
-- **Obs.:** Session `ses_d42124774ffdfsHcvFNgIiLG5z`, working directory `/content/debug/v0110/dsl_02`, model `opencode/deepseek-v4.1-flash-free (low)`, agent `build`, 47 messages, 50 tool calls, 44-line Arabic poem input (cheap_report §0–1; outputs_check §0).
+- **Obs.:** Session `ses_d42124774ffdfsHcvFNgIiLG5z`, working directory `debug/v0110/dsl_02`, model `opencode/deepseek-v4.1-flash-free (low)`, agent `build`, 47 messages, 50 tool calls, 44-line Arabic poem input (cheap_report §0–1; outputs_check §0).
 - **Obs.:** User prompt invoked `@lahn` and pointed to `ajam_f9cb7bf5.txt` ("Given the lyrics and the style ... Write the abc score."); no explicit tool read of `SKILL.md` appears in `tool_calls.json` (cheap_report §0; answers.json Q1).
 
 ## Workflow and cost verdict

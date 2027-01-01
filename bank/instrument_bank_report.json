@@ -2,8 +2,8 @@
   "version": 1,
   "generator": "scripts/instrument_bank.py",
   "source": {
-    "pkl": "/content/lahn/data/177_abc_lyrics_dataset_enriched.pkl",
-    "shards": "/content/lahn/data/yt_abc",
+    "pkl": "data/177_abc_lyrics_dataset_enriched.pkl",
+    "shards": "data/yt_abc",
     "tier_c": {
       "shard_files": 25,
       "tracks_seen": 495,

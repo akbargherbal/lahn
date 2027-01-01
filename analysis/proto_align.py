@@ -2,7 +2,7 @@
 import re, sqlite3, math, json, sys
 
 TXT='/tmp/opencode/dataset/track/kurd_antara_mullaq_21072026_007_982e3dca.txt'
-DB='/content/kurd_antara_mullaq_21072026_007_982e3dca/db/music.db'
+DB='db/music.db'
 VOWELS='\u064e\u064f\u0650\u064b\u064c\u064d'
 SECTION_WORDS=('intro','verse','chorus','pre-chorus','prechorus','bridge','outro','hook','break','solo','refrain')
 

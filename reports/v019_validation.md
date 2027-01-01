@@ -18,7 +18,7 @@
 
 ## Claude package check
 
-- Correct command: `bash install.sh --claude --out /content/lahn.zip` (a trailing path argument without `--out` is rejected by design).
+- Correct command: `bash install.sh --claude --out lahn.zip` (a trailing path argument without `--out` is rejected by design).
 - Built package: 29 files, 7,803,797 archive bytes (7.5 MB), 9,267,136 uncompressed entry bytes; `SKILL.md` once at root, gzip bank files, `refs.jsonl.gz` with 354 refs, no nested ZIP, no plain `refs/` directory, no plain bank copies.
 - Extracted compressed-only smoke checks passed: `retrieve.py` status ok, `check.py` accepted (exit 0) on `w3_vision_4/score.abc`, `yue2_check.py` ok, `review.py --schema` flags exclude `--by-line`/`--compare`; no `__pycache__` or `.pyc` in the extracted tree.
 - Tests: `tests/test_install.py` 13 OK (156.3 s); `scripts/test_compressed_layout.py` 11 OK (174.6 s).

@@ -6,7 +6,7 @@
  "source_maqam_label": "Nahawand (prompt label only; unused in indexing)",
  "lyric_group_id": "8b218ba958a499e4",
  "mp3": "nahawand_amin_almanoon_17082026_009_761e93da.mp3",
- "audio_uri": "gs://akbar-december-2024-backup/arabmaqamrock/datasets/five_stars/v1/audio/Nahawand/761e93da-af83-4b9c-847d-75f697071dc0.mp3",
+ "audio_uri": "gs://<bucket>/arabmaqamrock/datasets/five_stars/v1/audio/Nahawand/761e93da-af83-4b9c-847d-75f697071dc0.mp3",
  "mood": null,
  "mood_note": "pkl has no mood column; see style_prompt_excerpt",
  "style_prompt_excerpt": "[Is_MAX_MODE: MAX](MAX) [QUALITY: MAX](MAX) [REALISM: MAX](MAX) [START_ON: TRUE] [START_ON: \"لا بُدَّ مِنْ\"] genre: \"Symphonic cinematic orchestral ballad, hymn-like grand concert hall acoustics, heavy rock instrumentation, stately groove, 110 BPM.\" vocals: \"deep male vocals, mixed-voice chest-head resonance blend on sustained notes, breath-supported melismatic runs, controlled vibrato, full-voiced commanding presenc",

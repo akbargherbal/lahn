@@ -9,7 +9,7 @@
 
 ## 2) Other models / other inputs — not generalizable (observation)
 
-- Single session, single model (opencode/deepseek-v4.1-flash-free, low effort), single working directory (/content/debug/v0110/dsl_01), single input (44 fixed poem lines, Arabic). artifact_metrics.scope: "this single session only". cheap_report §0: one model, one session id.
+- Single session, single model (opencode/deepseek-v4.1-flash-free, low effort), single working directory (debug/v0110/dsl_01), single input (44 fixed poem lines, Arabic). artifact_metrics.scope: "this single session only". cheap_report §0: one model, one session id.
 - Inference: any claim about how this model behaves on other poems, other maqams, other BPM/duration priors, or how other models would handle the same input is outside this session's evidence. The handoff folder explicitly forbids seeking other sessions/groups.
 
 ## 3) Hidden intent — not provable from available text (observation + inference)

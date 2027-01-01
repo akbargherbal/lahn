@@ -1150,6 +1150,24 @@ class SkillDocsTest(unittest.TestCase):
         self.assertNotIn("--by-line", flags)
         self.assertNotIn("--compare", flags)
 
+    def test_tracked_files_have_no_private_details_or_absolute_machine_paths(self):
+        patterns = {
+            "owner email": "ghurbal" + "." + "akbar" + "@" + "gmail.com",
+            "real bucket name": "akbar" + "-december-2024-" + "backup",
+            "local home prefix": "/" + "home/",
+            "notebook root prefix": "/" + "content/",
+        }
+        for label, pattern in patterns.items():
+            with self.subTest(private=label):
+                cp = subprocess.run(
+                    ["git", "-c", "core.quotepath=false", "grep", "-I",
+                     "-l", "-F", "-e", pattern, "--", "."],
+                    cwd=str(BASE), capture_output=True, text=True,
+                    encoding="utf-8")
+                self.assertIn(cp.returncode, (0, 1), cp.stderr)
+                hits = [line for line in cp.stdout.splitlines() if line]
+                self.assertEqual(hits, [], f"{label} found in tracked files: {hits[:10]}")
+
 
 if __name__ == "__main__":
     unittest.main()
