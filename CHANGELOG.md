@@ -11,7 +11,8 @@ Promotes version 0.19.0 to 1.0.0 and records it as the non-regression stop point
 
 ### Private detail and path cleanup
 - Removed the owner email and real GCS bucket name from tracked files; docs use “ask the owner” and `gs://<bucket>` and say to ask the owner for access.
-- Replaced absolute local home and notebook-root paths with relative or generic references across docs, reports, studies, scripts, and metadata; JSON/JSONL remain valid, and script behavior is unchanged.
+- Replaced absolute local home and notebook-root paths with relative or generic references across docs, reports, studies, scripts, metadata, data, and database files; JSON/JSONL, the enriched dataset pickle, and SQLite remain valid, and script behavior is unchanged.
+- Scrubbed the real bucket name from the enriched dataset pickle (`audio_uri` and `alignment_uris`) and replaced the absolute notebook root in the SQLite track source path; the new guard scans binary tracked files too (`git grep -a`).
 - New guard `tests/test_skill_docs.py::test_tracked_files_have_no_private_details_or_absolute_machine_paths` fails if tracked files contain the email, real bucket name, or absolute home/notebook-root prefixes.
 
 ### Release validation

@@ -1191,7 +1191,7 @@ class SkillDocsTest(unittest.TestCase):
         for label, pattern in patterns.items():
             with self.subTest(private=label):
                 cp = subprocess.run(
-                    ["git", "-c", "core.quotepath=false", "grep", "-I",
+                    ["git", "-c", "core.quotepath=false", "grep", "-a",
                      "-l", "-F", "-e", pattern, "--", "."],
                     cwd=str(BASE), capture_output=True, text=True,
                     encoding="utf-8")
