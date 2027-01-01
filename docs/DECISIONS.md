@@ -160,3 +160,7 @@
 | 2026-12-31 | Keep the visible free vision note W3-b (`SKILL.md` and `docs/ai_agent_workflow.md`) after two runs followed poem-specific claims with no regression; no fixed form, numeric target, or gate. | accepted by owner |
 | 2026-12-31 | Fix documentation coherence D1 by rewriting in place: describe `answer_options` beside `answer`, correct worksheet field names, attribute `--by-line`/`--compare` to `check.py` while `review.py` reports them, and remove duplicated optionality. | accepted by owner |
 | 2026-12-31 | Release v0.19.0 from `study/v0.19-vision` into `main` after verifying the compressed Claude package; W4 and W5 were not run separately before this owner-approved merge, and remain next-release notes. | accepted by owner |
+| 2027-01-01 | Record v0.19.0 as the non-regression stop point; future releases may not roll it back or return to 0.x versions; v0.15.0 and v0.6.0 remain recorded checkpoints inside it. | accepted by owner |
+| 2027-01-01 | Promote the version to 1.0.0 as a record-and-cleanup release with no change to code behavior, bank, thresholds, gate, music logic, or exports. | accepted by owner |
+| 2027-01-01 | Remove the owner email, real GCS bucket name, and absolute local paths from tracked files; use generic references, relative paths, and an ask-the-owner note. | accepted by owner |
+| 2027-01-01 | Record next goals only: quality past 9/10 via finetuning, and reducing cost from ~25k–40k tokens per generated score; do not implement them in 1.0.0. | accepted by owner |

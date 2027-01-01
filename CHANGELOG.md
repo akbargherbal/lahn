@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.0.0 — 2027-01-01
+
+Promotes version 0.19.0 to 1.0.0 and records it as the non-regression stop point: future releases start from it, may not roll back its kept behavior, and never return to 0.x versions; v0.15.0 and v0.6.0 remain recorded checkpoints inside it. This is a record-and-cleanup release: no change to music logic, bank, refs content, thresholds, structural gate, phrase-first material, optional instrument, constraint 3, `join_lines`, YuE2 output, or either export layout.
+
+### Stop point and version 1.0.0
+- `SKILL.md` metadata version is `1.0.0`; `README.md`, `docs/README.md`, `docs/skill-philosophy.md`, `docs/data-inventory.md`, `docs/DECISIONS.md`, `PROGRESS.md`, and next-release notes record v0.19.0 as the frozen floor and 1.0.0 as the current version.
+- Next goals are recorded only (not implemented): lift quality past 9/10 via finetuning, and reduce cost from ~25k–40k tokens per generated score.
+- Stale current-version lines (v0.15.0/v0.17.0) corrected in the data inventory and README.
+
+### Private detail and path cleanup
+- Removed the owner email and real GCS bucket name from tracked files; docs use “ask the owner” and `gs://<bucket>` and say to ask the owner for access.
+- Replaced absolute local home and notebook-root paths with relative or generic references across docs, reports, studies, scripts, and metadata; JSON/JSONL remain valid, and script behavior is unchanged.
+- New guard `tests/test_skill_docs.py::test_tracked_files_have_no_private_details_or_absolute_machine_paths` fails if tracked files contain the email, real bucket name, or absolute home/notebook-root prefixes.
+
+### Release validation
+- `reports/v100_validation.md` records suites, export checks, and release state; the plan is archived at `docs/archive/PLAN-v1.0.0.md`; `release/1.0.0` was merged into `main` (fast-forward) and tagged `v1.0.0`.
+
 ## v0.19.0 — 2026-12-31
 
 Promotes the kept `study/v0.19-vision` work after the owner reviewed the version and asked for a Claude package check before merging: a visible free vision note before numeric tools (W3-b) and a documentation coherence audit (D1). No change to code, bank, thresholds, structural gate, music logic, phrase-first material, optional instrument, constraint 3, `join_lines`, YuE2 output, or either export layout. W2 was skipped; W4 and W5 were not run as separate items and remain next-release notes.

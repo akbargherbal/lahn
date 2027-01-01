@@ -1084,7 +1084,8 @@ class SkillDocsTest(unittest.TestCase):
         inventory = (BASE / "docs" / "data-inventory.md").read_text(encoding="utf-8")
         self.assertNotIn("فصل بوابة الوكيل عن مراجعة خط الإنتاج (**محطة التوقف الحالية**)", inventory)
         self.assertNotIn("ثم التحزيم (6)", inventory)
-        self.assertIn("إعادة كتابة `SKILL.md` (**محطة التوقف الحالية**)", inventory)
+        self.assertIn("إعادة كتابة `SKILL.md` (محطة توقف محفوظة داخل v0.19.0)", inventory)
+        self.assertIn("**محطة التوقف الحالية**", inventory)
         self.assertIn("**الإصدار الحالي**", inventory)
 
         order = [root_readme.index(f"`v0.{n}.0`:")
@@ -1149,6 +1150,36 @@ class SkillDocsTest(unittest.TestCase):
         flags = list(RV.SCHEMA.get("cli_flags") or [])
         self.assertNotIn("--by-line", flags)
         self.assertNotIn("--compare", flags)
+
+    def test_v100_stop_point_and_next_goals(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        front = skill.split("---", 2)[1]
+        self.assertEqual(_frontmatter_version(front), "1.0.0")
+        changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn("## v1.0.0 — 2027-01-01", changelog)
+        philosophy = (BASE / "docs" / "skill-philosophy.md").read_text(encoding="utf-8")
+        section = philosophy.split("## 13.", 1)[1].split("## مراجع", 1)[0]
+        for phrase in ("v0.19.0", "v0.15.0", "v0.6.0", "غير القابلة للتراجع",
+                       "0.x", "finetuning", "9/10", "25k–40k"):
+            with self.subTest(philosophy_phrase=phrase):
+                self.assertIn(phrase, section)
+        for rel in ("README.md", "docs/README.md", "docs/ملاحظات-الإصدار-القادم.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                self.assertIn("v1.0.0", text)
+                self.assertIn("v0.19.0", text)
+                self.assertIn("finetuning", text)
+                self.assertIn("9/10", text)
+                self.assertIn("25k–40k", text)
+        notes = (BASE / "docs" / "ملاحظات-الإصدار-القادم.md").read_text(encoding="utf-8")
+        self.assertNotIn("الإصدار 20", notes)
+        decisions = (BASE / "docs" / "DECISIONS.md").read_text(encoding="utf-8")
+        for phrase in ("Record v0.19.0 as the non-regression stop point",
+                       "Promote the version to 1.0.0",
+                       "Remove the owner email, real GCS bucket name",
+                       "Record next goals only"):
+            with self.subTest(decision=phrase):
+                self.assertIn(phrase, decisions)
 
     def test_tracked_files_have_no_private_details_or_absolute_machine_paths(self):
         patterns = {
