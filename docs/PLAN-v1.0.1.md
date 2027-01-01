@@ -1,7 +1,7 @@
 # Implementation Plan — 1.0.1: repair invented lyrics, hidden return cues, and missing breathing space
 
 **Date:** 2027-01-01
-**Status:** draft — awaiting owner approval
+**Status:** approved — in progress
 **Base:** `main` at `38f63d4`; release branch `release/1.0.1`; version 1.0.1
 **Source:** owner listening notes on the v0190 `hijaz_01` score (`ليت شعري`), `critic_notes_v0190.md`, and the diagnosis recorded on 2027-01-01.
 **One sentence:** Stop the agent from inventing lyrics when none are given, show optional return cues for chorus/opening/returning sections even when the words differ, and make breathing space real in the compiled score without adding a quota or a new gate.
@@ -164,8 +164,9 @@ Add these to `docs/DECISIONS.md` at release.
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|
-| 2027-01-01 | When the request/files contain no Arabic lyrics, stop and ask the owner for the lyrics; never invent placeholder or `آ / لا` vocalise lyrics and never auto-copy reference lyrics; once lyrics exist, work alone without preference questions. | proposed |
-| 2027-01-01 | Show optional return opportunities for chorus, opening, and returning sections even without exact lyric repeats; the agent still decides; no forced return, renamed/invented section, or automatic lyric/melody copy; exact-repeat behavior unchanged. | proposed |
-| 2027-01-01 | Make explicit `plan.join_breaths` entries real full-bar silence between lines in both voices; optional, no automatic placement, quota, or gate. | proposed |
-| 2027-01-01 | Allow longer intro/interlude from existing instrument cards with visible ready longer options and replay evidence accounting for the unused v0.18.0 W5; revert the longer-block part if unused; no bank edit, card lengthening, quota, or constraint-3 change. | proposed |
-| 2027-01-01 | No bank edit, structural-gate/threshold change, new musical-quality gate, YuE2 format or export-layout change, instrument quota, accompaniment under vocals, or automatic lyric/melody copying in 1.0.1. | proposed |
+| 2027-01-01 | When the request/files contain no Arabic lyrics, stop and ask the owner for the lyrics; never invent placeholder or `آ / لا` vocalise lyrics and never auto-copy reference lyrics; once lyrics exist, work alone without preference questions. | accepted by owner |
+| 2027-01-01 | Show optional return opportunities for chorus, opening, and returning sections even without exact lyric repeats; the agent still decides; no forced return, renamed/invented section, or automatic lyric/melody copy; exact-repeat behavior unchanged. | accepted by owner |
+| 2027-01-01 | Make explicit `plan.join_breaths` entries real full-bar silence between lines in both voices; optional, no automatic placement, quota, or gate. | accepted by owner |
+| 2027-01-01 | Allow longer intro/interlude from existing instrument cards with visible ready longer options and replay evidence accounting for the unused v0.18.0 W5; revert the longer-block part if unused; no bank edit, card lengthening, quota, or constraint-3 change. | accepted by owner |
+| 2027-01-01 | No bank edit, structural-gate/threshold change, new musical-quality gate, YuE2 format or export-layout change, instrument quota, accompaniment under vocals, or automatic lyric/melody copying in 1.0.1. | accepted by owner |
+| 2027-01-01 | At the end of 1.0.1 rewrite `SKILL.md` top-to-bottom as one coherent instruction set for the new version, with no stacked patches, contradictions, or confusing leftover wording. | accepted by owner |

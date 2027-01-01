@@ -1,7 +1,7 @@
-# Progress — v1.0.0 (released)
+# Progress — v1.0.1 (in progress)
 
-- **Last item:** W3 validation and release plus binary cleanup: `tests/test_skill_docs.py` 35 OK, full `tests` 68 OK (43.6 s), `scripts` 179 OK (168.5 s) rerun after binary cleanup; plain OpenCode install (382 files) and compressed claude.ai package (29 files, 354 refs, 7.5 MB) built; plan archived at `docs/archive/PLAN-v1.0.0.md`; `reports/v100_validation.md` written.
-- **Current state:** `release/1.0.0` merged into `main` (fast-forward) and tagged `v1.0.0`; `main` and tag pushed; working branch `main`.
-- **Next:** none required for v1.0.0. Recorded next goals only (not implemented): lift quality past 9/10 via finetuning, and reduce cost from ~25k–40k tokens per generated score; open owner questions stay in `docs/ملاحظات-الإصدار-القادم.md`.
-- **Suites:** `test_skill_docs` 35 OK; `tests` 68 OK (43.6 s); `scripts` 179 OK (168.5 s).
-- **Open questions:** none for this release.
+- **Last item:** W0 baseline and branch: branch `release/1.0.1` from `main` at `38f63d4`, tag `pre-1.0.1`; baseline suites on `main` were `tests` 68 OK (202.579 s) and `scripts` 179 OK (skipped=1) (604.399 s); plan `docs/PLAN-v1.0.1.md` approved.
+- **Current state:** `release/1.0.1`; version 1.0.1 in progress.
+- **Next:** W1 missing-lyrics stop/ask, then W2 return opportunities, W3 real `join_breaths`, W4 longer intro/interlude with replay keep/revert, W5 validation/release and full `SKILL.md` rewrite.
+- **Suites:** baseline recorded; no full suite rerun during W0.
+- **Open questions:** owner reminded that final `SKILL.md` must be rewritten top-to-bottom as one coherent block for 1.0.1; recorded in plan decisions.
