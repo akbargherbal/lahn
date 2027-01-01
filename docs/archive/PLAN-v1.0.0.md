@@ -1,7 +1,7 @@
 # Implementation Plan — 1.0.0: record the v0.19.0 stop point and clean private paths
 
 **Date:** 2027-01-01
-**Status:** approved
+**Status:** released on 2027-01-01
 **Base:** `main` at `616eaa5` (v0.19.0); version 1.0.0
 **Source:** owner request to record v0.19.0 as the non-regression stop point, promote the version to 1.0.0, clean stale docs, and remove personal/sensitive details from tracked files.
 **One sentence:** This release changes no music logic; it marks v0.19.0 as the frozen baseline, sets the version to 1.0.0, records the next goals without implementing them, and removes the personal email, GCS bucket name, and absolute local paths from tracked files.
@@ -107,13 +107,13 @@ W0 is always baseline and branch. The last one is always release and merges the 
 
 ## 8. Definition of done
 
-- [ ] No tracked text file contains the owner email, real bucket name, or absolute local home/notebook paths.
-- [ ] Version 1.0.0 in `SKILL.md`, `CHANGELOG.md`, `README.md`, `docs/README.md`, and current docs agree.
-- [ ] v0.19.0 recorded as the non-regression stop point (preserving v0.15.0/v0.6.0), with future releases barred from rolling it back or returning to 0.x.
-- [ ] Next goals recorded only: quality past 9/10 via finetuning, and reducing ~25k–40k tokens per generated score.
-- [ ] Full `tests` and `scripts` suites green and changed docs reread.
-- [ ] Plan archived in `docs/archive/`; `reports/v100_validation.md` written.
-- [ ] `release/1.0.0` merged into `main`, `main` and `v1.0.0` tagged/pushed, `PROGRESS.md` current.
+- [x] No tracked text file contains the owner email, real bucket name, or absolute local home/notebook paths.
+- [x] Version 1.0.0 in `SKILL.md`, `CHANGELOG.md`, `README.md`, `docs/README.md`, and current docs agree.
+- [x] v0.19.0 recorded as the non-regression stop point (preserving v0.15.0/v0.6.0), with future releases barred from rolling it back or returning to 0.x.
+- [x] Next goals recorded only: quality past 9/10 via finetuning, and reducing ~25k–40k tokens per generated score.
+- [x] Full `tests` and `scripts` suites green and changed docs reread.
+- [x] Plan archived in `docs/archive/`; `reports/v100_validation.md` written.
+- [x] `release/1.0.0` merged into `main`, `main` and `v1.0.0` tagged/pushed, `PROGRESS.md` current.
 
 ## 9. Decision rows
 

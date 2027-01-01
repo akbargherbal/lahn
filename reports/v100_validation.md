@@ -18,8 +18,12 @@
 
 ## Suites on final release docs
 
-To be recorded after the final W3 runs.
+- `python3 -m unittest tests.test_skill_docs` → **35 OK** (1.6 s)
+- `python3 -m unittest discover -s tests -p 'test_*.py'` → **68 OK** (42.9 s)
+- `python3 -m unittest discover -s scripts -p 'test_*.py'` → **179 OK** (165.8 s)
+- Export smoke: `bash install.sh --project /tmp/opencode/lahn_v100_proj` built the plain install with 382 files; `bash install.sh --claude --out /tmp/opencode/lahn_v100.zip` built the compressed package with 29 files, 354 refs, 7.5 MB archive, and `SKILL.md` at version 1.0.0. The compressed `refs.jsonl.gz` contains no email, real bucket name, or absolute local path prefix. Full layout/parity tests passed inside the two suites above (`tests/test_install.py`, `scripts/test_compressed_layout.py`).
 
 ## Release state
 
-To be recorded after merging `release/1.0.0` into `main`, tagging `v1.0.0`, and pushing.
+- Version bumped 0.19.0 → 1.0.0 in `SKILL.md`; `CHANGELOG.md`, `README.md`, `docs/README.md`, `docs/data-inventory.md`, `docs/skill-philosophy.md`, `docs/DECISIONS.md`, `PROGRESS.md`, and `docs/ملاحظات-الإصدار-القادم.md` updated; plan archived at `docs/archive/PLAN-v1.0.0.md`.
+- `release/1.0.0` merged into `main` (fast-forward); tag `v1.0.0` and `main` pushed to GitHub; working branch `main`.
