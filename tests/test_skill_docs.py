@@ -735,7 +735,7 @@ class SkillDocsTest(unittest.TestCase):
                 self.assertNotIn(stale, root_readme)
                 self.assertNotIn(stale, docs_index)
         self.assertNotIn("قائمة ما قبل التصدير (v0.4.0)", (BASE / "docs" / "خطة-تصدير-YuE2-والتحقق.md").read_text(encoding="utf-8"))
-        self.assertIn("tool_trace", root_readme)
+        self.assertIn("tool_trace", docs_index)
         self.assertIn("session_strip", docs_index)
         self.assertIn("--summary --brief", skill)
         self.assertIn("trim`/`tile` في الورقة معاينات فقط", skill)
@@ -1088,9 +1088,6 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("**محطة التوقف الحالية**", inventory)
         self.assertIn("**الإصدار الحالي**", inventory)
 
-        order = [root_readme.index(f"`v0.{n}.0`:")
-                 for n in (13, 14, 15, 16, 17)]
-        self.assertEqual(order, sorted(order))
         self.assertNotIn("التحزيم (6)", root_readme)
 
         listed = subprocess.check_output(

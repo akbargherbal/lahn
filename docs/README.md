@@ -6,6 +6,17 @@
 **البداية السريعة للوكيل:** اقرأ `docs/skill-philosophy.md` أولًا (الميزان غير الرسمي والأهداف)، ثم `SKILL.md` (المصدر التشغيلي الوحيد)؛ ولرصد جلسة بقائمة الفلسفة استعمل `docs/قائمة-فحص-الفلسفة.md`.
 **حزمة الإنتاج المثبتة:** تُثبَّت مع المهارة وثائق الإنتاج في `docs/skill/` فقط: `docs/skill/دليل-الكتابة.md`، `docs/skill/مرجع-الأدوات.md`، `docs/skill/بطاقات-البنك.md`، و`docs/skill/مثال-كامل.md`. أما `docs/skill-philosophy.md` وملفات `docs/*.md` خارج `docs/skill/` و`bank/README.md` و`refs/README.md` فمراجع تطوير في المستودع فقط ولا تُثبَّت مع المهارة.
 
+**تنصيب المهارة والاختبار:** `install.sh` واحد ينسخ ملفات التشغيل فقط؛ `bash install.sh --help` يعرض الخيارات و`bash install.sh --list` يعرض الملفات المنسوخة:
+
+```bash
+bash install.sh --project path/to/a/project   # يثبّت في .opencode/skills/lahn/ داخل المشروع
+bash install.sh --global                      # يثبّت في مجلد إعدادات OpenCode العام
+bash install.sh --list                        # يعرض ملفات التشغيل ولا ينسخ شيئًا
+bash install.sh --claude [--out lahn.zip]     # يبني حزمة claude.ai مضغوطة (الافتراضي ./lahn.zip)
+```
+
+اختبار التنصيب: `python3 tests/test_install.py`. اختبارات المستودع: `python3 -m unittest discover -s tests -p 'test_*.py'` و`python3 -m unittest discover -s scripts -p 'test_*.py'` (بعض اختبارات الفحص والمرحلة 4ب أطول).
+
 **قاعدة بقاء الوثائق طازجة:** كل إصدار يحدّث سطر الإصدار الحالي هنا وفي `README.md`، ويضيف خطته إلى الأرشيف، ويحذف النص القديم بدل ترك نسختين، وتتحقق اختبارات `tests/test_skill_docs.py` من الإصدار والروابط والعبارات القديمة.
 
 ## الوثائق الأساسية السارية

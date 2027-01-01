@@ -139,4 +139,4 @@ gcloud storage cp 'gs://<bucket>/TRANSCRIPTS/YT500/YT500/abc/shard-*.json' lahn/
 gcloud storage cp 'gs://<bucket>/lyrics/latest/lyrics.db.gz' /tmp/opencode/ && gunzip -f /tmp/opencode/lyrics.db.gz
 ```
 
-> `gcloud storage` (لا `gsutil`)؛ الحساب: اسأل المالك. راجع `README.md` لقائمة الملفات في المستودع.
+> `gcloud storage` (لا `gsutil`)؛ الحساب: اسأل المالك. راجع `docs/README.md` لفهرس الوثائق.
