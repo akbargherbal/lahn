@@ -1148,6 +1148,18 @@ class SkillDocsTest(unittest.TestCase):
         self.assertNotIn("--by-line", flags)
         self.assertNotIn("--compare", flags)
 
+    def test_v101_missing_lyrics_stop_and_ask_docs(self):
+        for rel in ("SKILL.md", "docs/skill/دليل-الكتابة.md",
+                    "docs/ai_agent_workflow.md", "docs/skill/مرجع-الأدوات.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                for phrase in ("اسأل المالك", "آ / لا", "المراجع"):
+                    self.assertIn(phrase, text)
+                self.assertNotIn("اخترع قصيدة بديلة", text)
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("توقّف واسأل المالك عن الكلمات", skill)
+        self.assertIn("لا تسأل عن تفضيل", skill)
+
     def test_v100_stop_point_and_next_goals(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]

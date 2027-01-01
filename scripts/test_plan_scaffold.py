@@ -110,6 +110,16 @@ class PlanScaffoldTest(unittest.TestCase):
     def test_scaffold_bad_inputs(self):
         with self.assertRaises(S.ScaffoldError):
             S.scaffold_from_text('no arabic lines here\n')
+        # Missing lyrics stop and direct the agent to the owner; never point to placeholder lyrics.
+        with self.assertRaises(S.ScaffoldError) as ctx:
+            S.scaffold_from_text('X:1\nT:\nM:2/4\nL:1/16\nK:Cm\nV: Vocal\nc2d2|\n')
+        msg = str(ctx.exception)
+        for phrase in ('توقّف', 'اسأل المالك', 'كلمات', 'آ / لا', 'المراجع'):
+            self.assertIn(phrase, msg)
+        # Legitimate Arabic words made of the same letters are not rejected.
+        legit = S.scaffold_from_text('آه لا\n', meter='4/4', key='D', bpm='80')
+        self.assertEqual(len(legit['lines']), 1)
+        self.assertEqual(legit['lines'][0]['lyrics'], 'آه لا')
         with self.assertRaises(S.ScaffoldError):
             S.scaffold_from_text(POEM, meter='nope')
         with self.assertRaises(S.ScaffoldError):
@@ -153,6 +163,17 @@ class PlanScaffoldTest(unittest.TestCase):
             self.assertEqual(cp_meter.returncode, 1)
             self.assertEqual((json.loads(cp_meter.stdout).get('error') or {}).get('code'),
                              'invalid_input')
+            notes_only = td / 'notes_only.abc'
+            notes_only.write_text('X:1\nM:2/4\nL:1/16\nK:Cm\nV: Vocal\nc2d2|\n', encoding='utf-8')
+            missing_out = td / 'should_not_exist.json'
+            cp_missing_lyrics = _run_cli('--source', str(notes_only), '--out',
+                                         str(missing_out), '--compact')
+            self.assertEqual(cp_missing_lyrics.returncode, 1)
+            err = (json.loads(cp_missing_lyrics.stdout).get('error') or {})
+            self.assertEqual(err.get('code'), 'invalid_input')
+            self.assertIn('اسأل المالك', err.get('message', ''))
+            self.assertIn('آ / لا', err.get('message', ''))
+            self.assertFalse(missing_out.exists())
             cp_missing = _run_cli('--source', str(td / 'missing.txt'), '--compact')
             self.assertEqual(cp_missing.returncode, 2)
             self.assertEqual((json.loads(cp_missing.stdout).get('error') or {}).get('code'),

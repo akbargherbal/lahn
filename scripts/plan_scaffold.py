@@ -123,7 +123,9 @@ def scaffold_from_text(text: str, *, meter: str = '4/4', key: str = 'C',
             'melisma': {'positions': []},
         })
     if not lines:
-        raise ScaffoldError('لا توجد أسطر عربية في الملف.')
+        raise ScaffoldError(
+            'لا توجد أسطر عربية في المدخل. توقّف واسأل المالك عن كلمات القصيدة؛ '
+            'لا تخترع كلمات بديلة أو حشوًا مثل آ / لا، ولا تنسخ كلمات من المراجع تلقائيًا.')
     n_lines = len(lines)
     climax_line = _int_value(climax_line, 'climax_line', minimum=1) if climax_line is not None else None
     calm_line = _int_value(calm_line, 'calm_line', minimum=1) if calm_line is not None else None
