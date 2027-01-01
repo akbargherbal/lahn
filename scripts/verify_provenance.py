@@ -264,7 +264,7 @@ def _verify_two_voice(work_text: str, exp_text: str, manifest: dict) -> dict:
     inst_summary = inst_manifest.get('summary') or {}
     ok_all = (not issues) and verified == n_lines and n_lines > 0 \
         and inst_verified == len(exp_inst_blocks) and bar_alignment
-    return {
+    result = {
         'version': 1,
         'checker': 'scripts/verify_provenance.py',
         'status': 'ok' if ok_all else 'mismatch',
@@ -292,12 +292,15 @@ def _verify_two_voice(work_text: str, exp_text: str, manifest: dict) -> dict:
         'warnings': warnings,
         'lines': lines_report,
     }
+    if manifest.get('join_breaths'):
+        result['join_breaths'] = manifest.get('join_breaths')
+    return result
 
 
 def verify(work_text: str, plan: dict, bank_dir: Path | str, *,
            include_review: bool = False) -> dict:
     exp_text, manifest = PC.compile_plan(plan, bank_dir, include_review=include_review)
-    if manifest.get('instrument'):
+    if manifest.get('instrument') or manifest.get('join_breaths'):
         return _verify_two_voice(work_text, exp_text, manifest)
     exp_blocks = _parse_blocks(exp_text)
     act_blocks = _parse_blocks(work_text)
@@ -448,6 +451,8 @@ def _brief_report(rep: dict) -> dict:
         out['error'] = rep.get('error')
     if 'instrument' in rep:
         out['instrument'] = rep.get('instrument')
+    if 'join_breaths' in rep:
+        out['join_breaths'] = rep.get('join_breaths')
     return out
 
 

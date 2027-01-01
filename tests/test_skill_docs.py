@@ -1175,6 +1175,20 @@ class SkillDocsTest(unittest.TestCase):
                        "returning_section_label"):
             self.assertIn(phrase, ref)
 
+    def test_v101_join_breaths_docs(self):
+        for rel in ("SKILL.md", "docs/skill/مرجع-الأدوات.md",
+                    "docs/skill/دليل-الكتابة.md", "docs/ai_agent_workflow.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                for phrase in ("join_breaths", "rest_16", "مازورة كاملة"):
+                    self.assertIn(phrase, text)
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ("join_lines: true", "صمت مازورة كاملة"):
+            self.assertIn(phrase, skill)
+        ref = (BASE / "docs" / "skill" / "مرجع-الأدوات.md").read_text(encoding="utf-8")
+        for phrase in ("manifest.join_breaths", "join_breath_bars", "V: Vocal", "V: Ins"):
+            self.assertIn(phrase, ref)
+
     def test_v100_stop_point_and_next_goals(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]

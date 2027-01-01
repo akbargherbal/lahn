@@ -774,6 +774,71 @@ def _instrument_manifest(blocks: list[dict]) -> dict:
     }
 
 
+def _parse_join_breaths(raw, line_order: list[int], meter: str,
+                        join_lines: bool = False) -> list[dict]:
+    """Validate explicit plan.join_breaths entries as full-bar rests between lines."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list):
+        raise PlanError(
+            'plan.join_breaths يجب أن تكون قائمة عناصر بالشكل '
+            '{"after_line": N, "rest_16": M}.')
+    if not raw:
+        return []
+    if join_lines:
+        raise PlanError(
+            'join_lines=true لا يجتمع مع join_breaths: السكتة الكاملة تُغلق المازورة '
+            'بين السطرين، وjoin_lines يتركها مفتوحة. اختر أحدهما أو أفرغ join_breaths.')
+    bar_units_16 = abclib.meter_ticks(meter) // 2
+    if bar_units_16 <= 0:
+        raise PlanError(f'وزن غير صالح لحساب سكتة كاملة: {meter!r}')
+    line_pos = {int(ln): i for i, ln in enumerate(line_order)}
+    last_line = int(line_order[-1]) if line_order else None
+    entries = []
+    seen_lines = set()
+    for i, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise PlanError(
+                f'plan.join_breaths[{i}]: يجب أن يكون كائنًا بالشكل '
+                '{"after_line": N, "rest_16": M}.')
+        if 'after_line' not in item or item.get('after_line') is None:
+            raise PlanError(f'plan.join_breaths[{i}]: after_line مطلوب (رقم سطر في الخطة).')
+        if 'rest_16' not in item or item.get('rest_16') is None:
+            raise PlanError(
+                f'plan.join_breaths[{i}]: rest_16 مطلوب (مضاعف صحيح لوحدات مازورة {meter}).')
+        ln = _int_value(item.get('after_line'), f'plan.join_breaths[{i}].after_line',
+                        minimum=1)
+        if ln not in line_pos:
+            raise PlanError(
+                f'plan.join_breaths[{i}]: after_line={ln} غير موجود في أسطر الخطة؛ '
+                f'المتاح {sorted(line_pos)}.')
+        if last_line is not None and ln == last_line:
+            raise PlanError(
+                f'plan.join_breaths[{i}]: after_line={ln} هو السطر الأخير؛ '
+                'السكتة الكاملة تُدرج بين سطرين وليس بعد آخر سطر.')
+        if ln in seen_lines:
+            raise PlanError(f'plan.join_breaths[{i}]: تكرار after_line={ln}.')
+        rest = _int_value(item.get('rest_16'), f'plan.join_breaths[{i}].rest_16',
+                          minimum=1)
+        if rest % bar_units_16 != 0:
+            raise PlanError(
+                f'plan.join_breaths[{i}]: rest_16={rest} ليس مازورة كاملة في وزن {meter}; '
+                f'المازورة الكاملة = {bar_units_16} وحدة 1/16. استعمل مضاعفًا صحيحًا '
+                f'({bar_units_16} لمازورة واحدة، {bar_units_16 * 2} لمازورتين، ...).')
+        seen_lines.add(ln)
+        n_bars = rest // bar_units_16
+        entries.append({
+            'after_line': ln,
+            'rest_16': rest,
+            'n_bars': n_bars,
+            'bar_units_16': bar_units_16,
+            'bar_ticks_32': abclib.meter_ticks(meter),
+            'slot': line_pos[ln] + 1,
+        })
+    entries.sort(key=lambda e: e['slot'])
+    return entries
+
+
 def _parse_two_voice_work(text: str) -> dict:
     vocal = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
     if not vocal.get('ok'):
@@ -1772,6 +1837,12 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         design_block = {}
     if not isinstance(design_block, dict):
         raise PlanError('plan يجب أن يكون كائنًا (mood/climax_line/calm_line/motif_card/motif_return_lines/join_breaths).')
+    join_breaths = _parse_join_breaths(
+        design_block.get('join_breaths'), [r['line'] for r in parsed_lines],
+        meter, join_lines=join_lines)
+    if not join_breaths and design_block.get('join_breaths') == []:
+        design_block = {k: v for k, v in design_block.items() if k != 'join_breaths'}
+    breath_by_line = {int(e['after_line']): e for e in join_breaths}
     review_raw = plan.get('post_join_review')
     if review_raw is None:
         review_raw = []
@@ -1823,12 +1894,13 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
             'block_sha256': hashlib.sha256(block_text.encode('utf-8')).hexdigest(),
         }
 
-    if instrument_blocks:
-        blocks_by_slot = {b['slot']: b for b in instrument_blocks}
+    if instrument_blocks or join_breaths:
+        blocks_by_slot: dict[int, list[dict]] = {}
+        for b in instrument_blocks:
+            blocks_by_slot.setdefault(b['slot'], []).append(b)
         prev_section = None
         for slot in range(len(parsed_lines) + 1):
-            if slot in blocks_by_slot:
-                b = blocks_by_slot[slot]
+            for b in blocks_by_slot.get(slot, []):
                 out_lines.append(f"% section: {b['role']}")
                 prev_section = b['role']
                 out_lines.append(f"% provenance: {b['provenance']}")
@@ -1841,10 +1913,16 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
                 out_lines.append(f"% section: {row['section']}")
                 prev_section = row['section']
             prov_line = f"% provenance: {row['provenance']}"
-            music_line = row['music']
+            breath = breath_by_line.get(int(row['line']))
+            breath_str = ('|'.join('Z' for _ in range(breath['n_bars'])) + '|') if breath else ''
+            music_line = row['music'] + breath_str
             w_line = 'w: ' + ' '.join(row['tokens'])
-            ins_rest = '|'.join('Z' for _ in range(len(row['bars']))) + '|'
+            ins_rest = '|'.join('Z' for _ in range(len(row['bars']))) + '|' + breath_str
             out_lines.extend([prov_line, 'V: Vocal', music_line, w_line, 'V: Ins', ins_rest])
+            if breath:
+                out_lines.append(
+                    f"% breath: after line {row['line']} {breath['n_bars']} full silent bar(s), "
+                    f"rest_16={breath['rest_16']}, in Vocal and Ins")
             manifest_lines.append(_line_manifest_record(
                 row, music_line, [prov_line, music_line, w_line]))
         text = '\n'.join(out_lines) + '\n'
@@ -2002,6 +2080,21 @@ def compile_plan(plan: dict, bank_dir: Path | str, *,
         manifest['summary']['joined_line_boundaries'] = join_boundaries
     if instrument_blocks:
         manifest['instrument'] = _instrument_manifest(instrument_blocks)
+    if join_breaths:
+        manifest['join_breaths'] = [
+            {
+                'after_line': int(e['after_line']),
+                'rest_16': int(e['rest_16']),
+                'n_bars': int(e['n_bars']),
+                'bar_units_16': int(e['bar_units_16']),
+                'bar_ticks_32': int(e['bar_ticks_32']),
+                'full_bar_silence': True,
+                'voices': ['Vocal', 'Ins'],
+            }
+            for e in join_breaths
+        ]
+        manifest['summary']['join_breaths'] = len(join_breaths)
+        manifest['summary']['join_breath_bars'] = sum(e['n_bars'] for e in join_breaths)
     return text, manifest
 
 
@@ -2047,7 +2140,9 @@ SCHEMA = {
                               'bpm', 'total_ticks_32', 'beats_quarters', 'nominal_duration_s',
                               'rest_share_estimate', 'trailing_padding_ticks_32',
                               'trailing_padding_share', 'fit_cycle_counts', 'duration_by_bpm',
-                              'joined_line_boundaries'],
+                              'joined_line_boundaries', 'join_breaths', 'join_breath_bars'],
+    'join_breaths_shape': {'after_line': 'existing line number before the last line',
+                           'rest_16': 'positive multiple of one full-bar 1/16 units; silence in both voices'},
     'summary_keys': ['status', 'tool', 'out', 'manifest', 'n_lines', 'full_bank_lines',
                      'partial_bank_lines', 'free_lines', 'phrase_lines', 'phrase_line_share',
                      'bpm', 'nominal_duration_s', 'total_ticks_32', 'rest_share_estimate',

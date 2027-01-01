@@ -549,7 +549,6 @@ class PlanCompileTest(unittest.TestCase):
             'mood': 'حنين هادئ ثم ذروة',
             'climax_line': 3, 'calm_line': 1,
             'motif_card': 'mt:01007', 'motif_return_lines': [1, 3],
-            'join_breaths': [{'after_line': 1, 'rest_16': 4}],
         }
         plan['post_join_review'] = [
             {'line': 2, 'adjustment': 'entry_rest_16 0→4', 'reason': 'نَفَس عند انتقال القسم'},
@@ -569,6 +568,99 @@ class PlanCompileTest(unittest.TestCase):
         bad2['post_join_review'] = [{'line': 1, 'reason': 'بلا تعديل'}]
         with self.assertRaises(P.PlanError):
             P.compile_plan(bad2, BANK)
+
+    def test_join_breaths_add_full_bar_silence_in_both_voices(self):
+        import verify_provenance as VP  # noqa: WPS433
+        import yue2_export as YX  # noqa: WPS433
+        base_text, base_man = P.compile_plan(base_plan(), BANK)
+        self.assertNotIn('join_breaths', base_man)
+        self.assertNotIn('V: Vocal', base_text)
+        plan = base_plan()
+        plan['plan'] = {'join_breaths': [{'after_line': 1, 'rest_16': 16}]}
+        text, man = P.compile_plan(plan, BANK)
+        self.assertIn('V: Vocal', text)
+        self.assertIn('V: Ins', text)
+        self.assertIn('% breath: after line 1 1 full silent bar(s), rest_16=16', text)
+        self.assertEqual(man['join_breaths'], [{
+            'after_line': 1, 'rest_16': 16, 'n_bars': 1,
+            'bar_units_16': 16, 'bar_ticks_32': 32,
+            'full_bar_silence': True, 'voices': ['Vocal', 'Ins'],
+        }])
+        self.assertEqual(man['summary']['join_breaths'], 1)
+        self.assertEqual(man['summary']['join_breath_bars'], 1)
+        base_vocal = abclib.read_abc(base_text, strict=True, require_lyrics=True)
+        vocal = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
+        ins = abclib.read_abc(text, voice='Ins', strict=True, require_lyrics=False)
+        self.assertTrue(vocal['ok'], vocal['errors'])
+        self.assertTrue(ins['ok'], ins['errors'])
+        self.assertEqual(len(vocal['bars']), len(base_vocal['bars']) + 1)
+        self.assertEqual(len(ins['bars']), len(vocal['bars']))
+        self.assertEqual(vocal['total_ticks'], ins['total_ticks'])
+        self.assertEqual(vocal['n_notes'], base_vocal['n_notes'])
+        self.assertEqual(man['lines'][0]['tokens'], base_man['lines'][0]['tokens'])
+        rep = VP.verify(text, plan, BANK)
+        self.assertTrue(rep['pass'], rep.get('issues'))
+        self.assertEqual(rep['join_breaths'][0]['rest_16'], 16)
+        with tempfile.TemporaryDirectory(prefix='join_breath_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            work = td / 'work.abc'
+            work.write_text(text, encoding='utf-8')
+            out = td / 'score.abc'
+            cp = subprocess.run(
+                [sys.executable, str(HERE / 'yue2_export.py'), str(work),
+                 '-o', str(out)],
+                capture_output=True, text=True, encoding='utf-8', timeout=120)
+            self.assertEqual(cp.returncode, 0, cp.stderr)
+            exported = out.read_text(encoding='utf-8')
+            self.assertIn('V: Vocal', exported)
+            self.assertIn('V: Ins', exported)
+        # more bars are allowed (multiple of one full bar)
+        plan2 = base_plan()
+        plan2['plan'] = {'join_breaths': [{'after_line': 2, 'rest_16': 32}]}
+        text2, man2 = P.compile_plan(plan2, BANK)
+        self.assertEqual(man2['join_breaths'][0]['n_bars'], 2)
+        self.assertTrue(VP.verify(text2, plan2, BANK)['pass'])
+
+    def test_join_breaths_validation_rejects_bad_requests(self):
+        base = base_plan()
+        cases = [
+            ([{'after_line': 1, 'rest_16': 4}], ('rest_16=4', 'مازورة كاملة', '16')),
+            ([{'after_line': 3, 'rest_16': 16}], ('after_line=3', 'السطر الأخير')),
+            ([{'after_line': 99, 'rest_16': 16}], ('after_line=99', 'غير موجود')),
+            ([{'after_line': 1, 'rest_16': 0}], ('rest_16',)),
+            ([{'after_line': 1}], ('rest_16', 'مطلوب')),
+            ([{'rest_16': 16}], ('after_line', 'مطلوب')),
+            ([{'after_line': 1, 'rest_16': 16}, {'after_line': 1, 'rest_16': 16}],
+             ('تكرار', 'after_line=1')),
+            ('bad', ('قائمة',)),
+        ]
+        for breaths, pieces in cases:
+            p = base_plan()
+            p['plan'] = {'join_breaths': breaths}
+            with self.assertRaises(P.PlanError, msg=str(breaths)) as ctx:
+                P.compile_plan(p, BANK)
+            for piece in pieces:
+                self.assertIn(piece, str(ctx.exception))
+        p = base_plan()
+        p['join_lines'] = True
+        p['plan'] = {'join_breaths': [{'after_line': 1, 'rest_16': 16}]}
+        with self.assertRaises(P.PlanError) as ctx:
+            P.compile_plan(p, BANK)
+        self.assertIn('join_lines', str(ctx.exception))
+        # empty or absent list stays byte-identical to no-breath compile
+        base_text, base_man = P.compile_plan(base_plan(), BANK)
+        p_empty = base_plan()
+        p_empty['plan'] = {'join_breaths': []}
+        text_empty, man_empty = P.compile_plan(p_empty, BANK)
+        self.assertEqual(text_empty, base_text)
+        self.assertEqual(man_empty, base_man)
+        # bar-aligned units differ by meter: 12 units in 3/4, 8 in 2/4
+        self.assertEqual(
+            P._parse_join_breaths([{'after_line': 1, 'rest_16': 12}],
+                                  [1, 2, 3], '3/4')[0]['n_bars'], 1)
+        self.assertEqual(
+            P._parse_join_breaths([{'after_line': 1, 'rest_16': 8}],
+                                  [1, 2, 3], '2/4')[0]['n_bars'], 1)
 
     def test_bpm_table_rest_estimate_and_bulk_cycle_warning(self):
         _default_text, default_man = P.compile_plan(base_plan(), BANK)
