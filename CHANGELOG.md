@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.0.1 — 2027-01-01
+
+Repairs three owner-listening defects without changing the bank, refs, thresholds, structural gate, YuE2 output, export layouts, optional instrument, constraint 3, phrase-first material, scale mapping, or post-write review separation.
+
+### Missing lyrics: stop and ask (W1)
+- `SKILL.md`, `docs/skill/دليل-الكتابة.md`, `docs/ai_agent_workflow.md`, `docs/skill/مرجع-الأدوات.md`, and `scripts/plan_scaffold.py` add one narrow exception to the work-alone rule: when the request and its files contain no Arabic lyrics, stop before scaffolding and ask the owner for the lyrics. Never invent a substitute poem, vocalise, or `آ / لا` placeholder and never copy reference lyrics automatically; legitimate Arabic words stay accepted. The scaffold error says the same and writes no output on failure.
+
+### Optional return opportunities from literal section tags (W2)
+- `scripts/plan_worksheet.py` keeps exact-repeat `repeat_groups`/`reuse_options` unchanged and adds display-only `return_opportunities` for chorus/hook, opening/intro, or a section label that appeared earlier, even when lyrics differ. Later panels show `return_options` with `return_of_panels`/`return_reason`; the same cue refs appear in the full worksheet and in normal, compact, and minimal summaries.
+- Return is an opportunity only: reusing an earlier whole card in order or choosing a new card are both valid; nothing is forced, renamed, or invented, and no lyrics or melody are copied automatically. The worksheet still never writes `choices.json` or `instrument`.
+
+### Real full-bar silence via `plan.join_breaths` (W3)
+- `scripts/plan_compile.py` validates explicit `plan.join_breaths` entries (`after_line` and `rest_16` as a positive multiple of the meter's full-bar units: 16 in 4/4, 12 in 3/4, 8 in 2/4), rejects non-aligned values, the last line, unknown lines, duplicates, and `join_lines: true`, and emits full silent bars in both `V: Vocal` and `V: Ins` with `% breath:` provenance and manifest/summary fields (`join_breaths`, `join_breath_bars`).
+- `scripts/verify_provenance.py` verifies both voices when instrument blocks or breaths exist and reports `join_breaths`. Empty or absent `join_breaths` keeps byte-identical output. Placement stays optional and writer-chosen: no automatic placement, default entry, quota, warning, or gate.
+
+### Longer intro/interlude from existing cards: tested and reverted (W4)
+- Ordered same-slot instrument chains and worksheet 5–8 bar `longer_options` were implemented and passed focused deterministic tests, but two agent replays on `im_qais_kurd_01` ignored the six ready longer options and kept single 3-bar intro/interlude cards (0 chained slots), matching the unused v0.18.0 W5 result.
+- Per the plan's keep/revert rule, the longer-block code, worksheet exposure, docs, and tests were reverted cleanly; W3 real breaths remain. No bank edit, card lengthening, quota, or gate was added.
+
+### Validation and release (W5)
+- `SKILL.md` was rewritten top-to-bottom as one coherent instruction set for 1.0.1 (no stacked patches, contradictions, or leftover wording) and carries metadata version `1.0.1`.
+- Validation, replay details, plain/compressed export parity, and release state are recorded in `reports/v101_validation.md`; the plan is archived at `docs/archive/PLAN-v1.0.1.md`.
+
 ## v1.0.0 — 2027-01-01
 
 Promotes version 0.19.0 to 1.0.0 and records it as the non-regression stop point: future releases start from it, may not roll back its kept behavior, and never return to 0.x versions; v0.15.0 and v0.6.0 remain recorded checkpoints inside it. This is a record-and-cleanup release: no change to music logic, bank, refs content, thresholds, structural gate, phrase-first material, optional instrument, constraint 3, `join_lines`, YuE2 output, or either export layout.

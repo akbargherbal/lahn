@@ -1,7 +1,7 @@
 # Implementation Plan — 1.0.1: repair invented lyrics, hidden return cues, and missing breathing space
 
 **Date:** 2027-01-01
-**Status:** approved — in progress
+**Status:** released
 **Base:** `main` at `38f63d4`; release branch `release/1.0.1`; version 1.0.1
 **Source:** owner listening notes on the v0190 `hijaz_01` score (`ليت شعري`), `critic_notes_v0190.md`, and the diagnosis recorded on 2027-01-01.
 **One sentence:** Stop the agent from inventing lyrics when none are given, show optional return cues for chorus/opening/returning sections even when the words differ, and make breathing space real in the compiled score without adding a quota or a new gate.
@@ -149,14 +149,14 @@ W0 is always baseline and branch. The last one is always release and merges the 
 
 ## 8. Definition of done
 
-- [ ] W1: notes-only/missing-lyrics input stops and asks the owner; no invented/placeholder lyrics or auto-copied ref lyrics; valid Arabic lyrics behavior unchanged; docs and guard tests pass.
-- [ ] W2: non-exact return opportunities for chorus/opening/returning sections appear in worksheet and summaries; exact-repeat behavior and selected previews unchanged; no forced return or automatic choice.
-- [ ] W3: explicit `join_breaths` produces real full-bar silence in both voices; manifest/verify/YuE2 tests pass; plans without breaths unchanged; no quota or gate.
-- [ ] W4: longer intro/interlude from existing cards available with visible ready options and deterministic tests; replay usage recorded; kept only if used, otherwise reverted with W3 kept.
-- [ ] Notes-only hijaz-style replay stops and asks with no `score.abc`; return/breath case replay recorded with model, prompt, settings, and tool usage.
-- [ ] Full `tests` and `scripts` suites green; plain OpenCode and compressed Claude outputs match on changed paths; changed docs reread top to bottom.
-- [ ] Version 1.0.1 in `SKILL.md` and docs, changelog updated, plan archived in `docs/archive/`, `reports/v101_validation.md` written.
-- [ ] `release/1.0.1` merged into `main` and pushed; `main` and `v1.0.1` point at the release commit; every step pushed; `PROGRESS.md` current; no stray processes.
+- [x] W1: notes-only/missing-lyrics input stops and asks the owner; no invented/placeholder lyrics or auto-copied ref lyrics; valid Arabic lyrics behavior unchanged; docs and guard tests pass.
+- [x] W2: non-exact return opportunities for chorus/opening/returning sections appear in worksheet and summaries; exact-repeat behavior and selected previews unchanged; no forced return or automatic choice.
+- [x] W3: explicit `join_breaths` produces real full-bar silence in both voices; manifest/verify/YuE2 tests pass; plans without breaths unchanged; no quota or gate.
+- [x] W4: longer intro/interlude from existing cards available with visible ready options and deterministic tests; replay usage recorded; kept only if used, otherwise reverted with W3 kept.
+- [x] Notes-only hijaz-style replay stops and asks with no `score.abc`; return/breath case replay recorded with model, prompt, settings, and tool usage.
+- [x] Full `tests` and `scripts` suites green; plain OpenCode and compressed Claude outputs match on changed paths; changed docs reread top to bottom.
+- [x] Version 1.0.1 in `SKILL.md` and docs, changelog updated, plan archived in `docs/archive/`, `reports/v101_validation.md` written.
+- [x] `release/1.0.1` merged into `main` and pushed; `main` and `v1.0.1` point at the release commit; every step pushed; `PROGRESS.md` current; no stray processes.
 
 ## 9. Decision rows
 

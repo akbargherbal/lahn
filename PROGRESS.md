@@ -1,7 +1,7 @@
-# Progress — v1.0.1 (in progress)
+# Progress — v1.0.1 (complete)
 
-- **Last item:** W4 longer intro/interlude keep/revert: implemented and deterministically tested same-slot ordered chains plus worksheet `longer_options`, then reverted the whole longer-block part after 2 replays ignored the ready 5–8 bar chains; W3 real `join_breaths` remains.
-- **Current state:** `release/1.0.1`; W0–W4 complete (W4 reverted to W3 behavior).
+- **Last item:** W5 validation/release: rewrote `SKILL.md` top-to-bottom as one coherent instruction set, bumped version to 1.0.1, updated changelog/decisions/current-version docs, archived the plan, recorded `reports/v101_validation.md`, ran full suites and plain/compressed export parity, ran missing-lyrics and return/breath replays, merged into `main`, and tagged `v1.0.1`.
+- **Current state:** `release/1.0.1`; W0–W5 complete (W4 longer-block part reverted; W3 real `join_breaths` kept).
 - **W4 pre-run record (before edits):**
   - **Baseline:** `plan_compile.py` rejects two instrument blocks in the same insertion slot (`يتعارض ... في نفس موضع الإدراج`), so an intro/interlude can contain only one existing 1–4 bar card per slot. `plan_worksheet.py --instrument` lists single 1–4 bar candidates only and shows no longer option. Baseline case `/tmp/opencode/v0190/hijaz_01`: 2/4, Cm, 63 BPM, intro = 4 bars = 7.6 s; 7 single-card instrument blocks (4, 2, 1, 4, 4, 1, 2 bars). Old v0.18.0 W5 chain-only permission had zero replay use.
   - **Hypothesis:** allowing ordered existing cards in one slot is not enough alone; showing ready 5–8 bar longer options in the worksheet's instrument section will make the agent choose a longer intro/interlude.
@@ -14,6 +14,7 @@
   - **Run 1:** 4/4, 76 BPM; one worksheet call with `--instrument intro,interlude,outro,answer` showed 6 longer options (`intro` 3×8 bars; `interlude` 6/6/8 bars). Agent chose 4 single-card blocks: intro 3 bars = 9.47 s, answer 2, interlude 3, outro 1; 0 chained slots; provenance 26/26 pass, work gate accepted, YuE2 check pass; 10 tool calls.
   - **Run 2:** 4/4, 80 BPM; worksheet call showed the same 6 longer options. Agent chose 3 single-card blocks: intro 3 bars = 9.0 s, answer 1, interlude 3; 0 chained slots; provenance 26/26 pass, work gate accepted, YuE2 check pass; 10 tool calls.
   - **Decision:** Both runs ignored the ready 5–8 bar chains exactly as v0.18.0 W5 ignored bare chaining. Per the pass/fail rule, reverted all longer-block code, worksheet exposure, docs, and tests cleanly; W3 real `join_breaths` remains. Full replay details to go into `reports/v101_validation.md`.
-- **Next:** W5 validation, version 1.0.1, coherent `SKILL.md` rewrite, archive, merge, tag, push.
-- **Suites:** focused tests green; full suites at W5.
-- **Open questions:** final `SKILL.md` rewrite top-to-bottom remains part of W5.
+- **W5 results:** `SKILL.md` coherent rewrite (152 lines, 24,027 chars, 6 steps, 8 code blocks) and version `1.0.1`; missing-lyrics replay asked the owner with no score files; return/breath case replay passed all gates with 5 return opportunities shown and optional `join_breaths` left empty; plain/compressed parity 9/9 equal; full suites `tests` 71 OK (187.108 s), `scripts` 183 OK (skipped=1) (644.245 s). Details in `reports/v101_validation.md`.
+- **Next:** none; release complete (push attempted with timeout; local bundle saved under `/tmp/opencode/` if network unreachable).
+- **Suites:** full `tests` and `scripts` green; skill-doc guards green.
+- **Open questions:** none blocking; deferred owner/production notes remain in `docs/ملاحظات-الإصدار-القادم.md`.
