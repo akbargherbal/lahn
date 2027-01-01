@@ -1,7 +1,7 @@
 # Progress — v1.0.1 (in progress)
 
-- **Last item:** W1 missing-lyrics stop/ask: `plan_scaffold.py` empty-Arabic error now tells the agent to stop and ask the owner, with no placeholder lyrics and no automatic reference copy; `SKILL.md`, `docs/skill/دليل-الكتابة.md`, `docs/ai_agent_workflow.md`, and `docs/skill/مرجع-الأدوات.md` state the narrow exception and its limits; focused tests in `scripts/test_plan_scaffold.py` and `tests/test_skill_docs.py` passed (`test_plan_scaffold` 6 OK skipped=1; `test_skill_docs` 36 OK).
-- **Current state:** `release/1.0.1`; W0 and W1 complete.
-- **Next:** W2 return opportunities for chorus/opening/returning sections.
-- **Suites:** focused W1 tests green; full suites at W5.
-- **Open questions:** final `SKILL.md` rewrite top-to-bottom remains part of W5.
+- **Last item:** W2 display-only return opportunities: `plan_worksheet.py` adds literal-label section return opportunities (`return_opportunities`, `return_options`, `return_of_panels`, `return_reason`) for chorus/hook, opening/intro, and returning section labels, only when no exact `reuse_options`; exact-repeat behavior unchanged; shown in full worksheet, structured summary, normal/compact/fallback/minimal text summaries, and docs. Focused worksheet tests (5) and skill doc tests (37) passed.
+- **Current state:** `release/1.0.1`; W0, W1, W2 complete; W3 code/tests underway in working tree.
+- **Next:** commit W3 real full-bar `join_breaths` silence; then W4 longer intro/interlude with replay keep/revert.
+- **Suites:** focused tests green; full suites at W5.
+- **Open questions:** final `SKILL.md` rewrite top-to-bottom remains part of W5; W4 replay must prove longer options are used or revert that part.

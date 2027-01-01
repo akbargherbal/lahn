@@ -1160,6 +1160,21 @@ class SkillDocsTest(unittest.TestCase):
         self.assertIn("توقّف واسأل المالك عن الكلمات", skill)
         self.assertIn("لا تسأل عن تفضيل", skill)
 
+    def test_v101_return_opportunity_docs(self):
+        for rel in ("SKILL.md", "docs/skill/مرجع-الأدوات.md",
+                    "docs/skill/دليل-الكتابة.md", "docs/ai_agent_workflow.md"):
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                for phrase in ("return_options", "الوسوم"):
+                    self.assertIn(phrase, text)
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ("return_opportunities", "`return_reason`", "الملخصات الثلاثة"):
+            self.assertIn(phrase, skill)
+        ref = (BASE / "docs" / "skill" / "مرجع-الأدوات.md").read_text(encoding="utf-8")
+        for phrase in ("return_opportunities", "return_of_panels", "return_reason",
+                       "returning_section_label"):
+            self.assertIn(phrase, ref)
+
     def test_v100_stop_point_and_next_goals(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]

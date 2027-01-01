@@ -1184,6 +1184,132 @@ class PlanWorksheetTest(unittest.TestCase):
         self.assertNotIn('REUSE earlier panel cards', text)
         self.assertNotIn('choice', json.dumps(rep, ensure_ascii=False).lower())
 
+    def test_section_return_opportunities_are_display_only_and_visible(self):
+        doc = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+            'min_midi': 40, 'max_midi': 96, 'used': [], 'seed': 12345,
+            'lines': [
+                {'line': 1, 'section': 'verse', 'role': 'verse',
+                 'lyrics': 'يَا أَيُّهَا الْمُغْتَابُنَا'},
+                {'line': 2, 'section': 'verse', 'role': 'verse',
+                 'lyrics': 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدًا'},
+                {'line': 3, 'section': 'chorus', 'role': 'hook',
+                 'lyrics': 'لَيْسَ الْجَمَالُ بِمِئْزَرٍ'},
+                {'line': 4, 'section': 'chorus', 'role': 'hook',
+                 'lyrics': 'وَإِذَا أَتَاكَ مِنَ الْجَمِيلِ مَذَمَّةٌ'},
+            ],
+        }
+        rep = W.run_worksheet(doc, self.bank)
+        reading = rep['reading']
+        self.assertIn('return_policy', reading)
+        ros = reading['return_opportunities']
+        self.assertEqual(len(ros), 1)
+        ro = ros[0]
+        self.assertEqual(ro['panel'], 2)
+        self.assertEqual(ro['lines'], [3, 4])
+        self.assertEqual(ro['trigger'], ['chorus_or_hook'])
+        self.assertEqual(ro['opportunity'], 'section return opportunity')
+        self.assertIn(1, ro['source_panels'])
+        self.assertTrue(ro['option_ids'])
+        self.assertTrue(ro['shortlist_ids'])
+        panels = rep['phrase_cards']['panels']
+        self.assertEqual(panels[0]['return_options'], [])
+        self.assertEqual(panels[0]['return_of_panels'], [])
+        self.assertIsNone(panels[0]['return_reason'])
+        p2 = panels[1]
+        self.assertEqual(p2['reuse_options'], [])
+        self.assertTrue(p2['return_options'])
+        self.assertIn(1, p2['return_of_panels'])
+        self.assertIn('optional', p2['return_reason'])
+        self.assertIn('section-return', p2['return_reason'])
+        self.assertEqual(p2['return_option_ids'],
+                         [o['id'] for o in p2['return_options']])
+        self.assertEqual(set(p2['return_shortlist_ids']),
+                         set(ro['shortlist_ids']))
+        for opt in p2['return_options']:
+            self.assertEqual(opt['return_of_panel'], 1)
+            self.assertEqual(opt['return_from_lines'], [1, 2])
+            self.assertEqual(opt['return_target_lines'], [3, 4])
+            self.assertEqual(opt['return_kind'], 'section_return_opportunity')
+            self.assertEqual(opt['return_trigger'], ['chorus_or_hook'])
+            self.assertIsNone(opt.get('reuse_of_panel'))
+            self.assertEqual(opt['panel_lines'], [3, 4])
+            self.assertEqual([sg['target_line'] for sg in opt['segments']], [3, 4])
+            if isinstance(opt.get('answer'), dict):
+                self.assertEqual(opt['answer']['placement_after_line'], 4)
+                self.assertEqual(opt['answer']['instrument_block']['after_line'], 4)
+        # Literal sections/roles stay unchanged and nothing is forced.
+        self.assertEqual(
+            [(x['line'], x['section'], x['role']) for x in rep['lines']],
+            [(1, 'verse', 'verse'), (2, 'verse', 'verse'),
+             (3, 'chorus', 'hook'), (4, 'chorus', 'hook')])
+        summ = W._summary_report(rep)
+        self.assertEqual(summ['reading']['return_opportunities'][0]['panel'], 2)
+        self.assertTrue(summ['phrase_cards']['panels'][1]['return_options'])
+        self.assertIn('return_reason', summ['phrase_cards']['panels'][1])
+        # Normal/compact, readable fallback, and minimal summaries all show it.
+        full = W._choice_summary_report(rep, self.bank)
+        self.assertIn('RETURN section opportunity', full)
+        self.assertIn('return_from=1', full)
+        self.assertIn('# section return opportunity', W._choice_summary_report(
+            rep, self.bank, max_chars=8000))
+        self.assertIn('RETURN from_panels=[1]', W._choice_summary_report(
+            rep, self.bank, max_chars=8000))
+        minimal_txt = W._choice_summary_report(rep, self.bank, max_chars=5000)
+        self.assertIn('minimal id index', minimal_txt)
+        self.assertIn('# section return opportunity', minimal_txt)
+        for oid in p2['return_option_ids']:
+            self.assertIn(oid, minimal_txt)
+        self.assertEqual(full, W._choice_summary_report(rep, self.bank))
+        self.assertIn('return_option_keys',
+                      W.SCHEMA['phrase_cards'])
+        self.assertIn('return_opportunity_keys',
+                      W.SCHEMA['reading'])
+
+    def test_section_return_opportunities_keep_exact_reuse_and_other_triggers(self):
+        l1 = 'يَا أَيُّهَا الْمُغْتَابُنَا'
+        l2 = 'جَهْلًا بِنَا وَوُلِدْتَ عَبْدًا'
+        exact_doc = {
+            'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+            'min_midi': 40, 'max_midi': 96, 'used': [], 'seed': 12345,
+            'lines': [
+                {'line': 1, 'section': 'verse', 'role': 'verse', 'lyrics': l1},
+                {'line': 2, 'section': 'verse', 'role': 'verse', 'lyrics': l2},
+                {'line': 3, 'section': 'chorus', 'role': 'hook', 'lyrics': l1},
+                {'line': 4, 'section': 'chorus', 'role': 'hook', 'lyrics': l2},
+            ],
+        }
+        rep = W.run_worksheet(exact_doc, self.bank)
+        self.assertEqual(rep['reading']['return_opportunities'], [])
+        panel2 = rep['phrase_cards']['panels'][1]
+        self.assertTrue(panel2['reuse_options'])
+        self.assertEqual(panel2['return_options'], [])
+        self.assertEqual(panel2['return_option_ids'], [])
+        self.assertIsNone(panel2['return_reason'])
+        # Returning section label and opening/intro labels are recognized literally.
+        for section, role, trigger in (('verse', 'verse', 'returning_section_label'),
+                                       ('intro', 'intro', 'opening_or_intro')):
+            doc = {
+                'meter': '4/4', 'key': 'D', 'bpm': 80, 'scale_map': 'diatonic',
+                'min_midi': 40, 'max_midi': 96, 'used': [], 'seed': 12345,
+                'lines': [
+                    {'line': 1, 'section': 'verse', 'role': 'verse', 'lyrics': l1},
+                    {'line': 2, 'section': 'verse', 'role': 'verse', 'lyrics': l2},
+                    {'line': 3, 'section': 'bridge', 'role': 'bridge', 'lyrics': l1},
+                    {'line': 4, 'section': 'bridge', 'role': 'bridge', 'lyrics': l2},
+                    {'line': 5, 'section': section, 'role': role,
+                     'lyrics': 'سَطْرٌ جَدِيدٌ هُنَا'},
+                    {'line': 6, 'section': section, 'role': role,
+                     'lyrics': 'وَكَلَامٌ آخَرُ أَيْضًا'},
+                ],
+            }
+            rep2 = W.run_worksheet(doc, self.bank)
+            ro2 = [x for x in rep2['reading']['return_opportunities']
+                   if x['panel'] == 3]
+            self.assertEqual(len(ro2), 1, (section, rep2['reading']))
+            self.assertIn(trigger, ro2[0]['trigger'])
+            self.assertTrue(rep2['phrase_cards']['panels'][2]['return_options'])
+
     def test_raw_duration_profile_hand_computed_real_cards_and_display_only(self):
         self.assertEqual(
             W._raw_duration_profile([1, 2, 2, 4, 1]),
