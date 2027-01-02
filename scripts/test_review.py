@@ -413,6 +413,122 @@ class GateAndReviewTest(unittest.TestCase):
         rep_n = C.check_score('\n'.join(nlines) + '\n', self.tdoc, gate=True)
         self.assertEqual(rep_n['status'], 'rejected')
 
+    def test_review_form_measures_info_only_with_variants_and_exit_zero(self):
+        cases = []
+        base = TP.base_plan()
+        joined = dict(base, plan={'join_breaths': [{'after_line': 1, 'rest_16': 16}]})
+        inst = self._instrument_plan()
+        inst_joined = dict(inst, plan={'join_breaths': [{'after_line': 1, 'rest_16': 16}]})
+        cases.extend([
+            ('vocal_only', base, False, 0),
+            ('vocal_joined', joined, False, 1),
+            ('instrument', inst, True, 0),
+            ('instrument_joined', inst_joined, True, 1),
+        ])
+        with tempfile.TemporaryDirectory(prefix='review_form_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            for name, plan, has_inst, expected_joins in cases:
+                with self.subTest(case=name):
+                    work, _ = P.compile_plan(plan, BANK)
+                    native, side = yue2_export.export_score(work)
+                    work_path = td / f'{name}.work.abc'
+                    score_path = td / f'{name}.score.abc'
+                    side_path = td / f'{name}.side.json'
+                    plan_path = td / f'{name}.plan.json'
+                    work_path.write_text(work, encoding='utf-8')
+                    score_path.write_text(native, encoding='utf-8')
+                    side_path.write_text(json.dumps(side, ensure_ascii=False),
+                                         encoding='utf-8')
+                    plan_path.write_text(json.dumps(plan, ensure_ascii=False),
+                                         encoding='utf-8')
+                    rep = RV.review(work_path, score_path=score_path,
+                                    sidecar_path=side_path, plan_path=plan_path)
+                    fm = rep['form_measures']
+                    self.assertTrue(fm['info_only'])
+                    self.assertEqual(fm['timing_source'], 'score')
+                    for key in ('total_duration_s', 'first_vocal_s',
+                                'instrument_active_bars', 'instrument_total_bars',
+                                'instrument_note_time_share',
+                                'instrument_note_time_share_of_notes',
+                                'vocal_rest_share', 'join_breath_bars'):
+                        self.assertIsNotNone(fm.get(key), key)
+                    score = yue2_abc.parse(native)
+                    vocal = score.voices['Vocal']
+                    first_vocal = min(t for t, _p, _d in vocal.notes)
+                    total = sum(length for _s, length, _m in vocal.bars)
+                    self.assertEqual(
+                        fm['total_duration_s'],
+                        round(float(total) * 60.0 / score.bpm, 2))
+                    self.assertEqual(
+                        fm['first_vocal_s'],
+                        round(float(first_vocal) * 60.0 / score.bpm, 2))
+                    self.assertEqual(fm['join_breath_bars'], expected_joins)
+                    self.assertEqual(fm['instrument_total_bars'], len(vocal.bars))
+                    self.assertGreater(fm['vocal_rest_share'], 0)
+                    self.assertLess(fm['vocal_rest_share'], 1)
+                    if has_inst:
+                        self.assertGreater(fm['instrument_note_time_share'], 0)
+                        self.assertGreater(fm['instrument_active_bars'], 0)
+                        self.assertLessEqual(fm['instrument_active_bars'],
+                                             fm['instrument_total_bars'])
+                        self.assertTrue(fm['instrument_before_vocal'])
+                        self.assertGreater(fm['pre_vocal_instrument_notes'], 0)
+                        self.assertGreater(fm['pre_vocal_instrument_s'], 0)
+                    else:
+                        self.assertEqual(fm['instrument_note_time_share'], 0.0)
+                        self.assertEqual(fm['instrument_active_bars'], 0)
+                        self.assertFalse(fm['instrument_before_vocal'])
+                        self.assertIsNone(fm['first_instrument_s'])
+                        self.assertEqual(fm['pre_vocal_instrument_notes'], 0)
+                    self.assertEqual(
+                        rep['work_report']['warnings'],
+                        C.check_score(work, self.tdoc, filename=str(work_path))['warnings'])
+                    self.assertNotIn('form_measures', rep['advisory_codes'])
+                    self.assertFalse(any(
+                        str(c).startswith(('form_', 'ins_')) for c in rep['advisory_codes']))
+                    cp = subprocess.run(
+                        [sys.executable, str(HERE / 'review.py'),
+                         '--work', str(work_path), '--score', str(score_path),
+                         '--sidecar', str(side_path), '--plan', str(plan_path),
+                         '--compact'],
+                        capture_output=True, text=True, encoding='utf-8', timeout=180)
+                    self.assertEqual(cp.returncode, 0, cp.stderr)
+                    cli_rep = json.loads(cp.stdout)
+                    self.assertTrue(cli_rep['form_measures']['info_only'])
+
+    def test_review_form_measures_return_evidence_and_plan_optional(self):
+        plan = self._instrument_plan()
+        plan['lines'][0]['section'] = 'chorus'
+        work, _ = P.compile_plan(plan, BANK)
+        native, side = yue2_export.export_score(work)
+        with tempfile.TemporaryDirectory(prefix='review_form_ret_', dir='/tmp/opencode') as tmp:
+            td = Path(tmp)
+            (td / 'work.abc').write_text(work, encoding='utf-8')
+            (td / 'score.abc').write_text(native, encoding='utf-8')
+            (td / 'side.json').write_text(json.dumps(side, ensure_ascii=False),
+                                          encoding='utf-8')
+            (td / 'plan.json').write_text(json.dumps(plan, ensure_ascii=False),
+                                          encoding='utf-8')
+            rep = RV.review(td / 'work.abc', score_path=td / 'score.abc',
+                            sidecar_path=td / 'side.json', plan_path=td / 'plan.json')
+            ret = rep['form_measures']['repeated_section_return']
+            self.assertEqual(ret['status'], 'measured')
+            self.assertEqual(ret['repeated_sections'].get('chorus'), 2)
+            self.assertEqual(ret['selected_section'], 'chorus')
+            self.assertIsNotNone(ret['pitch_similarity'])
+            self.assertIsNotNone(ret['contour_similarity'])
+            self.assertEqual(len(ret['comparisons']), 1)
+            self.assertEqual(ret['comparisons'][0]['occurrence'], 2)
+            self.assertEqual(ret['comparisons'][0]['lines'], [3])
+            # Without --plan the timing fields still work, but plan-based return
+            # evidence and join-breath count are explicitly not checked.
+            rep_no_plan = RV.review(td / 'work.abc')
+            fm = rep_no_plan['form_measures']
+            self.assertEqual(fm['timing_source'], 'work')
+            self.assertIsNotNone(fm['first_vocal_s'])
+            self.assertIsNone(fm['join_breath_bars'])
+            self.assertEqual(fm['repeated_section_return']['status'], 'not_checked')
+
     def test_review_instrument_block_informational_only(self):
         plan = self._instrument_plan()
         work, _ = P.compile_plan(plan, BANK)

@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -126,6 +127,226 @@ def _instrument_source_from_manifest(manifest: dict | None) -> dict | None:
 def _instrument_provenance_from_work(text: str) -> list[str]:
     return [raw.strip() for raw in text.splitlines()
             if raw.strip().startswith('% provenance: instrument')]
+
+
+_REFERENCE_CONTEXT = {
+    'source': '177 reference scores; context only, not targets or thresholds',
+    'first_vocal_s_median': 13.64,
+    'instrument_before_vocal_count': '155/177',
+    'instrument_note_time_share_median': 0.189,
+    'vocal_rest_share_median': 0.363,
+    'chorus_pitch_similarity_median': 0.658,
+    'chorus_contour_similarity_median': 0.613,
+}
+
+
+def _lcs_similarity(first: list, second: list) -> float | None:
+    if not first or not second:
+        return None
+    blocks = difflib.SequenceMatcher(None, first, second).get_matching_blocks()
+    return round(sum(b.size for b in blocks) / min(len(first), len(second)), 4)
+
+
+def _contour_intervals(seq: list) -> list:
+    return [seq[i + 1] - seq[i] for i in range(len(seq) - 1)]
+
+
+def _empty_repeated_return(status: str, note: str) -> dict:
+    return {
+        'status': status,
+        'note': note,
+        'repeated_sections': {},
+        'selected_section': None,
+        'pitch_similarity': None,
+        'contour_similarity': None,
+        'comparisons': [],
+    }
+
+
+def _repeated_section_return(manifest: dict | None) -> dict:
+    if not isinstance(manifest, dict):
+        return _empty_repeated_return(
+            'not_checked',
+            'لم تُمرَّر --plan؛ قياس عودة الأقسام يحتاج أقسام الخطة ونغماتها.')
+    lines = [ln for ln in (manifest.get('lines') or []) if isinstance(ln, dict)]
+    runs = []
+    for ln in lines:
+        section = str(ln.get('section') or '')
+        if runs and runs[-1][0] == section:
+            runs[-1][1].append(ln)
+        else:
+            runs.append((section, [ln]))
+    by_section = {}
+    for section, run_lines in runs:
+        if section:
+            by_section.setdefault(section, []).append(run_lines)
+    repeated = {sec: len(occ) for sec, occ in by_section.items() if len(occ) >= 2}
+    if not repeated:
+        return _empty_repeated_return(
+            'no_repeated_section',
+            'لا قسم مكرر في الخطة؛ لا عودة أقسام تُقاس.')
+    chosen = ['chorus'] if 'chorus' in repeated else list(repeated)
+    comparisons = []
+    for section in chosen:
+        occurrences = by_section[section]
+        first = [int(p) for ln in occurrences[0] for p in (ln.get('pitches') or [])]
+        for occ_idx, later in enumerate(occurrences[1:], start=2):
+            other = [int(p) for ln in later for p in (ln.get('pitches') or [])]
+            comparisons.append({
+                'section': section,
+                'occurrence': occ_idx,
+                'lines': [ln.get('line') for ln in later],
+                'pitch_similarity': _lcs_similarity(first, other),
+                'contour_similarity': _lcs_similarity(
+                    _contour_intervals(first), _contour_intervals(other)),
+            })
+    selected = chosen[0]
+    if len(chosen) > 1:
+        selected = max(
+            chosen,
+            key=lambda sec: max(
+                (c['pitch_similarity'] or 0.0 for c in comparisons
+                 if c['section'] == sec), default=0.0))
+    own = [c for c in comparisons if c['section'] == selected]
+    pitches = [c['pitch_similarity'] for c in own if c['pitch_similarity'] is not None]
+    contours = [c['contour_similarity'] for c in own if c['contour_similarity'] is not None]
+    return {
+        'status': 'measured',
+        'note': 'تشابه العودة للعلم فقط؛ لا عتبة ولا حكم على الجمال.',
+        'repeated_sections': repeated,
+        'selected_section': selected,
+        'pitch_similarity': max(pitches) if pitches else None,
+        'contour_similarity': max(contours) if contours else None,
+        'comparisons': comparisons,
+    }
+
+
+def _form_timing_from_score(text: str | None) -> dict | None:
+    if not text:
+        return None
+    try:
+        score = yue2_abc.parse(text)
+    except Exception:  # noqa: BLE001
+        return None
+    vocal = score.voices.get('Vocal')
+    ins = score.voices.get('Ins')
+    if vocal is None or not vocal.bars:
+        return None
+    bpm = score.bpm
+    total = sum(float(length) for _start, length, _meter in vocal.bars)
+    if not total or not bpm:
+        return None
+    ins_notes = ins.notes if ins is not None else []
+    ins_bars = ins.bars if ins is not None else []
+    vdur = sum(float(duration) for _t, _p, duration in vocal.notes)
+    idur = sum(float(duration) for _t, _p, duration in ins_notes)
+    first_vocal = min((t for t, _p, _d in vocal.notes), default=None)
+    first_ins = min((t for t, _p, _d in ins_notes), default=None)
+    pre_notes = [n for n in ins_notes if first_vocal is not None and n[0] < first_vocal]
+    pre_dur = sum(float(d) for _t, _p, d in pre_notes)
+    active_ins_bars = sum(
+        1 for start, length, _meter in ins_bars
+        if any(t < start + length and t + d > start for t, _p, d in ins_notes))
+    seconds = lambda ticks: round(float(ticks) * 60.0 / float(bpm), 2)  # noqa: E731
+    return {
+        'bpm': bpm,
+        'total_duration_s': round(total * 60.0 / float(bpm), 2),
+        'first_vocal_s': seconds(first_vocal) if first_vocal is not None else None,
+        'first_instrument_s': seconds(first_ins) if first_ins is not None else None,
+        'instrument_before_vocal': bool(
+            first_ins is not None and first_vocal is not None and first_ins < first_vocal),
+        'pre_vocal_instrument_s': round(pre_dur * 60.0 / float(bpm), 2),
+        'pre_vocal_instrument_notes': len(pre_notes),
+        'instrument_active_bars': active_ins_bars,
+        'instrument_total_bars': len(vocal.bars),
+        'instrument_note_time_share': round(idur / total, 4),
+        'instrument_note_time_share_of_notes': (
+            round(idur / (vdur + idur), 4) if (vdur + idur) else None),
+        'vocal_rest_share': round(1.0 - vdur / total, 4),
+    }
+
+
+def _form_timing_from_work(text: str) -> dict | None:
+    try:
+        vocal = abclib.read_abc(text, voice='Vocal', strict=True, require_lyrics=True)
+    except Exception:  # noqa: BLE001
+        return None
+    if not vocal.get('ok'):
+        return None
+    bpm = vocal.get('bpm')
+    total_ticks = float(vocal.get('total_ticks') or 0)
+    if not bpm or not total_ticks:
+        return None
+    v_events = vocal.get('events') or []
+    ins_events = []
+    ins_parsed = None
+    if C._authoring_has_two_voices(text):
+        try:
+            ins_parsed = abclib.read_abc(
+                text, voice='Ins', strict=True, require_lyrics=False)
+            if ins_parsed.get('ok'):
+                ins_events = ins_parsed.get('events') or []
+            else:
+                ins_parsed = None
+        except Exception:  # noqa: BLE001
+            ins_parsed = None
+    vdur = sum(float(e.get('dur') or 0) for e in v_events)
+    idur = sum(float(e.get('dur') or 0) for e in ins_events)
+    first_vocal = min((e.get('start') or 0 for e in v_events), default=None)
+    first_ins = min((e.get('start') or 0 for e in ins_events), default=None)
+    pre_events = [e for e in ins_events
+                  if first_vocal is not None and (e.get('start') or 0) < first_vocal]
+    pre_dur = sum(float(e.get('dur') or 0) for e in pre_events)
+    ins_bars = (ins_parsed or {}).get('bars') or []
+    active_ins_bars = sum(
+        1 for bar in ins_bars
+        if any(tok.get('kind') == 'note' for tok in (bar.get('tokens') or [])))
+    seconds = lambda ticks: round(float(ticks) * 60.0 / (float(bpm) * 8.0), 2)  # noqa: E731
+    return {
+        'bpm': bpm,
+        'total_duration_s': seconds(total_ticks),
+        'first_vocal_s': seconds(first_vocal) if first_vocal is not None else None,
+        'first_instrument_s': seconds(first_ins) if first_ins is not None else None,
+        'instrument_before_vocal': bool(
+            first_ins is not None and first_vocal is not None and first_ins < first_vocal),
+        'pre_vocal_instrument_s': seconds(pre_dur),
+        'pre_vocal_instrument_notes': len(pre_events),
+        'instrument_active_bars': active_ins_bars,
+        'instrument_total_bars': len(vocal.get('bars') or []),
+        'instrument_note_time_share': round(idur / total_ticks, 4),
+        'instrument_note_time_share_of_notes': (
+            round(idur / (vdur + idur), 4) if (vdur + idur) else None),
+        'vocal_rest_share': round(1.0 - vdur / total_ticks, 4),
+    }
+
+
+def _form_measures(work_text: str, score_text: str | None,
+                   manifest: dict | None) -> dict:
+    timing = _form_timing_from_score(score_text)
+    timing_source = 'score' if timing is not None else None
+    if timing is None:
+        timing = _form_timing_from_work(work_text)
+        timing_source = 'work' if timing is not None else None
+    result = {
+        'info_only': True,
+        'note': ('قياسات شكل للعلم فقط: بلا تحذيرات ولا عتبات ولا أثر على رمز '
+                 'الخروج ولا تغذية راجعة لحلقة الوكيل؛ سماع المالك هو الحكم.'),
+        'timing_source': timing_source,
+    }
+    if timing:
+        result.update(timing)
+    if isinstance(manifest, dict):
+        summary = manifest.get('summary') or {}
+        jb = summary.get('join_breath_bars')
+        if jb is None:
+            jb = sum(int(b.get('n_bars') or 1)
+                     for b in (manifest.get('join_breaths') or []))
+        result['join_breath_bars'] = int(jb)
+    else:
+        result['join_breath_bars'] = None
+    result['repeated_section_return'] = _repeated_section_return(manifest)
+    result['reference_context'] = dict(_REFERENCE_CONTEXT)
+    return result
 
 
 def _compact_report(rep: dict) -> dict:
@@ -333,6 +554,7 @@ def review(work_path: str | Path, *, score_path: str | Path | None = None,
         if source:
             inst_block['source'] = source
         out['instrument'] = inst_block
+    out['form_measures'] = _form_measures(work_text, score_text, plan_manifest)
     return out
 
 
@@ -344,7 +566,7 @@ SCHEMA = {
                   '--fail-on-copy', '--schema'],
     'output_top_keys': ['version', 'tool', 'work', 'score', 'work_report',
                         'score_report', 'copy_guard', 'plan_review', 'cadence_context',
-                        'ledger', 'advisory_codes', 'instrument'],
+                        'ledger', 'advisory_codes', 'instrument', 'form_measures'],
     'exit_codes': {'0': 'report produced', '1': '--fail-on-copy and copy match',
                    '2': 'unreadable input'},
 }

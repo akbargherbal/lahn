@@ -162,6 +162,15 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 **Tests:** `test_review.py` checks the new fields on a two-voice score with and without instrument and with/without `join_breaths`, confirms exit code remains 0, and confirms no new warning codes; existing review/check tests unchanged.
 **Done when:** `review.py` reports the measures for the three archived v1.0.1 scores and matches the W1 baseline within the stated definitions.
 
+**W3 record (2027-01-02):**
+
+- Added one `form_measures` block to `review.py` (`info_only: true`): timing from `score.abc` when supplied, otherwise `work.abc`; `total_duration_s`, `first_vocal_s`, `first_instrument_s`, `instrument_before_vocal`, `pre_vocal_instrument_s`/`notes`, `instrument_active_bars`/`total_bars`, `instrument_note_time_share`, `instrument_note_time_share_of_notes`, `vocal_rest_share`, `join_breath_bars` (from plan manifest; `null` without `--plan`), `repeated_section_return` (chorus priority; pitch/contour LCS similarity per later occurrence, using manifest lines; `not_checked` without `--plan`), and a static `reference_context` marked as context only, not targets.
+- No change to `check.py --gate`, `thresholds.json`, `advisory_codes`, warnings, or exit-code logic; the new block adds no warnings and CLI stays exit 0.
+- Tests in `scripts/test_review.py`: four cases (`vocal_only`, `vocal_joined`, `instrument`, `instrument_joined`) check fields, timing formulas, join-breath counts, instrument active bars/shares, unchanged warnings, no form advisory codes, CLI exit 0; a repeated-chorus case checks return evidence and no-plan behavior. Existing review/check tests unchanged.
+- Archived v1.0.1 match (`--score` path): `hijaz_01/02/03` total 296.84/268.57/282.86 s, first vocal 0.00/8.57/8.57 s, instrument share 5.78/11.77/8.78%, vocal rest 29.79/28.39/22.92%, join breath bars 2/0/0, chorus contour 1.000/0.431/0.309; all match W1 baseline.
+- Docs: `SKILL.md` review paragraph and `docs/skill/مرجع-الأدوات.md` §5 now describe `form_measures` as info-only, with no thresholds/exit effect/agent loop.
+- Suites: `tests` 71 OK (42.138 s); `scripts` 185 OK (174.767 s; +2 new review tests).
+
 ### W4 — Conditional tool visibility or capability follow-up (P1, conditional; one cause only)
 
 **Files:** decision-dependent; only the files needed for the one chosen cause
