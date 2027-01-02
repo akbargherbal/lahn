@@ -132,6 +132,29 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 **Pass rule:** Keep only if the replay improves at least one targeted form measure in the intended direction without a regression in the others, no gate/provenance failure, and no large cost growth. If the note is written then ignored, or one measure moves while another regresses, revert the wording or record the exact failed wording; do not stack a second paragraph.
 **Done when:** Keep/revert decision and exact wording are recorded; W1 measures are reported for both runs.
 
+**W2 record (2027-01-02) — reverted on mixed result:**
+
+- **Smallest change tested (exact failed wording):** added to `SKILL.md` and `docs/skill/دليل-الكتابة.md`: «الحد الأدنى للشكل: للأغنية افتتاحًا يهيّئ السمع، ونَفَسًا أو مساحةً تريح السمع، وإغلاقًا ينهيها. الوسيلة حرة — آلة أو سكوت أو تغيّر في اللحن أو مزيج منها — والمقدار والموضع تابعان للقصيدة، بلا قالب ولا طول ثابت.»; replaced the three «تركها صحيح تمامًا» formulas with one clear optionality statement plus «لكن الشكل ليس اختياريًا؛ افتتاح الأغنية ونَفَسُها وإغلاقها مطلوبة…» (in `بطاقات-البنك.md`: «والشكل ليس اختياريًا: للأغنية افتتاح يهيّئ السمع ونَفَس يريحه وإغلاق ينهيها…»). Doc guards were added for the rule and against repeated omission wording.
+- **Replay settings:** isolated workspaces installed with `bash install.sh --project`; OpenCode v2.7.0; `deepseek/deepseek-flash`; agent `build`; `opencode run --auto`; prompt `@.opencode/skills/lahn/ Given the lyrics and the style @hijaz_05ded404.txt Write the abc score.`; input `hijaz_05ded404.txt` (the archived hijaz case, 28 lines); artifacts under `/tmp/opencode/v102_w2_{control,run1,run2}/`. `control` installed from `main` at `4d0ff7c`; `run1`/`run2` installed from the W2 tree.
+- **Full W1 measures:**
+
+| Metric | control (main) | W2 run 1 | W2 run 2 |
+|---|---:|---:|---:|
+| `total_duration_s` | 274.74 | 267.00 | 293.33 |
+| `first_vocal_s` | 9.47 | 6.00 | 15.00 |
+| `first_instrument_s` / before vocal | 0.79 / yes | 0.00 / yes | 0.00 / yes |
+| `pre_vocal_instrument_s` / notes | 8.68 s / 26 | 5.44 s / 12 | 13.33 s / 26 |
+| `instrument_note_time_share` | 8.33% | 10.04% | 12.50% |
+| `instrument_note_time_share_of_notes` | 10.10% | 11.33% | 14.99% |
+| `vocal_rest_share` | 25.79% | 21.42% | 29.12% |
+| `join_breath_bars` | 0 | 0 | 0 |
+| chorus `pitch_similarity` / `contour_similarity` | 1.000 / 1.000 | 1.000 / 1.000 | 0.385 / 0.328 |
+| instrument blocks | 5 (intro/answer/interlude/answer/outro) | 4 (intro/answer/interlude/outro) | 4 (intro/answer/interlude/answer) |
+| tool calls / wall time | 13 / 280 s | 16 / 289 s | 18 / 521 s |
+| provenance / work gate / YuE2 / score gate | pass / 0 / ok / 0 | pass / 0 / ok / 0 | pass / 0 / ok / 0 |
+
+- **Decision:** **revert** the W2 runtime wording and doc-guard change; working tree restored to the W1 docs. Run 1 regressed first-vocal timing (6.00 s vs 9.47 s control) and vocal rest (21.42% vs 25.79%) while instrument share rose; run 2 improved opening, instrument share, and vocal rest but regressed chorus return (0.385/0.328 vs 1.000/1.000) and nearly doubled wall time (521 s vs 280 s). Neither run improved at least one targeted measure without a regression or large cost growth, so the pass rule failed. `runtime_doc_visibility` stays baseline no; defect 1 stays open for the W5 audit, not marked solved. No W2 wording was stacked with a second paragraph.
+
 ### W3 — Advisory post-write form measures for the owner (P1)
 
 **Files:** `scripts/review.py`, `scripts/plan_compile.py` only if a read-only helper is needed, `scripts/test_review.py`, `docs/skill/مرجع-الأدوات.md`, `SKILL.md` review paragraph
