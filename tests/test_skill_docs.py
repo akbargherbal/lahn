@@ -1175,6 +1175,24 @@ class SkillDocsTest(unittest.TestCase):
                        "returning_section_label"):
             self.assertIn(phrase, ref)
 
+    def test_v102_single_optionality_and_review_form_measures_docs(self):
+        skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
+        self.assertEqual(skill.count("تركها صحيح"), 1)
+        for rel in V014_PRODUCTION_DOCS:
+            text = (BASE / rel).read_text(encoding="utf-8")
+            with self.subTest(doc=rel):
+                self.assertNotIn("تركها صحيح تمامًا", text)
+                self.assertNotIn("اختياري تمامًا", text)
+        for phrase in ("form_measures", "للعلم فقط", "لا تحذيرات له",
+                       "لا أثر على رمز الخروج", "تغذية راجعة"):
+            with self.subTest(skill_review_phrase=phrase):
+                self.assertIn(phrase, skill)
+        ref = (BASE / "docs" / "skill" / "مرجع-الأدوات.md").read_text(encoding="utf-8")
+        for phrase in ("form_measures", "info_only: true",
+                       "بلا تحذيرات ولا عتبات ولا أثر على رمز الخروج", "بلا `--plan`"):
+            with self.subTest(ref_review_phrase=phrase):
+                self.assertIn(phrase, ref)
+
     def test_v101_join_breaths_docs(self):
         for rel in ("SKILL.md", "docs/skill/مرجع-الأدوات.md",
                     "docs/skill/دليل-الكتابة.md", "docs/ai_agent_workflow.md"):

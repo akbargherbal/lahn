@@ -190,6 +190,46 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 **Pass rule:** No release claim of “solved” for items that did not change or regressed; remaining gaps stay recorded as open questions for the owner. A kept wording/code change must show measured benefit and no regression; otherwise revert.
 **Done when:** `SKILL.md` reads coherently; full-set replay and audit table are recorded in the plan/PROGRESS; unresolved items are listed for future discussion.
 
+**W5 record (2027-01-02):**
+
+- **Docs coherence change:** rewrote `SKILL.md` top-to-bottom as one instruction set (154 lines, 24,227 chars, 8 code blocks, 6 step headings; no version history). State instrument optionality once (`تركها صحيح`) and removed the repeated `تركها صحيح تمامًا` / `اختياري تمامًا` formulas from runtime docs. Moved post-write review out of the numbered agent path into its own production section and integrated the W3 `form_measures` description. Aligned `docs/skill/دليل-الكتابة.md`, `docs/skill/بطاقات-البنك.md`, `docs/skill/مرجع-الأدوات.md`, and `docs/ai_agent_workflow.md`; added doc guard `test_v102_single_optionality_and_review_form_measures_docs`. W2 minimum-form wording stays reverted and was not re-added.
+- **Replay settings (3 runs):** isolated workspaces installed with `bash install.sh --project` from the W5 tree; OpenCode v2.7.0; `deepseek/deepseek-flash`; agent `build`; `opencode run --auto`; prompt `@.opencode/skills/lahn/ Given the lyrics and the style @hijaz_05ded404.txt Write the abc score.`; input `hijaz_05ded404.txt` (28 lines, the same hijaz case as baseline); artifacts under `/tmp/opencode/v102_w5_run{1,2,3}/`.
+- **Full W1 measures:**
+
+| Metric | v1.0.1 baseline (hijaz_01/02/03) | W5 run 1 | W5 run 2 | W5 run 3 | reference median (range) |
+|---|---:|---:|---:|---:|---:|
+| `total_duration_s` | 296.84 / 268.57 / 282.86 | 265.71 | 294.00 | 277.14 | 261.36 (223.18–293.24) |
+| `first_vocal_s` | 0.00 / 8.57 / 8.57 | 6.43 | 3.00 | 11.43 | 13.64 (3.81–23.83) |
+| `instrument_before_vocal` | yes / yes / yes | yes | yes | yes | 155/177 yes |
+| `pre_vocal_instrument_s` / notes | 0.00/0, 6.25/21, 6.25/21 | 5.18 / 12 | 1.88 / 5 | 7.50 / 14 | — |
+| `instrument_note_time_share` | 5.8% / 11.8% / 8.8% | 7.53% | 5.10% | 12.63% | 18.9% (12.2–26.7%) |
+| `instrument_note_time_share_of_notes` | 7.6% / 14.1% / 10.2% | 8.51% | 5.91% | 15.79% | 23.2% (15.5–31.7%) |
+| `vocal_rest_share` | 29.8% / 28.4% / 22.9% | 19.09% | 18.75% | 32.67% | 36.3% (30.5–43.3%) |
+| `join_breath_bars` | 2 / 0 / 0 | 1 | 0 | 0 | n/a |
+| chorus `pitch_similarity` / `contour_similarity` | 1.000/1.000, 0.364/0.431, 0.377/0.309 | 1.000 / 1.000 | 1.000 / 1.000 | 1.000 / 1.000 | 0.658 / 0.613 |
+| instrument blocks | 5 / 4 / 4 | 5 (intro/answer/interlude/interlude/outro) | 3 (intro/interlude/outro) | 6 (intro/answer/interlude/answer/answer/outro) | n/a |
+| tool calls / wall time | 13 / 280 s (control); W2 control 13/280 s | 15 / 463 s | 10 / 308 s | 14 / 360 s | n/a |
+| provenance / work gate / YuE2 / score gate | pass / 0 / ok / 0 | pass / 0 / ok / 0 | pass / 0 / ok / 0 | pass / 0 / ok / 0 | n/a |
+
+- **Line sources and validity:** run 1 28/28 full-bank lines, run 2 27/28 full-bank + 1 free line, run 3 28/28 full-bank; all `verify_provenance` `pass: true`, `verified_share: 1.0`, work/score gates accepted with 0 blocking errors, `yue2_check` `ok: true`, all skill calls exit 0 (0 failures).
+- **Measured result:** W1 behavioral measures remain stochastic and mixed (median first vocal 6.43 s vs 8.57 s baseline; median instrument share 7.53% vs 8.8%; median vocal rest 19.09% vs 28.4%; median chorus contour 1.000 vs 0.431; median breath bars 0 same). No stable behavioral improvement or regression is claimed; the kept change is the plan-required coherence/guard cleanup, not a music-behavior change. The W2 wording remains reverted.
+- **Defect audit after W5:**
+
+| # | Defect | Status | What remains open |
+|---|---|---|---|
+| 1 | Minimum-form rule only in development philosophy, not runtime docs | **unchanged / open** | W2 wording reverted; runtime docs still lack the minimum-form rule. |
+| 2 | Repeated omission wording says leaving instrument out is fully valid | **partly improved** | Repetition removed and one neutral optionality statement kept; balanced form-required statement still depends on defect 1. |
+| 3 | Return encouraged in prose but optional in worksheet/documented only in `motif_returns`; weak return not flagged | **partly improved** | W3 `form_measures` now exposes return similarity info-only; prose/worksheet optionality and lack of flagging remain open. |
+| 4 | Instrument cards 1–4 bars, one block per insertion slot | **unchanged / open** | Out of scope; W4 skipped on W2 evidence; replays stayed within existing cards/blocks. |
+| 5 | Worksheet instrument section only on explicit `--instrument`; tags alone do not prompt it | **unchanged / open** | No tool/visibility change. |
+| 6 | Breathing explicit-only; no automatic placement, quota, or gate | **unchanged / open** | Replays used 1/0/0 breath bars; no automatic placement or quota added. |
+| 7 | Post-write instrument stats info-only; no form measures cover opening/return; gate hides warnings | **partly improved** | W3 adds info-only `form_measures` (opening, instrument share, vocal rest, join breaths, return); thin scores still pass by design, owner listening remains final. |
+| 8 | Pre-tool vision note stays in session; nothing reads or compares it to score | **unchanged / open** | No code reads the note; note kept as agent guidance only. |
+| 9 | `SKILL.md` long patch-like paragraphs and repeated/contradictory framing | **solved (coherence cleanup)** | Single optionality statement, review separated into production section, W3 description integrated, doc guard added. |
+
+- **Reread:** `SKILL.md`, `docs/skill/دليل-الكتابة.md`, `docs/skill/بطاقات-البنك.md`, `docs/skill/مرجع-الأدوات.md`, `docs/ai_agent_workflow.md`; no rot, contradiction, or version-history leftovers found.
+- **Suites and parity:** `tests` 72 OK (40.633 s); `scripts` 185 OK (179.316 s); doc guards 39 OK; plain/compressed parity 10/10 steps equal (scaffold, worksheet, assemble, compile, verify, work gate, export, YuE2 check, score gate, review; outputs SHA-256 equal; plain 382 files, compressed 29 files/7.5 MB). Inputs/results under `/tmp/opencode/lahn_v102_parity/`.
+
 ### W6 — Release v1.0.2 after owner approval (P0, conditional)
 
 **Files:** `SKILL.md` version, `CHANGELOG.md`, `README.md`, `docs/README.md`, `docs/DECISIONS.md`, `PROGRESS.md`, `docs/ملاحظات-الإصدار-القادم.md`, `docs/archive/PLAN-v1.0.2.md`, validation report
