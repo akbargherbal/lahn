@@ -171,3 +171,11 @@
 | 2027-01-01 | No bank edit, structural-gate/threshold change, new musical-quality gate, YuE2 format or export-layout change, instrument quota, accompaniment under vocals, or automatic lyric/melody copying in 1.0.1. | accepted by owner |
 | 2027-01-01 | At the end of 1.0.1 rewrite `SKILL.md` top-to-bottom as one coherent instruction set for the new version, with no stacked patches, contradictions, or confusing leftover wording. | accepted by owner |
 | 2027-01-01 | Revert the longer instrument chain/worksheet options part after two v1.0.1 replays ignored the ready 5–8 bar options; keep W3 real `join_breaths` and all other 1.0.1 changes. | accepted by owner |
+| 2027-01-02 | Focus v1.0.2 on category-B setup causes (runtime docs, tool visibility, post-write review), not model architecture or fine-tuning. | accepted by owner |
+| 2027-01-02 | Test the minimum-form rule wording in installed runtime docs (opening, breath/space, and closing as a form minimum; means and amounts the agent's choice; no numbers or quota); revert the wording after two replays showed mixed measures and keep the minimum-form item open. | proposed — wording reverted in W2, open |
+| 2027-01-02 | State instrument optionality once without implying the whole form is optional; keep the instrument-free path valid and all v1.0.1 decisions unchanged. | accepted by owner |
+| 2027-01-02 | Add advisory info-only form measures to `review.py`; no warning thresholds, no exit-code effect, no agent loop; owner listening remains final. | accepted by owner |
+| 2027-01-02 | Record the recurrence/partial-fix risk as an open question; audit all category-B items before release and leave unresolved gaps open. | accepted by owner |
+| 2027-01-02 | Skip the conditional tool follow-up (W4): W2 replays asked only for standard blocks within existing 1–4-bar cards; no code changed. | accepted by owner |
+| 2027-01-02 | Rewrite `SKILL.md` top-to-bottom before release as one coherent instruction set with no patch stack, contradictions, or stale leftovers. | accepted by owner |
+| 2027-01-02 | No bank/refs/thresholds/structural-gate/YuE2/export change, no instrument quota, no fixed intro length, no new musical-quality gate, no accompaniment under vocals, no automatic filling, in 1.0.2. | accepted by owner |

@@ -1210,7 +1210,7 @@ class SkillDocsTest(unittest.TestCase):
     def test_v100_stop_point_and_next_goals(self):
         skill = (BASE / "SKILL.md").read_text(encoding="utf-8")
         front = skill.split("---", 2)[1]
-        self.assertEqual(_frontmatter_version(front), "1.0.1")
+        self.assertEqual(_frontmatter_version(front), "1.0.2")
         changelog = (BASE / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn("## v1.0.0 — 2027-01-01", changelog)
         philosophy = (BASE / "docs" / "skill-philosophy.md").read_text(encoding="utf-8")

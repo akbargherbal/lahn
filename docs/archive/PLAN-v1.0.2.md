@@ -1,7 +1,7 @@
 # Implementation Plan — 1.0.2: fix category-B setup causes of thin form
 
 **Date:** 2027-01-02
-**Status:** approved — executing W0
+**Status:** released
 **Base:** `main` at `4d0ff7c` (v1.0.1); release branch `release/1.0.2`; version 1.0.2
 **Source:** owner discussion on 2027-01-02 separating LLM architectural limits (category A) from skill/tool setup limits (category B), the three v1.0.1 `hijaz` scores compared with the 177 reference scores, and the owner's direction to focus 1.0.2 on category B.
 **One sentence:** Reduce the skill, tool, and post-write review setup that steers a capable agent toward thin songs, test each change against the full set of form measures, and rewrite `SKILL.md` cleanly at the end — without adding an instrument quota, fixed numbers, a new musical gate, or returning review to the agent loop.
@@ -237,6 +237,8 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 **Tests:** Full suites green; doc reread; plain/compressed parity; release verification.
 **Done when:** Either v1.0.2 released and verified, or branch closed with recorded no-release decision.
 
+**W6 record (2027-01-02):** Owner approved the v1.0.2 release and tag. Version bumped 1.0.1 → 1.0.2 in `SKILL.md` and version guard; `CHANGELOG.md`, `README.md`, `docs/README.md`, `docs/DECISIONS.md`, `docs/skill-philosophy.md`, `docs/data-inventory.md`, `docs/ملاحظات-الإصدار-القادم.md`, and `PROGRESS.md` updated; validation record `reports/v102_validation.md`; plan archived at `docs/archive/PLAN-v1.0.2.md`. Final suites: `tests` 72 OK; `scripts` 185 OK; doc guards 39 OK; plain/compressed parity 10/10 equal. `release/1.0.2` merged fast-forward into `main`, tagged `v1.0.2`, both pushed and verified.
+
 ## 5. Housekeeping: checkpoints, pushes, resume
 
 - **Names:** branch `release/1.0.2`, target branch `main`, baseline tag `pre-1.0.2`, release tag `v1.0.2`.
@@ -286,15 +288,15 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 
 ## 8. Definition of done
 
-- [ ] W1 full category-B baseline list and open question are recorded.
-- [ ] W2 wording experiment has a keep/revert decision with full-set measures.
-- [ ] W3 `review.py` exposes advisory form measures with no gate/exit-code effect.
-- [ ] W4 is either cleanly kept with evidence or recorded as skipped; no unused code.
-- [ ] W5 coherent `SKILL.md` rewrite is complete; docs reread; full-set audit table records solved/partly/unchanged/worse and unresolved gaps.
-- [ ] Full `tests` and `scripts` suites are green; plain/compressed export parity passes.
-- [ ] Changelog, decisions, next-release notes, version, archived plan, and validation record are updated.
-- [ ] `release/1.0.2` merged into `main` and pushed; `main` and tag `v1.0.2` point at the release commit; every step pushed.
-- [ ] Any unresolved or partly fixed category-B item is left explicitly open for owner discussion, not marked solved.
+- [x] W1 full category-B baseline list and open question are recorded.
+- [x] W2 wording experiment has a keep/revert decision with full-set measures.
+- [x] W3 `review.py` exposes advisory form measures with no gate/exit-code effect.
+- [x] W4 is either cleanly kept with evidence or recorded as skipped; no unused code.
+- [x] W5 coherent `SKILL.md` rewrite is complete; docs reread; full-set audit table records solved/partly/unchanged/worse and unresolved gaps.
+- [x] Full `tests` and `scripts` suites are green; plain/compressed export parity passes.
+- [x] Changelog, decisions, next-release notes, version, archived plan, and validation record are updated.
+- [x] `release/1.0.2` merged into `main` and pushed; `main` and tag `v1.0.2` point at the release commit; every step pushed.
+- [x] Any unresolved or partly fixed category-B item is left explicitly open for owner discussion, not marked solved.
 
 ## 9. Decision rows
 
@@ -302,10 +304,11 @@ Add these to `docs/DECISIONS.md` at release.
 
 | Date | Decision | Status (accepted by owner / proposed) |
 |---|---|---|
-| 2027-01-02 | Focus v1.0.2 on category-B setup causes (runtime docs, tool visibility, post-write review), not model architecture or fine-tuning. | proposed |
-| 2027-01-02 | Put the minimum-form rule into installed runtime docs in listening language: opening, breath/space, and closing are a form minimum; means and amounts remain the agent's choice; no numbers or quota. | proposed |
-| 2027-01-02 | State instrument optionality once without implying the whole form is optional; keep the instrument-free path valid and all v1.0.1 decisions unchanged. | proposed |
-| 2027-01-02 | Add advisory info-only form measures to `review.py`; no warning thresholds, no exit-code effect, no agent loop; owner listening remains final. | proposed |
-| 2027-01-02 | Record the recurrence/partial-fix risk as an open question; audit all category-B items before release and leave unresolved gaps open. | proposed |
-| 2027-01-02 | Rewrite `SKILL.md` top-to-bottom before release as one coherent instruction set with no patch stack, contradictions, or stale leftovers. | proposed |
-| 2027-01-02 | No bank/refs/thresholds/structural-gate/YuE2/export change, no instrument quota, no fixed intro length, no new musical-quality gate, no accompaniment under vocals, no automatic filling, in 1.0.2. | proposed |
+| 2027-01-02 | Focus v1.0.2 on category-B setup causes (runtime docs, tool visibility, post-write review), not model architecture or fine-tuning. | accepted by owner |
+| 2027-01-02 | Test the minimum-form rule wording in installed runtime docs (opening, breath/space, and closing as a form minimum; means and amounts the agent's choice; no numbers or quota); revert the wording after two replays showed mixed measures and keep the minimum-form item open. | proposed — wording reverted in W2, open |
+| 2027-01-02 | State instrument optionality once without implying the whole form is optional; keep the instrument-free path valid and all v1.0.1 decisions unchanged. | accepted by owner |
+| 2027-01-02 | Add advisory info-only form measures to `review.py`; no warning thresholds, no exit-code effect, no agent loop; owner listening remains final. | accepted by owner |
+| 2027-01-02 | Record the recurrence/partial-fix risk as an open question; audit all category-B items before release and leave unresolved gaps open. | accepted by owner |
+| 2027-01-02 | Skip the conditional tool follow-up (W4): W2 replays asked only for standard blocks within existing 1–4-bar cards; no code changed. | accepted by owner |
+| 2027-01-02 | Rewrite `SKILL.md` top-to-bottom before release as one coherent instruction set with no patch stack, contradictions, or stale leftovers. | accepted by owner |
+| 2027-01-02 | No bank/refs/thresholds/structural-gate/YuE2/export change, no instrument quota, no fixed intro length, no new musical-quality gate, no accompaniment under vocals, no automatic filling, in 1.0.2. | accepted by owner |

@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0.2 — 2027-01-02
+
+Focuses on category-B setup causes (runtime docs, tool visibility, post-write review), not model architecture or fine-tuning, without changing the bank, refs, thresholds, structural gate, YuE2 output, export layouts, optional instrument, constraint 3, phrase-first material, scale mapping, or post-write review separation.
+
+### Advisory post-write form measures (W3)
+- `scripts/review.py` adds an info-only `form_measures` block to the review report: time from start to first vocal note and any pre-vocal span, instrument active bars and note-time share, vocal rest share, explicit `join_breaths` bars, and repeated-section pitch/contour return similarity. Timing uses the score when `--score` is supplied, otherwise the work file; join-breath and return measures are `null`/`not_checked` without `--plan`.
+- The block is marked `info_only: true` and carries static reference context only: no warning threshold, no exit-code effect, no change to `check.py --gate`, and no feedback loop to the agent. `docs/skill/مرجع-الأدوات.md`, `SKILL.md`, and `docs/ai_agent_workflow.md` describe it.
+
+### Runtime-doc coherence and omission wording (W2, W5)
+- `SKILL.md` was rewritten top-to-bottom as one coherent instruction set (154 lines, 6 steps, 8 code blocks): one clear instrument-optionality statement (`تركها صحيح`), no repeated `تركها صحيح تمامًا`/`اختياري تمامًا` formulas, post-write review in its own production section, and the W3 `form_measures` description integrated.
+- The minimum-form wording experiment (W2) was tested with two ordinary-agent replays and reverted after mixed form measures; the minimum-form rule remains in `docs/skill-philosophy.md` only and stays open.
+- `docs/skill/دليل-الكتابة.md`, `docs/skill/بطاقات-البنك.md`, `docs/skill/مرجع-الأدوات.md`, and `docs/ai_agent_workflow.md` were aligned; `tests/test_skill_docs.py` adds a guard for single optionality wording and `form_measures` docs.
+- The conditional tool follow-up (W4) was skipped because W2 replays asked only for standard blocks available within existing 1–4-bar cards; no code changed.
+
+### Validation and release (W6)
+- Full-set replay (3 runs), baseline/measure tables, and the honest defect audit (`solved`/`partly improved`/`unchanged`/`open`) are recorded in `reports/v102_validation.md` and the archived plan `docs/archive/PLAN-v1.0.2.md`. No stable behavioral improvement is claimed; defects 1, 4, 5, 6, 8 stay open and 2, 3, 7 are partly improved.
+- Plain and compressed export layouts remain equal on all ten pipeline steps; release state is recorded in `reports/v102_validation.md`.
+
 ## v1.0.1 — 2027-01-01
 
 Repairs three owner-listening defects without changing the bank, refs, thresholds, structural gate, YuE2 output, export layouts, optional instrument, constraint 3, phrase-first material, scale mapping, or post-write review separation.
