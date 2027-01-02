@@ -1,20 +1,7 @@
-# Progress — v1.0.1 (complete)
+# Progress — v1.0.2 (in progress)
 
-- **Last item:** W5 validation/release: rewrote `SKILL.md` top-to-bottom as one coherent instruction set, bumped version to 1.0.1, updated changelog/decisions/current-version docs, archived the plan, recorded `reports/v101_validation.md`, ran full suites and plain/compressed export parity, ran missing-lyrics and return/breath replays, merged into `main`, and tagged `v1.0.1`.
-- **Current state:** `release/1.0.1`; W0–W5 complete (W4 longer-block part reverted; W3 real `join_breaths` kept).
-- **W4 pre-run record (before edits):**
-  - **Baseline:** `plan_compile.py` rejects two instrument blocks in the same insertion slot (`يتعارض ... في نفس موضع الإدراج`), so an intro/interlude can contain only one existing 1–4 bar card per slot. `plan_worksheet.py --instrument` lists single 1–4 bar candidates only and shows no longer option. Baseline case `/tmp/opencode/v0190/hijaz_01`: 2/4, Cm, 63 BPM, intro = 4 bars = 7.6 s; 7 single-card instrument blocks (4, 2, 1, 4, 4, 1, 2 bars). Old v0.18.0 W5 chain-only permission had zero replay use.
-  - **Hypothesis:** allowing ordered existing cards in one slot is not enough alone; showing ready 5–8 bar longer options in the worksheet's instrument section will make the agent choose a longer intro/interlude.
-  - **Smallest change:** remove the same-slot conflict rejection in `plan_compile.py` (preserve written order per slot; keep all other checks); in `plan_worksheet.py` add deterministic same-track/same-meter 5–8 bar chains of existing role cards with ready `instrument_blocks` and show their refs in summaries. No bank edit, new card, quota, or gate.
-  - **Pass/fail rule:** keep the longer-block part only if deterministic compile/worksheet/document tests pass **and** the agent replay actually uses at least one longer option (total >4 bars in one slot) with instrument bars/intro seconds recorded; otherwise revert the longer-block part cleanly (code, worksheet exposure, docs, tests) and keep W3, recording the revert here.
-- **W4 result — reverted (kept W3):**
-  - Implemented compiler same-slot ordered chains and worksheet `longer_options`, with focused deterministic tests passing (`test_plan_compile.py -k instrument`: 5 OK; `test_plan_worksheet.py -k instrument`: 3 OK; `test_skill_docs.py`: 39 OK; `test_verify_provenance.py`: 14 OK).
-  - Replays (2 runs): isolated workspace installed with `bash install.sh --project`, OpenCode v2.7.0, `deepseek/deepseek-flash`, agent `build`, `opencode run --auto`, prompt `@.opencode/skills/lahn/ Given the lyrics and the style @kurd_im_qais_night_wolf.txt Write the abc score.`, input `kurd_im_qais_night_wolf.txt` (26 lines, 4/4, D Kurd); artifacts under `/tmp/opencode/v101_w4_replay/`.
-  - **Before (v0190 `im_qais_kurd_01`):** 4/4, 80 BPM, intro 4 bars = 12.0 s; instrument blocks 4 single cards (4, 2, 4, 4 bars). **Before (v0190 `hijaz_01`):** 2/4, 63 BPM, intro 4 bars = 7.6 s; 7 single-card blocks.
-  - **Run 1:** 4/4, 76 BPM; one worksheet call with `--instrument intro,interlude,outro,answer` showed 6 longer options (`intro` 3×8 bars; `interlude` 6/6/8 bars). Agent chose 4 single-card blocks: intro 3 bars = 9.47 s, answer 2, interlude 3, outro 1; 0 chained slots; provenance 26/26 pass, work gate accepted, YuE2 check pass; 10 tool calls.
-  - **Run 2:** 4/4, 80 BPM; worksheet call showed the same 6 longer options. Agent chose 3 single-card blocks: intro 3 bars = 9.0 s, answer 1, interlude 3; 0 chained slots; provenance 26/26 pass, work gate accepted, YuE2 check pass; 10 tool calls.
-  - **Decision:** Both runs ignored the ready 5–8 bar chains exactly as v0.18.0 W5 ignored bare chaining. Per the pass/fail rule, reverted all longer-block code, worksheet exposure, docs, and tests cleanly; W3 real `join_breaths` remains. Full replay details to go into `reports/v101_validation.md`.
-- **W5 results:** `SKILL.md` coherent rewrite (152 lines, 24,027 chars, 6 steps, 8 code blocks) and version `1.0.1`; missing-lyrics replay asked the owner with no score files; return/breath case replay passed all gates with 5 return opportunities shown and optional `join_breaths` left empty; plain/compressed parity 9/9 equal; full suites `tests` 71 OK (187.108 s), `scripts` 183 OK (skipped=1) (644.245 s). Details in `reports/v101_validation.md`.
-- **Next:** none; release complete (push attempted with timeout; local bundle saved under `/tmp/opencode/` if network unreachable).
-- **Suites:** full `tests` and `scripts` green; skill-doc guards green.
-- **Open questions:** none blocking; deferred owner/production notes remain in `docs/ملاحظات-الإصدار-القادم.md`.
+- **Last item:** W0 baseline/branch/approval: owner approved the v1.0.2 plan on 2027-01-02; branch `release/1.0.2` from `main` at `4d0ff7c` (v1.0.1); plan status `approved`.
+- **Current state:** `release/1.0.2`; W0 complete, next W1 (full category-B problem list and baseline measures).
+- **Next:** W1 freeze the category-B defect list with one measure per item, write the common report definitions and pass/fail rules, and record the baseline table from the archived `hijaz_01/02/03` v1.0.1 runs.
+- **Suites:** baseline `tests` 71 OK (41.327 s); `scripts` 183 OK (169.395 s).
+- **Open questions:** none blocking; plan records the recurrence/partial-fix risk as an open question for future discussion.

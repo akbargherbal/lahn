@@ -1,7 +1,7 @@
 # Implementation Plan — 1.0.2: fix category-B setup causes of thin form
 
 **Date:** 2027-01-02
-**Status:** draft — awaiting owner approval
+**Status:** approved — executing W0
 **Base:** `main` at `4d0ff7c` (v1.0.1); release branch `release/1.0.2`; version 1.0.2
 **Source:** owner discussion on 2027-01-02 separating LLM architectural limits (category A) from skill/tool setup limits (category B), the three v1.0.1 `hijaz` scores compared with the 177 reference scores, and the owner's direction to focus 1.0.2 on category B.
 **One sentence:** Reduce the skill, tool, and post-write review setup that steers a capable agent toward thin songs, test each change against the full set of form measures, and rewrite `SKILL.md` cleanly at the end — without adding an instrument quota, fixed numbers, a new musical gate, or returning review to the agent loop.
@@ -11,8 +11,8 @@
 Three scores from v1.0.1 (`hijaz_01`, `hijaz_02`, `hijaz_03`) came out thinner than the 177 reference scores:
 
 - opening: one score starts singing at once; the other two have a 3-bar intro (~8.6 s), while the reference median first vocal entry is 13.6 s and 155/177 references start with instrument before the voice;
-- instrument: note-time share is 5.8% / 11.8% / 8.8% against a 23.2% reference median;
-- breath: vocal rest share is 29.8% / 28.4% / 22.9% against a 35.9% reference median, and two scores leave `join_breaths` empty;
+- instrument: note-time share of full score time is 5.8% / 11.8% / 8.8% against an 18.9% reference median;
+- breath: vocal rest share is 29.8% / 28.4% / 22.9% against a 36.3% reference median, and two scores leave `join_breaths` empty;
 - return: the chorus return contour similarity is 0.43 / 0.31 in two scores against a 0.61 reference median; the first score returns exactly (1.0).
 
 These are real setup problems, not proof that the model cannot plan. The model has architectural limits that stay outside this release: it cannot hear the result, cannot judge beauty directly, is weak at exact ABC counting, and can drift over long tasks or prefer inaction when a choice is optional. But choosing a form, reusing a phrase, and leaving breathing space are within the model's ability; scoring 01 already used `motif_returns` and breathing. The thinness came mostly because the runtime skill did not state the minimum form, repeated that omissions are completely valid, capped and hid instrument options, made breath and return opt-in, and did not measure any of these after writing.
@@ -52,8 +52,8 @@ Measured on 2027-01-02 on `main` at `4d0ff7c` (v1.0.1):
 
 - Recorded v1.0.1 release suites: `tests` 71 OK; `scripts` 183 OK (1 skipped), in `reports/v101_validation.md`.
 - Reviewed cases: `hijaz_01`, `hijaz_02`, `hijaz_03` (archived outside the repo), compared with the 177-score reference dataset in `data/177_abc_lyrics_dataset_enriched.pkl`.
-- Reference medians: first vocal 13.63 s; instrument before vocal in 155/177; instrument note-time share 23.2%; vocal rest share 35.9%; chorus-return contour similarity 0.61.
-- Agent scores: first vocal 0.00 / 8.57 / 8.57 s; instrument note-time share 5.8% / 11.8% / 8.8%; vocal rest share 29.8% / 28.4% / 22.9%; return contour similarity 1.00 / 0.43 / 0.31.
+- Reference medians (W1 frozen definitions): first vocal 13.64 s; instrument before vocal in 155/177; instrument note-time share of full score time 18.9% (p10 12.2%, p90 26.7%); vocal rest share 36.3% (p10 30.5%, p90 43.3%); chorus-return contour similarity 0.61 (pitch similarity 0.66). The earlier 23.2% instrument figure used instrument / (vocal + instrument) note time and is kept only as the secondary `note-sum` measure; W1 corrects the primary measure to share of full score time so both reference and agents use the same denominator.
+- Agent scores: first vocal 0.00 / 8.57 / 8.57 s; instrument note-time share of full score time 5.8% / 11.8% / 8.8%; vocal rest share 29.8% / 28.4% / 22.9%; return contour similarity 1.00 / 0.43 / 0.31.
 
 | # | Defect or gap | Where | Effect |
 |---|---|---|---|
@@ -80,12 +80,49 @@ W0 is always baseline and branch. The last one is always release and merges the 
 **Tests:** Baseline `tests` and `scripts` suites; record result in `PROGRESS.md`.
 **Done when:** Branch and baseline are recorded; plan status approved.
 
+**W0 record (2027-01-02):** owner approved executing the plan in full. Branch `release/1.0.2` starts from `main` at `4d0ff7c` (v1.0.1); plan status `approved`. Baseline suites on this checkout: `tests` 71 OK (41.327 s); `scripts` 183 OK (169.395 s). Recorded in `PROGRESS.md`.
+
 ### W1 — Full category-B problem list and baseline measures (P0)
 
 **Files:** `docs/PLAN-v1.0.2.md`, `PROGRESS.md`
 **Change:** Freeze the defect list in §3 with one measure per item. Define the common report used by every later experiment: first vocal entry time and pre-vocal material; instrument note-time share and block roles/positions; vocal rest share and explicit breath bars; repeated-section return similarity; runtime-doc visibility; worksheet visibility; review visibility. Record the 177-reference distribution as context only, not as a target or quota. Keep the open question visible: a single improved measure does not close the issue.
 **Tests:** None for music; verify all measures are derivable from the existing work/score/plan files without changing them.
 **Done when:** Baseline table and pass/fail rules are recorded for W2–W4; open questions are listed in `PROGRESS.md`.
+
+**W1 frozen measure definitions (derived read-only from score/work/plan files; no quota targets):**
+
+| Measure | Definition |
+|---|---|
+| `total_duration_s` | Sum of score bar lengths × 60 / BPM (one temporal base for shares). |
+| `first_vocal_s` | Onset of first sounding `Vocal` note from score start. |
+| `first_instrument_s`, `instrument_before_vocal`, `pre_vocal_instrument_s`, `pre_vocal_instrument_notes` | First sounding `Ins` onset; whether it precedes first vocal; sum of `Ins` note durations before first vocal and their count. |
+| `instrument_note_time_share` | Total sounding `Ins` note time / `total_duration_s`. Secondary `instrument_note_time_share_of_notes` = Ins note time / (Vocal + Ins note time). |
+| `vocal_rest_share`, `join_breath_bars` | 1 − Vocal note time / `total_duration_s`; explicit full-bar `join_breaths` bars in manifest (`0` when absent). |
+| `repeated_section_return` | Group lines by section label from plan/manifest; for the repeated `chorus` label (or all repeated labels when no chorus), compare first occurrence pitch sequence with each later occurrence; take best `pitch_similarity` (LCS of equal MIDI / min length) and `contour_similarity` (LCS of consecutive pitch intervals / min length). |
+| `runtime_doc_visibility` | Whether installed runtime docs (`SKILL.md` + `docs/skill/*.md`, the `install.sh` allowlist) state the minimum-form requirement in listening language; baseline no (`docs/skill-philosophy.md:68` only). |
+| `worksheet_visibility` | Whether the default worksheet/summary shows instrument candidates without `--instrument`; baseline no (`hijaz_01` lines: 0 instrument mentions; no `instrument` key). |
+| `review_visibility` | Whether `review.py` reports first-vocal, instrument share, vocal rest, and repeated-return measures and whether they affect warnings/exit code; baseline: instrument stats info-only only, other measures absent, 0 form warnings, exit 0. |
+
+**W1 baseline table (2027-01-02, v1.0.1 archived runs):**
+
+| Metric | Reference 177 (median, p10–p90) | hijaz_01 | hijaz_02 | hijaz_03 |
+|---|---:|---:|---:|---:|
+| `total_duration_s` | 261.36 (223.18–293.24) | 296.84 | 268.57 | 282.86 |
+| `first_vocal_s` | 13.64 (3.81–23.83) | 0.00 | 8.57 | 8.57 |
+| `first_instrument_s` | 2.56 (0.81–12.19) | 18.95 | 0.00 | 0.00 |
+| `instrument_before_vocal` | 155/177 yes | no | yes | yes |
+| `pre_vocal_instrument_s` / notes | — | 0.00 s / 0 | 6.25 s / 21 | 6.25 s / 21 |
+| `instrument_note_time_share` | 18.9% (12.2–26.7%) | 5.8% | 11.8% | 8.8% |
+| `instrument_note_time_share_of_notes` | 23.2% (15.5–31.7%) | 7.6% | 14.1% | 10.2% |
+| `vocal_rest_share` | 36.3% (30.5–43.3%) | 29.8% | 28.4% | 22.9% |
+| `join_breath_bars` | n/a | 2 | 0 | 0 |
+| chorus `pitch_similarity` | 0.658 (0.384–0.895) | 1.000 | 0.364 | 0.377 |
+| chorus `contour_similarity` | 0.613 (0.378–0.855) | 1.000 | 0.431 | 0.309 |
+| `runtime_doc_visibility` | n/a | no | no | no |
+| `worksheet_visibility` (default) | n/a | no | no | no |
+| `review_visibility` (form measures) | n/a | no | no | no |
+
+Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Reference values are context only, not targets or quotas. All baseline values are derivable read-only from the archived score/work/plan files; no music file changed. Pass/fail rules for W2–W4 are unchanged from each workstream below.
 
 ### W2 — Minimum-form wording and optionality balance experiment (P0)
 
