@@ -178,6 +178,10 @@ Reference chorus distribution uses 169 tracks with a repeated `chorus` label. Re
 **Tests:** Focused deterministic tests for the chosen cause; replay ordinary agent twice with full W1 measures; keep only if used and improves the target without regression; otherwise revert cleanly and record.
 **Done when:** Either one cause is kept with evidence or the workstream is recorded as skipped with reason; no unused code remains.
 
+**W4 record (2027-01-02) — skipped, no blocked/hidden ask in W2:**
+
+- Re-read the W2 replay conception texts and tool traces. Run 1 asked for an instrumental intro, a short answer after the opening, an interlude between the two choruses, and a closing; it built 4 blocks (intro 2 bars, answer 1, interlude 4, outro 3). Run 2 asked for a short answer after the intro, an interlude before the second chorus, and intro/outro; it built 4 blocks (intro 4, answer 2, interlude 3, answer 3). Both used one block per insertion slot and cards within the existing 1–4-bar limit; neither asked for a longer chain or a second block in the same slot, and all their tool calls exited 0. No W2 conception evidence asks for a tool-hidden or blocked capability, so neither W4 candidate is justified. W4 skipped; no code changed.
+
 ### W5 — Full-set replay, partial-fix audit, and coherent `SKILL.md` rewrite (P0)
 
 **Files:** `SKILL.md`, `docs/skill/دليل-الكتابة.md`, `docs/skill/مرجع-الأدوات.md`, `docs/skill/بطاقات-البنك.md`, `docs/skill/مثال-كامل.md`, `docs/ai_agent_workflow.md` if runtime wording changes, `tests/test_skill_docs.py`, `PROGRESS.md`
